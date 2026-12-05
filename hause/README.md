@@ -8,7 +8,8 @@ form. Static site, deployed as Cloudflare Workers static assets (`wrangler.jsonc
 ```
 public/                     everything that is served
   index.html                the page (head, story chapters, lower sections, request form)
-  model.html                "How a house works": the teaching model (13 systems, 38 switchable types, step tours)
+  model.html                "How a house works": the teaching model (15 systems, 45 switchable types, step tours,
+                            9 guides, search, glossary). Addresses: model#heating--heat-pump, model#guide-moved-in
   404.html, robots.txt, sitemap.xml
   assets/
     hause.css / hause.js    base styles, the scroll director that drives the 3D stage, page interactions, lead form
@@ -36,13 +37,19 @@ src/stage/                  3D stage source (ES modules + three.js 0.186.1)
     kit.js                  shared parts kit (materials, primitives, labels, flows, particles, bake)
     panel.js, attic.js, sewer.js, radon.js, restore.js, cycle.js
 src/model/                  teaching model source (its own bundle; shares nothing with src/stage but three.js)
-  main.js                   renderer, orbit camera, staged reveal, labels, the build context `b` that systems draw with
-  ui.js                     system list, type switcher, steps, legend, comparison table, #system--type addresses
+  main.js                   renderer, orbit camera, staged reveal, labels, the build context `b` that systems draw with;
+                            glass equipment, floor levels and the slice (clipping planes), background layers,
+                            resolution that follows the frame rate
+  ui.js                     systems and guides lists, type switcher, steps, layers card, search, glossary, addresses
   kit.js                    drawing kit: Solid (equipment), Flows (pipes, ducts, wires), Emit (particles), Panels (heat map)
   shell.js                  the x-ray house, its dimensions and window list
   catalog/                  one file per group of systems: parts (build) and the text of every step
     common.js               shared anchors and builders (ductwork, furnace cabinet, outdoor unit, water lines, panel)
-    heating.js, air.js, water.js, power.js, envelope.js, index.js
+    heating.js, air.js, water.js, power.js, envelope.js, structure.js
+    extras.js               well, septic and generator types; "looking after it" and "what to ask" lists
+    guides.js               guides: a question answered by stops taken from several systems (matched by step title)
+    glossary.js             plain-language terms, each pointing at where it can be seen
+    index.js                the list of systems and the background layers
 scripts/
   build.mjs                 bundles src/stage → public/assets/stage.js
   render-network.mjs        regenerates the network directory block in index.html from data/network.json

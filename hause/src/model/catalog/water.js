@@ -17,15 +17,15 @@ export const HOTWATER = {
       blurb: "The standard water heater: an insulated steel tank with a gas burner underneath and a flue running up through the middle. It keeps a tankful hot all day, ready for use.",
       facts: [["Fuel", "Natural gas"], ["Efficiency", "UEF about 0.6"], ["Stores", "150–190 litres"], ["Venting", "Up a chimney, by natural draft"], ["Typical life", "8–12 years"]],
       steps: [
-        { t: "Cold water enters at the bottom", d: "The cold line connects at the top, but a dip tube inside carries the water down to the bottom of the tank, so it does not cool the hot water waiting at the top.", at: [-1.6, -0.6, -3.2], dist: 6, az: 0.4 },
-        { t: "A burner heats the tank from below", d: "When the thermostat senses cool water, the gas valve opens and the burner lights under the tank. Heat passes through the tank bottom and through the flue that runs up its centre.", at: [-1.8, -1.9, -3.2], dist: 5.5, az: 0.4 },
+        { inside: true, t: "Cold water enters at the bottom", d: "The cold line connects at the top, but a dip tube inside carries the water down to the bottom of the tank, so it does not cool the hot water waiting at the top.", at: [-1.6, -0.6, -3.2], dist: 6, az: 0.4 },
+        { inside: true, t: "A burner heats the tank from below", d: "When the thermostat senses cool water, the gas valve opens and the burner lights under the tank. Heat passes through the tank bottom and through the flue that runs up its centre.", at: [-1.8, -1.9, -3.2], dist: 5.5, az: 0.4 },
         { t: "Exhaust rises up the chimney", d: "Hot exhaust leaves through a draft hood on top and rises up the chimney on its own. The hood is open to the room, which is why this type can spill exhaust if the house is under suction.", at: [-2.2, 3.5, -1.5], dist: 20, az: 0.5, el: 0.3 },
         { t: "Hot water leaves from the top", d: "Heated water rises to the top of the tank. Opening any hot tap lets house pressure push it out along the hot lines, while cold water refills the bottom.", ...FIXTURES },
-        { t: "Two safety parts", d: "A relief valve opens if temperature or pressure gets too high, with a pipe that ends near the floor. Inside, a sacrificial anode rod corrodes so the steel tank does not. When the anode is used up, the tank starts to rust.", at: [-1.5, -1.3, -3.2], dist: 5, az: 0.3 }
+        { inside: true, t: "Two safety parts", d: "A relief valve opens if temperature or pressure gets too high, with a pipe that ends near the floor. Inside, a sacrificial anode rod corrodes so the steel tank does not. When the anode is used up, the tank starts to rust.", at: [-1.5, -1.3, -3.2], dist: 5, az: 0.3 }
       ],
       watch: ["Rust-coloured hot water, or water on the floor under the tank", "Rumbling or popping (sediment on the tank bottom)", "A tank more than ten years old: replace it before it leaks, not after", "Scorch marks or melted plastic near the draft hood"],
       build(b) {
-        tankBody(b); gasLine(b, 1, { tank: true, furnace: false });
+        tankBody(b, undefined, { inside: "gas", st: 1 }); gasLine(b, 1, { tank: true, furnace: false });
         b.glow([-1.8, -2.1, -3.0], [0.3, 0.06, 0.02], 0xff8a2a); b.cyl([-1.8, -0.62, -3.3], 0.12, 0.12, TONE.steel);
         waterLines(b, { cold: 0, hot: 3, street: false, hose: false });
         const top = roofY(0.2) + 0.9;
@@ -41,15 +41,15 @@ export const HOTWATER = {
       blurb: "The same tank and burner, with a small fan on top that pushes the exhaust out through plastic pipe in the wall. It needs no chimney, which is why it replaced the chimney type in most newer houses.",
       facts: [["Fuel", "Natural gas, plus a little electricity"], ["Efficiency", "UEF about 0.65–0.7"], ["Stores", "150–190 litres"], ["Venting", "Fan-forced through the side wall"], ["Typical life", "8–12 years"]],
       steps: [
-        { t: "Cold water enters at the bottom", d: "A dip tube carries incoming cold water to the bottom of the tank.", at: [-1.6, -0.6, -3.2], dist: 6, az: 0.4 },
-        { t: "The burner heats the tank", d: "The burner works the same way as in a chimney-vented tank.", at: [-1.8, -1.9, -3.2], dist: 5.5, az: 0.4 },
+        { inside: true, t: "Cold water enters at the bottom", d: "A dip tube carries incoming cold water to the bottom of the tank.", at: [-1.6, -0.6, -3.2], dist: 6, az: 0.4 },
+        { inside: true, t: "The burner heats the tank", d: "The burner works the same way as in a chimney-vented tank.", at: [-1.8, -1.9, -3.2], dist: 5.5, az: 0.4 },
         { t: "A fan pushes the exhaust outside", d: "A blower on top of the tank mixes the exhaust with room air to cool it, then forces it out through plastic pipe. Because the fan does the work, the exhaust cannot be pulled back into the house.", at: [-1.8, 0, -3.8], dist: 7, az: 2.7 },
         { t: "Hot water leaves from the top", d: "House pressure pushes hot water out to the taps as cold water refills the tank.", ...FIXTURES },
         { t: "It needs power to run", d: "The fan and controls plug into an outlet. In a power cut the tank stays hot for a while, but it cannot reheat until the power is back.", at: [-1.8, -0.5, -3.2], dist: 5, az: 0.3 }
       ],
       watch: ["A fan that has become loud or rattles", "Snow or ice over the wall vent", "Water under the tank", "A tank more than ten years old"],
       build(b) {
-        tankBody(b); gasLine(b, 1, { tank: true, furnace: false });
+        tankBody(b, undefined, { inside: "gas", st: 1 }); gasLine(b, 1, { tank: true, furnace: false });
         b.glow([-1.8, -2.1, -3.0], [0.3, 0.06, 0.02], 0xff8a2a); b.box([-1.8, -0.58, -3.3], [0.34, 0.22, 0.34], 0x39424d); b.fan([-1.8, -0.46, -3.3], 0.12, "y", 16);
         waterLines(b, { cold: 0, hot: 3, street: false, hose: false });
         b.pipe("pvc", [[-1.8, -0.47, -3.45], [-1.8, 0.42, -3.45], [-1.8, 0.42, -4.3]], { r: 0.06, st: 2, speed: 0.8 });
@@ -68,7 +68,7 @@ export const HOTWATER = {
       steps: [
         { t: "A tap opens and water starts to flow", d: "A flow sensor inside the unit notices water moving and tells the burner to light. With every tap closed, the unit is off and uses no gas.", at: AT.kitchen, dist: 9, az: 0.9 },
         { t: "A large burner fires", d: "The burner is three to four times as powerful as a tank's, because it has seconds rather than an hour to do the job. That often means a larger gas line.", at: [-1.8, -0.9, -3.4], dist: 5.5, az: 0.4 },
-        { t: "Water is heated as it passes through", d: "Cold water winds through a heat exchanger above the flame and leaves at the set temperature. The burner turns itself up or down to match the flow.", at: [-1.8, -0.7, -3.4], dist: 4.8, az: 0.2 },
+        { inside: true, t: "Water is heated as it passes through", d: "Cold water winds through a heat exchanger above the flame and leaves at the set temperature. The burner turns itself up or down to match the flow.", at: [-1.8, -0.7, -3.4], dist: 4.8, az: 0.2 },
         { t: "Hot water for as long as the tap is open", d: "It will run a shower all day, but two showers and a washing machine together may be more than it can heat at once, especially in winter when the incoming water is near freezing.", ...FIXTURES },
         { t: "Sealed venting and yearly flushing", d: "Air comes in and exhaust goes out through pipes in the wall. Minerals in hard water build up in the narrow heat exchanger, so the unit should be flushed with a descaling solution about once a year.", at: [-1.8, 0, -3.9], dist: 7, az: 2.7 }
       ],
@@ -94,15 +94,15 @@ export const HOTWATER = {
       blurb: "Two electric elements sit inside the tank, in the water itself. There is no burner, no gas line and no vent, so it can go almost anywhere. It heats more slowly than gas.",
       facts: [["Fuel", "Electricity"], ["Efficiency", "UEF about 0.9"], ["Stores", "150–270 litres"], ["Venting", "None"], ["Typical life", "10–15 years"]],
       steps: [
-        { t: "Cold water enters at the bottom", d: "A dip tube carries incoming cold water to the bottom of the tank.", at: [-1.6, -0.6, -3.2], dist: 6, az: 0.4 },
+        { inside: true, t: "Cold water enters at the bottom", d: "A dip tube carries incoming cold water to the bottom of the tank.", at: [-1.6, -0.6, -3.2], dist: 6, az: 0.4 },
         { t: "The panel feeds a 240 volt circuit", d: "The heater has its own 30 amp circuit from the main panel.", at: [1.5, 0, 0], dist: 18, az: 0.9, el: 0.4 },
-        { t: "Two elements take turns", d: "The upper element heats the top of the tank first, so some hot water is ready quickly. Then it switches off and the lower element heats the rest. Only one runs at a time.", at: [-1.8, -1.4, -3.1], dist: 5, az: 0.3 },
+        { inside: true, t: "Two elements take turns", d: "The upper element heats the top of the tank first, so some hot water is ready quickly. Then it switches off and the lower element heats the rest. Only one runs at a time.", at: [-1.8, -1.4, -3.1], dist: 5, az: 0.3 },
         { t: "Hot water leaves from the top", d: "House pressure pushes hot water out to the taps as cold water refills the bottom.", ...FIXTURES },
         { t: "Relief valve and anode", d: "The same two protections as a gas tank: a relief valve for pressure and temperature, and an anode rod that corrodes in place of the steel.", at: [-1.5, -1.3, -3.2], dist: 5, az: 0.3 }
       ],
       watch: ["Half as much hot water as before (one element has failed)", "A breaker that trips repeatedly", "Rust-coloured water or a damp floor", "Rumbling from sediment over the lower element"],
       build(b) {
-        tankBody(b); panel(b);
+        tankBody(b, undefined, { inside: "elec", st: 0 }); panel(b);
         b.glow([-1.8, -1.05, -2.99], [0.3, 0.05, 0.02], 0xff5a2a); b.glow([-1.8, -1.85, -2.99], [0.3, 0.05, 0.02], 0xff5a2a);
         b.box([-1.8, -1.05, -2.98], [0.16, 0.16, 0.03], 0x39424d); b.box([-1.8, -1.85, -2.98], [0.16, 0.16, 0.03], 0x39424d);
         b.wire("wire", [...fromPanel(-1.8, -2.9, -0.7)], { st: 1, r: 0.026 });
@@ -118,15 +118,15 @@ export const HOTWATER = {
       blurb: "A small heat pump on top of the tank takes heat from the air in the room and puts it into the water. It uses roughly a third of the electricity of a standard electric tank, and it cools and dries the room it sits in.",
       facts: [["Fuel", "Electricity"], ["Efficiency", "UEF 3 to 4 (300–400%)"], ["Stores", "190–300 litres"], ["Venting", "None, but it needs room air around it"], ["Typical life", "10–15 years"]],
       steps: [
-        { t: "Cold water enters at the bottom", d: "A dip tube carries incoming cold water to the bottom of the tank.", at: [-1.6, -0.6, -3.2], dist: 6, az: 0.4 },
+        { inside: true, t: "Cold water enters at the bottom", d: "A dip tube carries incoming cold water to the bottom of the tank.", at: [-1.6, -0.6, -3.2], dist: 6, az: 0.4 },
         { t: "A fan pulls room air across a cold coil", d: "The unit on top draws in basement air. Refrigerant in the coil absorbs heat from that air, even at ordinary room temperature.", at: [-1.8, -0.3, -3.1], dist: 5.5, az: 0.3 },
-        { t: "The compressor moves the heat into the tank", d: "The compressor raises the refrigerant's temperature and sends it through a coil wrapped around the tank, where it gives its heat to the water.", at: [-1.8, -1.3, -3.1], dist: 5, az: 0.3 },
+        { inside: true, t: "The compressor moves the heat into the tank", d: "The compressor raises the refrigerant's temperature and sends it through a coil wrapped around the tank, where it gives its heat to the water.", at: [-1.8, -1.3, -3.1], dist: 5, az: 0.3 },
         { t: "Cool, dry air comes out", d: "The air leaves a few degrees cooler and drier. That helps in a damp basement in summer. In winter the heat it takes was made by your furnace, which is part of the trade-off. Water wrung from the air drains to the floor drain.", at: [-1.2, -0.6, -2.6], dist: 7, az: 0.2 },
         { t: "Hot water out, with backup elements", d: "Hot water leaves from the top as usual. The heat pump recovers more slowly than a burner, so the tank has ordinary elements that help when demand is heavy.", ...FIXTURES }
       ],
       watch: ["A unit shut in a small closet with no airflow", "A blocked air filter on top", "Water under the tank from a blocked condensate line", "Fan and compressor noise, if it sits under a bedroom"],
       build(b) {
-        tankBody(b); panel(b);
+        tankBody(b, undefined, { inside: "plain", st: 0, top: -0.26 }); panel(b);
         b.cyl([-1.8, -0.48, -3.3], 0.31, 0.44, 0x2f3a44, { seg: 20 }); b.fan([-1.8, -0.24, -3.3], 0.2, "y", 12);
         b.glow([-1.8, -1.2, -2.99], [0.3, 0.035, 0.02], 0x8a3a1a);
         b.wire("wire", [...fromPanel(-1.8, -2.9, -0.4)], { st: 1, r: 0.022 });

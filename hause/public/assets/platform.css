@@ -285,3 +285,15 @@ html.is-journey .scene .side, html.is-journey .zoom__side, html.is-journey .call
 /* link from the systems scene to the teaching model page */
 .side__model { display: inline-block; margin-top: 14px; }
 @media (max-width: 760px) { .side__model { margin-top: 8px; font-size: 13px; } }
+
+/* band on the main page that leads into the teaching model and its guides */
+.mdlband__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(28px, 4vw, 48px); }
+.mdlband__grid a { display: grid; align-content: start; gap: 8px; height: 100%; padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: rgba(var(--ink-rgb), 0.6); color: var(--cream-2); text-decoration: none; transition: border-color 0.25s ease, transform 0.25s var(--ease); }
+.mdlband__grid a:hover, .mdlband__grid a:focus-visible { border-color: rgba(var(--accent-rgb), 0.55); transform: translateY(-2px); }
+.mdlband__grid b { font-size: 19px; line-height: 1.2; font-weight: 600; color: var(--cream); }
+.mdlband__grid span { font-size: 14.5px; line-height: 1.5; }
+.mdlband__grid em { margin-top: 6px; font: 500 11px/1 var(--mono); font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember); }
+.mdlband__cta { margin-top: 28px; }
+@media (max-width: 1000px) { .mdlband__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .mdlband__grid { grid-template-columns: 1fr; } .mdlband__grid a { padding: 18px; } }
+@media (prefers-reduced-motion: reduce) { .mdlband__grid a:hover { transform: none; } }

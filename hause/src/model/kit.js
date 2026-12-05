@@ -36,7 +36,10 @@ export const KIND = {
   sun: { c: 0xffe08a, n: "Sunlight" },
   ground: { c: 0x5fe07a, n: "Grounding and bonding" },
   snow: { c: 0xdfe9f2, n: "Snow and ice" },
-  leak: { c: 0xffb38a, n: "Warm, moist house air" }
+  leak: { c: 0xffb38a, n: "Warm, moist house air" },
+  load: { c: 0xffb347, n: "Weight on the structure" },
+  smoke: { c: 0xa8b0ba, n: "Smoke" },
+  exit: { c: 0x5fe07a, n: "Way out" }
 };
 
 // equipment tones
@@ -103,7 +106,8 @@ export class Solid {
     if (this.p.length) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(this.n, 3)); geo.setAttribute("color", new THREE.Float32BufferAttribute(this.c, 3));
-      g.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true })));
+      const body = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }));
+      g.add(body); g.userData.body = body;
     }
     if (this.gp.length) {
       const geo = new THREE.BufferGeometry();
@@ -123,12 +127,22 @@ export class Solid {
 const FLOW_VERT = `
 attribute vec3 aCol; attribute float aU; attribute float aS; attribute float aSpd;
 varying vec3 vCol; varying float vU; varying float vS; varying float vSpd; varying vec3 vN;
-void main() { vCol = aCol; vU = aU; vS = aS; vSpd = aSpd; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const FLOW_FRAG = `
+#include <clipping_planes_pars_vertex>
+void main() { vCol = aCol; vU = aU; vS = aS; vSpd = aSpd; vN = normalize(normalMatrix * normal); vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mvPosition;
+#include <clipping_planes_vertex>
+}`;
+const PRECISION = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
-uniform float uTime; uniform float uReveal; uniform float uFocus; uniform float uDim;
+#endif`;
+const FLOW_FRAG = PRECISION + `
+uniform float uTime; uniform float uReveal; uniform float uFocus; uniform float uDim; uniform float uGain;
 varying vec3 vCol; varying float vU; varying float vS; varying float vSpd; varying vec3 vN;
+#include <clipping_planes_pars_fragment>
 void main() {
+#include <clipping_planes_fragment>
   if (vS > uReveal) discard;
   float d = fract(vU * 1.7 - uTime * vSpd);
   float pulse = smoothstep(0.0, 0.14, d) * (1.0 - smoothstep(0.42, 0.72, d));
@@ -138,7 +152,7 @@ void main() {
   float st = floor(vS);
   float lit = uFocus < 0.0 ? 1.0 : (abs(st - uFocus) < 0.5 ? 1.25 : uDim);
   vec3 col = vCol * (0.26 + 1.05 * pulse + 0.4 * rim) * lit + vCol * head * 1.6;
-  gl_FragColor = vec4(col, 1.0);
+  gl_FragColor = vec4(col * uGain, 1.0);
 }`;
 
 export class Flows {
@@ -187,7 +201,7 @@ export class Flows {
     geo.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(this.n, 3));
     geo.setAttribute("aCol", new THREE.Float32BufferAttribute(this.c, 3)); geo.setAttribute("aU", new THREE.Float32BufferAttribute(this.u, 1));
     geo.setAttribute("aS", new THREE.Float32BufferAttribute(this.s, 1)); geo.setAttribute("aSpd", new THREE.Float32BufferAttribute(this.v, 1));
-    const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: FLOW_VERT, fragmentShader: FLOW_FRAG, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: FLOW_VERT, fragmentShader: FLOW_FRAG, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, clipping: true });
     const mesh = new THREE.Mesh(geo, mat); mesh.renderOrder = 3; return mesh;
   }
 }
@@ -195,22 +209,26 @@ export class Flows {
 /* ------------------------------------------------------------------- Emit */
 const EMIT_VERT = `
 attribute vec3 aDir; attribute vec3 aOff; attribute vec4 aSeed; attribute vec3 aCol; attribute float aS;
-uniform float uTime; uniform float uReveal; uniform float uScale; uniform float uFocus; uniform float uDim;
+uniform float uTime; uniform float uReveal; uniform float uScale; uniform float uFocus; uniform float uDim; uniform float uGain;
 varying vec3 vCol; varying float vA;
+#include <clipping_planes_pars_vertex>
 void main() {
   float t = fract(aSeed.x + uTime * aSeed.y);
   vec3 p = position + aDir * t + aOff * (0.25 + t);
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  vec4 mv = modelViewMatrix * vec4(p, 1.0); vec4 mvPosition = mv;
+#include <clipping_planes_vertex>
   float on = step(aS, uReveal);
   float lit = uFocus < 0.0 ? 1.0 : (abs(floor(aS) - uFocus) < 0.5 ? 1.2 : uDim);
-  vA = sin(3.14159 * t) * on * lit; vCol = aCol;
+  vA = sin(3.14159 * t) * on * lit * uGain; vCol = aCol;
   gl_PointSize = aSeed.z * uScale * on / max(0.1, -mv.z);
   gl_Position = projectionMatrix * mv;
 }`;
-const EMIT_FRAG = `
-precision mediump float;
+const EMIT_FRAG = PRECISION + `
 varying vec3 vCol; varying float vA;
-void main() { vec2 q = gl_PointCoord - 0.5; float d = dot(q, q) * 4.0; if (d > 1.0) discard; float a = (1.0 - d); gl_FragColor = vec4(vCol * a * (0.45 + a) * vA, 1.0); }`;
+#include <clipping_planes_pars_fragment>
+void main() {
+#include <clipping_planes_fragment>
+  vec2 q = gl_PointCoord - 0.5; float d = dot(q, q) * 4.0; if (d > 1.0) discard; float a = (1.0 - d); gl_FragColor = vec4(vCol * a * (0.45 + a) * vA, 1.0); }`;
 
 export class Emit {
   constructor() { this.p = []; this.d = []; this.o = []; this.s = []; this.c = []; this.st = []; this.seed = 7; }
@@ -231,7 +249,7 @@ export class Emit {
     geo.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3)); geo.setAttribute("aDir", new THREE.Float32BufferAttribute(this.d, 3));
     geo.setAttribute("aOff", new THREE.Float32BufferAttribute(this.o, 3)); geo.setAttribute("aSeed", new THREE.Float32BufferAttribute(this.s, 4));
     geo.setAttribute("aCol", new THREE.Float32BufferAttribute(this.c, 3)); geo.setAttribute("aS", new THREE.Float32BufferAttribute(this.st, 1));
-    const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: EMIT_VERT, fragmentShader: EMIT_FRAG, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true });
+    const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: EMIT_VERT, fragmentShader: EMIT_FRAG, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, clipping: true });
     const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 4; return pts;
   }
 }

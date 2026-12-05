@@ -1,11 +1,20 @@
 // HAUSE teaching model: an x-ray house whose systems can be switched on one at a time, with the type of equipment
 // swappable and a step-by-step tour of how each one works. Bundled to public/assets/model.js (npm run build).
 // The page works without WebGL too: the panel text is plain DOM, only the 3D view is skipped.
+//
+// What the engine does beyond drawing one system:
+//   glass      equipment bodies turn translucent so the parts inside them show (a step can ask for it, or the viewer)
+//   levels     one storey at a time, by clipping everything above and below it
+//   slice      a vertical cut that moves from the street side to the back, like a section drawing
+//   overlays   other systems drawn dimly behind the one being studied
+//   quality    the drawing resolution follows the frame rate, so slow devices stay smooth and fast ones stay sharp
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Solid, Flows, Emit, Panels, KIND } from "./kit.js";
-import { createShell } from "./shell.js";
-import { SYSTEMS } from "./catalog/index.js";
+import { createShell, YB, Y1, Y2, Y3 } from "./shell.js";
+import { SYSTEMS, LAYERS } from "./catalog/index.js";
+import { GUIDES } from "./catalog/guides.js";
+import { GLOSSARY } from "./catalog/glossary.js";
 import { mountUI } from "./ui.js";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -13,11 +22,23 @@ const coarse = matchMedia("(pointer: coarse)").matches;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const cssColor = (name, fallback) => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v || fallback; };
 
+// storeys, as the band of height that stays visible: [low, high, where the camera looks]
+export const LEVELS = [
+  { id: "all", name: "Whole house" },
+  { id: "roof", name: "Roof and attic", band: [Y3 - 0.06, 99], look: Y3 + 0.6 },
+  { id: "upper", name: "Upper floor", band: [Y2 - 0.5, Y3 - 0.07], look: Y2 + 0.4 },
+  { id: "main", name: "Main floor", band: [Y1 - 0.04, Y2 - 0.5], look: Y1 + 0.4 },
+  { id: "basement", name: "Basement", band: [YB - 0.3, Y1 - 0.05], look: YB + 0.6 },
+  { id: "ground", name: "Below ground", band: [-99, 0.02], look: -2.2 }
+];
+
 function createEngine(host, canvas, labelBox) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }); } catch (e) { return null; }
   if (!renderer.getContext()) return null;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2));
+  const maxRatio = Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2);
+  let ratio = maxRatio;
+  renderer.setPixelRatio(ratio);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
   const setBackground = () => { scene.background = new THREE.Color(cssColor("--night", "#0b0c0e")); };
   setBackground(); window.addEventListener("hause:palette", () => requestAnimationFrame(setBackground));
@@ -27,15 +48,20 @@ function createEngine(host, canvas, labelBox) {
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.enablePan = false; controls.rotateSpeed = 0.7; controls.zoomSpeed = 0.7;
-  controls.minDistance = 3.5; controls.maxDistance = 46; controls.minPolarAngle = 0.25; controls.maxPolarAngle = Math.PI * 0.62;
+  controls.minDistance = 3.5; controls.maxDistance = 46; controls.minPolarAngle = 0.2; controls.maxPolarAngle = Math.PI * 0.62;
   controls.autoRotateSpeed = 0.55;
 
-  const uniforms = { uTime: { value: 0 }, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uScale: { value: 60 } };
+  const uniforms = { uTime: { value: 0 }, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uScale: { value: 60 }, uGain: { value: 1 } };
+  // overlays share the clock and the point scale, but are always fully drawn and dimmed
+  const overlayUniforms = { uTime: uniforms.uTime, uScale: uniforms.uScale, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uGain: { value: 0.34 } };
   const HOME = { target: [0, 2.7, 0.2], az: 0.62, el: 0.32, dist: 27.5 };
-  let W = 1, H = 1, current = null, labels = [], marker = null, tween = null, reveal = null, fit = 1, visible = true, onUser = () => {};
+  let W = 1, H = 1, current = null, labels = [], marker = null, tween = null, reveal = null, fit = 1, visible = true, lost = false;
+  let onUser = () => {}, onLabel = () => {};
+  const state = { glassUser: false, glassStep: false, level: "all", slice: 0, step: null };
+  const overlays = new Map();
 
   // ---- one system view, built from a variant's build(b)
-  function build(variant) {
+  function build(variant, uni, quiet) {
     const solid = new Solid(), flows = new Flows(), emit = new Emit(), panels = new Panels(), fans = [], labs = [], kinds = [];
     const note = (k, o) => { if (o && o.legend === false) return; if (!kinds.includes(k)) kinds.push(k); };
     let maxSt = 0; const seen = (st) => { if (st > maxSt) maxSt = st; return st || 0; };
@@ -43,47 +69,68 @@ function createEngine(host, canvas, labelBox) {
       pipe(kind, pts, o = {}) { note(kind, o); if (o.to) note(o.to, o); flows.pipe(pts, o.r || 0.04, seen(o.st), o.speed == null ? 0.6 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
       duct(kind, pts, o = {}) { note(kind, o); if (o.to) note(o.to, o); flows.duct(pts, o.w || 0.4, o.h || 0.24, seen(o.st), o.speed == null ? 0.8 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
       wire(kind, pts, o = {}) { note(kind, o); flows.pipe(pts, o.r || 0.018, seen(o.st), o.speed == null ? 1.7 : o.speed, KIND[kind].c, null); },
-      emit(kind, o) { note(kind, o); seen(o.st); emit.add({ ...o, color: KIND[kind].c }); },
+      emit(kind, o) { if (quiet) return; note(kind, o); seen(o.st); emit.add({ ...o, color: KIND[kind].c }); },
       box(at, s, color, o) { solid.box(at, s, color, o); },
       cyl(at, r, h, color, o) { solid.cyl(at, r, h, color, o); },
       glow(at, s, color) { solid.box(at, s, color, { glow: true, edge: false }); },
       line(pts, color) { solid.line(pts, color); },
       heat(a, bb, c, d, v, o) { panels.quad(a, bb, c, d, v, o); },
-      fan(at, r, axis = "y", speed = 9) { fans.push({ at, r, axis, speed }); },
+      fan(at, r, axis = "y", speed = 9) { if (!quiet) fans.push({ at, r, axis, speed }); },
       label(text, at, st = 0, o = {}) { labs.push({ text, at, st, key: !!o.key }); },
       note
     };
     variant.build(b);
-    const group = new THREE.Group();
-    group.add(solid.build());
-    [flows.build(uniforms), emit.build(uniforms), panels.build()].forEach((m) => m && group.add(m));
+    const group = new THREE.Group(), body = solid.build();
+    group.add(body);
+    [flows.build(uni), emit.build(uni), panels.build()].forEach((m) => m && group.add(m));
     const fanMat = new THREE.MeshBasicMaterial({ color: 0xa9b4c0, transparent: true, opacity: 0.75, side: THREE.DoubleSide, toneMapped: false });
+    const ringMat = new THREE.LineBasicMaterial({ color: 0x8f9aa6, toneMapped: false });
     const spinners = fans.map((f) => {
       const g = new THREE.Group(), blade = new THREE.PlaneGeometry(f.r * 0.9, f.r * 0.34);
       for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(blade, fanMat); m.rotation.x = -Math.PI / 2; const p = new THREE.Group(); m.position.x = f.r * 0.5; p.add(m); p.rotation.y = (i * Math.PI * 2) / 3; g.add(p); }
-      const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 28 }, (_, i) => new THREE.Vector3(Math.cos((i / 28) * Math.PI * 2) * f.r, 0, Math.sin((i / 28) * Math.PI * 2) * f.r))), new THREE.LineBasicMaterial({ color: 0x8f9aa6, toneMapped: false }));
-      g.add(ring);
+      g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 28 }, (_, i) => new THREE.Vector3(Math.cos((i / 28) * Math.PI * 2) * f.r, 0, Math.sin((i / 28) * Math.PI * 2) * f.r))), ringMat));
       const holder = new THREE.Group(); holder.position.set(f.at[0], f.at[1], f.at[2]);
       if (f.axis === "x") holder.rotation.z = Math.PI / 2; if (f.axis === "z") holder.rotation.x = Math.PI / 2;
       holder.add(g); group.add(holder); return { g, speed: f.speed };
     });
-    return { group, labels: labs, kinds, maxSt, spinners };
+    return { group, body: body.userData.body || null, labels: labs, kinds, maxSt, spinners };
   }
   function dispose(group) { group.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); scene.remove(group); }
+
+  // ---- glass: equipment bodies go translucent so the parts drawn inside them can be seen
+  function paintGlass() {
+    const on = state.glassUser || state.glassStep, m = current && current.body && current.body.material;
+    if (!m || m.userData.glass === on) return;
+    m.userData.glass = on; m.transparent = on; m.opacity = on ? 0.13 : 1; m.depthWrite = !on; m.needsUpdate = true;
+    current.body.renderOrder = on ? 2 : 0;
+  }
+
+  // ---- levels and the slice are three clipping planes
+  const planeLo = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), planeHi = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0), planeZ = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+  let clip = { lo: -99, hi: 99, z: 99 };
+  function paintClip() {
+    const lv = LEVELS.find((l) => l.id === state.level), planes = [];
+    clip = { lo: -99, hi: 99, z: 99 };
+    if (lv && lv.band) { clip.lo = lv.band[0]; clip.hi = lv.band[1]; if (clip.lo > -90) { planeLo.constant = -clip.lo; planes.push(planeLo); } if (clip.hi < 90) { planeHi.constant = clip.hi; planes.push(planeHi); } }
+    if (state.slice > 0.001) { clip.z = 4.7 - state.slice * 8.9; planeZ.constant = clip.z; planes.push(planeZ); }
+    renderer.clippingPlanes = planes;
+  }
 
   // ---- labels and the step marker are DOM, positioned over the canvas every frame
   const v3 = new THREE.Vector3();
   function place(el, at) {
     v3.set(at[0], at[1], at[2]).project(camera);
-    const on = v3.z < 1 && v3.x > -1.1 && v3.x < 1.1 && v3.y > -1.1 && v3.y < 1.1;
-    el.style.opacity = on ? "" : "0";
+    const on = v3.z < 1 && v3.x > -1.1 && v3.x < 1.1 && v3.y > -1.1 && v3.y < 1.1 && at[1] >= clip.lo - 0.4 && at[1] <= clip.hi + 0.4 && at[2] <= clip.z + 0.3;
+    el.style.opacity = on ? "" : "0"; el.style.pointerEvents = on ? "" : "none";
     if (on) el.style.transform = `translate3d(${((v3.x + 1) / 2 * W).toFixed(1)}px, ${((1 - v3.y) / 2 * H).toFixed(1)}px, 0)`;
   }
   function setLabels(step) {
     labelBox.textContent = ""; labels = []; marker = null;
     if (!current) return;
     current.labels.filter((l) => (step == null ? l.key : l.st === step)).forEach((l) => {
-      const el = document.createElement("span"); el.className = "mdl-label"; el.textContent = l.text; labelBox.appendChild(el); labels.push({ el, at: l.at });
+      const el = document.createElement(step == null ? "button" : "span"); el.className = "mdl-label" + (step == null ? " is-link" : ""); el.textContent = l.text;
+      if (step == null) { el.type = "button"; el.tabIndex = -1; el.addEventListener("click", () => onLabel(l)); }
+      labelBox.appendChild(el); labels.push({ el, at: l.at });
     });
     if (step != null && current.steps[step] && current.steps[step].at) {
       const el = document.createElement("i"); el.className = "mdl-marker"; labelBox.appendChild(el); marker = { el, at: current.steps[step].at };
@@ -96,25 +143,28 @@ function createEngine(host, canvas, labelBox) {
   function apply(p) { controls.target.set(p.target[0], p.target[1], p.target[2]); sph.set(p.dist, Math.PI / 2 - p.el, p.az); off.setFromSpherical(sph); camera.position.copy(controls.target).add(off); camera.lookAt(controls.target); }
   function flyTo(to, ms = 1100) {
     const from = pose(); let daz = to.az - from.az; daz = ((daz + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
-    const goal = { target: to.target, az: from.az + daz, el: to.el, dist: to.dist };
+    const goal = { target: to.target, az: from.az + daz, el: to.el, dist: Math.min(controls.maxDistance, Math.max(controls.minDistance, to.dist)) };
     if (reduce || ms === 0) { apply(goal); tween = null; return; }
     tween = { from, to: goal, t0: performance.now(), ms };
   }
-  const homePose = () => ({ target: HOME.target, az: HOME.az, el: HOME.el, dist: HOME.dist * fit });
+  const homePose = () => {
+    const lv = LEVELS.find((l) => l.id === state.level);
+    if (lv && lv.band) return { target: [0, lv.look, 0], az: HOME.az, el: 0.95, dist: 25 * fit };
+    return { target: HOME.target, az: HOME.az, el: HOME.el, dist: HOME.dist * fit };
+  };
   function focus(step) {
     if (!step || !step.at) { const h = homePose(); flyTo({ ...h, az: pose().az }); return; }
-    const p = pose();
-    const d = step.dist || 9, wide = d >= 16;
-    flyTo({ target: step.at, az: step.az == null ? p.az : step.az, el: step.el == null ? Math.max(0.16, Math.min(0.5, p.el)) : step.el, dist: Math.min(controls.maxDistance, wide ? d * 1.2 * fit : d * 1.35 * Math.max(1, fit * 0.85) * (H < 420 ? 1.3 : 1)) });
+    const p = pose(), d = step.dist || 9, wide = d >= 16;
+    flyTo({ target: step.at, az: step.az == null ? p.az : step.az, el: step.el == null ? Math.max(0.16, Math.min(0.5, p.el)) : step.el, dist: wide ? d * 1.2 * fit : d * 1.35 * Math.max(1, fit * 0.85) * (H < 420 ? 1.3 : 1) });
   }
 
   // ---- public actions
   function select(variant) {
     if (current) dispose(current.group);
-    current = build(variant); current.steps = variant.steps || [];
+    current = build(variant, uniforms, false); current.steps = variant.steps || [];
     scene.add(current.group);
     shell.setStrength(variant.shell == null ? 1 : variant.shell);
-    uniforms.uFocus.value = -1;
+    uniforms.uFocus.value = -1; state.step = null; state.glassStep = false; paintGlass();
     if (reduce) { uniforms.uReveal.value = 99; reveal = null; }
     else { uniforms.uReveal.value = 0; reveal = { from: 0, to: current.maxSt + 1, t0: performance.now(), ms: Math.min(3200, 900 + (current.maxSt + 1) * 420), done: 99 }; }
     setLabels(null); focus(null);
@@ -122,33 +172,72 @@ function createEngine(host, canvas, labelBox) {
   }
   function step(i) {
     if (!current) return;
-    if (i == null) { uniforms.uFocus.value = -1; uniforms.uReveal.value = 99; reveal = null; setLabels(null); focus(null); return; }
+    state.step = i;
+    if (i == null) { uniforms.uFocus.value = -1; uniforms.uReveal.value = 99; reveal = null; state.glassStep = false; paintGlass(); setLabels(null); focus(null); return; }
     const s = current.steps[i]; if (!s) return;
     const st = s.st == null ? i : s.st;
     uniforms.uFocus.value = st;
     const now = uniforms.uReveal.value > 98 ? st : Math.min(uniforms.uReveal.value, st);
     if (reduce) { uniforms.uReveal.value = st + 1; reveal = null; } else { uniforms.uReveal.value = now; reveal = { from: now, to: st + 1, t0: performance.now(), ms: 1300, done: st + 1 }; }
+    state.glassStep = !!s.inside; paintGlass();
     setLabels(i); focus(s);
   }
+  // which step a label belongs to: the step that shows a label with the same words, else the step nearest to it
+  function stepForLabel(l) {
+    if (!current) return -1;
+    const stOf = (s, i) => (s.st == null ? i : s.st), same = current.labels.find((x) => !x.key && x.text === l.text);
+    if (same) { const i = current.steps.findIndex((s, k) => stOf(s, k) === same.st); if (i >= 0) return i; }
+    let best = -1, bd = 1e9;
+    current.steps.forEach((s, i) => { if (!s.at || (s.dist || 9) >= 16) return; const d = Math.hypot(s.at[0] - l.at[0], s.at[1] - l.at[1], s.at[2] - l.at[2]); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  function setOverlay(id, on) {
+    const had = overlays.get(id);
+    if (had) { dispose(had.group); overlays.delete(id); }
+    const layer = LAYERS.find((l) => l.id === id);
+    if (on && layer) { const o = build(layer, overlayUniforms, true); o.group.renderOrder = -1; scene.add(o.group); overlays.set(id, o); }
+  }
+
   function resize() {
     const r = host.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
-    renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+    renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
     // keep the whole house in frame on narrow or short stages
     const nf = Math.max(1, 1.18 / camera.aspect) * (H < 420 ? 1.06 : 1);
     if (Math.abs(nf - fit) > 0.01) { const p = pose(); fit = nf; if (!tween) apply({ ...p, dist: Math.min(controls.maxDistance, p.dist) }); }
-    uniforms.uScale.value = H * renderer.getPixelRatio() * 0.13;
+    uniforms.uScale.value = H * ratio * 0.13;
   }
   let rt = 0; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(resize, 60); }).observe(host);
   resize(); apply(homePose());
   controls.addEventListener("start", () => { tween = null; controls.autoRotate = false; onUser(); });
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost = true; });
+  canvas.addEventListener("webglcontextrestored", () => { lost = false; resize(); });
+  // keyboard: with the drawing focused, arrows turn and tilt it, plus and minus zoom, Home resets
+  canvas.addEventListener("keydown", (e) => {
+    const p = pose(), k = e.key; let hit = true;
+    if (k === "ArrowLeft") p.az -= 0.14; else if (k === "ArrowRight") p.az += 0.14; else if (k === "ArrowUp") p.el = Math.min(1.3, p.el + 0.08); else if (k === "ArrowDown") p.el = Math.max(-0.3, p.el - 0.08);
+    else if (k === "+" || k === "=") p.dist = Math.max(controls.minDistance, p.dist * 0.88); else if (k === "-" || k === "_") p.dist = Math.min(controls.maxDistance, p.dist / 0.88);
+    else if (k === "Home") { flyTo(homePose()); e.preventDefault(); e.stopPropagation(); return; } else hit = false;
+    if (hit) { tween = null; controls.autoRotate = false; apply(p); e.preventDefault(); e.stopPropagation(); onUser(); }
+  });
 
-  let time = 0, last = performance.now();
+  // ---- frame loop, with the resolution following the frame rate
+  let time = 0, last = performance.now(), acc = 0, count = 0, calm = 0;
+  function tune(raw) {
+    if (raw > 0.25) return; // a pause (tab switch), not a slow frame
+    acc += raw; count++;
+    if (count < 45) return;
+    const avg = acc / count; acc = 0; count = 0;
+    if (avg > 0.03 && ratio > 0.76) { ratio = Math.max(0.75, ratio - 0.25); calm = 0; resize(); }
+    else if (avg < 0.0135 && ratio < maxRatio) { if (++calm >= 4) { ratio = Math.min(maxRatio, ratio + 0.25); calm = 0; resize(); } }
+    else calm = 0;
+  }
   function frame() {
     requestAnimationFrame(frame);
-    const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!visible || document.hidden) return;
-    time += dt * (reduce ? 0.25 : 1); uniforms.uTime.value = time;
+    const now = performance.now(), raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now;
+    if (!visible || document.hidden || lost) return;
+    tune(raw);
+    time = (time + dt * (reduce ? 0.25 : 1)) % 3600; uniforms.uTime.value = time;
     if (reveal) { const t = Math.min(1, (now - reveal.t0) / reveal.ms); uniforms.uReveal.value = reveal.from + (reveal.to - reveal.from) * t; if (t >= 1) { uniforms.uReveal.value = reveal.done; reveal = null; } }
     if (tween) {
       const t = Math.min(1, (now - tween.t0) / tween.ms), k = ease(t), a = tween.from, z = tween.to;
@@ -162,12 +251,15 @@ function createEngine(host, canvas, labelBox) {
   requestAnimationFrame(frame);
 
   return {
-    select, step,
+    select, step, stepForLabel, setOverlay,
     home() { flyTo(homePose()); },
     spin(on) { controls.autoRotate = !!on && !reduce; },
     showLabels(on) { labelBox.hidden = !on; },
-    onUser(fn) { onUser = fn; },
-    debug: { camera, controls, uniforms, scene, pose, renderer }
+    setGlass(on) { state.glassUser = !!on; paintGlass(); },
+    setLevel(id) { state.level = id; paintClip(); const h = homePose(); flyTo({ ...h, az: pose().az }); },
+    setSlice(t) { state.slice = Math.max(0, Math.min(1, t)); paintClip(); },
+    onUser(fn) { onUser = fn; }, onLabel(fn) { onLabel = fn; },
+    debug: { camera, controls, uniforms, scene, pose, renderer, state, ratio: () => ratio, overlays }
   };
 }
 
@@ -177,6 +269,6 @@ function start() {
   let engine = null;
   try { engine = createEngine(host, canvas, labelBox); } catch (e) { console.error(e); engine = null; }
   document.documentElement.classList.add(engine ? "has-model" : "no-model");
-  window.HAUSE_MODEL = { engine, systems: SYSTEMS, ui: mountUI({ systems: SYSTEMS, engine, reduce }) };
+  window.HAUSE_MODEL = { engine, systems: SYSTEMS, guides: GUIDES, ui: mountUI({ systems: SYSTEMS, layers: LAYERS, levels: LEVELS, guides: GUIDES, glossary: GLOSSARY, engine, reduce }) };
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

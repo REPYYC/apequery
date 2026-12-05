@@ -70,8 +70,11 @@ export function ductwork(b, { kind = "supply", sup = 0, ret = 1, puffs = true } 
   b.glow([-3.14, -1.95, -2.4], [0.05, 0.5, 0.62], 0xe9f2d0);
 }
 
-// the cabinet in the mechanical room. type: "gas" | "elec" | "ah" (heat-pump air handler) | "geo"; coil adds the A-coil box
-export function cabinet(b, { type = "gas", coil = false, st = 0 } = {}) {
+// the cabinet in the mechanical room. type: "gas" | "elec" | "ah" (heat-pump air handler) | "geo"; coil adds the A-coil box.
+// he: a condensing furnace (second heat exchanger). st: stages for the parts inside { fire, hx, air }, seen when the
+// cabinet is turned to glass.
+export function cabinet(b, { type = "gas", coil = false, he = true, st = {} } = {}) {
+  const fire = st.fire || 0, hx = st.hx == null ? fire : st.hx, air = st.air || 0;
   b.box([-3.5, -1.45, -2.4], [0.62, 1.5, 0.75], type === "geo" ? 0x27323a : TONE.body);
   b.line([[-3.81, -1.72, -2.02], [-3.19, -1.72, -2.02]]); // blower compartment line
   b.glow([-3.5, -1.98, -2.02], [0.36, 0.2, 0.012], 0x33414f); // blower door
@@ -80,6 +83,36 @@ export function cabinet(b, { type = "gas", coil = false, st = 0 } = {}) {
   if (type === "gas") { b.glow([-3.5, -1.2, -2.02], [0.42, 0.07, 0.014], 0xff8a2a); b.glow([-3.5, -1.3, -2.02], [0.42, 0.03, 0.014], 0x4aa3ff); }
   if (type === "elec" || type === "ah") [0, 1, 2].forEach((i) => b.glow([-3.5, -1.02 - i * 0.12, -2.02], [0.42, 0.035, 0.014], type === "ah" ? 0x8a3a1a : 0xff5a2a));
   if (type === "geo") { b.glow([-3.5, -1.2, -2.02], [0.3, 0.3, 0.014], 0x1f5f52); b.cyl([-3.5, -1.2, -2.0], 0.12, 0.04, 0x5fe0a0, { axis: "z", glow: true }); }
+  // ---- inside the cabinet
+  // blower wheel at the bottom, and the path of the air up through the cabinet
+  b.cyl([-3.5, -1.95, -2.4], 0.2, 0.34, 0x59636e, { axis: "x", seg: 14 }); b.fan([-3.5, -1.95, -2.2], 0.17, "z", 16);
+  b.pipe("ret", [[-3.22, -1.95, -2.4], [-3.5, -1.95, -2.4], [-3.5, -1.62, -2.4], [-3.5, -0.74, -2.4]], { r: 0.1, st: air, speed: 0.9, to: "supply", legend: false });
+  if (type === "gas" && st.fire !== false) {
+    [-3.68, -3.5, -3.32].forEach((x) => {
+      b.cyl([x, -1.27, -2.2], 0.03, 0.26, 0xff8a2a, { axis: "z", glow: true, edge: false, seg: 8 });
+      // one tube of the primary heat exchanger per burner
+      b.pipe("flue", [[x, -1.27, -2.1], [x, -1.27, -2.66], [x, -1.06, -2.66], [x, -1.06, -2.16], [x, -0.86, -2.16], [x, -0.86, -2.62]], { r: 0.034, st: fire, speed: 0.9, legend: false });
+    });
+    if (he) {
+      // secondary heat exchanger down the back, the inducer fan, then out to the vent; condensate to the trap
+      b.box([-3.5, -1.12, -2.72], [0.5, 0.42, 0.06], 0x5c7a86, { edge: 0x9fd8ff });
+      b.pipe("flue", [[-3.5, -0.86, -2.62], [-3.5, -0.9, -2.72], [-3.5, -1.36, -2.72]], { r: 0.045, st: hx, speed: 0.7, to: "pvc", legend: false });
+      b.cyl([-3.62, -1.46, -2.6], 0.08, 0.08, 0x59636e, { axis: "z", seg: 12 });
+      b.pipe("pvc", [[-3.5, -1.36, -2.72], [-3.62, -1.46, -2.6], [-3.7, -1.46, -2.3], [-3.7, -0.9, -2.3], [-3.7, -0.9, -2.03]], { r: 0.04, st: hx, speed: 0.7, legend: false });
+      b.pipe("melt", [[-3.4, -1.34, -2.72], [-3.4, -1.9, -2.6], [-3.5, -2.0, -2.1]], { r: 0.014, st: hx, speed: 0.4, legend: false });
+    } else b.pipe("flue", [[-3.5, -0.86, -2.62], [-3.5, -0.95, -2.3], [-3.5, -0.95, -2.03]], { r: 0.05, st: hx, speed: 0.8, legend: false });
+  }
+  if (type === "elec" || type === "ah") [0, 1, 2].forEach((i) => b.cyl([-3.5, -1.0 - i * 0.14, -2.4], 0.025, 0.5, type === "ah" ? 0x8a3a1a : 0xff5a2a, { axis: "x", glow: true, edge: false, seg: 8 }));
+  if (type === "geo") {
+    b.cyl([-3.62, -1.25, -2.55], 0.13, 0.36, 0x1b2026, { seg: 14 });
+    b.pipe("loopin", [[-3.8, -1.72, -2.75], [-3.3, -1.72, -2.75], [-3.3, -1.5, -2.75], [-3.3, -1.5, -2.25], [-3.3, -1.72, -2.25], [-3.8, -1.9, -2.6]], { r: 0.03, st: fire, speed: 0.5, to: "loopout", legend: false });
+    b.pipe("hotgas", [[-3.62, -1.07, -2.55], [-3.62, -0.9, -2.4], [-3.4, -0.84, -2.4]], { r: 0.022, st: fire, speed: 0.8, legend: false });
+  }
+  if (coil) {
+    // the A-shaped coil that sits in the air stream above the furnace or air handler
+    b.box([-3.63, -0.47, -2.4], [0.035, 0.44, 0.66], 0x4f86a8, { rot: [0, 0, -0.5], edge: 0x9fd8ff });
+    b.box([-3.37, -0.47, -2.4], [0.035, 0.44, 0.66], 0x4f86a8, { rot: [0, 0, 0.5], edge: 0x9fd8ff });
+  }
 }
 
 // thermostat on the hall wall and its low-voltage wire to the equipment
@@ -112,6 +145,9 @@ export function outdoorUnit(b, { st = 0, lines = st, liquid = lines, mode = "hea
   for (let i = 0; i < 6; i++) b.line([[-6.43, 0.18 + i * 0.14, -2.12], [-5.47, 0.18 + i * 0.14, -2.12]], 0x5c6672);
   b.fan([-5.95, 1.02, -2.6], 0.38, "y");
   const heat = mode === "heat";
+  // inside the unit: the compressor, and the coil that wraps three sides
+  b.cyl([-5.8, 0.34, -2.75], 0.15, 0.42, 0x15191e, { seg: 14 }); b.cyl([-5.8, 0.57, -2.75], 0.16, 0.03, KIND.hotgas.c, { glow: true, edge: false, seg: 14 });
+  b.pipe(heat ? "coldgas" : "hotgas", [[-6.38, 0.2, -2.16], [-6.38, 0.2, -3.04], [-5.52, 0.2, -3.04], [-5.52, 0.55, -3.04], [-6.38, 0.55, -3.04], [-6.38, 0.55, -2.16], [-6.38, 0.88, -2.16], [-6.38, 0.88, -3.04], [-5.52, 0.88, -3.04]], { r: 0.02, st, speed: 0.7, legend: false });
   b.emit(heat ? "cool" : "supply", { at: [-5.95, 1.05, -2.6], dir: [0, 1, 0], len: 1.6, spread: 0.3, n: 16, st, speed: 0.45, size: 1.2 });
   b.emit("fresh", { at: [-7.2, 0.55, -2.6], dir: [1, 0, 0], len: 0.8, spread: 0.25, n: 8, st, speed: 0.5, size: 0.9 });
   if (lines == null) return;
@@ -140,7 +176,7 @@ export const fromPanel = (x, z, y) => [PANEL_TOP, [4.6, 0.42, 2.5], [4.6, 0.42, 
 
 /* ------------------------------------------------------------------ water */
 // water service from the street, the cold trunk and (optionally) the hot side from the heater to every fixture
-export function waterLines(b, { cold = 0, hot = 1, svc = cold, hoseSt = cold, street = true, hose = true, tankTop = -0.7, toTank = true } = {}) {
+export function waterLines(b, { cold = 0, hot = 1, svc = cold, hoseSt = cold, street = true, hose = true, tankTop = -0.7, toTank = true, entry = true } = {}) {
   const c = { r: 0.032, st: cold, speed: 0.6 }, h = { r: 0.03, st: hot, speed: 0.6 };
   if (street) {
     b.pipe("cold", [[-9.5, -2.7, 9.9], [9.5, -2.7, 9.9]], { r: 0.1, st: svc, speed: 0.3 });
@@ -149,7 +185,7 @@ export function waterLines(b, { cold = 0, hot = 1, svc = cold, hoseSt = cold, st
     b.cyl([-0.8, -1.55, 3.6], 0.1, 0.14, TONE.steel, { axis: "z" }); // meter
   }
   if (cold != null) {
-    b.pipe("cold", [[-0.8, -1.25, 3.6], [-0.8, 0.32, 3.6], [-0.8, 0.32, -3.0]], c);
+    if (entry) b.pipe("cold", [[-0.8, -1.25, 3.6], [-0.8, 0.32, 3.6], [-0.8, 0.32, -3.0]], c);
     if (toTank) b.pipe("cold", [[-0.8, 0.32, -3.0], [-1.66, 0.32, -3.0], [-1.66, 0.32, -3.3], [-1.66, tankTop, -3.3]], c);
     // to the wet wall, then up: kitchen sink, then the bathroom above
     b.pipe("cold", [[-0.8, 0.32, -3.0], [2.05, 0.32, -3.0], [2.05, 0.32, -3.78], [2.05, Y2 + 0.3, -3.78]], c);
@@ -169,10 +205,23 @@ export function waterLines(b, { cold = 0, hot = 1, svc = cold, hoseSt = cold, st
   }
 }
 
-// the storage tank in the mechanical room (centre -1.8, -3.3)
-export function tankBody(b, color = TONE.white) {
+// the storage tank in the mechanical room (centre -1.8, -3.3). o.inside: "gas" | "elec" | "plain" draws what is in
+// the tank (seen when it is turned to glass); o.st: stage for those parts
+export function tankBody(b, color = TONE.white, o = {}) {
+  const top = o.top == null ? -0.7 : o.top, st = o.st || 0;
   b.cyl([-1.8, -1.45, -3.3], 0.3, 1.5, color, { seg: 20 });
   b.cyl([-1.8, -2.24, -3.3], 0.34, 0.06, 0x3a3f45, { seg: 20, edge: false });
+  if (!o.inside) return;
+  // dip tube: cold water is delivered to the bottom; hot water is drawn from the top
+  b.pipe("cold", [[-1.66, top, -3.3], [-1.66, -2.0, -3.3]], { r: 0.022, st, speed: 0.6, legend: false });
+  b.pipe("hot", [[-1.94, -0.95, -3.3], [-1.94, top, -3.3]], { r: 0.022, st, speed: 0.6, legend: false });
+  b.emit("hot", { at: [-1.8, -1.9, -3.3], dir: [0, 1, 0], len: 1.1, spread: 0.12, n: 12, st, speed: 0.25, size: 0.8, legend: false });
+  b.line([[-1.8, -0.72, -3.18], [-1.8, -1.75, -3.18]], 0xc9d0d6); // anode rod
+  if (o.inside === "gas") {
+    b.cyl([-1.8, -2.12, -3.3], 0.2, 0.03, 0xff8a2a, { glow: true, edge: false, seg: 14 });
+    b.pipe("flue", [[-1.8, -2.08, -3.3], [-1.8, -0.72, -3.3]], { r: 0.05, st, speed: 0.6, legend: false });
+  }
+  if (o.inside === "elec") [-1.05, -1.85].forEach((y) => b.cyl([-1.8, y, -3.2], 0.02, 0.36, 0xff5a2a, { axis: "z", glow: true, edge: false, seg: 8 }));
 }
 
 /* ------------------------------------------------------------------ ductless */

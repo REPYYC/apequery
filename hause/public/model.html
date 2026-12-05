@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How a house works · the HAUSE model</title>
-<meta name="description" content="An interactive 3D model of a whole house. Switch between heating types, hot water, plumbing, electrical, ventilation and more, and follow each system step by step.">
+<meta name="description" content="An interactive 3D x-ray of a whole house. Fifteen systems, every common type of furnace, heat pump and water heater, guides for new owners, and a plain-language glossary.">
 <meta name="theme-color" content="#111316">
 <link rel="canonical" href="https://hause.ca/model">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="assets/hause.css">
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/model.css">
+<link rel="preload" href="assets/model.js" as="script">
 <script src="assets/theme.js"></script>
 </head>
 <body class="mdl-page">
@@ -46,18 +47,36 @@
       <div class="mdl__railhead">
         <p class="eyebrow"><span class="code">Model</span></p>
         <h1>How a house <i>works</i></h1>
-        <p>Pick a system. Switch its type. Follow it step by step.</p>
+        <p>Pick a system and switch its type, or follow a guide that answers one question.</p>
+        <button type="button" class="mdl-find" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><span>Search the model</span><kbd>/</kbd></button>
+      </div>
+      <div class="mdl__tabs" id="mdlTabs" role="tablist" aria-label="Browse by">
+        <button type="button" role="tab" data-tab="systems" aria-selected="true">Systems</button>
+        <button type="button" role="tab" data-tab="guides" aria-selected="false">Guides</button>
       </div>
       <nav class="mdl__systems" id="mdlRail" aria-label="House systems"></nav>
     </div>
 
     <div class="mdl__stage" id="mdlStage">
-      <canvas id="mdlCanvas" aria-label="3D x-ray drawing of a two-storey house showing the selected system" role="img"></canvas>
+      <canvas id="mdlCanvas" tabindex="0" aria-label="3D x-ray drawing of a two-storey house showing the selected system. Arrow keys turn it, plus and minus zoom." role="img"></canvas>
+      <p class="mdl__loading" aria-hidden="true"><i></i>Drawing the house</p>
       <div class="mdl__labels" id="mdlLabels" aria-hidden="true"></div>
       <div class="mdl__tools" id="mdlTools" role="group" aria-label="View">
-        <button type="button" data-act="home">Reset view</button>
+        <button type="button" data-act="home">Reset</button>
         <button type="button" data-act="spin" aria-pressed="false">Spin</button>
         <button type="button" data-act="labels" aria-pressed="true">Labels</button>
+        <button type="button" data-act="glass" aria-pressed="false" title="Turn the equipment to glass and see the parts inside">Inside</button>
+        <button type="button" data-act="view" aria-expanded="false" aria-controls="mdlView">Layers</button>
+      </div>
+      <div class="mdl__view" id="mdlView" hidden>
+        <div class="mdl__view-head"><b>Layers</b><button type="button" data-act="clear">Reset</button><button type="button" data-act="close" aria-label="Close layers">Close</button></div>
+        <p class="mdl__view-h" id="lvH">One floor at a time</p>
+        <div class="mdl__seg" id="mdlLevels" role="group" aria-labelledby="lvH"></div>
+        <label class="mdl__slice" for="mdlSlice"><span>Slice from the street side</span><output id="mdlSliceOut" for="mdlSlice">Off</output></label>
+        <input type="range" id="mdlSlice" min="0" max="100" value="0" step="1">
+        <p class="mdl__view-h" id="ovH">Also show, in the background</p>
+        <div class="mdl__chips" id="mdlOverlays" role="group" aria-labelledby="ovH"></div>
+        <label class="mdl__check" for="mdlGlass"><input type="checkbox" id="mdlGlass"><span>See inside the equipment</span></label>
       </div>
       <div class="mdl__legend" id="mdlLegend" aria-label="Colour key" hidden></div>
       <div class="mdl__stepper" id="mdlStepper" role="group" aria-label="Tour steps">
@@ -67,9 +86,17 @@
       </div>
       <p class="mdl__hint" id="mdlHint" aria-hidden="true">Drag to rotate · scroll or pinch to zoom</p>
       <div class="mdl__fallback"><p><b>The 3D view is not available on this device.</b> Every system is still explained in full beside it.</p></div>
+      <noscript><div class="mdl__fallback" style="display:grid"><p><b>This page needs JavaScript.</b> The model and its explanations are drawn in the browser.</p></div></noscript>
     </div>
 
     <aside class="mdl__panel" id="mdlPanel" tabindex="-1" aria-label="Explanation"></aside>
+  </section>
+
+  <section class="mdl__more wrap" aria-labelledby="gd-title">
+    <p class="eyebrow"><span class="code">Guides</span> Start with a question</p>
+    <h2 id="gd-title">You do not need to know <i>what it is called</i>.</h2>
+    <p class="lede">Each guide answers one question by walking through the model, a stop at a time, across whichever systems are involved.</p>
+    <ul class="mdl__guides" id="mdlGuides"></ul>
   </section>
 
   <section class="mdl__more wrap" aria-labelledby="cmp-title">
@@ -79,7 +106,23 @@
     <div class="mdl__compare" id="mdlCompare"></div>
     <p class="small">Efficiency figures are typical rated ranges. AFUE is the share of the fuel's heat that reaches the house over a season. COP is units of heat delivered per unit of electricity used; it falls as the outdoor temperature drops. Your own costs depend on local energy rates and how well the house holds heat.</p>
   </section>
+
+  <section class="mdl__more wrap" aria-labelledby="gl-title">
+    <p class="eyebrow"><span class="code">Glossary</span> Plain words</p>
+    <h2 id="gl-title">What the trades <i>mean</i> when they say it.</h2>
+    <label class="mdl__glossfind" for="mdlGlossIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><span class="sr">Filter the glossary</span><input type="search" id="mdlGlossIn" placeholder="Filter: try AFUE, trap or soffit" autocomplete="off"></label>
+    <dl class="mdl__gloss" id="mdlGloss"></dl>
+  </section>
 </main>
+
+<div class="mdl-pal" id="mdlPal" role="dialog" aria-modal="true" aria-label="Search the model" hidden>
+  <div class="mdl-pal__box">
+    <label class="mdl-pal__in" for="mdlPalIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><span class="sr">Search</span>
+      <input type="search" id="mdlPalIn" placeholder="A part, a symptom or a term" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="mdlPalOut" aria-autocomplete="list">
+      <button type="button" data-act="close">Close</button></label>
+    <ul class="mdl-pal__out" id="mdlPalOut" role="listbox" aria-label="Results"></ul>
+  </div>
+</div>
 
 <footer class="foot">
   <div class="wrap foot__in">

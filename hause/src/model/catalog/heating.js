@@ -59,15 +59,15 @@ export const HEATING = {
       facts: facts("Natural gas", "95–98% AFUE", "Warm air in ducts", "With an added AC coil", "15–20 years", [["Venting", "Plastic pipe through the side wall"]]),
       steps: [
         { t: "The thermostat calls for heat", d: "When the hallway drops below the set temperature, the thermostat closes a low-voltage circuit. The furnace runs its safety checks and starts its ignition sequence.", at: AT.stat, dist: 9, az: 1.1 },
-        { t: "Gas burns in a sealed chamber", d: "Combustion air comes in from outdoors through one plastic pipe. Gas from the meter burns inside sealed burners, so the flame never shares air with the house.", at: AT.furnace, dist: 7.5, az: 0.5 },
-        { t: "Two heat exchangers take the heat", d: "Hot exhaust passes through a primary and then a secondary heat exchanger. The second cools it enough that its water vapour condenses, which releases extra heat. That water drains to the floor drain.", at: [-3.3, -1.7, -2.1], dist: 5.5, az: 0.5 },
+        { inside: true, t: "Gas burns in a sealed chamber", d: "Combustion air comes in from outdoors through one plastic pipe. Gas from the meter burns inside sealed burners, so the flame never shares air with the house.", at: AT.furnace, dist: 7.5, az: 0.5 },
+        { inside: true, t: "Two heat exchangers take the heat", d: "Hot exhaust passes through a primary and then a secondary heat exchanger. The second cools it enough that its water vapour condenses, which releases extra heat. That water drains to the floor drain.", at: [-3.3, -1.7, -2.1], dist: 5.5, az: 0.5 },
         { t: "Cool exhaust leaves through the wall", d: "The exhaust is now cool enough for plastic pipe. A small fan pushes it out through the side wall, above the snow line and clear of windows.", at: AT.sidevent, dist: 8, az: -0.5 },
         { t: "The blower sends warm air to every room", d: "The blower pushes house air across the hot exchangers, into the supply trunk and out through floor registers. Registers sit near outside walls and windows, where the house loses the most heat.", at: [0, 1.6, 0], dist: 22, az: 0.62, el: 0.36 },
         { t: "Return air comes back through the filter", d: "Cooler room air is pulled back through the hall grilles, down the return duct and through the filter. A clogged filter starves the furnace of air, which is the most common reason one overheats and shuts off.", at: [-1.6, 0.4, -0.6], dist: 11, az: 0.2 }
       ],
       watch: ["Short cycles, or the burner shutting off early (often a dirty filter)", "Snow or ice blocking the side-wall pipes", "Water around the furnace base (a blocked condensate drain)", "A carbon monoxide alarm: leave the house, then call"],
       build(b) {
-        cabinet(b, { type: "gas" }); thermostat(b, 0); gasLine(b, 1);
+        cabinet(b, { type: "gas", st: { fire: 1, hx: 2, air: 4 } }); thermostat(b, 0); gasLine(b, 1);
         b.pipe("fresh", [[-5.3, 0.42, -1.45], [-3.3, 0.42, -1.45], [-3.3, -0.9, -1.45], [-3.3, -0.9, -2.02]], { r: 0.06, st: 1, speed: 0.7 });
         b.emit("fresh", { at: [-6.2, 0.42, -1.45], dir: [1, 0, 0], len: 0.9, spread: 0.12, n: 6, st: 1, speed: 0.5 });
         condensate(b, 2);
@@ -87,14 +87,14 @@ export const HEATING = {
       steps: [
         { t: "The thermostat calls for heat", d: "The thermostat closes a low-voltage circuit and the furnace begins its ignition sequence.", at: AT.stat, dist: 9, az: 1.1 },
         { t: "The burner uses air from the basement", d: "Unlike a sealed furnace, this one burns air taken from the room around it. A combustion-air duct from outdoors keeps the basement from being starved of air.", at: AT.furnace, dist: 7.5, az: 0.5 },
-        { t: "One heat exchanger, hot exhaust", d: "The flame heats a single metal heat exchanger. The exhaust leaves at well over 150 °C, hot enough to rise on its own, and that heat is lost.", at: [-3.2, -0.6, -1.6], dist: 6, az: 0.5 },
+        { inside: true, t: "One heat exchanger, hot exhaust", d: "The flame heats a single metal heat exchanger. The exhaust leaves at well over 150 °C, hot enough to rise on its own, and that heat is lost.", at: [-3.2, -0.6, -1.6], dist: 6, az: 0.5 },
         { t: "Exhaust rises up the chimney", d: "The flue runs up through the house to the roof, usually sharing the chimney with a gas water heater. It only works while the chimney stays warm and nothing pulls air back down it.", at: [-2.4, 5.2, -0.2], dist: 20, az: 0.5, el: 0.3 },
         { t: "The blower sends warm air to every room", d: "House air is pushed across the hot exchanger, into the supply trunk and out through the floor registers.", at: [0, 1.6, 0], dist: 22, az: 0.62, el: 0.36 },
         { t: "Return air comes back through the filter", d: "Room air is pulled back through the hall grilles and the filter to be heated again.", at: [-1.6, 0.4, -0.6], dist: 11, az: 0.2 }
       ],
       watch: ["Soot or melted plastic near the flue (exhaust spilling back into the house)", "Rust flakes on the burners or a yellow, lazy flame", "Bath fans, a dryer and a range hood running together can pull exhaust back down the chimney", "A carbon monoxide alarm: leave the house, then call"],
       build(b) {
-        cabinet(b, { type: "gas" }); thermostat(b, 0); gasLine(b, 1);
+        cabinet(b, { type: "gas", he: false, st: { fire: 1, hx: 2, air: 4 } }); thermostat(b, 0); gasLine(b, 1);
         b.pipe("fresh", [[-5.3, 0.42, -1.5], [-4.6, 0.42, -1.5], [-4.6, -2.0, -1.5]], { r: 0.07, st: 1, speed: 0.6 });
         b.emit("fresh", { at: [-4.5, -1.9, -1.5], dir: [1, 0.25, -0.5], len: 1.0, spread: 0.15, n: 10, st: 1, speed: 0.35 });
         const top = roofY(0.2) + 0.9;
@@ -115,13 +115,13 @@ export const HEATING = {
       steps: [
         { t: "The thermostat calls for heat", d: "The thermostat signals the furnace control board.", at: AT.stat, dist: 9, az: 1.1 },
         { t: "The panel feeds a large circuit", d: "An electric furnace draws far more current than any other appliance in the house, often on its own 60 to 100 amp, 240 volt circuit. The panel and the service have to be big enough for it.", at: [1.5, 0, 0.5], dist: 17, az: 0.9 },
-        { t: "Elements switch on in stages", d: "Banks of resistance elements, like oversized toaster wires, come on one after another so the load does not hit the panel all at once.", at: AT.furnace, dist: 6.5, az: 0.5 },
+        { inside: true, t: "Elements switch on in stages", d: "Banks of resistance elements, like oversized toaster wires, come on one after another so the load does not hit the panel all at once.", at: AT.furnace, dist: 6.5, az: 0.5 },
         { t: "The blower sends warm air to every room", d: "Air blown across the hot elements goes out through the same trunk and registers a gas furnace would use.", at: [0, 1.6, 0], dist: 22, az: 0.62, el: 0.36 },
         { t: "Return air comes back through the filter", d: "Room air returns through the hall grilles and the filter.", at: [-1.6, 0.4, -0.6], dist: 11, az: 0.2 }
       ],
       watch: ["Breakers that trip when the heat comes on", "A panel with no spare capacity for anything else", "A burning-dust smell that lasts beyond the first run of the season", ...WATCH_AIR],
       build(b) {
-        cabinet(b, { type: "elec" }); thermostat(b, 0); panel(b);
+        cabinet(b, { type: "elec", st: { air: 3 } }); thermostat(b, 0); panel(b);
         b.wire("wire", [PANEL_TOP, [4.6, 0.42, 2.5], [4.6, 0.42, -1.9], [-3.5, 0.42, -1.9], [-3.5, -0.85, -1.9], [-3.5, -0.85, -2.02]], { st: 1, r: 0.03 });
         b.emit("supply", { at: [-3.5, -1.15, -1.95], dir: [0, 0, 1], len: 0.5, spread: 0.2, n: 8, st: 2, speed: 0.3 });
         ductwork(b, { sup: 3, ret: 4 });
@@ -136,15 +136,15 @@ export const HEATING = {
       facts: facts("Electricity", "200–400% (COP 2–4)", "Warm air in ducts", "Yes, it runs in reverse", "About 15 years", [["Cold weather", "Cold-climate models heat to about −25 °C, with backup"]]),
       steps: [
         { t: "The outdoor coil absorbs heat", d: "Liquid refrigerant enters the outdoor coil colder than the outdoor air. The fan pulls air across the coil, and the refrigerant boils into a gas as it soaks up heat. This works below freezing because the refrigerant is colder still.", at: AT.outdoor, dist: 8, az: -0.7 },
-        { t: "The compressor raises the temperature", d: "The compressor squeezes that gas. Squeezing a gas heats it, to well above room temperature. Nearly all the electricity the system uses goes into this step.", at: AT.outdoor, dist: 6.5, az: -0.3 },
-        { t: "The indoor coil hands the heat over", d: "Hot gas travels through the larger insulated line to the coil above the air handler. House air blowing across the coil takes the heat, and the refrigerant condenses back into a liquid.", at: [-3.9, -0.3, -2.4], dist: 7, az: 0.4 },
+        { inside: true, t: "The compressor raises the temperature", d: "The compressor squeezes that gas. Squeezing a gas heats it, to well above room temperature. Nearly all the electricity the system uses goes into this step.", at: AT.outdoor, dist: 6.5, az: -0.3 },
+        { inside: true, t: "The indoor coil hands the heat over", d: "Hot gas travels through the larger insulated line to the coil above the air handler. House air blowing across the coil takes the heat, and the refrigerant condenses back into a liquid.", at: [-3.9, -0.3, -2.4], dist: 7, az: 0.4 },
         { t: "The liquid goes back out and expands", d: "The liquid returns through the smaller line. An expansion valve drops its pressure, which makes it very cold, and the loop starts again.", at: [-4.8, 0.2, -2.5], dist: 7, az: -0.2 },
         { t: "Ducts carry gentler, steadier heat", d: "Air leaves the registers at about 35 to 45 °C, cooler than furnace air, so the system runs longer and more evenly. Return air comes back through the filter as usual.", at: [0, 1.6, 0], dist: 22, az: 0.62, el: 0.36 },
         { t: "Defrost and backup heat", d: "In damp cold, frost builds on the outdoor coil. The unit briefly reverses to melt it. Electric backup elements in the air handler cover defrost and the coldest hours.", at: [-4.2, -0.2, -2.4], dist: 9, az: -0.1 }
       ],
       watch: ["An outdoor unit buried in snow, or ice that never clears", "Backup heat running most of the time (high bills)", "Weak or lukewarm airflow from the registers", "Blocked coil fins or a clogged filter"],
       build(b) {
-        cabinet(b, { type: "ah", coil: true }); thermostat(b, 4);
+        cabinet(b, { type: "ah", coil: true, st: { air: 4 } }); thermostat(b, 4);
         outdoorUnit(b, { st: 0, lines: 2, liquid: 3, mode: "heat" });
         b.glow([-5.95, 0.35, -2.11], [0.3, 0.3, 0.012], 0x3b2a4d); b.cyl([-5.95, 0.35, -2.1], 0.13, 0.03, KIND.hotgas.c, { axis: "z", glow: true });
         ductwork(b, { sup: 4, ret: 4 });
@@ -162,14 +162,14 @@ export const HEATING = {
       facts: facts("Electricity and natural gas", "COP 2–4 on the heat pump, 95%+ on gas", "Warm air in ducts", "Yes", "About 15 years", [["Cold weather", "Gas takes over in deep cold"]]),
       steps: [
         { t: "Mild cold: the heat pump runs", d: "Above the switch-over temperature the outdoor unit collects heat from the air and sends it indoors as hot refrigerant gas.", at: AT.outdoor, dist: 8, az: -0.7 },
-        { t: "A coil sits on top of the furnace", d: "The refrigerant gives up its heat in a coil mounted on the furnace outlet. The furnace blower moves the air; its burner stays off.", at: [-3.9, -0.3, -2.4], dist: 7, az: 0.4 },
-        { t: "Deep cold: the furnace takes over", d: "Below the switch-over temperature the control shuts the heat pump off and fires the gas furnace. The two do not run together, because hot furnace air blowing over the coil would overload the heat pump.", at: AT.furnace, dist: 7.5, az: 0.5 },
+        { inside: true, t: "A coil sits on top of the furnace", d: "The refrigerant gives up its heat in a coil mounted on the furnace outlet. The furnace blower moves the air; its burner stays off.", at: [-3.9, -0.3, -2.4], dist: 7, az: 0.4 },
+        { inside: true, t: "Deep cold: the furnace takes over", d: "Below the switch-over temperature the control shuts the heat pump off and fires the gas furnace. The two do not run together, because hot furnace air blowing over the coil would overload the heat pump.", at: AT.furnace, dist: 7.5, az: 0.5 },
         { t: "Furnace exhaust leaves through the wall", d: "While it runs on gas, the furnace vents through plastic pipe in the side wall, the same as any condensing furnace.", at: AT.sidevent, dist: 8, az: -0.5 },
         { t: "One set of ducts either way", d: "Whichever source is running, the heat reaches the rooms through the same trunk, registers and return.", at: [0, 1.6, 0], dist: 22, az: 0.62, el: 0.36 }
       ],
       watch: ["A switch-over temperature set by guesswork rather than rates", "The furnace running in mild weather (a failed outdoor sensor or a heat pump fault)", "Snow around the outdoor unit or the side-wall pipes", ...WATCH_AIR.slice(1)],
       build(b) {
-        cabinet(b, { type: "gas", coil: true }); thermostat(b, 2);
+        cabinet(b, { type: "gas", coil: true, st: { fire: 2, hx: 2, air: 4 } }); thermostat(b, 2);
         outdoorUnit(b, { st: 0, lines: 1, mode: "heat" });
         gasLine(b, 2); condensate(b, 2);
         b.pipe("fresh", [[-5.3, 0.42, -1.45], [-3.3, 0.42, -1.45], [-3.3, -0.9, -1.45], [-3.3, -0.9, -2.02]], { r: 0.06, st: 2, speed: 0.7 });
@@ -271,13 +271,13 @@ export const HEATING = {
       steps: [
         { t: "A loop of pipe runs through the ground", d: "Sealed plastic pipe is buried in boreholes or trenches and filled with a water and antifreeze mix. A small pump circulates it. Real boreholes go 60 metres or more; they are shortened here.", at: [-1.5, -4.5, -6.6], dist: 20, az: -2.6, el: 0.2 },
         { t: "The fluid comes back warmer", d: "The fluid goes out colder than the ground and returns a few degrees warmer, having picked up heat from the soil and rock around the pipe.", at: [-1.5, -5.5, -6.7], dist: 15, az: -2.3, el: 0.15 },
-        { t: "The heat pump concentrates that heat", d: "Indoors, refrigerant absorbs the heat from the loop fluid, and the compressor raises it to a useful temperature, the same way an air-source heat pump does.", at: AT.furnace, dist: 7, az: 0.5 },
+        { inside: true, t: "The heat pump concentrates that heat", d: "Indoors, refrigerant absorbs the heat from the loop fluid, and the compressor raises it to a useful temperature, the same way an air-source heat pump does.", at: AT.furnace, dist: 7, az: 0.5 },
         { t: "Ducts deliver it", d: "A blower moves house air across the hot coil and out through the ducts. Some systems heat water for radiant floors instead.", at: [0, 1.6, 0], dist: 22, az: 0.62, el: 0.36 },
         { t: "No outdoor unit, no defrost", d: "Everything mechanical is indoors and the source never drops to −30 °C, so output stays steady in deep cold. In summer the cycle reverses and puts house heat into the ground.", at: [-2, -1, -5], dist: 24, az: -2.2, el: 0.3 }
       ],
       watch: ["Loop pressure or flow faults on the control panel", "A loop too small for the house runs colder and less efficiently each winter", "High drilling cost up front, which is the main trade-off", ...WATCH_AIR.slice(1)],
       build(b) {
-        cabinet(b, { type: "geo" }); thermostat(b, 3);
+        cabinet(b, { type: "geo", st: { fire: 2, air: 3 } }); thermostat(b, 3);
         const out = { r: 0.045, st: 0, speed: 0.5 }, yo = -1.9, yi = -1.72, zb = -6.4, bores = [-4.4, -1.5, 1.4], deep = -8.6;
         b.pipe("loopout", [[-3.81, yo, -2.6], [-4.4, yo, -2.6], [-4.4, yo, zb], [bores[2], yo, zb]], out);
         bores.forEach((x) => {

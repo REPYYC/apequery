@@ -14,14 +14,14 @@ export const COOLING = {
       facts: [["Uses", "Electricity"], ["Efficiency", "Rated in SEER2; a higher number uses less power"], ["Shares", "The furnace blower, filter and ducts"], ["Also heats", "No"], ["Typical life", "About 15 years"]],
       steps: [
         { t: "Warm house air is pulled back", d: "The furnace blower draws warm room air through the return grilles and the filter, the same path it takes in winter.", at: [-1.6, 0.6, -0.6], dist: 11, az: 0.2 },
-        { t: "The cold coil absorbs heat and moisture", d: "Cold liquid refrigerant boils inside the coil above the furnace, soaking up heat from the air passing over it. Water vapour in that air condenses on the coil and drains away, which is why air conditioning also dries the house.", at: [-3.6, -0.5, -2.3], dist: 6, az: 0.4 },
-        { t: "The outdoor unit gets rid of the heat", d: "The refrigerant, now a gas carrying the house's heat, runs outside. The compressor squeezes it hot, and the outdoor coil and fan release that heat to the outdoor air.", at: AT.outdoor, dist: 8, az: -0.7 },
+        { inside: true, t: "The cold coil absorbs heat and moisture", d: "Cold liquid refrigerant boils inside the coil above the furnace, soaking up heat from the air passing over it. Water vapour in that air condenses on the coil and drains away, which is why air conditioning also dries the house.", at: [-3.6, -0.5, -2.3], dist: 6, az: 0.4 },
+        { inside: true, t: "The outdoor unit gets rid of the heat", d: "The refrigerant, now a gas carrying the house's heat, runs outside. The compressor squeezes it hot, and the outdoor coil and fan release that heat to the outdoor air.", at: AT.outdoor, dist: 8, az: -0.7 },
         { t: "Cool, drier air goes to the rooms", d: "The blower sends the cooled air through the same supply ducts. A ten-degree drop between return and supply air is typical.", ...WIDE },
         { t: "Why upstairs stays warmer", d: "Cold air is heavy and settles downstairs, while the sun heats the roof above. Ducts sized for heating often carry too little air upstairs for cooling. Partly closing basement registers in summer sends more of it up.", at: [0, Y2 + 1, 0], dist: 16, az: 0.62, el: 0.3 }
       ],
       watch: ["Ice on the indoor coil or the copper lines (low airflow or low refrigerant)", "Water at the base of the furnace (a blocked condensate drain)", "An outdoor coil clogged with cottonwood fluff, leaves or grass", "Warm air from the registers while the outdoor unit runs"],
       build(b) {
-        cabinet(b, { type: "gas", coil: true });
+        cabinet(b, { type: "gas", coil: true, st: { fire: false, air: 3 } });
         outdoorUnit(b, { st: 2, lines: 2, liquid: 1, mode: "cool" });
         condensate(b, 1);
         b.glow([-3.5, -0.47, -2.01], [0.5, 0.3, 0.012], 0x2d6f8f);
@@ -37,13 +37,13 @@ export const COOLING = {
       facts: [["Uses", "Electricity"], ["Efficiency", "Rated in SEER2 for cooling"], ["Shares", "Its own air handler and the ducts"], ["Also heats", "Yes"], ["Typical life", "About 15 years"]],
       steps: [
         { t: "A valve swaps the two coils", d: "In summer the reversing valve sends the refrigerant the opposite way round the loop. The indoor coil becomes the cold one and the outdoor coil becomes the hot one.", at: AT.outdoor, dist: 7, az: -0.4 },
-        { t: "The indoor coil absorbs heat", d: "Refrigerant boils in the indoor coil and takes heat and moisture out of the house air.", at: [-3.6, -0.5, -2.3], dist: 6, az: 0.4 },
-        { t: "The outdoor unit rejects it", d: "The compressor raises the refrigerant's temperature above the outdoor air, and the outdoor coil gives the heat away.", at: AT.outdoor, dist: 8, az: -0.7 },
+        { inside: true, t: "The indoor coil absorbs heat", d: "Refrigerant boils in the indoor coil and takes heat and moisture out of the house air.", at: [-3.6, -0.5, -2.3], dist: 6, az: 0.4 },
+        { inside: true, t: "The outdoor unit rejects it", d: "The compressor raises the refrigerant's temperature above the outdoor air, and the outdoor coil gives the heat away.", at: AT.outdoor, dist: 8, az: -0.7 },
         { t: "Cool air through the ducts", d: "The air handler delivers cooled air to every room, and return air comes back through the filter.", ...WIDE }
       ],
       watch: ["A unit stuck in one mode (a failed reversing valve)", "Ice on the lines in summer", "Water at the air handler (a blocked condensate drain)", "Grass and fluff on the outdoor coil"],
       build(b) {
-        cabinet(b, { type: "ah", coil: true });
+        cabinet(b, { type: "ah", coil: true, st: { air: 3 } });
         outdoorUnit(b, { st: 2, lines: 2, liquid: 1, mode: "cool" });
         condensate(b, 1);
         b.box([-5.95, 0.82, -2.11], [0.22, 0.12, 0.02], 0x7a5a8f, { glow: true });
@@ -80,7 +80,7 @@ function recoveryVentilator(b) {
   b.box([-0.9, -0.35, -2.9], [0.9, 0.55, 0.5], 0x2f3a44);
   b.glow([-0.9, -0.35, -2.64], [0.42, 0.42, 0.012], 0x24505a); b.line([[-1.11, -0.56, -2.63], [-0.69, -0.14, -2.63]], 0x7df9c0); b.line([[-1.11, -0.14, -2.63], [-0.69, -0.56, -2.63]], 0xc9a27a);
   // stale air collected from the bathroom and the kitchen ceiling, down to the unit
-  b.pipe("stale", [[3.0, Y3 - 0.1, -2.6], [1.0, Y3 - 0.1, -2.6], [1.0, -0.2, -2.6], [-0.45, -0.2, -2.75]], { r: 0.07, st: 0, speed: 0.7 });
+  b.pipe("stale", [[3.0, Y3 - 0.1, -2.6], [1.0, Y3 - 0.1, -2.6], [1.0, 0.08, -2.6], [-1.15, 0.08, -2.78], [-1.15, -0.08, -2.78]], { r: 0.07, st: 0, speed: 0.7 });
   b.pipe("stale", [[1.0, Y2 - 0.12, -1.3], [1.0, Y2 - 0.12, -2.6]], { r: 0.06, st: 0, speed: 0.7 });
   b.glow([3.0, Y3 - 0.04, -2.6], [0.3, 0.02, 0.3], KIND.stale.c); b.glow([1.0, Y2 - 0.04, -1.3], [0.3, 0.02, 0.3], KIND.stale.c);
   b.emit("stale", { at: [3.0, Y3 - 1.2, -2.6], dir: [0, 1, 0], len: 1.1, spread: 0.3, n: 12, st: 0, speed: 0.35 });
@@ -90,7 +90,12 @@ function recoveryVentilator(b) {
   b.box([0.3, 0.42, -4.2], [0.3, 0.26, 0.14], 0x59636e);
   b.emit("fresh", { at: [0.3, 0.8, -5.6], dir: [0, -0.3, 1], len: 1.3, spread: 0.25, n: 12, st: 1, speed: 0.4 });
   // fresh air on to the furnace return, stale air out through a second hood well away from the intake
-  b.pipe("fresh", [[-1.35, -0.2, -2.75], [-1.6, -0.2, -2.75], [-1.6, -0.2, -1.3], [-1.6, YT - 0.1, -1.3]], { r: 0.07, st: 3, speed: 0.7, to: "supply" });
+  b.pipe("fresh", [[-1.35, -0.5, -2.8], [-1.6, -0.5, -2.8], [-1.6, -0.5, -1.3], [-1.6, YT - 0.1, -1.3]], { r: 0.07, st: 3, speed: 0.7, to: "supply" });
+  // inside the box: the core, set on its corner, and the two streams crossing through it without mixing
+  b.box([-0.9, -0.35, -2.9], [0.33, 0.33, 0.42], 0x5c7a86, { rot: [0, 0, Math.PI / 4], edge: 0x9fd8ff });
+  b.pipe("fresh", [[-0.47, -0.2, -3.08], [-0.66, -0.2, -2.9], [-1.14, -0.5, -2.9], [-1.33, -0.5, -2.82]], { r: 0.05, st: 2, speed: 0.7, to: "supply", legend: false });
+  b.pipe("stale", [[-1.15, -0.1, -2.8], [-1.14, -0.2, -2.9], [-0.66, -0.5, -2.9], [-0.47, -0.5, -2.82]], { r: 0.05, st: 2, speed: 0.7, to: "pvc", legend: false });
+  b.fan([-0.6, -0.5, -2.86], 0.09, "x", 14); b.fan([-1.2, -0.5, -2.86], 0.09, "x", 14);
   b.pipe("stale", [[-0.45, -0.5, -2.8], [2.9, -0.5, -2.8], [2.9, 0.42, -2.8], [2.9, 0.42, -4.3]], { r: 0.07, st: 4, speed: 0.7, to: "pvc" });
   b.box([2.9, 0.42, -4.2], [0.3, 0.26, 0.14], 0x59636e);
   b.emit("pvc", { at: [2.9, 0.42, -4.35], dir: [0, 0.4, -1], len: 1.4, spread: 0.25, n: 12, st: 4, speed: 0.4, size: 1.2 });
@@ -101,7 +106,7 @@ function recoveryVentilator(b) {
 const HRV_STEPS = (core) => [
   { t: "Stale air is collected where it is made", d: "Grilles in the bathrooms and near the kitchen pull out the dampest, most used air in the house and duct it down to the ventilator.", at: [2, Y2 + 1.2, -2.2], dist: 13, az: 0.9, el: 0.3 },
   { t: "Fresh air is drawn in from outside", d: "A second, separate fan pulls outdoor air in through a hood on the wall and a filter.", at: [0.3, 0.2, -4.0], dist: 8, az: 2.6 },
-  { t: "The core trades heat, not air", d: core, at: [-0.9, -0.35, -2.7], dist: 5.5, az: 0.3 },
+  { inside: true, t: "The core trades heat, not air", d: core, at: [-0.9, -0.35, -2.7], dist: 5.5, az: 0.3 },
   { t: "Fresh air is spread through the ducts", d: "The tempered fresh air feeds into the furnace return, and the furnace fan carries it to every room. Some houses give the ventilator its own small ducts to the bedrooms instead.", at: [0, 1.6, 0], dist: 22, az: 0.62, el: 0.36 },
   { t: "Stale air leaves, already cooled", d: "The exhaust goes out through a second hood, kept about two metres from the intake so the two streams do not mix. Water wrung out of the outgoing air drains away, and in deep cold the unit pauses now and then to defrost its core.", at: [2.9, 0.2, -4.0], dist: 8, az: 2.4 }
 ];

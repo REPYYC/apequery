@@ -5,6 +5,8 @@ import { COOLING, VENTILATION } from "./air.js";
 import { HOTWATER, SUPPLY, DRAINS, DRAINAGE, dwv } from "./water.js";
 import { ELECTRICAL, GAS, service, circuits } from "./power.js";
 import { ENVELOPE, RADON, ROOF } from "./envelope.js";
+import { STRUCTURE, SAFETY, frame } from "./structure.js";
+import { CARE } from "./extras.js";
 
 // everything at once: the default layout of each system, one layer per step
 const HOUSE = {
@@ -24,7 +26,7 @@ const HOUSE = {
         { t: "It all meets in the mechanical room", d: "The furnace, the water heater, the main water line, the gas line and the floor drain sit within a few steps of each other. Knowing this one corner of the basement is most of knowing the house.", at: AT.mech, dist: 9, az: 0.5, el: 0.3, st: 3 }
       ],
       build(b) {
-        cabinet(b, { type: "gas" }); tankBody(b); panel(b);
+        cabinet(b, { type: "gas", st: { fire: false } }); tankBody(b); panel(b);
         ductwork(b, { sup: 0, ret: 0, puffs: false });
         waterLines(b, { cold: 1, hot: 1 }); dwv(b, 1);
         service(b, { st: 2 }); circuits(b, { st: 2 });
@@ -37,4 +39,16 @@ const HOUSE = {
   ]
 };
 
-export const SYSTEMS = [HOUSE, HEATING, COOLING, VENTILATION, HOTWATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, RADON, ROOF];
+export const SYSTEMS = [HOUSE, HEATING, COOLING, VENTILATION, HOTWATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY];
+// "looking after it" and "what to ask" lists
+SYSTEMS.forEach((s) => { const c = CARE[s.id]; if (c) { s.care = s.care || c.care; s.ask = s.ask || c.ask; } });
+
+// background layers: other systems that can be drawn dimly behind the one being studied
+export const LAYERS = [
+  { id: "air", name: "Air ducts", color: "#ff9a4d", build(b) { cabinet(b, { type: "gas", st: { fire: false } }); ductwork(b, { puffs: false }); } },
+  { id: "water", name: "Water lines", color: "#3fa9ff", build(b) { tankBody(b); waterLines(b, { cold: 0, hot: 0 }); } },
+  { id: "drains", name: "Drains and vents", color: "#9fb48a", build(b) { dwv(b, 0); } },
+  { id: "power", name: "Wiring", color: "#ffc94a", build(b) { service(b, { st: 0 }); panel(b); circuits(b, { st: 0 }); } },
+  { id: "gas", name: "Gas lines", color: "#ffd84d", build(b) { gasLine(b, 0, { all: true, street: true }); } },
+  { id: "frame", name: "Framing", color: "#d9b46a", build(b) { frame(b, { light: true }); } }
+];

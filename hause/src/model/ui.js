@@ -1,63 +1,114 @@
-// The page around the 3D view: the list of systems, the type switcher, the "how it works" steps, the legend and
-// the comparison table. It is plain DOM built from the catalog, so it reads the same with or without WebGL.
+// The page around the 3D view: the lists of systems and guides, the type switcher, the "how it works" steps, the
+// layers card, search, the legend, the comparison table and the glossary. It is plain DOM built from the catalog,
+// so it reads the same with or without WebGL.
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const $ = (id) => document.getElementById(id);
 const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const pad = (n) => String(n).padStart(2, "0");
+const FIND = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4", GUIDE = "M5 4h9l5 5v11H5zM14 4v5h5M8 13h8M8 17h5";
 
-export function mountUI({ systems, engine, reduce }) {
+export function mountUI({ systems, layers, levels, guides, glossary, engine, reduce }) {
   const rail = $("mdlRail"), panel = $("mdlPanel"), legend = $("mdlLegend"), compare = $("mdlCompare");
-  const state = { sys: 0, variant: 0, step: null, playing: false };
-  let timer = 0;
+  // mode "system": one system, one of its types, optionally one step. mode "guide": one guide, optionally one stop.
+  const state = { mode: "system", tab: "systems", sys: 0, variant: 0, step: null, guide: 0, stop: null, playing: false };
+  let timer = 0, shown = null; // shown: the "sys/variant" the 3D view currently holds
   const cur = () => systems[state.sys], curV = () => cur().variants[state.variant];
+  const smooth = reduce ? "auto" : "smooth";
 
-  // ---- rail
-  rail.innerHTML = systems.map((s, i) => `<button type="button" class="mdl-sys" data-i="${i}" aria-pressed="false">${icon(s.icon)}<span>${esc(s.name)}</span><em>${s.variants.length > 1 ? s.variants.length : ""}</em></button>`).join("");
-  rail.addEventListener("click", (e) => { const b = e.target.closest(".mdl-sys"); if (b) go(+b.dataset.i, 0); });
+  // a guide stop names a system, a type and a step title; resolve those to indexes once
+  guides.forEach((g) => g.stops.forEach((s) => {
+    s.si = Math.max(0, systems.findIndex((x) => x.id === s.sys)); s.vi = Math.max(0, systems[s.si].variants.findIndex((x) => x.id === s.v));
+    s.ki = Math.max(0, systems[s.si].variants[s.vi].steps.findIndex((x) => x.t === s.t)); s.ok = systems[s.si].id === s.sys && systems[s.si].variants[s.vi].steps[s.ki].t === s.t;
+  }));
 
-  function stop() { state.playing = false; clearTimeout(timer); const b = panel.querySelector(".mdl-play"); if (b) { b.setAttribute("aria-pressed", "false"); b.querySelector("span").textContent = "Play"; } }
+  /* ------------------------------------------------------------------ rail */
+  function renderRail() {
+    const tools = `<button type="button" class="mdl-sys mdl-sys--tool" data-act="find" aria-label="Search">${icon(FIND)}<span>Search</span></button>
+      <button type="button" class="mdl-sys mdl-sys--tool" data-act="tab">${icon(state.tab === "systems" ? GUIDE : "M3 11 12 4l9 7M5 10v10h14V10")}<span>${state.tab === "systems" ? "Guides" : "Systems"}</span></button>`;
+    rail.innerHTML = tools + (state.tab === "systems"
+      ? systems.map((s, i) => `<button type="button" class="mdl-sys" data-i="${i}" aria-pressed="${state.mode === "system" && i === state.sys}">${icon(s.icon)}<span>${esc(s.name)}</span><em>${s.variants.length > 1 ? s.variants.length : ""}</em></button>`).join("")
+      : guides.map((g, i) => `<button type="button" class="mdl-sys mdl-sys--guide" data-g="${i}" aria-pressed="${state.mode === "guide" && i === state.guide}">${icon(g.icon)}<span>${esc(g.name)}</span></button>`).join(""));
+    rail.setAttribute("aria-label", state.tab === "systems" ? "House systems" : "Guides");
+    document.querySelectorAll("#mdlTabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
+    const active = rail.querySelector('.mdl-sys[aria-pressed="true"]');
+    if (active && rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: active.offsetLeft - rail.clientWidth / 2 + active.offsetWidth / 2, behavior: smooth });
+  }
+  function setTab(t) { state.tab = t; renderRail(); }
+  rail.addEventListener("click", (e) => {
+    const b = e.target.closest(".mdl-sys"); if (!b) return;
+    if (b.dataset.act === "find") openSearch(); else if (b.dataset.act === "tab") setTab(state.tab === "systems" ? "guides" : "systems");
+    else if (b.dataset.g != null) openGuide(+b.dataset.g); else go(+b.dataset.i, 0);
+  });
+  const tabs = $("mdlTabs"); if (tabs) tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
+
+  /* ------------------------------------------------------------------ the 3D view follows the state */
+  function show(si, vi) {
+    const key = si + "/" + vi; if (shown === key) return;
+    shown = key; let kinds = [];
+    if (engine) kinds = engine.select(systems[si].variants[vi]).kinds;
+    legend.innerHTML = kinds.map((k) => `<span><i style="background:${k.color}"></i>${esc(k.name)}</span>`).join("");
+    legend.hidden = !kinds.length;
+  }
+
+  /* ------------------------------------------------------------------ playing through steps or stops */
+  const count = () => (state.mode === "guide" ? guides[state.guide].stops.length : curV().steps.length);
+  const at = () => (state.mode === "guide" ? state.stop : state.step);
+  const move = (i, fromPlay, follow) => (state.mode === "guide" ? setStop(i, fromPlay, follow) : setStep(i, fromPlay, follow));
+  function paintPlay() { const b = panel.querySelector(".mdl-play"); if (b) { b.setAttribute("aria-pressed", String(state.playing)); b.querySelector("span").textContent = state.playing ? "Pause" : "Play"; } }
+  function stop() { state.playing = false; clearTimeout(timer); paintPlay(); }
   function play() {
-    const steps = curV().steps; if (!steps.length) return;
-    state.playing = true; const b = panel.querySelector(".mdl-play"); if (b) { b.setAttribute("aria-pressed", "true"); b.querySelector("span").textContent = "Pause"; }
+    if (!count()) return;
+    state.playing = true; paintPlay();
     const next = () => {
-      const i = state.step == null ? 0 : state.step + 1;
-      if (i >= steps.length) { stop(); return; }
-      setStep(i, true);
-      timer = setTimeout(next, 3400 + steps[i].d.length * 42);
+      const i = at() == null ? 0 : at() + 1;
+      if (i >= count()) { stop(); return; }
+      move(i, true);
+      const on = panel.querySelector(".mdl-step.is-on .mdl-step__d");
+      timer = setTimeout(next, 3400 + (on ? on.textContent.length : 120) * 42);
     };
-    if (state.step != null && state.step >= steps.length - 1) state.step = null;
+    if (at() != null && at() >= count() - 1) { if (state.mode === "guide") state.stop = null; else state.step = null; }
     next();
   }
 
+  /* ------------------------------------------------------------------ stepper on the stage */
   const stepper = $("mdlStepper"), stepN = $("mdlStepN"), stepT = $("mdlStepT");
   function paintStepper() {
     if (!stepper) return;
-    const steps = curV().steps, i = state.step, n = String(steps.length).padStart(2, "0");
-    stepN.textContent = i == null ? `Tour · ${steps.length} steps` : `${String(i + 1).padStart(2, "0")} / ${n}`;
-    stepT.textContent = i == null ? "" : steps[i].t;
+    const n = count(), i = at(), guide = state.mode === "guide";
+    stepN.textContent = i == null ? `${guide ? "Guide" : "Tour"} · ${n} ${guide ? "stops" : "steps"}` : `${pad(i + 1)} / ${pad(n)}`;
+    stepT.textContent = i == null ? "" : guide ? guides[state.guide].stops[i].t : curV().steps[i].t;
     stepper.querySelector('[data-d="-1"]').disabled = i == null;
-    stepper.querySelector('[data-d="1"]').disabled = i != null && i >= steps.length - 1;
+    stepper.querySelector('[data-d="1"]').disabled = i != null && i >= n - 1;
   }
   if (stepper) stepper.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b || b.disabled) return;
-    const d = +b.dataset.d, i = state.step;
-    setStep(d > 0 ? (i == null ? 0 : i + 1) : (i === 0 ? null : i - 1), false, true);
+    const d = +b.dataset.d, i = at();
+    move(d > 0 ? (i == null ? 0 : i + 1) : (i === 0 ? null : i - 1), false, true);
   });
-
-  function setStep(i, fromPlay, follow) {
-    if (!fromPlay) stop();
-    state.step = i; paintStepper();
+  function paintSteps(i, fromPlay, follow) {
     panel.querySelectorAll(".mdl-step").forEach((li, k) => { const on = k === i; li.classList.toggle("is-on", on); li.classList.toggle("is-done", i != null && k < i); li.querySelector("button").setAttribute("aria-expanded", String(on)); });
     const over = panel.querySelector(".mdl-overview"); if (over) over.hidden = i == null;
-    if (engine) engine.step(i);
     const on = panel.querySelector(".mdl-step.is-on");
     // keep the active step readable: inside the panel on desktop, under the pinned model on a phone
-    if (on && (fromPlay || follow)) { const inner = panel.scrollHeight > panel.clientHeight + 4; on.scrollIntoView({ block: inner ? "nearest" : "start", behavior: reduce ? "auto" : "smooth" }); }
+    if (on && (fromPlay || follow)) { const inner = panel.scrollHeight > panel.clientHeight + 4; on.scrollIntoView({ block: inner ? "nearest" : "start", behavior: smooth }); }
   }
 
-  function renderPanel() {
-    const s = cur(), v = curV(), n = String(state.sys + 1).padStart(2, "0"), many = s.variants.length > 1;
+  /* ------------------------------------------------------------------ system mode */
+  function setStep(i, fromPlay, follow) {
+    if (!fromPlay) stop();
+    state.step = i; paintStepper(); paintSteps(i, fromPlay, follow);
+    if (engine) engine.step(i);
+  }
+  const list = (title, items, cls) => (items && items.length ? `<details class="mdl-more"><summary>${title}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="${cls}">${items.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : "");
+  const cta = `<div class="mdl-cta"><a class="btn" href="./#request">Get matched with a pro <span aria-hidden="true">↗</span></a>
+      <p class="small">General education, drawn to explain the idea rather than to scale. Equipment, codes and layouts vary by house, so have a licensed pro confirm anything before you act on it.</p></div>`;
+  const stepsHead = (label) => `<div class="mdl-steps-head"><h3 class="mdl-h">${label}</h3>
+        <button type="button" class="mdl-overview" hidden>Show everything</button>
+        <button type="button" class="mdl-play" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Play</span></button></div>`;
+  function renderSystem() {
+    const s = cur(), v = curV(), many = s.variants.length > 1;
     panel.innerHTML = `
-      <p class="eyebrow"><span class="code">${n} / ${String(systems.length).padStart(2, "0")}</span> ${esc(s.group || "System")}</p>
+      <p class="eyebrow"><span class="code">${pad(state.sys + 1)} / ${pad(systems.length)}</span> ${esc(s.group || "System")}</p>
       <h2 class="mdl-title">${esc(s.name)}</h2>
       <p class="mdl-sum">${esc(s.summary)}</p>
       ${many ? `<h3 class="mdl-h">${esc(s.pick || "Type")}</h3>
@@ -67,72 +118,186 @@ export function mountUI({ systems, engine, reduce }) {
         <p>${esc(v.blurb)}</p>
         ${v.facts && v.facts.length ? `<dl class="mdl-facts">${v.facts.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("")}</dl>` : ""}
       </div>
-      <div class="mdl-steps-head"><h3 class="mdl-h">How it works</h3>
-        <button type="button" class="mdl-overview" hidden>Show everything</button>
-        <button type="button" class="mdl-play" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Play</span></button></div>
-      <ol class="mdl-steps">${v.steps.map((x, i) => `<li class="mdl-step"><button type="button" data-i="${i}" aria-expanded="false"><b>${String(i + 1).padStart(2, "0")}</b><span><strong>${esc(x.t)}</strong><span class="mdl-step__d">${esc(x.d)}</span></span></button></li>`).join("")}</ol>
+      ${state.sys === 0 ? `<h3 class="mdl-h">Not sure where to start? Follow a guide</h3><div class="mdl-quick">${guides.slice(0, 5).map((g, i) => `<button type="button" data-g="${i}">${icon(g.icon)}<span>${esc(g.name)}</span></button>`).join("")}<button type="button" data-tab="guides">${icon(GUIDE)}<span>All ${guides.length} guides</span></button></div>` : ""}
+      ${stepsHead("How it works")}
+      <ol class="mdl-steps">${v.steps.map((x, i) => `<li class="mdl-step"><button type="button" data-i="${i}" aria-expanded="false"><b>${pad(i + 1)}</b><span><strong>${esc(x.t)}</strong><span class="mdl-step__d">${esc(x.d)}${x.inside ? `<i class="mdl-step__tag">Shown from the inside</i>` : ""}</span></span></button></li>`).join("")}</ol>
       ${v.watch && v.watch.length ? `<h3 class="mdl-h">Watch for</h3><ul class="mdl-watch">${v.watch.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
-      <div class="mdl-cta"><a class="btn" href="./#request">Get matched with a pro <span aria-hidden="true">↗</span></a>
-      <p class="small">General education, drawn to explain the idea rather than to scale. Equipment, codes and layouts vary by house, so have a licensed pro confirm anything before you act on it.</p></div>`;
+      <div class="mdl-mores">${list("Looking after it", s.care, "mdl-care")}${list("Questions to ask a pro", s.ask, "mdl-ask")}</div>
+      ${cta}`;
     panel.scrollTop = 0;
   }
-  panel.addEventListener("click", (e) => {
-    const v = e.target.closest(".mdl-var"); if (v) { go(state.sys, +v.dataset.i); return; }
-    const st = e.target.closest(".mdl-step button"); if (st) { const i = +st.dataset.i; setStep(state.step === i ? null : i); return; }
-    if (e.target.closest(".mdl-play")) { if (state.playing) stop(); else play(); return; }
-    if (e.target.closest(".mdl-overview")) setStep(null);
-  });
-
   function go(si, vi, quiet) {
-    stop(); state.sys = si; state.variant = vi; state.step = null;
-    rail.querySelectorAll(".mdl-sys").forEach((b, i) => b.setAttribute("aria-pressed", String(i === si)));
-    const active = rail.querySelector('.mdl-sys[aria-pressed="true"]');
-    if (active && rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: active.offsetLeft - rail.clientWidth / 2 + active.offsetWidth / 2, behavior: reduce ? "auto" : "smooth" });
-    renderPanel();
-    let kinds = [];
-    if (engine) kinds = engine.select(curV()).kinds;
-    legend.innerHTML = kinds.map((k) => `<span><i style="background:${k.color}"></i>${esc(k.name)}</span>`).join("");
-    legend.hidden = !kinds.length; paintStepper();
+    stop(); state.mode = "system"; state.sys = si; state.variant = vi; state.step = null; state.stop = null;
+    if (state.tab !== "systems") state.tab = "systems";
+    renderRail(); renderSystem(); shown = null; show(si, vi); paintStepper();
     if (!quiet) { try { history.replaceState(null, "", "#" + cur().id + (state.variant ? "--" + curV().id : "")); } catch (e) { /* ignore */ } }
   }
 
-  // ---- stage tools
-  const tools = $("mdlTools");
+  /* ------------------------------------------------------------------ guide mode */
+  function renderGuide() {
+    const g = guides[state.guide];
+    panel.innerHTML = `
+      <p class="eyebrow"><span class="code">Guide</span> ${esc(g.time)}</p>
+      <h2 class="mdl-title mdl-title--guide">${esc(g.name)}</h2>
+      <p class="mdl-sum">${esc(g.blurb)}</p>
+      ${stepsHead("The stops")}
+      <ol class="mdl-steps">${g.stops.map((s, i) => { const sy = systems[s.si], v = sy.variants[s.vi], st = v.steps[s.ki]; return `<li class="mdl-step"><button type="button" data-i="${i}" aria-expanded="false"><b>${pad(i + 1)}</b><span><strong>${esc(st.t)}</strong><span class="mdl-step__from">${esc(sy.name)}${sy.variants.length > 1 ? " · " + esc(v.name) : ""}</span><span class="mdl-step__d"><span class="mdl-step__why">${esc(s.why)}</span>${esc(st.d)}</span></span></button></li>`; }).join("")}</ol>
+      <div class="mdl-guide-foot"><button type="button" class="mdl-open" hidden>Open this system <span aria-hidden="true">→</span></button><button type="button" data-tab="guides">All guides</button></div>
+      ${cta}`;
+    panel.scrollTop = 0;
+  }
+  function setStop(i, fromPlay, follow) {
+    if (!fromPlay) stop();
+    state.stop = i; const g = guides[state.guide];
+    if (i != null) { const s = g.stops[i]; state.sys = s.si; state.variant = s.vi; show(s.si, s.vi); if (engine) engine.step(s.ki); }
+    else if (engine) engine.step(null);
+    const open = panel.querySelector(".mdl-open"); if (open) open.hidden = i == null;
+    paintStepper(); paintSteps(i, fromPlay, follow);
+  }
+  function openGuide(gi, quiet, first) {
+    stop(); state.mode = "guide"; state.guide = gi; state.stop = null; state.step = null; state.tab = "guides";
+    renderRail(); renderGuide();
+    const s0 = guides[gi].stops[0]; state.sys = s0.si; state.variant = s0.vi; show(s0.si, s0.vi); paintStepper();
+    if (first !== false) setStop(0);
+    if (!quiet) { try { history.replaceState(null, "", "#guide-" + guides[gi].id); } catch (e) { /* ignore */ } }
+  }
+
+  panel.addEventListener("click", (e) => {
+    const q = e.target.closest("[data-g]"); if (q) { openGuide(+q.dataset.g); return; }
+    const tb = e.target.closest("[data-tab]"); if (tb) { setTab(tb.dataset.tab); const r = $("mdlRail"); if (r && panel.scrollHeight <= panel.clientHeight + 4) r.scrollIntoView({ block: "start", behavior: smooth }); return; }
+    const v = e.target.closest(".mdl-var"); if (v) { go(state.sys, +v.dataset.i); return; }
+    const st = e.target.closest(".mdl-step button"); if (st) { const i = +st.dataset.i; move(at() === i ? null : i); return; }
+    if (e.target.closest(".mdl-play")) { if (state.playing) stop(); else play(); return; }
+    if (e.target.closest(".mdl-overview")) { move(null); return; }
+    if (e.target.closest(".mdl-open")) { const k = guides[state.guide].stops[state.stop], ki = k.ki; go(k.si, k.vi); setStep(ki); }
+  });
+
+  /* ------------------------------------------------------------------ stage tools and the layers card */
+  const tools = $("mdlTools"), view = $("mdlView");
+  const glassBox = $("mdlGlass");
+  function setGlass(on) { if (engine) engine.setGlass(on); if (glassBox) glassBox.checked = on; const b = tools && tools.querySelector('[data-act="glass"]'); if (b) b.setAttribute("aria-pressed", String(on)); }
+  function toggleView(on) { if (!view) return; view.hidden = !on; const b = tools && tools.querySelector('[data-act="view"]'); if (b) b.setAttribute("aria-expanded", String(on)); }
   if (tools && engine) {
     tools.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.act === "home") { engine.home(); return; }
+      if (b.dataset.act === "view") { toggleView(view.hidden); return; }
       const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on));
       if (b.dataset.act === "spin") engine.spin(on);
       if (b.dataset.act === "labels") engine.showLabels(on);
+      if (b.dataset.act === "glass") setGlass(on);
     });
     engine.onUser(() => { const b = tools.querySelector('[data-act="spin"]'); if (b) b.setAttribute("aria-pressed", "false"); const h = $("mdlHint"); if (h) h.classList.add("is-gone"); });
+    engine.onLabel((l) => { if (state.mode !== "system") return; const i = engine.stepForLabel(l); if (i >= 0) setStep(i, false, true); });
   }
+  if (view && engine) {
+    $("mdlLevels").innerHTML = levels.map((l, i) => `<button type="button" data-level="${l.id}" aria-pressed="${i === 0}">${esc(l.name)}</button>`).join("");
+    $("mdlOverlays").innerHTML = layers.map((l) => `<button type="button" data-layer="${l.id}" aria-pressed="false"><i style="background:${l.color}"></i>${esc(l.name)}</button>`).join("");
+    const slice = $("mdlSlice"), sliceOut = $("mdlSliceOut");
+    view.addEventListener("click", (e) => {
+      const lv = e.target.closest("[data-level]"); if (lv) { view.querySelectorAll("[data-level]").forEach((b) => b.setAttribute("aria-pressed", String(b === lv))); engine.setLevel(lv.dataset.level); return; }
+      const ly = e.target.closest("[data-layer]"); if (ly) { const on = ly.getAttribute("aria-pressed") !== "true"; ly.setAttribute("aria-pressed", String(on)); engine.setOverlay(ly.dataset.layer, on); return; }
+      if (e.target.closest('[data-act="close"]')) { toggleView(false); return; }
+      if (e.target.closest('[data-act="clear"]')) {
+        view.querySelectorAll("[data-level]").forEach((b, i) => b.setAttribute("aria-pressed", String(i === 0))); engine.setLevel("all");
+        view.querySelectorAll('[data-layer][aria-pressed="true"]').forEach((b) => { b.setAttribute("aria-pressed", "false"); engine.setOverlay(b.dataset.layer, false); });
+        slice.value = 0; engine.setSlice(0); sliceOut.textContent = "Off"; setGlass(false);
+      }
+    });
+    slice.addEventListener("input", () => { const t = +slice.value / 100; engine.setSlice(t); sliceOut.textContent = t < 0.01 ? "Off" : Math.round(t * 100) + "%"; });
+    glassBox.addEventListener("change", () => setGlass(glassBox.checked));
+  }
+
+  /* ------------------------------------------------------------------ search */
+  const pal = $("mdlPal"), palIn = $("mdlPalIn"), palOut = $("mdlPalOut");
+  const index = [];
+  guides.forEach((g, i) => index.push({ kind: "Guide", title: g.name, sub: g.blurb, text: g.name + " " + g.blurb, run: () => openGuide(i) }));
+  systems.forEach((s, si) => {
+    index.push({ kind: "System", title: s.name, sub: s.summary, text: s.name + " " + s.summary, run: () => go(si, 0) });
+    s.variants.forEach((v, vi) => {
+      if (s.variants.length > 1) index.push({ kind: "Type", title: v.name, sub: s.name, text: v.name + " " + v.blurb, run: () => go(si, vi) });
+      v.steps.forEach((st, ki) => index.push({ kind: "Step", title: st.t, sub: s.name + (s.variants.length > 1 ? " · " + v.name : ""), text: st.t + " " + st.d, run: () => { go(si, vi); setStep(ki, false, true); } }));
+    });
+  });
+  glossary.forEach((t) => index.push({ kind: "Term", title: t.term, sub: t.text, text: t.term + " " + t.text, run: () => jump(t.go) }));
+  index.forEach((x) => { x.lt = x.title.toLowerCase(); x.lx = x.text.toLowerCase(); });
+  function jump(addr) { if (!addr) return; const [a, b] = addr.split("--"), si = systems.findIndex((s) => s.id === a); if (si < 0) return; go(si, Math.max(0, systems[si].variants.findIndex((v) => v.id === b))); const st = $("mdlStage"); if (st) st.scrollIntoView({ block: "start", behavior: smooth }); }
+  let hits = [], sel = 0;
+  function search(q) {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) { hits = index.filter((x) => x.kind === "Guide").slice(0, 6).concat(index.filter((x) => x.kind === "System").slice(1, 5)); }
+    else {
+      const rank = { Guide: 3, System: 4, Type: 3, Step: 1, Term: 2 }, seen = new Set();
+      hits = index.map((x) => { let s = 0; for (const w of words) { if (x.lt.startsWith(w)) s += 9; else if (x.lt.includes(w)) s += 6; else if (x.lx.includes(w)) s += 2; else return null; } return { x, s: s + rank[x.kind] }; })
+        .filter(Boolean).sort((a, b) => b.s - a.s).map((h) => h.x).filter((x) => { const k = x.kind + x.title; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 14);
+    }
+    sel = 0;
+    palOut.innerHTML = hits.length ? hits.map((x, i) => `<li role="option" id="mdlHit${i}" data-i="${i}" aria-selected="${i === 0}"><b>${esc(x.kind)}</b><span><strong>${esc(x.title)}</strong><em>${esc(x.sub.length > 110 ? x.sub.slice(0, 108) + "…" : x.sub)}</em></span></li>`).join("") : `<li class="mdl-pal__none">Nothing matches “${esc(q)}”. Try a part, a symptom or a term, such as filter, sump or R-value.</li>`;
+    palIn.setAttribute("aria-activedescendant", hits.length ? "mdlHit0" : "");
+  }
+  function pick(i) { const h = hits[i]; if (!h) return; closeSearch(); h.run(); }
+  let lastFocus = null;
+  function openSearch() { if (!pal) return; lastFocus = document.activeElement; pal.hidden = false; palIn.value = ""; search(""); palIn.focus(); }
+  function closeSearch() { if (!pal || pal.hidden) return; pal.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  if (pal) {
+    palIn.addEventListener("input", () => search(palIn.value));
+    palIn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (!hits.length) return; sel = (sel + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; palOut.querySelectorAll("li").forEach((li, i) => li.setAttribute("aria-selected", String(i === sel))); palIn.setAttribute("aria-activedescendant", "mdlHit" + sel); const li = $("mdlHit" + sel); if (li) li.scrollIntoView({ block: "nearest" }); e.preventDefault(); }
+      else if (e.key === "Enter") { pick(sel); e.preventDefault(); }
+      else if (e.key === "Escape") { closeSearch(); e.preventDefault(); }
+      else if (e.key === "Tab") e.preventDefault();
+    });
+    palOut.addEventListener("click", (e) => { const li = e.target.closest("li[data-i]"); if (li) pick(+li.dataset.i); });
+    pal.addEventListener("click", (e) => { if (e.target === pal || e.target.closest('[data-act="close"]')) closeSearch(); });
+    document.querySelectorAll("[data-find]").forEach((b) => b.addEventListener("click", openSearch));
+  }
+
+  /* ------------------------------------------------------------------ keys */
   document.addEventListener("keydown", (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-    const n = curV().steps.length;
-    if (e.key === "ArrowRight") { setStep(state.step == null ? 0 : Math.min(n - 1, state.step + 1)); e.preventDefault(); }
-    else if (e.key === "ArrowLeft") { setStep(state.step == null || state.step === 0 ? null : state.step - 1); e.preventDefault(); }
+    if (e.altKey || e.ctrlKey || e.metaKey) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && pal) { openSearch(); e.preventDefault(); } return; }
+    if (/^(INPUT|TEXTAREA|SELECT|CANVAS)$/.test(e.target.tagName) || (pal && !pal.hidden)) return;
+    if (e.key === "/") { openSearch(); e.preventDefault(); return; }
+    if (e.key === "Escape" && view && !view.hidden) { toggleView(false); return; }
+    const n = count(), i = at();
+    if (e.key === "ArrowRight") { move(i == null ? 0 : Math.min(n - 1, i + 1), false, true); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { move(i == null || i === 0 ? null : i - 1, false, true); e.preventDefault(); }
   });
 
-  // ---- comparison table for the system that has the most types (heating)
+  /* ------------------------------------------------------------------ below the model: guides, comparison, glossary */
+  const toTop = () => { const st = document.querySelector(".mdl__app"); if (st) st.scrollIntoView({ block: "start", behavior: smooth }); };
+  const cards = $("mdlGuides");
+  if (cards) {
+    cards.innerHTML = guides.map((g, i) => `<li><button type="button" data-g="${i}">${icon(g.icon)}<strong>${esc(g.name)}</strong><span>${esc(g.blurb)}</span><em>${esc(g.time)} →</em></button></li>`).join("");
+    cards.addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (b) { openGuide(+b.dataset.g); toTop(); } });
+  }
   if (compare) {
     const s = systems.find((x) => x.compare);
     if (s) {
       const cols = s.compare;
       compare.innerHTML = `<table><caption class="sr">${esc(s.name)} types compared</caption><thead><tr><th scope="col">Type</th>${cols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.variants.map((v, i) => `<tr><th scope="row"><button type="button" data-i="${i}">${esc(v.name)}</button></th>${cols.map((c) => `<td>${esc((v.facts.find((f) => f[0] === c) || ["", "–"])[1])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-      compare.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; go(systems.indexOf(s), +b.dataset.i); const st = $("mdlStage"); if (st) st.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); });
+      compare.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; go(systems.indexOf(s), +b.dataset.i); toTop(); });
     }
   }
+  const gl = $("mdlGloss"), glIn = $("mdlGlossIn");
+  if (gl) {
+    const draw = (q) => {
+      const w = q.trim().toLowerCase(), rows = glossary.filter((t) => !w || t.term.toLowerCase().includes(w) || t.text.toLowerCase().includes(w));
+      gl.innerHTML = rows.length ? rows.map((t) => `<div><dt>${esc(t.term)}</dt><dd>${esc(t.text)}${t.go ? ` <button type="button" data-go="${esc(t.go)}">See it in the model</button>` : ""}</dd></div>`).join("") : `<p class="small">No term matches “${esc(q)}”.</p>`;
+    };
+    draw("");
+    if (glIn) glIn.addEventListener("input", () => draw(glIn.value));
+    gl.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) jump(b.dataset.go); });
+  }
 
-  // ---- start from the address (#heating--heat-pump) or the first system
+  /* ------------------------------------------------------------------ start from the address, or the overview */
+  // #heating--heat-pump opens a system and type; #guide-moved-in opens a guide
   function fromHash(quiet) {
-    const [a, b] = location.hash.replace(/^#/, "").split(/--|\//);
-    const si = systems.findIndex((s) => s.id === a); if (si < 0) return false;
-    const vi = Math.max(0, systems[si].variants.findIndex((v) => v.id === b));
-    go(si, vi, quiet); return true;
+    const h = location.hash.replace(/^#/, "");
+    if (h.startsWith("guide-")) { const gi = guides.findIndex((g) => g.id === h.slice(6)); if (gi >= 0) { openGuide(gi, quiet); return true; } }
+    const [a, b] = h.split(/--|\//), si = systems.findIndex((s) => s.id === a); if (si < 0) return false;
+    go(si, Math.max(0, systems[si].variants.findIndex((v) => v.id === b)), quiet); return true;
   }
   if (!fromHash(true)) go(0, 0, true);
   window.addEventListener("hashchange", () => fromHash(true));
-  return { go, setStep, play, stop, state };
+  return { go, setStep, setStop, openGuide, play, stop, state, openSearch, setGlass, guides };
 }
