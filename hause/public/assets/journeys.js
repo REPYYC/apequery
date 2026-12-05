@@ -1,5 +1,5 @@
 /* HAUSE.ca — journeys: guided paths through the house for one situation (buying, an emergency, a suite, winter, a storm,
-   going electric). Each stop flies the story to a close-up step, explains what matters, and adds it to a checklist that
+   going electric, selling, a growing family, the first 30 days, an insurance renewal). Each stop flies the story to a close-up step, explains what matters, and adds it to a checklist that
    becomes one request at the end. Reads the chapters' step timing from window.HAUSE_SCENES. No dependencies. */
 (() => {
   "use strict";
@@ -75,6 +75,51 @@
         ["z-panel", 6, "Does the service fit?", "Switch your loads on in the load check. Over 80 % means a 200 A upgrade or load management first.", ["A load calculation", "A 200 A upgrade quote"], ["200amppanel.ca", "electricalpanels.ca"]],
         ["z-cycle", 2, "A cold-climate heat pump", "Paired with the furnace, it carries most of the year and hands over on the coldest days.", ["A heat-pump sizing", "Thermostat and controls"], ["upgrading.ca", "replacefurnace.ca"]],
         ["z-attic", 5, "Solar on the right slope", "A newer roof with a clear south or west face; plan it before the next re-roof.", ["A solar assessment", "The roof's remaining life"], ["solarinstaller.ca", "electricbill.ca"]]
+      ]
+    },
+    selling: {
+      label: "Selling your home", icon: "M4 4h9l7 7-9 9-7-7zM8.5 8.5h.01", cat: "inspection", urgency: "Within a month",
+      lede: "Find what the buyer's inspector will find, first. Fix the cheap things, document the rest, and price with no surprises.",
+      stops: [
+        ["z-panel", 5, "Fix what an inspector flags", "Double-tapped breakers, missing GFCI protection by water and unremediated aluminum wiring are the electrical lines that show up in nearly every report.", ["A pre-listing electrical check", "A letter for any past remediation"], ["electricalinspections.ca", "calgaryhomeinspector.ca"]],
+        ["z-sewer", 1, "Scope the sewer before they do", "The buyer's camera finds the same roots and bellies yours would. Knowing first lets you repair, credit or disclose on your terms.", ["A camera inspection with the video", "A repair quote if it needs one"], ["sewerscope.ca", "sewerinspector.ca"]],
+        ["z-cycle", 3, "Date the furnace and the tank", "Inspectors read the rating plates. A rusting tank is cheap to replace before listing and expensive as a negotiation point.", ["Install dates and service records", "A replacement quote for anything past its life"], ["hotwatertank.ca", "replacefurnace.ca"]],
+        ["z-radon", 1, "Have a radon result ready", "Buyers in Calgary ask. A long-term result, or a mitigation system with its retest, answers the question before it is raised.", ["Any past long-term test result", "A mitigation system's retest"], ["radonlab.ca", "calgaryradon.ca"]],
+        ["z-attic", 6, "Paint, windows and siding", "The listing photos are the exterior. Fogged glass and faded trim read as deferred maintenance.", ["Exterior touch-ups", "Fogged-unit replacement"], ["calgaryhomepainting.ca", "replacewindows.ca"]],
+        ["z-cycle", 4, "Clear it out", "Empty rooms photograph larger. Haul-away and a deep clean are the last two days before the photographer.", ["Junk removal", "A move-out clean"], ["junkhaulers.ca", "calgarymaids.ca"]]
+      ]
+    },
+    family: {
+      label: "Growing family", icon: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", cat: "inspection", urgency: "Within a month",
+      lede: "A new baby, or a parent moving in. The checks that matter most for the people who will spend the most time at home.",
+      stops: [
+        ["z-radon", 1, "Test the air they will breathe", "Radon is the leading cause of lung cancer in people who have never smoked, and the levels are highest on the lowest floors. Test before a bedroom goes downstairs.", ["A 91-day alpha-track test", "A mitigation quote if it reads over 200 Bq/m³"], ["radonlab.ca", "calgaryradon.ca"]],
+        ["z-restore", 4, "Before you renovate the nursery", "Textured ceilings, old plaster and floor tile get sampled before anything is sanded or scraped.", ["Asbestos sampling", "Safe removal if any test positive"], ["asbestostest.ca", "whatisasbestos.ca"]],
+        ["z-cycle", 1, "Clean air and steady heat", "A furnace service, a fresh filter, and a carbon monoxide alarm outside every sleeping area.", ["A furnace tune-up", "A duct cleaning if it has never been done"], ["maintaining.ca", "calgaryductcleaning.ca"]],
+        ["z-panel", 5, "Safer outlets", "Tamper-resistant receptacles, GFCI protection near water and AFCI on bedroom circuits are cheap to add and hard to argue with.", ["An outlet and breaker safety check", "AFCI and GFCI upgrades"], ["electricalrepair.ca", "electricalinspections.ca"]],
+        ["z-cycle", 5, "Room for a parent", "A main-floor bedroom or a legal suite downstairs: permits, separate heat and a second exit decide which.", ["A suite feasibility check", "The permit list"], ["upgrading.ca", "residentialpermitting.com"]]
+      ]
+    },
+    firstmonth: {
+      label: "First 30 days", icon: "M15 7a4 4 0 1 1-3.9 4.9L4 19v2h3v-2h2v-2h2l1.1-1.1A4 4 0 0 1 15 7zM16 9h.01", cat: "maintenance", urgency: "Within a month",
+      lede: "The keys are yours. Six jobs for the first month that make every later emergency smaller.",
+      stops: [
+        ["z-sewer", 6, "Find the shut-offs", "Find the water main, the gas valve and the panel's main breaker now, and tag them. In a leak, the minutes spent looking are the expensive ones.", ["Shut-off locations shown in person", "A check for polybutylene supply lines"], ["burstpipe.ca", "polybutylene.ca"]],
+        ["z-panel", 3, "Map the panel", "Label every breaker while nothing is wrong. A wrong label costs a trip to the basement; no label costs an electrician's hour.", ["A panel directory", "Any breaker that runs warm or trips"], ["breakerpanel.ca", "electricalrepair.ca"]],
+        ["z-cycle", 1, "Change the filter, start a log", "Write the furnace and water heater install dates inside the furnace door, with the filter size. Every future service starts there.", ["A furnace service", "Filter size and schedule"], ["maintaining.ca", "replacefurnace.ca"]],
+        ["z-sewer", 1, "Scope the line if no one did", "If the purchase skipped the sewer camera, do it now, before the first spring thaw tests it.", ["A camera inspection with the video"], ["sewerscope.ca", "calgarysewer.ca"]],
+        ["z-radon", 1, "Start a radon test", "Radon varies house by house: two homes on one street can read very differently. A long-term detector placed in the first heating season gives your number.", ["A 91-day alpha-track test"], ["radondetectors.ca", "radonlab.ca"]],
+        ["z-attic", 3, "Look in the attic once", "Insulation depth, bath fans that end at the roof, and any frost on the nails. Ten minutes with a flashlight.", ["An attic insulation and ventilation check"], ["roofinsulation.ca", "atticfrost.com"]]
+      ]
+    },
+    insurance: {
+      label: "Insurance renewal", icon: "M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6zM9 12l2 2 4-4", cat: "inspection", urgency: "Within a month",
+      lede: "The questions insurers ask about an older house, and the paperwork from a pro that answers each one.",
+      stops: [
+        ["z-attic", 0, "Roof age and hail", "Roof age is the first question on most renewals in Calgary's hail corridor. An inspection report with photos, and the shingle's impact rating, carries more weight than a guess.", ["A roof inspection report with photos", "The shingle type and impact rating"], ["calgaryroofers.ca", "roofingcostcalculator.ca"]],
+        ["z-panel", 5, "Wiring and the panel", "Knob-and-tube, aluminum branch wiring, fuse panels and small services are what insurers surcharge or decline. A letter from an electrician after remediation closes the question.", ["A wiring inspection letter", "A panel or service upgrade quote"], ["aluminumwiring.ca", "electricalpanelreplacement.ca"]],
+        ["z-sewer", 5, "Sewer backup coverage", "Backup coverage often depends on a backwater valve and a sound lateral. A camera video and an installed valve are the proof.", ["A backwater valve install", "A camera inspection of the lateral"], ["sewers.ca", "sewerinspector.ca"]],
+        ["z-cycle", 3, "Water heater and supply lines", "Tanks past ten years and polybutylene supply lines are on most insurers' lists, because they are the most common sources of water claims.", ["The tank's install date", "A polybutylene check and replacement quote"], ["hotwatertank.ca", "polybutylene.ca"]]
       ]
     }
   };
@@ -182,7 +227,9 @@
 
   /* ------------------------------------------------------------ entries */
   // a row under the hero's calls to action, and a section before the standard
-  const chips = Object.entries(J).map(([k, j]) => `<button type="button" class="jchip" data-journey="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${j.icon}"/></svg>${esc(j.label)}</button>`).join("");
+  const KEYS = Object.keys(J), WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+  const chips = KEYS.slice(0, 6).map((k) => { const j = J[k]; return `<button type="button" class="jchip" data-journey="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${j.icon}"/></svg>${esc(j.label)}</button>`; }).join("") +
+    (KEYS.length > 6 ? `<a class="jchip jchip--more" href="#journeys">All ${KEYS.length} journeys ↓</a>` : "");
   const heroCta = $(".hero__cta");
   if (heroCta) {
     const row = document.createElement("div"); row.className = "jrow rise"; row.style.setProperty("--d", "3.5");
@@ -192,7 +239,7 @@
   const std = $("#standard");
   if (std) {
     const sec = document.createElement("section"); sec.className = "sec journeys"; sec.id = "journeys"; sec.setAttribute("aria-labelledby", "journeys-title");
-    sec.innerHTML = `<div class="wrap"><div class="head head--row"><div><p class="eyebrow"><span class="code">Journeys</span> Start from your situation</p><h2 id="journeys-title">Six ways through the house.</h2></div>
+    sec.innerHTML = `<div class="wrap"><div class="head head--row"><div><p class="eyebrow"><span class="code">Journeys</span> Start from your situation</p><h2 id="journeys-title">${WORDS[KEYS.length] || KEYS.length} ways through the house.</h2></div>
       <p class="lede">Pick what is going on. HAUSE walks you to every part of the house that matters for it, builds the list as you go, and sends it as one request.</p></div>
       <ul class="jgrid">${Object.entries(J).map(([k, j]) => `<li><button type="button" data-journey="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${j.icon}"/></svg><b>${esc(j.label)}</b><span>${esc(j.lede)}</span><em>${j.stops.length} stops · ${j.stops.map((s) => esc(s[2])).slice(0, 3).join(" · ")}…</em><i>Start ↗</i></button></li>`).join("")}</ul></div>`;
     std.parentNode.insertBefore(sec, std);

@@ -15,12 +15,18 @@ public/                     everything that is served
     zoom-scenes.js          Act II SVG drawings and step timing (the fallback when WebGL is unavailable)
     platform.css / .js      search palette (Cmd/Ctrl K or /), "Watch the film" autoplay, J / K chapter keys
     netmap.js               the network constellation and the live match card beside the request form
+    journeys.js             ten guided journeys (buying, selling, an emergency, a suite, winter, a storm, going
+                            electric, a growing family, the first 30 days, insurance renewal) that build one request
+    lifespan.js             home age clock: year built → every system on one timeline, era checks, the due list
+    form-steps.js           the request form in three steps (validation and sending stay in hause.js)
+    theme.css / theme.js    colour palettes (lime is the default; ?palette=<name> or ?swatches to compare)
     stage.js                the 3D stage, BUILT from src/stage (do not edit by hand)
   data/jobs.json            637 named jobs (search, job finder)
   media/                    LQIP and poster images
 src/stage/                  3D stage source (ES modules + three.js 0.186.1)
   main.js                   boot, state (S / target / KEYS), camera, frame loop, quality governor, public API
   post.js                   post chain: MSAA → ambient occlusion → depth of field → bloom → output → grade
+  probe.js                  room light probe: close-ups indoors are lit by the room, not the sky
   house.js, interior.js, world.js, sky.js, systems.js, underground.js, thermal.js, materials.js, textures.js, optimize.js
   sets/                     Act II close-up sets
     index.js                set registry and contract, shared work light
