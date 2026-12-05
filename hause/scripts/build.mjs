@@ -1,5 +1,7 @@
 // Bundles the 3D stage (src/stage, ES modules + three.js) into one file the page loads: public/assets/stage.js.
-// Usage: node scripts/build.mjs [--watch] [--out <file>] [--only <set>] [--sets a,b,...]
+// It also bundles the teaching model (src/model) into public/assets/model.js.
+// Usage: node scripts/build.mjs [--watch] [--out <file>] [--only <set>] [--sets a,b,...] [--model]
+//   --model        build only the teaching model
 //   --out <file>   write the bundle somewhere else (a scratch copy while developing)
 //   --only <set>   development: bundle one close-up set (plus the panel) and leave the others out, so a set that is
 //                  being worked on cannot break, or be broken by, the others
@@ -36,13 +38,22 @@ const options = {
   banner: { js: "/* HAUSE 3D stage. Built from hause/src/stage with esbuild + three.js. Do not edit by hand. */" },
   logLevel: "warning"
 };
-const report = () => console.log(`${options.outfile} ${Math.round(statSync(options.outfile).size / 1024)} KB`);
+// the teaching model page (model.html) is its own bundle
+const model = {
+  ...options,
+  entryPoints: ["src/model/main.js"],
+  outfile: "public/assets/model.js",
+  plugins: [],
+  banner: { js: "/* HAUSE teaching model. Built from hause/src/model with esbuild + three.js. Do not edit by hand. */" }
+};
+const size = (file) => console.log(`${file} ${Math.round(statSync(file).size / 1024)} KB`);
+const report = () => size(options.outfile);
 
 if (process.argv.includes("--watch")) {
   const ctx = await context({ ...options, plugins: [...options.plugins, { name: "report", setup(b) { b.onEnd((r) => { if (!r.errors.length) report(); }); } }] });
   await ctx.watch();
   console.log("watching src/stage …");
 } else {
-  await build(options);
-  report();
+  if (!process.argv.includes("--model")) { await build(options); report(); }
+  if (!arg("--out") && !include) { await build(model); size(model.outfile); }
 }
