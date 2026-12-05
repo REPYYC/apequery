@@ -65,14 +65,14 @@ export class Solid {
     for (const pt of pts) { _v.set(pt[0], pt[1], pt[2]).applyMatrix4(M); P.push(_v.x, _v.y, _v.z); Cc.push(col[0], col[1], col[2]); if (!glow) this.n.push(N.x, N.y, N.z); }
   }
   _edge(M, a, b, col) { _v.set(a[0], a[1], a[2]).applyMatrix4(M); this.e.push(_v.x, _v.y, _v.z); _v.set(b[0], b[1], b[2]).applyMatrix4(M); this.e.push(_v.x, _v.y, _v.z); this.ec.push(col[0], col[1], col[2], col[0], col[1], col[2]); }
-  // box centred at `at` with size s; o: { rot:[x,y,z], glow:true (unlit), edge: colour | false }
+  // box centred at `at` with size s; o: { rot:[x,y,z], glow:true (unlit), edge: colour | false, wire:true (outline only) }
   box(at, s, color = TONE.body, o = {}) {
     const M = matrix(at, o.rot), col = rgb(color), hx = s[0] / 2, hy = s[1] / 2, hz = s[2] / 2, N = new THREE.Vector3();
     const nm = new THREE.Matrix3().setFromMatrix4(M);
     for (const [n, q] of BOX_FACES) {
       N.set(n[0], n[1], n[2]).applyMatrix3(nm);
       const v = q.map((k) => [k[0] * hx, k[1] * hy, k[2] * hz]);
-      this._tri(M, N, [v[0], v[1], v[2], v[0], v[2], v[3]], col, o.glow);
+      if (!o.wire) this._tri(M, N, [v[0], v[1], v[2], v[0], v[2], v[3]], col, o.glow);
     }
     if (o.edge !== false) {
       const ec = rgb(o.edge || (o.glow ? color : TONE.edge));
@@ -210,7 +210,7 @@ void main() {
 const EMIT_FRAG = `
 precision mediump float;
 varying vec3 vCol; varying float vA;
-void main() { vec2 q = gl_PointCoord - 0.5; float d = dot(q, q) * 4.0; if (d > 1.0) discard; float a = (1.0 - d); gl_FragColor = vec4(vCol * a * a * vA, 1.0); }`;
+void main() { vec2 q = gl_PointCoord - 0.5; float d = dot(q, q) * 4.0; if (d > 1.0) discard; float a = (1.0 - d); gl_FragColor = vec4(vCol * a * (0.45 + a) * vA, 1.0); }`;
 
 export class Emit {
   constructor() { this.p = []; this.d = []; this.o = []; this.s = []; this.c = []; this.st = []; this.seed = 7; }
@@ -255,7 +255,7 @@ export class Panels {
     if (!this.p.length) return null;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3)); geo.setAttribute("color", new THREE.Float32BufferAttribute(this.c, 3));
-    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
     mesh.renderOrder = 2; return mesh;
   }
 }

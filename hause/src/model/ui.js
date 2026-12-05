@@ -28,14 +28,30 @@ export function mountUI({ systems, engine, reduce }) {
     next();
   }
 
-  function setStep(i, fromPlay) {
+  const stepper = $("mdlStepper"), stepN = $("mdlStepN"), stepT = $("mdlStepT");
+  function paintStepper() {
+    if (!stepper) return;
+    const steps = curV().steps, i = state.step, n = String(steps.length).padStart(2, "0");
+    stepN.textContent = i == null ? `Tour · ${steps.length} steps` : `${String(i + 1).padStart(2, "0")} / ${n}`;
+    stepT.textContent = i == null ? "" : steps[i].t;
+    stepper.querySelector('[data-d="-1"]').disabled = i == null;
+    stepper.querySelector('[data-d="1"]').disabled = i != null && i >= steps.length - 1;
+  }
+  if (stepper) stepper.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    const d = +b.dataset.d, i = state.step;
+    setStep(d > 0 ? (i == null ? 0 : i + 1) : (i === 0 ? null : i - 1), false, true);
+  });
+
+  function setStep(i, fromPlay, follow) {
     if (!fromPlay) stop();
-    state.step = i;
+    state.step = i; paintStepper();
     panel.querySelectorAll(".mdl-step").forEach((li, k) => { const on = k === i; li.classList.toggle("is-on", on); li.classList.toggle("is-done", i != null && k < i); li.querySelector("button").setAttribute("aria-expanded", String(on)); });
     const over = panel.querySelector(".mdl-overview"); if (over) over.hidden = i == null;
     if (engine) engine.step(i);
     const on = panel.querySelector(".mdl-step.is-on");
-    if (on && fromPlay && panel.scrollHeight > panel.clientHeight) on.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+    // keep the active step readable: inside the panel on desktop, under the pinned model on a phone
+    if (on && (fromPlay || follow)) { const inner = panel.scrollHeight > panel.clientHeight + 4; on.scrollIntoView({ block: inner ? "nearest" : "start", behavior: reduce ? "auto" : "smooth" }); }
   }
 
   function renderPanel() {
@@ -76,8 +92,8 @@ export function mountUI({ systems, engine, reduce }) {
     let kinds = [];
     if (engine) kinds = engine.select(curV()).kinds;
     legend.innerHTML = kinds.map((k) => `<span><i style="background:${k.color}"></i>${esc(k.name)}</span>`).join("");
-    legend.hidden = !kinds.length;
-    if (!quiet) { try { history.replaceState(null, "", "#" + cur().id + (state.variant ? "/" + curV().id : "")); } catch (e) { /* ignore */ } }
+    legend.hidden = !kinds.length; paintStepper();
+    if (!quiet) { try { history.replaceState(null, "", "#" + cur().id + (state.variant ? "--" + curV().id : "")); } catch (e) { /* ignore */ } }
   }
 
   // ---- stage tools
@@ -109,9 +125,9 @@ export function mountUI({ systems, engine, reduce }) {
     }
   }
 
-  // ---- start from the address (#heating/heat-pump) or the first system
+  // ---- start from the address (#heating--heat-pump) or the first system
   function fromHash(quiet) {
-    const [a, b] = location.hash.replace(/^#/, "").split("/");
+    const [a, b] = location.hash.replace(/^#/, "").split(/--|\//);
     const si = systems.findIndex((s) => s.id === a); if (si < 0) return false;
     const vi = Math.max(0, systems[si].variants.findIndex((v) => v.id === b));
     go(si, vi, quiet); return true;

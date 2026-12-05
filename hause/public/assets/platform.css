@@ -281,3 +281,7 @@ html.is-journey .scene .side, html.is-journey .zoom__side, html.is-journey .call
   .clock__sum .n { min-width: 0; flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .clock__track .seg, .clock__track .dot { transition: none; } .clock__eras li { animation: none; } }
+
+/* link from the systems scene to the teaching model page */
+.side__model { display: inline-block; margin-top: 14px; }
+@media (max-width: 760px) { .side__model { margin-top: 8px; font-size: 13px; } }

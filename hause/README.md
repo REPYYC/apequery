@@ -8,6 +8,7 @@ form. Static site, deployed as Cloudflare Workers static assets (`wrangler.jsonc
 ```
 public/                     everything that is served
   index.html                the page (head, story chapters, lower sections, request form)
+  model.html                "How a house works": the teaching model (13 systems, 38 switchable types, step tours)
   404.html, robots.txt, sitemap.xml
   assets/
     hause.css / hause.js    base styles, the scroll director that drives the 3D stage, page interactions, lead form
@@ -21,6 +22,8 @@ public/                     everything that is served
     form-steps.js           the request form in three steps (validation and sending stay in hause.js)
     theme.css / theme.js    colour palettes (lime is the default; ?palette=<name> or ?swatches to compare)
     stage.js                the 3D stage, BUILT from src/stage (do not edit by hand)
+    model.css               the teaching model page
+    model.js                the teaching model, BUILT from src/model (do not edit by hand)
   data/jobs.json            637 named jobs (search, job finder)
   media/                    LQIP and poster images
 src/stage/                  3D stage source (ES modules + three.js 0.186.1)
@@ -32,6 +35,14 @@ src/stage/                  3D stage source (ES modules + three.js 0.186.1)
     index.js                set registry and contract, shared work light
     kit.js                  shared parts kit (materials, primitives, labels, flows, particles, bake)
     panel.js, attic.js, sewer.js, radon.js, restore.js, cycle.js
+src/model/                  teaching model source (its own bundle; shares nothing with src/stage but three.js)
+  main.js                   renderer, orbit camera, staged reveal, labels, the build context `b` that systems draw with
+  ui.js                     system list, type switcher, steps, legend, comparison table, #system--type addresses
+  kit.js                    drawing kit: Solid (equipment), Flows (pipes, ducts, wires), Emit (particles), Panels (heat map)
+  shell.js                  the x-ray house, its dimensions and window list
+  catalog/                  one file per group of systems: parts (build) and the text of every step
+    common.js               shared anchors and builders (ductwork, furnace cabinet, outdoor unit, water lines, panel)
+    heating.js, air.js, water.js, power.js, envelope.js, index.js
 scripts/
   build.mjs                 bundles src/stage → public/assets/stage.js
   render-network.mjs        regenerates the network directory block in index.html from data/network.json

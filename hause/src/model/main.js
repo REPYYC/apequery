@@ -31,7 +31,7 @@ function createEngine(host, canvas, labelBox) {
   controls.autoRotateSpeed = 0.55;
 
   const uniforms = { uTime: { value: 0 }, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uScale: { value: 60 } };
-  const HOME = { target: [0, 2.7, 0.2], az: 0.62, el: 0.32, dist: 26 };
+  const HOME = { target: [0, 2.7, 0.2], az: 0.62, el: 0.32, dist: 27.5 };
   let W = 1, H = 1, current = null, labels = [], marker = null, tween = null, reveal = null, fit = 1, visible = true, onUser = () => {};
 
   // ---- one system view, built from a variant's build(b)
@@ -105,7 +105,7 @@ function createEngine(host, canvas, labelBox) {
     if (!step || !step.at) { const h = homePose(); flyTo({ ...h, az: pose().az }); return; }
     const p = pose();
     const d = step.dist || 9, wide = d >= 16;
-    flyTo({ target: step.at, az: step.az == null ? p.az : step.az, el: step.el == null ? Math.max(0.16, Math.min(0.5, p.el)) : step.el, dist: Math.min(controls.maxDistance, wide ? d * 1.2 * fit : d * 1.35 * Math.max(1, fit * 0.85)) });
+    flyTo({ target: step.at, az: step.az == null ? p.az : step.az, el: step.el == null ? Math.max(0.16, Math.min(0.5, p.el)) : step.el, dist: Math.min(controls.maxDistance, wide ? d * 1.2 * fit : d * 1.35 * Math.max(1, fit * 0.85) * (H < 420 ? 1.3 : 1)) });
   }
 
   // ---- public actions
@@ -117,7 +117,7 @@ function createEngine(host, canvas, labelBox) {
     uniforms.uFocus.value = -1;
     if (reduce) { uniforms.uReveal.value = 99; reveal = null; }
     else { uniforms.uReveal.value = 0; reveal = { from: 0, to: current.maxSt + 1, t0: performance.now(), ms: Math.min(3200, 900 + (current.maxSt + 1) * 420), done: 99 }; }
-    setLabels(null);
+    setLabels(null); focus(null);
     return { kinds: current.kinds.map((k) => ({ id: k, name: KIND[k].n, color: "#" + KIND[k].c.toString(16).padStart(6, "0") })) };
   }
   function step(i) {
@@ -143,11 +143,11 @@ function createEngine(host, canvas, labelBox) {
   controls.addEventListener("start", () => { tween = null; controls.autoRotate = false; onUser(); });
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
 
-  const clock = new THREE.Clock(); let time = 0;
+  let time = 0, last = performance.now();
   function frame() {
     requestAnimationFrame(frame);
-    if (!visible || document.hidden) { clock.getDelta(); return; }
-    const dt = Math.min(0.05, clock.getDelta()), now = performance.now();
+    const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!visible || document.hidden) return;
     time += dt * (reduce ? 0.25 : 1); uniforms.uTime.value = time;
     if (reveal) { const t = Math.min(1, (now - reveal.t0) / reveal.ms); uniforms.uReveal.value = reveal.from + (reveal.to - reveal.from) * t; if (t >= 1) { uniforms.uReveal.value = reveal.done; reveal = null; } }
     if (tween) {

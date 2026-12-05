@@ -60,6 +60,11 @@
         <button type="button" data-act="labels" aria-pressed="true">Labels</button>
       </div>
       <div class="mdl__legend" id="mdlLegend" aria-label="Colour key" hidden></div>
+      <div class="mdl__stepper" id="mdlStepper" role="group" aria-label="Tour steps">
+        <button type="button" data-d="-1" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p><b id="mdlStepN"></b><span id="mdlStepT"></span></p>
+        <button type="button" data-d="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
       <p class="mdl__hint" id="mdlHint" aria-hidden="true">Drag to rotate · scroll or pinch to zoom</p>
       <div class="mdl__fallback"><p><b>The 3D view is not available on this device.</b> Every system is still explained in full beside it.</p></div>
     </div>
