@@ -7,6 +7,7 @@ import { ELECTRICAL, GAS, service, circuits } from "./power.js";
 import { ENVELOPE, RADON, ROOF } from "./envelope.js";
 import { STRUCTURE, SAFETY, frame } from "./structure.js";
 import { CARE } from "./extras.js";
+import "./more.js";
 
 // everything at once: the default layout of each system, one layer per step
 const HOUSE = {
@@ -40,6 +41,9 @@ const HOUSE = {
 };
 
 export const SYSTEMS = [HOUSE, HEATING, COOLING, VENTILATION, HOTWATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY];
+// side-by-side tables below the model: the facts each type of these systems has in common
+HOTWATER.compare = ["Fuel", "Efficiency", "Stores", "Venting", "Typical life"];
+COOLING.compare = ["Uses", "Efficiency", "Shares", "Also heats", "Typical life"];
 // "looking after it" and "what to ask" lists
 SYSTEMS.forEach((s) => { const c = CARE[s.id]; if (c) { s.care = s.care || c.care; s.ask = s.ask || c.ask; } });
 

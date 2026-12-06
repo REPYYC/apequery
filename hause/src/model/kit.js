@@ -5,6 +5,28 @@
 //   Emit   — particle streams (air from a register, exhaust, soil gas, rain)
 //   Panels — flat translucent colour patches (the heat map)
 import * as THREE from "three";
+import { Y1, Y2, Y3 } from "./shell.js";
+
+// ---- pulling the floors apart
+// Every vertex carries the storey it belongs to (0 basement and ground, 1 main, 2 upper, 3 attic and roof). One shared
+// uniform lifts each storey by its number times GAP, so the house opens like a stack of trays. A part moves rigidly
+// with its own storey; anything that runs between storeys (a riser, a stack, a stair) has ends on two storeys and
+// stretches. The space under a floor counts as the ceiling of the room below.
+export const GAP = 2.4;
+export const explode = { value: 0 };
+export const levelOf = (y, z = 0) => ((y > 5.9 && Math.abs(z) > 3.6) || y >= Y3 - 0.02 ? 3 : y >= Y2 - 0.02 ? 2 : y >= Y1 - 0.02 ? 1 : 0);
+export const lift = (y, z = 0) => y + explode.value * GAP * levelOf(y, z);
+const LIFT_PARS = `attribute float aLv; uniform float uExplode;`, LIFT = `uExplode * ${GAP.toFixed(2)} * aLv`;
+// make a built-in three.js material lift its vertices by storey
+export function liftable(mat) {
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uExplode = explode;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\n" + LIFT_PARS).replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed.y += " + LIFT + ";");
+  };
+  mat.customProgramCacheKey = () => "hause-lift";
+  return mat;
+}
+const lvAttr = (geo, arr) => geo.setAttribute("aLv", new THREE.Float32BufferAttribute(arr, 1));
 
 // What each kind of line carries: colour and the legend name. `to` is the colour the flow fades to along its run.
 export const KIND = {
@@ -39,7 +61,8 @@ export const KIND = {
   leak: { c: 0xffb38a, n: "Warm, moist house air" },
   load: { c: 0xffb347, n: "Weight on the structure" },
   smoke: { c: 0xa8b0ba, n: "Smoke" },
-  exit: { c: 0x5fe07a, n: "Way out" }
+  exit: { c: 0x5fe07a, n: "Way out" },
+  hail: { c: 0xeaf2fa, n: "Hail" }
 };
 
 // equipment tones
@@ -62,16 +85,20 @@ const BOX_FACES = [
 const BOX_EDGES = [[0, 1], [1, 3], [3, 2], [2, 0], [4, 5], [5, 7], [7, 6], [6, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
 
 export class Solid {
-  constructor() { this.p = []; this.n = []; this.c = []; this.gp = []; this.gc = []; this.e = []; this.ec = []; }
+  // lv: the storey of the part being added (null: decide vertex by vertex, for free lines)
+  constructor() { this.p = []; this.n = []; this.c = []; this.pl = []; this.gp = []; this.gc = []; this.gl = []; this.e = []; this.ec = []; this.el = []; this.lv = null; }
   _tri(M, N, pts, col, glow) {
-    const P = glow ? this.gp : this.p, Cc = glow ? this.gc : this.c;
-    for (const pt of pts) { _v.set(pt[0], pt[1], pt[2]).applyMatrix4(M); P.push(_v.x, _v.y, _v.z); Cc.push(col[0], col[1], col[2]); if (!glow) this.n.push(N.x, N.y, N.z); }
+    const P = glow ? this.gp : this.p, Cc = glow ? this.gc : this.c, L = glow ? this.gl : this.pl;
+    for (const pt of pts) { _v.set(pt[0], pt[1], pt[2]).applyMatrix4(M); P.push(_v.x, _v.y, _v.z); Cc.push(col[0], col[1], col[2]); L.push(this.lv == null ? levelOf(_v.y, _v.z) : this.lv); if (!glow) this.n.push(N.x, N.y, N.z); }
   }
-  _edge(M, a, b, col) { _v.set(a[0], a[1], a[2]).applyMatrix4(M); this.e.push(_v.x, _v.y, _v.z); _v.set(b[0], b[1], b[2]).applyMatrix4(M); this.e.push(_v.x, _v.y, _v.z); this.ec.push(col[0], col[1], col[2], col[0], col[1], col[2]); }
+  _edge(M, a, b, col) {
+    for (const q of [a, b]) { _v.set(q[0], q[1], q[2]).applyMatrix4(M); this.e.push(_v.x, _v.y, _v.z); this.ec.push(col[0], col[1], col[2]); this.el.push(this.lv == null ? levelOf(_v.y, _v.z) : this.lv); }
+  }
   // box centred at `at` with size s; o: { rot:[x,y,z], glow:true (unlit), edge: colour | false, wire:true (outline only) }
   box(at, s, color = TONE.body, o = {}) {
     const M = matrix(at, o.rot), col = rgb(color), hx = s[0] / 2, hy = s[1] / 2, hz = s[2] / 2, N = new THREE.Vector3();
     const nm = new THREE.Matrix3().setFromMatrix4(M);
+    this.lv = o.lv == null ? levelOf(at[1], at[2]) : o.lv;
     for (const [n, q] of BOX_FACES) {
       N.set(n[0], n[1], n[2]).applyMatrix3(nm);
       const v = q.map((k) => [k[0] * hx, k[1] * hy, k[2] * hz]);
@@ -82,6 +109,7 @@ export class Solid {
       const cs = []; for (let i = 0; i < 8; i++) cs.push([(i & 1 ? 1 : -1) * hx, (i & 2 ? 1 : -1) * hy, (i & 4 ? 1 : -1) * hz]);
       for (const [a, b] of BOX_EDGES) this._edge(M, cs[a], cs[b], ec);
     }
+    this.lv = null;
     return this;
   }
   // cylinder centred at `at`, radius r, length h along `axis` ("x" | "y" | "z"); o: { seg, glow, edge, r2 (far-end radius) }
@@ -89,6 +117,7 @@ export class Solid {
     const axis = o.axis || "y", rot = axis === "x" ? [0, 0, -Math.PI / 2] : axis === "z" ? [Math.PI / 2, 0, 0] : o.rot;
     const M = matrix(at, rot), nm = new THREE.Matrix3().setFromMatrix4(M), col = rgb(color), seg = o.seg || 16, r2 = o.r2 == null ? r : o.r2, N = new THREE.Vector3();
     const ring = (i, y, rr) => { const a = (i / seg) * Math.PI * 2; return [Math.cos(a) * rr, y, Math.sin(a) * rr]; };
+    this.lv = o.lv == null ? levelOf(at[1], at[2]) : o.lv;
     for (let i = 0; i < seg; i++) {
       const a0 = ring(i, -h / 2, r), a1 = ring(i + 1, -h / 2, r), b0 = ring(i, h / 2, r2), b1 = ring(i + 1, h / 2, r2), am = ((i + 0.5) / seg) * Math.PI * 2;
       N.set(Math.cos(am), 0, Math.sin(am)).applyMatrix3(nm);
@@ -97,6 +126,7 @@ export class Solid {
       N.set(0, -1, 0).applyMatrix3(nm); this._tri(M, N, [[0, -h / 2, 0], a0, a1], col, o.glow);
       if (o.edge !== false) { const ec = rgb(o.edge || (o.glow ? color : TONE.edge)); this._edge(M, a0, a1, ec); this._edge(M, b0, b1, ec); if (i % (seg / 4) === 0) this._edge(M, a0, b0, ec); }
     }
+    this.lv = null;
     return this;
   }
   // a free line (thermostat wire, outline of something flat)
@@ -106,18 +136,21 @@ export class Solid {
     if (this.p.length) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(this.n, 3)); geo.setAttribute("color", new THREE.Float32BufferAttribute(this.c, 3));
-      const body = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }));
+      lvAttr(geo, this.pl);
+      const body = new THREE.Mesh(geo, liftable(new THREE.MeshLambertMaterial({ vertexColors: true })));
       g.add(body); g.userData.body = body;
     }
     if (this.gp.length) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.Float32BufferAttribute(this.gp, 3)); geo.setAttribute("color", new THREE.Float32BufferAttribute(this.gc, 3));
-      g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })));
+      lvAttr(geo, this.gl);
+      g.add(new THREE.Mesh(geo, liftable(new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }))));
     }
     if (this.e.length) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.Float32BufferAttribute(this.e, 3)); geo.setAttribute("color", new THREE.Float32BufferAttribute(this.ec, 3));
-      g.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85, toneMapped: false })));
+      lvAttr(geo, this.el);
+      g.add(new THREE.LineSegments(geo, liftable(new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85, toneMapped: false }))));
     }
     return g;
   }
@@ -125,10 +158,10 @@ export class Solid {
 
 /* ------------------------------------------------------------------ Flows */
 const FLOW_VERT = `
-attribute vec3 aCol; attribute float aU; attribute float aS; attribute float aSpd;
+attribute vec3 aCol; attribute float aU; attribute float aS; attribute float aSpd; ${LIFT_PARS}
 varying vec3 vCol; varying float vU; varying float vS; varying float vSpd; varying vec3 vN;
 #include <clipping_planes_pars_vertex>
-void main() { vCol = aCol; vU = aU; vS = aS; vSpd = aSpd; vN = normalize(normalMatrix * normal); vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mvPosition;
+void main() { vCol = aCol; vU = aU; vS = aS; vSpd = aSpd; vN = normalize(normalMatrix * normal); vec3 p = position; p.y += ${LIFT}; vec4 mvPosition = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mvPosition;
 #include <clipping_planes_vertex>
 }`;
 const PRECISION = `
@@ -156,7 +189,7 @@ void main() {
 }`;
 
 export class Flows {
-  constructor() { this.p = []; this.n = []; this.c = []; this.u = []; this.s = []; this.v = []; }
+  constructor() { this.p = []; this.n = []; this.c = []; this.u = []; this.s = []; this.v = []; this.l = []; }
   _run(pts, st, speed, colA, colB, section) {
     const P = pts.map((q) => new THREE.Vector3(q[0], q[1], q[2])); let total = 0; const lens = [];
     for (let i = 1; i < P.length; i++) { const l = P[i].distanceTo(P[i - 1]); lens.push(l); total += l; }
@@ -170,14 +203,14 @@ export class Flows {
       up.crossVectors(dir, side).normalize();
       const ext = section.ext, first = i === 1, last = i === P.length - 1;
       A.copy(P[i - 1]).addScaledVector(dir, first ? 0 : -ext); B.copy(P[i]).addScaledVector(dir, last ? 0 : ext);
-      const t0 = run / total, t1 = (run + len) / total, ring = section.ring(side, up), k = ring.length;
+      const t0 = run / total, t1 = (run + len) / total, ring = section.ring(side, up), k = ring.length, lA = levelOf(P[i - 1].y, P[i - 1].z), lB = levelOf(P[i].y, P[i].z);
       for (let j = 0; j < k; j++) {
         const r0 = ring[j], r1 = ring[(j + 1) % k];
         const quad = [[A, r0, t0, run], [B, r0, t1, run + len], [B, r1, t1, run + len], [A, r0, t0, run], [B, r1, t1, run + len], [A, r1, t0, run]];
         for (const [base, r, t, u] of quad) {
           this.p.push(base.x + r.o.x, base.y + r.o.y, base.z + r.o.z); this.n.push(r.n.x, r.n.y, r.n.z);
           this.c.push(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
-          this.u.push(u * f); this.s.push(st + t * 0.98); this.v.push(speed * f);
+          this.u.push(u * f); this.s.push(st + t * 0.98); this.v.push(speed * f); this.l.push(base === A ? lA : lB);
         }
       }
       run += len;
@@ -200,7 +233,7 @@ export class Flows {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(this.n, 3));
     geo.setAttribute("aCol", new THREE.Float32BufferAttribute(this.c, 3)); geo.setAttribute("aU", new THREE.Float32BufferAttribute(this.u, 1));
-    geo.setAttribute("aS", new THREE.Float32BufferAttribute(this.s, 1)); geo.setAttribute("aSpd", new THREE.Float32BufferAttribute(this.v, 1));
+    geo.setAttribute("aS", new THREE.Float32BufferAttribute(this.s, 1)); geo.setAttribute("aSpd", new THREE.Float32BufferAttribute(this.v, 1)); lvAttr(geo, this.l);
     const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: FLOW_VERT, fragmentShader: FLOW_FRAG, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, clipping: true });
     const mesh = new THREE.Mesh(geo, mat); mesh.renderOrder = 3; return mesh;
   }
@@ -208,13 +241,13 @@ export class Flows {
 
 /* ------------------------------------------------------------------- Emit */
 const EMIT_VERT = `
-attribute vec3 aDir; attribute vec3 aOff; attribute vec4 aSeed; attribute vec3 aCol; attribute float aS;
+attribute vec3 aDir; attribute vec3 aOff; attribute vec4 aSeed; attribute vec3 aCol; attribute float aS; ${LIFT_PARS}
 uniform float uTime; uniform float uReveal; uniform float uScale; uniform float uFocus; uniform float uDim; uniform float uGain;
 varying vec3 vCol; varying float vA;
 #include <clipping_planes_pars_vertex>
 void main() {
   float t = fract(aSeed.x + uTime * aSeed.y);
-  vec3 p = position + aDir * t + aOff * (0.25 + t);
+  vec3 p = position + aDir * t + aOff * (0.25 + t); p.y += ${LIFT};
   vec4 mv = modelViewMatrix * vec4(p, 1.0); vec4 mvPosition = mv;
 #include <clipping_planes_vertex>
   float on = step(aS, uReveal);
@@ -231,16 +264,16 @@ void main() {
   vec2 q = gl_PointCoord - 0.5; float d = dot(q, q) * 4.0; if (d > 1.0) discard; float a = (1.0 - d); gl_FragColor = vec4(vCol * a * (0.45 + a) * vA, 1.0); }`;
 
 export class Emit {
-  constructor() { this.p = []; this.d = []; this.o = []; this.s = []; this.c = []; this.st = []; this.seed = 7; }
+  constructor() { this.p = []; this.d = []; this.o = []; this.s = []; this.c = []; this.st = []; this.l = []; this.seed = 7; }
   _r() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
   // n particles leaving `at` (or anywhere in the box `area` [w,h,d] around it) along dir*len, spreading by `spread`
   add({ at, dir, len = 1, spread = 0.15, n = 14, color, st = 0, speed = 0.4, size = 1, area }) {
-    const col = rgb(color), L = Math.hypot(dir[0], dir[1], dir[2]) || 1;
+    const col = rgb(color), L = Math.hypot(dir[0], dir[1], dir[2]) || 1, lv = levelOf(at[1] + 0.03, at[2]);
     for (let i = 0; i < n; i++) {
       const ax = area ? (this._r() - 0.5) * area[0] : 0, ay = area ? (this._r() - 0.5) * area[1] : 0, az = area ? (this._r() - 0.5) * area[2] : 0;
       this.p.push(at[0] + ax, at[1] + ay, at[2] + az); this.d.push((dir[0] / L) * len, (dir[1] / L) * len, (dir[2] / L) * len);
       this.o.push((this._r() - 0.5) * 2 * spread, (this._r() - 0.5) * 2 * spread, (this._r() - 0.5) * 2 * spread);
-      this.s.push(this._r(), speed * (0.75 + this._r() * 0.5), size * (0.7 + this._r() * 0.6), 0); this.c.push(col[0], col[1], col[2]); this.st.push(st + 0.5);
+      this.s.push(this._r(), speed * (0.75 + this._r() * 0.5), size * (0.7 + this._r() * 0.6), 0); this.c.push(col[0], col[1], col[2]); this.st.push(st + 0.5); this.l.push(lv);
     }
   }
   build(uniforms) {
@@ -248,7 +281,7 @@ export class Emit {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3)); geo.setAttribute("aDir", new THREE.Float32BufferAttribute(this.d, 3));
     geo.setAttribute("aOff", new THREE.Float32BufferAttribute(this.o, 3)); geo.setAttribute("aSeed", new THREE.Float32BufferAttribute(this.s, 4));
-    geo.setAttribute("aCol", new THREE.Float32BufferAttribute(this.c, 3)); geo.setAttribute("aS", new THREE.Float32BufferAttribute(this.st, 1));
+    geo.setAttribute("aCol", new THREE.Float32BufferAttribute(this.c, 3)); geo.setAttribute("aS", new THREE.Float32BufferAttribute(this.st, 1)); lvAttr(geo, this.l);
     const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: EMIT_VERT, fragmentShader: EMIT_FRAG, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, clipping: true });
     const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 4; return pts;
   }
@@ -263,17 +296,17 @@ export function heatColor(v) {
   return stops[stops.length - 1][1];
 }
 export class Panels {
-  constructor() { this.p = []; this.c = []; }
+  constructor() { this.p = []; this.c = []; this.l = []; }
   // quad through four corners (in order), coloured by heat value v (or a hex colour when o.color is set)
   quad(a, b, c, d, v, o = {}) {
-    const col = o.color != null ? rgb(o.color) : heatColor(v), k = o.gain == null ? 1 : o.gain;
-    for (const q of [a, b, c, a, c, d]) { this.p.push(q[0], q[1], q[2]); this.c.push(col[0] * k, col[1] * k, col[2] * k); }
+    const col = o.color != null ? rgb(o.color) : heatColor(v), k = o.gain == null ? 1 : o.gain, lv = levelOf((a[1] + b[1] + c[1] + d[1]) / 4 + 0.01, (a[2] + b[2] + c[2] + d[2]) / 4);
+    for (const q of [a, b, c, a, c, d]) { this.p.push(q[0], q[1], q[2]); this.c.push(col[0] * k, col[1] * k, col[2] * k); this.l.push(lv); }
   }
   build() {
     if (!this.p.length) return null;
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3)); geo.setAttribute("color", new THREE.Float32BufferAttribute(this.c, 3));
-    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3)); geo.setAttribute("color", new THREE.Float32BufferAttribute(this.c, 3)); lvAttr(geo, this.l);
+    const mesh = new THREE.Mesh(geo, liftable(new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })));
     mesh.renderOrder = 2; return mesh;
   }
 }

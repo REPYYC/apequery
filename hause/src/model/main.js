@@ -10,7 +10,7 @@
 //   quality    the drawing resolution follows the frame rate, so slow devices stay smooth and fast ones stay sharp
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Solid, Flows, Emit, Panels, KIND } from "./kit.js";
+import { Solid, Flows, Emit, Panels, KIND, GAP, explode, levelOf, lift, liftable } from "./kit.js";
 import { createShell, YB, Y1, Y2, Y3 } from "./shell.js";
 import { SYSTEMS, LAYERS } from "./catalog/index.js";
 import { GUIDES } from "./catalog/guides.js";
@@ -44,20 +44,21 @@ function createEngine(host, canvas, labelBox) {
   setBackground(); window.addEventListener("hause:palette", () => requestAnimationFrame(setBackground));
   scene.add(new THREE.HemisphereLight(0xe6eef7, 0x2a3038, 1.9));
   const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(6, 12, 9); scene.add(sun);
-  const shell = createShell(); scene.add(shell.group);
+  const shell = createShell(liftable); scene.add(shell.group);
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.enablePan = false; controls.rotateSpeed = 0.7; controls.zoomSpeed = 0.7;
   controls.minDistance = 3.5; controls.maxDistance = 46; controls.minPolarAngle = 0.2; controls.maxPolarAngle = Math.PI * 0.62;
   controls.autoRotateSpeed = 0.55;
 
-  const uniforms = { uTime: { value: 0 }, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uScale: { value: 60 }, uGain: { value: 1 } };
+  const uniforms = { uTime: { value: 0 }, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uScale: { value: 60 }, uGain: { value: 1 }, uExplode: explode };
   // overlays share the clock and the point scale, but are always fully drawn and dimmed
-  const overlayUniforms = { uTime: uniforms.uTime, uScale: uniforms.uScale, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uGain: { value: 0.34 } };
+  const overlayUniforms = { uTime: uniforms.uTime, uScale: uniforms.uScale, uExplode: explode, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uGain: { value: 0.34 } };
   const HOME = { target: [0, 2.7, 0.2], az: 0.62, el: 0.32, dist: 27.5 };
   let W = 1, H = 1, current = null, labels = [], marker = null, tween = null, reveal = null, fit = 1, visible = true, lost = false;
   let onUser = () => {}, onLabel = () => {};
-  const state = { glassUser: false, glassStep: false, level: "all", slice: 0, step: null };
+  const state = { glassUser: false, glassStep: false, level: "all", slice: 0, step: null, apart: 0 };
+  let apartTween = null;
   const overlays = new Map();
 
   // ---- one system view, built from a variant's build(b)
@@ -84,14 +85,15 @@ function createEngine(host, canvas, labelBox) {
     group.add(body);
     [flows.build(uni), emit.build(uni), panels.build()].forEach((m) => m && group.add(m));
     const fanMat = new THREE.MeshBasicMaterial({ color: 0xa9b4c0, transparent: true, opacity: 0.75, side: THREE.DoubleSide, toneMapped: false });
+    const rise = (f) => lift(f.at[1], f.at[2]);
     const ringMat = new THREE.LineBasicMaterial({ color: 0x8f9aa6, toneMapped: false });
     const spinners = fans.map((f) => {
       const g = new THREE.Group(), blade = new THREE.PlaneGeometry(f.r * 0.9, f.r * 0.34);
       for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(blade, fanMat); m.rotation.x = -Math.PI / 2; const p = new THREE.Group(); m.position.x = f.r * 0.5; p.add(m); p.rotation.y = (i * Math.PI * 2) / 3; g.add(p); }
       g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 28 }, (_, i) => new THREE.Vector3(Math.cos((i / 28) * Math.PI * 2) * f.r, 0, Math.sin((i / 28) * Math.PI * 2) * f.r))), ringMat));
-      const holder = new THREE.Group(); holder.position.set(f.at[0], f.at[1], f.at[2]);
+      const holder = new THREE.Group(); holder.position.set(f.at[0], rise(f), f.at[2]);
       if (f.axis === "x") holder.rotation.z = Math.PI / 2; if (f.axis === "z") holder.rotation.x = Math.PI / 2;
-      holder.add(g); group.add(holder); return { g, speed: f.speed };
+      holder.add(g); group.add(holder); return { g, speed: f.speed, holder, f };
     });
     return { group, body: body.userData.body || null, labels: labs, kinds, maxSt, spinners };
   }
@@ -111,7 +113,12 @@ function createEngine(host, canvas, labelBox) {
   function paintClip() {
     const lv = LEVELS.find((l) => l.id === state.level), planes = [];
     clip = { lo: -99, hi: 99, z: 99 };
-    if (lv && lv.band) { clip.lo = lv.band[0]; clip.hi = lv.band[1]; if (clip.lo > -90) { planeLo.constant = -clip.lo; planes.push(planeLo); } if (clip.hi < 90) { planeHi.constant = clip.hi; planes.push(planeHi); } }
+    if (lv && lv.band) {
+      // the band is in resting heights; when the floors are apart the storey it selects has risen by its own lift
+      const up = explode.value * GAP * levelOf((Math.max(lv.band[0], -3) + Math.min(lv.band[1], 9)) / 2);
+      clip.lo = lv.band[0]; clip.hi = lv.band[1];
+      if (clip.lo > -90) { planeLo.constant = -(clip.lo + up - (up ? 0.4 : 0)); planes.push(planeLo); } if (clip.hi < 90) { planeHi.constant = clip.hi + up + (up ? 0.4 : 0); planes.push(planeHi); }
+    }
     if (state.slice > 0.001) { clip.z = 4.7 - state.slice * 8.9; planeZ.constant = clip.z; planes.push(planeZ); }
     renderer.clippingPlanes = planes;
   }
@@ -119,7 +126,7 @@ function createEngine(host, canvas, labelBox) {
   // ---- labels and the step marker are DOM, positioned over the canvas every frame
   const v3 = new THREE.Vector3();
   function place(el, at) {
-    v3.set(at[0], at[1], at[2]).project(camera);
+    v3.set(at[0], lift(at[1], at[2]), at[2]).project(camera);
     const on = v3.z < 1 && v3.x > -1.1 && v3.x < 1.1 && v3.y > -1.1 && v3.y < 1.1 && at[1] >= clip.lo - 0.4 && at[1] <= clip.hi + 0.4 && at[2] <= clip.z + 0.3;
     el.style.opacity = on ? "" : "0"; el.style.pointerEvents = on ? "" : "none";
     if (on) el.style.transform = `translate3d(${((v3.x + 1) / 2 * W).toFixed(1)}px, ${((1 - v3.y) / 2 * H).toFixed(1)}px, 0)`;
@@ -149,13 +156,14 @@ function createEngine(host, canvas, labelBox) {
   }
   const homePose = () => {
     const lv = LEVELS.find((l) => l.id === state.level);
-    if (lv && lv.band) return { target: [0, lv.look, 0], az: HOME.az, el: 0.95, dist: 25 * fit };
-    return { target: HOME.target, az: HOME.az, el: HOME.el, dist: HOME.dist * fit };
+    const t = state.apart;
+    if (lv && lv.band) return { target: [0, lift(lv.look), 0], az: HOME.az, el: 0.95, dist: 25 * fit };
+    return { target: [HOME.target[0], HOME.target[1] + t * GAP * 1.5, HOME.target[2]], az: HOME.az, el: HOME.el + t * 0.05, dist: HOME.dist * fit * (1 + t * 0.42) };
   };
   function focus(step) {
     if (!step || !step.at) { const h = homePose(); flyTo({ ...h, az: pose().az }); return; }
     const p = pose(), d = step.dist || 9, wide = d >= 16;
-    flyTo({ target: step.at, az: step.az == null ? p.az : step.az, el: step.el == null ? Math.max(0.16, Math.min(0.5, p.el)) : step.el, dist: wide ? d * 1.2 * fit : d * 1.35 * Math.max(1, fit * 0.85) * (H < 420 ? 1.3 : 1) });
+    flyTo({ target: [step.at[0], lift(step.at[1], step.at[2]), step.at[2]], az: step.az == null ? p.az : step.az, el: step.el == null ? Math.max(0.16, Math.min(0.5, p.el)) : step.el, dist: wide ? d * 1.2 * fit : d * 1.35 * Math.max(1, fit * 0.85) * (H < 420 ? 1.3 : 1) });
   }
 
   // ---- public actions
@@ -244,6 +252,11 @@ function createEngine(host, canvas, labelBox) {
       apply({ target: [a.target[0] + (z.target[0] - a.target[0]) * k, a.target[1] + (z.target[1] - a.target[1]) * k, a.target[2] + (z.target[2] - a.target[2]) * k], az: a.az + (z.az - a.az) * k, el: a.el + (z.el - a.el) * k, dist: a.dist + (z.dist - a.dist) * k });
       if (t >= 1) tween = null;
     } else controls.update();
+    if (apartTween) {
+      const t = Math.min(1, (now - apartTween.t0) / apartTween.ms); explode.value = apartTween.from + (apartTween.to - apartTween.from) * ease(t);
+      if (t >= 1) apartTween = null;
+      paintClip(); if (current) current.spinners.forEach((s) => { s.holder.position.y = lift(s.f.at[1], s.f.at[2]); });
+    }
     if (current) current.spinners.forEach((s) => { s.g.rotation.y += dt * s.speed * (reduce ? 0.2 : 1); });
     renderer.render(scene, camera);
     labels.forEach((l) => place(l.el, l.at)); if (marker) place(marker.el, marker.at);
@@ -258,6 +271,13 @@ function createEngine(host, canvas, labelBox) {
     setGlass(on) { state.glassUser = !!on; paintGlass(); },
     setLevel(id) { state.level = id; paintClip(); const h = homePose(); flyTo({ ...h, az: pose().az }); },
     setSlice(t) { state.slice = Math.max(0, Math.min(1, t)); paintClip(); },
+    // pull the storeys apart (0 closed, 1 fully open); the camera backs away to keep them all in view
+    setApart(t, quick) {
+      state.apart = Math.max(0, Math.min(1, t));
+      if (reduce || quick) { explode.value = state.apart; apartTween = null; paintClip(); if (current) current.spinners.forEach((s) => { s.holder.position.y = lift(s.f.at[1], s.f.at[2]); }); }
+      else apartTween = { from: explode.value, to: state.apart, t0: performance.now(), ms: 700 };
+      if (state.step == null) { const h = homePose(); flyTo({ ...h, az: pose().az }, quick ? 0 : 900); }
+    },
     onUser(fn) { onUser = fn; }, onLabel(fn) { onLabel = fn; },
     debug: { camera, controls, uniforms, scene, pose, renderer, state, ratio: () => ratio, overlays }
   };

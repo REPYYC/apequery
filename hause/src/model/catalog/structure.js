@@ -15,7 +15,7 @@ export function frame(b, o = {}) {
   b.box([0, BY, -0.2], [10, 0.26, 0.16], 0x59636e, { edge: 0xc9d0d6 });
   // joists under both floors, studs in the outside walls of both storeys
   for (let x = X0 + 0.2; x < X1; x += step) { b.line([[x, Y1 - 0.16, Z0], [x, Y1 - 0.16, Z1]], WOOD); b.line([[x, Y2 - 0.16, Z0], [x, Y2 - 0.16, Z1]], WOOD); }
-  [[Y1, Y2 - 0.3], [Y2, Y3]].forEach(([y0, y1]) => {
+  [[Y1, Y2 - 0.3], [Y2, Y3 - 0.3]].forEach(([y0, y1]) => {
     for (let x = X0 + 0.2; x < X1; x += step) { b.line([[x, y0, Z1], [x, y1, Z1]], WOOD); b.line([[x, y0, Z0], [x, y1, Z0]], WOOD); }
     for (let z = Z0 + 0.2; z < Z1; z += step) { b.line([[X0, y0, z], [X0, y1, z]], WOOD); b.line([[X1, y0, z], [X1, y1, z]], WOOD); }
   });

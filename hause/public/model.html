@@ -72,6 +72,8 @@
         <div class="mdl__view-head"><b>Layers</b><button type="button" data-act="clear">Reset</button><button type="button" data-act="close" aria-label="Close layers">Close</button></div>
         <p class="mdl__view-h" id="lvH">One floor at a time</p>
         <div class="mdl__seg" id="mdlLevels" role="group" aria-labelledby="lvH"></div>
+        <label class="mdl__slice" for="mdlApart"><span>Pull the floors apart</span><output id="mdlApartOut" for="mdlApart">Off</output></label>
+        <input type="range" id="mdlApart" min="0" max="100" value="0" step="1">
         <label class="mdl__slice" for="mdlSlice"><span>Slice from the street side</span><output id="mdlSliceOut" for="mdlSlice">Off</output></label>
         <input type="range" id="mdlSlice" min="0" max="100" value="0" step="1">
         <p class="mdl__view-h" id="ovH">Also show, in the background</p>

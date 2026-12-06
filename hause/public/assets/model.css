@@ -188,7 +188,7 @@
 .mdl__chips button[aria-pressed="true"] i { opacity: 1; }
 .mdl__slice { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; font: 500 10.5px/1.3 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream-3); }
 .mdl__slice output { color: var(--ember); }
-#mdlSlice { width: 100%; height: 26px; margin: 0; accent-color: var(--ember); cursor: pointer; }
+#mdlSlice, #mdlApart { width: 100%; height: 26px; margin: 0; accent-color: var(--ember); cursor: pointer; }
 .mdl__check { display: flex; align-items: center; gap: 9px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--cream-2); cursor: pointer; }
 .mdl__check input { width: 17px; height: 17px; accent-color: var(--ember); }
 .no-model .mdl__view { display: none; }

@@ -193,7 +193,8 @@ export function mountUI({ systems, layers, levels, guides, glossary, engine, red
   if (view && engine) {
     $("mdlLevels").innerHTML = levels.map((l, i) => `<button type="button" data-level="${l.id}" aria-pressed="${i === 0}">${esc(l.name)}</button>`).join("");
     $("mdlOverlays").innerHTML = layers.map((l) => `<button type="button" data-layer="${l.id}" aria-pressed="false"><i style="background:${l.color}"></i>${esc(l.name)}</button>`).join("");
-    const slice = $("mdlSlice"), sliceOut = $("mdlSliceOut");
+    const slice = $("mdlSlice"), sliceOut = $("mdlSliceOut"), apart = $("mdlApart"), apartOut = $("mdlApartOut");
+    apart.addEventListener("input", () => { const t = +apart.value / 100; engine.setApart(t, true); apartOut.textContent = t < 0.01 ? "Off" : Math.round(t * 100) + "%"; });
     view.addEventListener("click", (e) => {
       const lv = e.target.closest("[data-level]"); if (lv) { view.querySelectorAll("[data-level]").forEach((b) => b.setAttribute("aria-pressed", String(b === lv))); engine.setLevel(lv.dataset.level); return; }
       const ly = e.target.closest("[data-layer]"); if (ly) { const on = ly.getAttribute("aria-pressed") !== "true"; ly.setAttribute("aria-pressed", String(on)); engine.setOverlay(ly.dataset.layer, on); return; }
@@ -202,6 +203,7 @@ export function mountUI({ systems, layers, levels, guides, glossary, engine, red
         view.querySelectorAll("[data-level]").forEach((b, i) => b.setAttribute("aria-pressed", String(i === 0))); engine.setLevel("all");
         view.querySelectorAll('[data-layer][aria-pressed="true"]').forEach((b) => { b.setAttribute("aria-pressed", "false"); engine.setOverlay(b.dataset.layer, false); });
         slice.value = 0; engine.setSlice(0); sliceOut.textContent = "Off"; setGlass(false);
+        apart.value = 0; engine.setApart(0); apartOut.textContent = "Off";
       }
     });
     slice.addEventListener("input", () => { const t = +slice.value / 100; engine.setSlice(t); sliceOut.textContent = t < 0.01 ? "Off" : Math.round(t * 100) + "%"; });
