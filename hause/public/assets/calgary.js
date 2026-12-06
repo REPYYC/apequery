@@ -191,6 +191,8 @@
     cards.addEventListener("pointerout", function (e) { var c = e.target.closest("[data-part]"); if (c) hot(c.dataset.part, false); });
     svg.addEventListener("pointerover", function (e) { var g = e.target.closest("[data-part]"); if (g) hot(g.dataset.part, true); });
     svg.addEventListener("pointerout", function (e) { var g = e.target.closest("[data-part]"); if (g) hot(g.dataset.part, false); });
+    // links elsewhere on the page can set the year: <a href="#decoder" data-year="1972">
+    document.addEventListener("click", function (e) { var a = e.target.closest("a[data-year]"); if (!a) return; range.value = a.dataset.year; paint(+a.dataset.year); });
     // the address can carry a year: calgary.html?year=1972#decoder
     var q = /[?&]year=(\d{4})/.exec(location.search), y0 = q ? Math.max(1905, Math.min(2025, +q[1])) : 1975;
     range.value = y0; paint(y0);
@@ -287,6 +289,6 @@
   /* ================================================================== reveal on scroll */
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".cg-force, .cg-mat, .cg-dec__app").forEach(function (el) { el.setAttribute("data-reveal", ""); io.observe(el); });
+    document.querySelectorAll(".cg-force, .cg-mat, .cg-dec__app, .cg-era, .cg-rule").forEach(function (el) { el.setAttribute("data-reveal", ""); io.observe(el); });
   }
 })();

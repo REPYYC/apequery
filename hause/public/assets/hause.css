@@ -30,6 +30,22 @@
   --cream-rgb: 236, 230, 218;
   --on-accent: #1b120a;
   --good: #8fd3a6;
+  /* channel triplets of the palette, for translucent tints: rgba(var(--accent-rgb), 0.3) */
+  --accent-rgb: 244, 189, 126;
+  --accent2-rgb: 217, 138, 78;
+  --bg-rgb: 11, 15, 29;
+  --ink-rgb: 14, 16, 23;
+  --cream-rgb: 236, 230, 218;
+  --on-accent: #1b120a;
+  --good: #8fd3a6;
+  /* channel triplets of the palette, for translucent tints: rgba(var(--accent-rgb), 0.3) */
+  --accent-rgb: 244, 189, 126;
+  --accent2-rgb: 217, 138, 78;
+  --bg-rgb: 11, 15, 29;
+  --ink-rgb: 14, 16, 23;
+  --cream-rgb: 236, 230, 218;
+  --on-accent: #1b120a;
+  --good: #8fd3a6;
   --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;

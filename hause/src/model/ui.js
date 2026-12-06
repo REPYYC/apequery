@@ -48,7 +48,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     const byRisk = Object.entries(risks).map(([rk, rn]) => `<p class="mdl-railh">${esc(rn)}</p>` + hazards.map((h, i) => (h.risk === rk ? `<button type="button" class="mdl-sys mdl-sys--guide mdl-sys--haz is-${rk}" data-h="${i}" aria-pressed="${state.mode === "hazard" && i === state.hazard}">${icon(h.icon)}<span>${esc(h.name)}</span></button>` : "")).join("")).join("");
     rail.innerHTML = tools + (state.tab === "hazards" ? byRisk : state.tab === "systems"
       ? systems.map((s, i) => (i && s.group !== systems[i - 1].group && SGROUP[s.group] ? `<p class="mdl-railh">${esc(SGROUP[s.group])}</p>` : "") + `<button type="button" class="mdl-sys" data-i="${i}" aria-pressed="${state.mode === "system" && i === state.sys}">${icon(s.icon)}<span>${esc(s.name)}</span><em>${s.variants.length > 1 ? s.variants.length : ""}</em></button>`).join("")
-      : groups.map((gr) => `<p class="mdl-railh">${esc(gr.name)}</p>` + guides.map((g, i) => (g.group === gr.id ? `<button type="button" class="mdl-sys mdl-sys--guide${g.group === "wrong" ? " is-wrong" : ""}" data-g="${i}" aria-pressed="${state.mode === "guide" && i === state.guide}">${icon(g.icon)}<span>${esc(g.name)}</span></button>` : "")).join("")).join(""));
+      : groups.map((gr) => `<p class="mdl-railh">${esc(gr.name)}</p>` + guides.map((g, i) => (g.group === gr.id ? `<button type="button" class="mdl-sys mdl-sys--guide${g.group === "wrong" ? " is-wrong" : g.group === "diy" ? " is-diy" : ""}" data-g="${i}" aria-pressed="${state.mode === "guide" && i === state.guide}">${icon(g.icon)}<span>${esc(g.name)}</span></button>` : "")).join("")).join(""));
     rail.setAttribute("aria-label", state.tab === "systems" ? "House systems" : state.tab === "guides" ? "Guides" : "Hazards");
     document.querySelectorAll("#mdlTabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
     const active = rail.querySelector('.mdl-sys[aria-pressed="true"]');
@@ -167,6 +167,8 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     }).filter(Boolean);
     return out.length ? `<h3 class="mdl-h">Related</h3><ul class="mdl-rel">${out.map(([go, n, k]) => `<li><button type="button" data-go="${esc(go)}"><em>${k}</em>${esc(n)}</button></li>`).join("")}</ul>` : "";
   }
+  // where the text came from: publisher and a link, folded away
+  const sources = (list) => (list && list.length ? `<details class="mdl-more mdl-src"><summary>Sources<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul>${list.map((x) => `<li><a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.publisher || x.url)}</a></li>`).join("")}</ul></details>` : "");
   function renderHazard() {
     const h = hazards[state.hazard], v = h.v;
     panel.innerHTML = `
@@ -186,6 +188,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       ${h.call ? `<p class="mdl-call"><b>Who to call</b>${esc(h.call)}</p>` : ""}
       ${h.myths && h.myths.length ? `<h3 class="mdl-h">Myths and facts</h3><dl class="mdl-myths">${h.myths.map((m) => `<div><dt><i>Myth</i>${esc(m.myth)}</dt><dd><i>In fact</i>${esc(m.truth)}</dd></div>`).join("")}</dl>` : ""}
       ${related(h.related)}
+      ${sources(h.sources)}
       ${cta}`;
     panel.scrollTop = 0;
   }
@@ -207,9 +210,10 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
         ${g.safety && g.safety.length ? `<h3 class="mdl-h mdl-h--now">Safety first</h3><ul class="mdl-watch mdl-watch--safe">${g.safety.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}` : ""}
       ${stepsHead(g.group === "wrong" ? "Work down the list" : diy ? "Step by step" : "The stops")}
       ${tick ? `<p class="mdl-progress" id="mdlProgress"></p>` : ""}
-      <ol class="mdl-steps${tick ? " mdl-steps--tick" : ""}">${g.stops.map((s, i) => { const sy = systems[s.si], v = sy.variants[s.vi], st = v.steps[s.ki]; return `<li class="mdl-step${done.includes(i) ? " is-ticked" : ""}">${tick ? `<input type="checkbox" class="mdl-tick" id="tick-${g.id}-${i}" data-tick="${i}"${done.includes(i) ? " checked" : ""} aria-label="Mark stop ${i + 1} as done">` : ""}<button type="button" data-i="${i}" aria-expanded="false"><b>${pad(i + 1)}</b><span><strong>${esc(s.title || st.t)}</strong><span class="mdl-step__from">${s.tag ? `<i class="mdl-tag mdl-tag--${s.tag}">${TAGS[s.tag]}</i>` : ""}${esc(sy.name)}${sy.variants.length > 1 ? " · " + esc(v.name) : ""}</span><span class="mdl-step__d">${s.do ? `<span class="mdl-step__do">${esc(s.do)}</span>${s.careful ? `<span class="mdl-step__care">${esc(s.careful)}</span>` : ""}` : `<span class="mdl-step__why">${esc(s.why)}</span>${esc(st.d)}`}</span></span></button></li>`; }).join("")}</ol>
+      <ol class="mdl-steps${tick ? " mdl-steps--tick" : ""}">${g.stops.map((s, i) => { const sy = systems[s.si], v = sy.variants[s.vi], st = v.steps[s.ki]; return `<li class="mdl-step${done.includes(i) ? " is-ticked" : ""}">${tick ? `<input type="checkbox" class="mdl-tick" id="tick-${g.id}-${i}" data-tick="${i}"${done.includes(i) ? " checked" : ""} aria-label="Mark stop ${i + 1} as done">` : ""}<button type="button" data-i="${i}" aria-expanded="false"><b>${pad(i + 1)}</b><span><strong>${esc(s.title || st.t)}</strong><span class="mdl-step__from">${s.tag ? `<i class="mdl-tag mdl-tag--${s.tag}">${TAGS[s.tag]}</i>` : ""}${s.careful === true ? `<i class="mdl-tag mdl-tag--now">Take care</i>` : ""}${esc(sy.name)}${sy.variants.length > 1 ? " · " + esc(v.name) : ""}</span><span class="mdl-step__d">${s.do ? `<span class="mdl-step__do">${esc(s.do)}</span>${typeof s.careful === "string" ? `<span class="mdl-step__care">${esc(s.careful)}</span>` : ""}` : `<span class="mdl-step__why">${esc(s.why)}</span>${esc(st.d)}`}</span></span></button></li>`; }).join("")}</ol>
       ${diy && g.stopIf && g.stopIf.length ? `<h3 class="mdl-h mdl-h--now">Stop and call a pro if</h3><ul class="mdl-watch">${g.stopIf.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
       ${related(g.related)}
+      ${sources(g.sources)}
       <div class="mdl-guide-foot"><button type="button" class="mdl-open" hidden>Open this system <span aria-hidden="true">→</span></button><button type="button" data-tab="guides">All guides</button></div>
       ${cta}`;
     panel.scrollTop = 0; paintProgress();
@@ -360,7 +364,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   const toTop = () => { const st = document.querySelector(".mdl__app"); if (st) st.scrollIntoView({ block: "start", behavior: smooth }); };
   const cards = $("mdlGuides");
   if (cards) {
-    cards.innerHTML = groups.map((gr) => `<li class="mdl__guides-h"><h3>${esc(gr.name)}</h3><p>${esc(gr.note)}</p></li>` + guides.map((g, i) => (g.group === gr.id ? `<li><button type="button" data-g="${i}"${g.group === "wrong" ? ' class="is-wrong"' : ""}>${icon(g.icon)}<strong>${esc(g.name)}</strong><span>${esc(g.blurb)}</span><em>${esc(g.time)} →</em></button></li>` : "")).join("")).join("");
+    cards.innerHTML = groups.map((gr) => `<li class="mdl__guides-h"><h3>${esc(gr.name)}</h3><p>${esc(gr.note)}</p></li>` + guides.map((g, i) => (g.group === gr.id ? `<li><button type="button" data-g="${i}"${g.group === "wrong" ? ' class="is-wrong"' : g.group === "diy" ? ' class="is-diy"' : ""}>${icon(g.icon)}<strong>${esc(g.name)}</strong><span>${esc(g.blurb)}</span><em>${esc(g.time)} →</em></button></li>` : "")).join("")).join("");
     cards.addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (b) { openGuide(+b.dataset.g); toTop(); } });
   }
   if (compare) {
