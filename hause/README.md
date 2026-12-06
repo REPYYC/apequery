@@ -8,8 +8,9 @@ form. Static site, deployed as Cloudflare Workers static assets (`wrangler.jsonc
 ```
 public/                     everything that is served
   index.html                the page (head, story chapters, lower sections, request form)
-  model.html                "How a house works": the teaching model (15 systems, 45 switchable types, step tours,
-                            9 guides, search, glossary). Addresses: model#heating--heat-pump, model#guide-moved-in
+  model.html                "How a house works": the teaching model (16 systems, 60 switchable types, 28 guides,
+                            13 hazards, search, glossary, care calendar). Addresses: model#heating--heat-pump,
+                            model#guide-moved-in, model#hazard-sewer-backup
   404.html, robots.txt, sitemap.xml
   assets/
     hause.css / hause.js    base styles, the scroll director that drives the 3D stage, page interactions, lead form
@@ -38,6 +39,7 @@ src/stage/                  3D stage source (ES modules + three.js 0.186.1)
     panel.js, attic.js, sewer.js, radon.js, restore.js, cycle.js
 src/model/                  teaching model source (its own bundle; shares nothing with src/stage but three.js)
   main.js                   renderer, orbit camera, staged reveal, labels, the build context `b` that systems draw with;
+                            floors pulled apart (every vertex carries its storey; see kit.js `lift`);
                             glass equipment, floor levels and the slice (clipping planes), background layers,
                             resolution that follows the frame rate
   ui.js                     systems and guides lists, type switcher, steps, layers card, search, glossary, addresses
@@ -47,6 +49,10 @@ src/model/                  teaching model source (its own bundle; shares nothin
     common.js               shared anchors and builders (ductwork, furnace cabinet, outdoor unit, water lines, panel)
     heating.js, air.js, water.js, power.js, envelope.js, structure.js
     extras.js               well, septic and generator types; "looking after it" and "what to ask" lists
+    more.js                 window, roof layers, hail, wet basement, frozen pipe, older wiring, EV charging, filters
+    luxury.js               comfort and luxury (heated floor, snowmelt, hot tub, sauna, fireplace, leak protection);
+                            the combi boiler
+    hazards.js              hazards: a demonstration, warning signs, prevention, and what to do if it happens
     guides.js               guides: a question answered by stops taken from several systems (matched by step title)
     glossary.js             plain-language terms, each pointing at where it can be seen
     index.js                the list of systems and the background layers

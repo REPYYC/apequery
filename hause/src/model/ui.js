@@ -7,12 +7,30 @@ const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/
 const pad = (n) => String(n).padStart(2, "0");
 const FIND = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4", GUIDE = "M5 4h9l5 5v11H5zM14 4v5h5M8 13h8M8 17h5";
 
-export function mountUI({ systems, layers, levels, guides, glossary, engine, reduce }) {
+// what each troubleshooting tag means
+const TAGS = { check: "Check it yourself", pro: "Call a pro", now: "Act now" };
+// remembered per viewer: guide stops and calendar tasks ticked off (a convenience; the page works without it)
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem("hause.model." + k)) || {}; } catch (e) { return {}; } },
+  set(k, v) { try { localStorage.setItem("hause.model." + k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
+};
+
+const TABS = [["systems", "Systems"], ["guides", "Guides"], ["hazards", "Hazards"]];
+const HAZ = "M12 3 2 20h20zM12 9v5M12 17h.01", HOME = "M3 11 12 4l9 7M5 10v10h14V10";
+
+export function mountUI({ systems, layers, levels, guides, groups = [], calendar = [], hazards = [], risks = {}, glossary, engine, reduce }) {
   const rail = $("mdlRail"), panel = $("mdlPanel"), legend = $("mdlLegend"), compare = $("mdlCompare");
   // mode "system": one system, one of its types, optionally one step. mode "guide": one guide, optionally one stop.
-  const state = { mode: "system", tab: "systems", sys: 0, variant: 0, step: null, guide: 0, stop: null, playing: false };
-  let timer = 0, shown = null; // shown: the "sys/variant" the 3D view currently holds
-  const cur = () => systems[state.sys], curV = () => cur().variants[state.variant];
+  // mode "hazard": one hazard and its demonstration, optionally one step of it
+  const state = { mode: "system", tab: "systems", sys: 0, variant: 0, step: null, guide: 0, stop: null, hazard: 0, playing: false };
+  let timer = 0, shown = null; // shown: the key of what the 3D view currently holds
+  const cur = () => systems[state.sys], curV = () => (state.mode === "hazard" ? hazards[state.hazard].v : cur().variants[state.variant]);
+  // a hazard's demonstration is its own view, or a view that a system already has ("system--type")
+  hazards.forEach((h, i) => {
+    if (typeof h.view === "string") { const [a, b2] = h.view.split("--"), s = systems.find((x) => x.id === a), v = s && (s.variants.find((x) => x.id === b2) || s.variants[0]); h.v = v; h.from = s && v ? s.name + (s.variants.length > 1 ? " · " + v.name : "") : ""; h.addr = h.view; }
+    else { h.v = h.view; h.v.name = h.name; }
+    h.key = "h" + i;
+  });
   const smooth = reduce ? "auto" : "smooth";
 
   // a guide stop names a system, a type and a step title; resolve those to indexes once
@@ -24,11 +42,12 @@ export function mountUI({ systems, layers, levels, guides, glossary, engine, red
   /* ------------------------------------------------------------------ rail */
   function renderRail() {
     const tools = `<button type="button" class="mdl-sys mdl-sys--tool" data-act="find" aria-label="Search">${icon(FIND)}<span>Search</span></button>
-      <button type="button" class="mdl-sys mdl-sys--tool" data-act="tab">${icon(state.tab === "systems" ? GUIDE : "M3 11 12 4l9 7M5 10v10h14V10")}<span>${state.tab === "systems" ? "Guides" : "Systems"}</span></button>`;
-    rail.innerHTML = tools + (state.tab === "systems"
+      <span class="mdl-seg3" role="group" aria-label="Browse by">${TABS.map(([id, n]) => `<button type="button" class="mdl-sys mdl-sys--tab" data-tab="${id}" aria-pressed="${state.tab === id}">${n}</button>`).join("")}</span>`;
+    const byRisk = Object.entries(risks).map(([rk, rn]) => `<p class="mdl-railh">${esc(rn)}</p>` + hazards.map((h, i) => (h.risk === rk ? `<button type="button" class="mdl-sys mdl-sys--guide mdl-sys--haz is-${rk}" data-h="${i}" aria-pressed="${state.mode === "hazard" && i === state.hazard}">${icon(h.icon)}<span>${esc(h.name)}</span></button>` : "")).join("")).join("");
+    rail.innerHTML = tools + (state.tab === "hazards" ? byRisk : state.tab === "systems"
       ? systems.map((s, i) => `<button type="button" class="mdl-sys" data-i="${i}" aria-pressed="${state.mode === "system" && i === state.sys}">${icon(s.icon)}<span>${esc(s.name)}</span><em>${s.variants.length > 1 ? s.variants.length : ""}</em></button>`).join("")
-      : guides.map((g, i) => `<button type="button" class="mdl-sys mdl-sys--guide" data-g="${i}" aria-pressed="${state.mode === "guide" && i === state.guide}">${icon(g.icon)}<span>${esc(g.name)}</span></button>`).join(""));
-    rail.setAttribute("aria-label", state.tab === "systems" ? "House systems" : "Guides");
+      : groups.map((gr) => `<p class="mdl-railh">${esc(gr.name)}</p>` + guides.map((g, i) => (g.group === gr.id ? `<button type="button" class="mdl-sys mdl-sys--guide${g.group === "wrong" ? " is-wrong" : ""}" data-g="${i}" aria-pressed="${state.mode === "guide" && i === state.guide}">${icon(g.icon)}<span>${esc(g.name)}</span></button>` : "")).join("")).join(""));
+    rail.setAttribute("aria-label", state.tab === "systems" ? "House systems" : state.tab === "guides" ? "Guides" : "Hazards");
     document.querySelectorAll("#mdlTabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
     const active = rail.querySelector('.mdl-sys[aria-pressed="true"]');
     if (active && rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: active.offsetLeft - rail.clientWidth / 2 + active.offsetWidth / 2, behavior: smooth });
@@ -36,16 +55,17 @@ export function mountUI({ systems, layers, levels, guides, glossary, engine, red
   function setTab(t) { state.tab = t; renderRail(); }
   rail.addEventListener("click", (e) => {
     const b = e.target.closest(".mdl-sys"); if (!b) return;
-    if (b.dataset.act === "find") openSearch(); else if (b.dataset.act === "tab") setTab(state.tab === "systems" ? "guides" : "systems");
-    else if (b.dataset.g != null) openGuide(+b.dataset.g); else go(+b.dataset.i, 0);
+    if (b.dataset.act === "find") openSearch(); else if (b.dataset.tab) setTab(b.dataset.tab);
+    else if (b.dataset.g != null) openGuide(+b.dataset.g); else if (b.dataset.h != null) openHazard(+b.dataset.h); else go(+b.dataset.i, 0);
   });
   const tabs = $("mdlTabs"); if (tabs) tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
 
   /* ------------------------------------------------------------------ the 3D view follows the state */
-  function show(si, vi) {
-    const key = si + "/" + vi; if (shown === key) return;
+  function show(si, vi) { showView(si + "/" + vi, systems[si].variants[vi]); }
+  function showView(key, variant) {
+    if (shown === key) return;
     shown = key; let kinds = [];
-    if (engine) kinds = engine.select(systems[si].variants[vi]).kinds;
+    if (engine) kinds = engine.select(variant).kinds;
     legend.innerHTML = kinds.map((k) => `<span><i style="background:${k.color}"></i>${esc(k.name)}</span>`).join("");
     legend.hidden = !kinds.length;
   }
@@ -133,18 +153,52 @@ export function mountUI({ systems, layers, levels, guides, glossary, engine, red
     if (!quiet) { try { history.replaceState(null, "", "#" + cur().id + (state.variant ? "--" + curV().id : "")); } catch (e) { /* ignore */ } }
   }
 
-  /* ------------------------------------------------------------------ guide mode */
-  function renderGuide() {
-    const g = guides[state.guide];
+  /* ------------------------------------------------------------------ hazard mode */
+  const tickList = (key, items, cls) => { const done = store.get("prev")[key] || []; return `<ul class="${cls}">${items.map((x, i) => `<li${done.includes(i) ? ' class="is-ticked"' : ""}><input type="checkbox" id="pv-${key}-${i}" data-prev="${i}"${done.includes(i) ? " checked" : ""}><label for="pv-${key}-${i}">${esc(x.text)}</label>${x.go ? `<button type="button" data-go="${esc(x.go)}">See it</button>` : ""}</li>`).join("")}</ul>`; };
+  function renderHazard() {
+    const h = hazards[state.hazard], v = h.v;
     panel.innerHTML = `
-      <p class="eyebrow"><span class="code">Guide</span> ${esc(g.time)}</p>
-      <h2 class="mdl-title mdl-title--guide">${esc(g.name)}</h2>
-      <p class="mdl-sum">${esc(g.blurb)}</p>
-      ${stepsHead("The stops")}
-      <ol class="mdl-steps">${g.stops.map((s, i) => { const sy = systems[s.si], v = sy.variants[s.vi], st = v.steps[s.ki]; return `<li class="mdl-step"><button type="button" data-i="${i}" aria-expanded="false"><b>${pad(i + 1)}</b><span><strong>${esc(st.t)}</strong><span class="mdl-step__from">${esc(sy.name)}${sy.variants.length > 1 ? " · " + esc(v.name) : ""}</span><span class="mdl-step__d"><span class="mdl-step__why">${esc(s.why)}</span>${esc(st.d)}</span></span></button></li>`; }).join("")}</ol>
-      <div class="mdl-guide-foot"><button type="button" class="mdl-open" hidden>Open this system <span aria-hidden="true">→</span></button><button type="button" data-tab="guides">All guides</button></div>
+      <p class="eyebrow"><span class="code code--haz">Hazard</span> ${esc(risks[h.risk] || "")} · ${esc(h.when)}</p>
+      <h2 class="mdl-title">${esc(h.name)}</h2>
+      <p class="mdl-sum">${esc(h.blurb)}</p>
+      <h3 class="mdl-h">Warning signs</h3>
+      <ul class="mdl-watch">${h.signs.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
+      ${stepsHead("How it happens")}
+      ${h.from ? `<p class="small mdl-from">Shown with the ${esc(h.from)} view. <button type="button" data-go="${esc(h.addr)}">Open it</button></p>` : ""}
+      <ol class="mdl-steps">${v.steps.map((x, i) => `<li class="mdl-step"><button type="button" data-i="${i}" aria-expanded="false"><b>${pad(i + 1)}</b><span><strong>${esc(x.t)}</strong><span class="mdl-step__d">${esc(x.d)}</span></span></button></li>`).join("")}</ol>
+      <h3 class="mdl-h mdl-h--ok">Prevent it</h3>
+      <p class="small">Tick each one off as you do it; your list stays on this device.</p>
+      ${tickList(h.id, h.prevent, "mdl__cal mdl__cal--one")}
+      <h3 class="mdl-h mdl-h--now">If it happens</h3>
+      <ol class="mdl-act">${h.act.map((a) => `<li>${esc(a)}</li>`).join("")}</ol>
       ${cta}`;
     panel.scrollTop = 0;
+  }
+  function openHazard(hi, quiet) {
+    stop(); state.mode = "hazard"; state.hazard = hi; state.step = null; state.stop = null; state.tab = "hazards";
+    renderRail(); renderHazard(); showView(hazards[hi].key, hazards[hi].v); paintStepper();
+    if (!quiet) { try { history.replaceState(null, "", "#hazard-" + hazards[hi].id); } catch (e) { /* ignore */ } }
+  }
+
+  /* ------------------------------------------------------------------ guide mode */
+  function renderGuide() {
+    const g = guides[state.guide], gr = groups.find((x) => x.id === g.group), done = store.get("done")[g.id] || [], tick = g.group !== "wrong";
+    panel.innerHTML = `
+      <p class="eyebrow"><span class="code">Guide</span> ${esc(gr ? gr.name : "")} · ${esc(g.time)}</p>
+      <h2 class="mdl-title mdl-title--guide">${esc(g.name)}</h2>
+      <p class="mdl-sum">${esc(g.blurb)}</p>
+      ${g.group === "wrong" ? `<p class="mdl-tagkey">${Object.entries(TAGS).map(([k, n]) => `<span class="mdl-tag mdl-tag--${k}">${n}</span>`).join("")}</p>` : ""}
+      ${stepsHead(g.group === "wrong" ? "Work down the list" : "The stops")}
+      ${tick ? `<p class="mdl-progress" id="mdlProgress"></p>` : ""}
+      <ol class="mdl-steps${tick ? " mdl-steps--tick" : ""}">${g.stops.map((s, i) => { const sy = systems[s.si], v = sy.variants[s.vi], st = v.steps[s.ki]; return `<li class="mdl-step${done.includes(i) ? " is-ticked" : ""}">${tick ? `<input type="checkbox" class="mdl-tick" id="tick-${g.id}-${i}" data-tick="${i}"${done.includes(i) ? " checked" : ""} aria-label="Mark stop ${i + 1} as done">` : ""}<button type="button" data-i="${i}" aria-expanded="false"><b>${pad(i + 1)}</b><span><strong>${esc(st.t)}</strong><span class="mdl-step__from">${s.tag ? `<i class="mdl-tag mdl-tag--${s.tag}">${TAGS[s.tag]}</i>` : ""}${esc(sy.name)}${sy.variants.length > 1 ? " · " + esc(v.name) : ""}</span><span class="mdl-step__d"><span class="mdl-step__why">${esc(s.why)}</span>${esc(st.d)}</span></span></button></li>`; }).join("")}</ol>
+      <div class="mdl-guide-foot"><button type="button" class="mdl-open" hidden>Open this system <span aria-hidden="true">→</span></button><button type="button" data-tab="guides">All guides</button></div>
+      ${cta}`;
+    panel.scrollTop = 0; paintProgress();
+  }
+  function paintProgress() {
+    const p = $("mdlProgress"); if (!p) return;
+    const g = guides[state.guide], n = (store.get("done")[g.id] || []).length;
+    p.innerHTML = `<i style="--p:${(n / g.stops.length) * 100}%"></i><span>${n ? `${n} of ${g.stops.length} done in your house` : "Tick each stop off as you find it in your own house"}</span>`;
   }
   function setStop(i, fromPlay, follow) {
     if (!fromPlay) stop();
@@ -162,8 +216,19 @@ export function mountUI({ systems, layers, levels, guides, glossary, engine, red
     if (!quiet) { try { history.replaceState(null, "", "#guide-" + guides[gi].id); } catch (e) { /* ignore */ } }
   }
 
+  panel.addEventListener("change", (e) => {
+    const pv = e.target.closest("[data-prev]");
+    if (pv) { const id = hazards[state.hazard].id, all = store.get("prev"), l = new Set(all[id] || []); if (pv.checked) l.add(+pv.dataset.prev); else l.delete(+pv.dataset.prev); all[id] = [...l]; store.set("prev", all); pv.closest("li").classList.toggle("is-ticked", pv.checked); return; }
+    const c = e.target.closest("[data-tick]"); if (!c) return;
+    const g = guides[state.guide], all = store.get("done"), list = new Set(all[g.id] || []), i = +c.dataset.tick;
+    if (c.checked) list.add(i); else list.delete(i);
+    all[g.id] = [...list].sort((a, b) => a - b); store.set("done", all);
+    c.closest(".mdl-step").classList.toggle("is-ticked", c.checked); paintProgress();
+  });
   panel.addEventListener("click", (e) => {
     const q = e.target.closest("[data-g]"); if (q) { openGuide(+q.dataset.g); return; }
+    const hz = e.target.closest("[data-h]"); if (hz) { openHazard(+hz.dataset.h); return; }
+    const gl = e.target.closest("[data-go]"); if (gl) { jump(gl.dataset.go); return; }
     const tb = e.target.closest("[data-tab]"); if (tb) { setTab(tb.dataset.tab); const r = $("mdlRail"); if (r && panel.scrollHeight <= panel.clientHeight + 4) r.scrollIntoView({ block: "start", behavior: smooth }); return; }
     const v = e.target.closest(".mdl-var"); if (v) { go(state.sys, +v.dataset.i); return; }
     const st = e.target.closest(".mdl-step button"); if (st) { const i = +st.dataset.i; move(at() === i ? null : i); return; }
@@ -221,15 +286,16 @@ export function mountUI({ systems, layers, levels, guides, glossary, engine, red
       v.steps.forEach((st, ki) => index.push({ kind: "Step", title: st.t, sub: s.name + (s.variants.length > 1 ? " · " + v.name : ""), text: st.t + " " + st.d, run: () => { go(si, vi); setStep(ki, false, true); } }));
     });
   });
+  hazards.forEach((h, i) => index.push({ kind: "Hazard", title: h.name, sub: h.blurb, text: h.name + " " + h.blurb + " " + h.signs.join(" "), run: () => openHazard(i) }));
   glossary.forEach((t) => index.push({ kind: "Term", title: t.term, sub: t.text, text: t.term + " " + t.text, run: () => jump(t.go) }));
   index.forEach((x) => { x.lt = x.title.toLowerCase(); x.lx = x.text.toLowerCase(); });
   function jump(addr) { if (!addr) return; const [a, b] = addr.split("--"), si = systems.findIndex((s) => s.id === a); if (si < 0) return; go(si, Math.max(0, systems[si].variants.findIndex((v) => v.id === b))); const st = $("mdlStage"); if (st) st.scrollIntoView({ block: "start", behavior: smooth }); }
   let hits = [], sel = 0;
   function search(q) {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) { hits = index.filter((x) => x.kind === "Guide").slice(0, 6).concat(index.filter((x) => x.kind === "System").slice(1, 5)); }
+    if (!words.length) { hits = index.filter((x) => x.kind === "Guide").slice(0, 5).concat(index.filter((x) => x.kind === "Hazard").slice(0, 4), index.filter((x) => x.kind === "System").slice(1, 4)); }
     else {
-      const rank = { Guide: 3, System: 4, Type: 3, Step: 1, Term: 2 }, seen = new Set();
+      const rank = { Guide: 3, System: 4, Type: 3, Step: 1, Term: 2, Hazard: 4 }, seen = new Set();
       hits = index.map((x) => { let s = 0; for (const w of words) { if (x.lt.startsWith(w)) s += 9; else if (x.lt.includes(w)) s += 6; else if (x.lx.includes(w)) s += 2; else return null; } return { x, s: s + rank[x.kind] }; })
         .filter(Boolean).sort((a, b) => b.s - a.s).map((h) => h.x).filter((x) => { const k = x.kind + x.title; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 14);
     }
@@ -269,16 +335,42 @@ export function mountUI({ systems, layers, levels, guides, glossary, engine, red
   const toTop = () => { const st = document.querySelector(".mdl__app"); if (st) st.scrollIntoView({ block: "start", behavior: smooth }); };
   const cards = $("mdlGuides");
   if (cards) {
-    cards.innerHTML = guides.map((g, i) => `<li><button type="button" data-g="${i}">${icon(g.icon)}<strong>${esc(g.name)}</strong><span>${esc(g.blurb)}</span><em>${esc(g.time)} →</em></button></li>`).join("");
+    cards.innerHTML = groups.map((gr) => `<li class="mdl__guides-h"><h3>${esc(gr.name)}</h3><p>${esc(gr.note)}</p></li>` + guides.map((g, i) => (g.group === gr.id ? `<li><button type="button" data-g="${i}"${g.group === "wrong" ? ' class="is-wrong"' : ""}>${icon(g.icon)}<strong>${esc(g.name)}</strong><span>${esc(g.blurb)}</span><em>${esc(g.time)} →</em></button></li>` : "")).join("")).join("");
     cards.addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (b) { openGuide(+b.dataset.g); toTop(); } });
   }
   if (compare) {
-    const s = systems.find((x) => x.compare);
-    if (s) {
-      const cols = s.compare;
+    const list = systems.filter((x) => x.compare), tabs = $("mdlCmpTabs"), title = $("cmp-title"), eyebrow = $("mdlCmpWhat");
+    const NOTES = { heating: ["Ten ways to heat the <i>same</i> house.", "The same rooms, the same winter. What changes is the fuel, how the heat travels, and what else the system can do."], "hot-water": ["Five ways to make <i>hot water</i>.", "From the standard gas tank to a heat pump on top of one. They differ in fuel, in whether they store water, and in how they vent."], cooling: ["Three ways to <i>cool</i> it down.", "All three move heat out with the same refrigerant loop. What differs is what they share with the rest of the house."] };
+    let shownCmp = 0;
+    const draw = (k) => {
+      shownCmp = k; const s = list[k], cols = s.compare, n = NOTES[s.id];
+      if (title && n) title.innerHTML = n[0]; const lede = $("mdlCmpLede"); if (lede && n) lede.textContent = n[1] + " Pick a row to see it in the model.";
+      if (eyebrow) eyebrow.textContent = s.name;
+      if (tabs) tabs.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-selected", String(i === k)));
       compare.innerHTML = `<table><caption class="sr">${esc(s.name)} types compared</caption><thead><tr><th scope="col">Type</th>${cols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.variants.map((v, i) => `<tr><th scope="row"><button type="button" data-i="${i}">${esc(v.name)}</button></th>${cols.map((c) => `<td>${esc((v.facts.find((f) => f[0] === c) || ["", "–"])[1])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-      compare.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; go(systems.indexOf(s), +b.dataset.i); toTop(); });
-    }
+    };
+    if (tabs) { tabs.innerHTML = list.map((s, i) => `<button type="button" role="tab" aria-selected="${i === 0}">${esc(s.name)}</button>`).join(""); tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) draw([...tabs.children].indexOf(b)); }); }
+    if (list.length) draw(0);
+    compare.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; go(systems.indexOf(list[shownCmp]), +b.dataset.i); toTop(); });
+  }
+
+  /* ------------------------------------------------------------------ the care calendar */
+  const cal = $("mdlCal"), calTabs = $("mdlCalTabs");
+  if (cal && calendar.length) {
+    const now = new Date().getMonth(), year = new Date().getFullYear();
+    let season = Math.max(0, calendar.findIndex((c) => c.months.includes(now)));
+    const draw = () => {
+      const c = calendar[season], key = c.id + "-" + (c.id === "winter" && now <= 1 ? year - 1 : year), done = store.get("cal")[key] || [];
+      calTabs.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-selected", String(i === season)));
+      cal.innerHTML = c.tasks.map((x, i) => `<li${done.includes(i) ? ' class="is-ticked"' : ""}><input type="checkbox" id="cal-${c.id}-${i}" data-cal="${i}"${done.includes(i) ? " checked" : ""}><label for="cal-${c.id}-${i}">${esc(x.text)}</label>${x.go ? `<button type="button" data-go="${esc(x.go)}">See it</button>` : ""}</li>`).join("");
+      const p = $("mdlCalProgress"); if (p) p.textContent = `${done.length} of ${c.tasks.length} done this ${c.name.toLowerCase()}`;
+      cal.dataset.key = key;
+    };
+    calTabs.innerHTML = calendar.map((c, i) => `<button type="button" role="tab" aria-selected="${i === season}">${esc(c.name)}${c.months.includes(now) ? " <small>now</small>" : ""}</button>`).join("");
+    calTabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { season = [...calTabs.children].indexOf(b); draw(); } });
+    cal.addEventListener("change", (e) => { const c = e.target.closest("[data-cal]"); if (!c) return; const all = store.get("cal"), k = cal.dataset.key, l = new Set(all[k] || []); if (c.checked) l.add(+c.dataset.cal); else l.delete(+c.dataset.cal); all[k] = [...l]; store.set("cal", all); draw(); });
+    cal.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) jump(b.dataset.go); });
+    draw();
   }
   const gl = $("mdlGloss"), glIn = $("mdlGlossIn");
   if (gl) {
@@ -295,11 +387,18 @@ export function mountUI({ systems, layers, levels, guides, glossary, engine, red
   // #heating--heat-pump opens a system and type; #guide-moved-in opens a guide
   function fromHash(quiet) {
     const h = location.hash.replace(/^#/, "");
+    if (h.startsWith("hazard-")) { const hi = hazards.findIndex((x) => x.id === h.slice(7)); if (hi >= 0) { openHazard(hi, quiet); return true; } }
     if (h.startsWith("guide-")) { const gi = guides.findIndex((g) => g.id === h.slice(6)); if (gi >= 0) { openGuide(gi, quiet); return true; } }
     const [a, b] = h.split(/--|\//), si = systems.findIndex((s) => s.id === a); if (si < 0) return false;
     go(si, Math.max(0, systems[si].variants.findIndex((v) => v.id === b)), quiet); return true;
   }
   if (!fromHash(true)) go(0, 0, true);
   window.addEventListener("hashchange", () => fromHash(true));
-  return { go, setStep, setStop, openGuide, play, stop, state, openSearch, setGlass, guides };
+  // hazard cards below the model
+  const hcards = $("mdlHazards");
+  if (hcards) {
+    hcards.innerHTML = Object.entries(risks).map(([rk, rn]) => `<li class="mdl__guides-h"><h3>${esc(rn)}</h3></li>` + hazards.map((h, i) => (h.risk === rk ? `<li><button type="button" data-h="${i}" class="is-${rk}">${icon(h.icon)}<strong>${esc(h.name)}</strong><span>${esc(h.blurb)}</span><em>${esc(h.when)} →</em></button></li>` : "")).join("")).join("");
+    hcards.addEventListener("click", (e) => { const b = e.target.closest("[data-h]"); if (b) { openHazard(+b.dataset.h); toTop(); } });
+  }
+  return { go, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, guides, hazards };
 }

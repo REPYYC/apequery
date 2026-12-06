@@ -62,7 +62,12 @@ export const KIND = {
   load: { c: 0xffb347, n: "Weight on the structure" },
   smoke: { c: 0xa8b0ba, n: "Smoke" },
   exit: { c: 0x5fe07a, n: "Way out" },
-  hail: { c: 0xeaf2fa, n: "Hail" }
+  hail: { c: 0xeaf2fa, n: "Hail" },
+  co: { c: 0xff6fae, n: "Carbon monoxide" },
+  mould: { c: 0x7fbf4f, n: "Mould spores" },
+  asb: { c: 0xffb347, n: "Possible asbestos" },
+  lead: { c: 0x9aa5ff, n: "Possible lead" },
+  fire: { c: 0xff7a2a, n: "Flame" }
 };
 
 // equipment tones

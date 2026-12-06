@@ -12,8 +12,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Solid, Flows, Emit, Panels, KIND, GAP, explode, levelOf, lift, liftable } from "./kit.js";
 import { createShell, YB, Y1, Y2, Y3 } from "./shell.js";
-import { SYSTEMS, LAYERS } from "./catalog/index.js";
-import { GUIDES } from "./catalog/guides.js";
+import { SYSTEMS, LAYERS, HAZARDS, HAZARD_RISKS } from "./catalog/index.js";
+import { GUIDES, GUIDE_GROUPS, CALENDAR } from "./catalog/guides.js";
 import { GLOSSARY } from "./catalog/glossary.js";
 import { mountUI } from "./ui.js";
 
@@ -203,7 +203,12 @@ function createEngine(host, canvas, labelBox) {
     const had = overlays.get(id);
     if (had) { dispose(had.group); overlays.delete(id); }
     const layer = LAYERS.find((l) => l.id === id);
-    if (on && layer) { const o = build(layer, overlayUniforms, true); o.group.renderOrder = -1; scene.add(o.group); overlays.set(id, o); }
+    if (on && layer) {
+      const o = build(layer, overlayUniforms, true); o.group.renderOrder = -1;
+      // flat colour panels (the thermal layer) are drawn lighter as a background
+      o.group.traverse((m) => { if (m.isMesh && m.material && m.material.opacity === 0.5) m.material.opacity = 0.24; });
+      scene.add(o.group); overlays.set(id, o);
+    }
   }
 
   function resize() {
@@ -289,6 +294,6 @@ function start() {
   let engine = null;
   try { engine = createEngine(host, canvas, labelBox); } catch (e) { console.error(e); engine = null; }
   document.documentElement.classList.add(engine ? "has-model" : "no-model");
-  window.HAUSE_MODEL = { engine, systems: SYSTEMS, guides: GUIDES, ui: mountUI({ systems: SYSTEMS, layers: LAYERS, levels: LEVELS, guides: GUIDES, glossary: GLOSSARY, engine, reduce }) };
+  window.HAUSE_MODEL = { engine, systems: SYSTEMS, guides: GUIDES, hazards: HAZARDS, ui: mountUI({ systems: SYSTEMS, layers: LAYERS, levels: LEVELS, guides: GUIDES, groups: GUIDE_GROUPS, calendar: CALENDAR, hazards: HAZARDS, risks: HAZARD_RISKS, glossary: GLOSSARY, engine, reduce }) };
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

@@ -241,3 +241,5 @@ export const ROOF = {
     }
   ]
 };
+
+export { heatMap, atticBase };

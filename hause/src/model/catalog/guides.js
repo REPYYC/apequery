@@ -390,3 +390,53 @@ export const GUIDES = [
     ]
   }
 ];
+
+// Guide groups, in the order they are listed
+export const GUIDE_GROUPS = [
+  { id: "wrong", name: "Something is wrong", note: "Likely causes, most common first. Each stop is marked as something to check yourself, a job for a pro, or a reason to act now." },
+  { id: "how", name: "How to, and what to know", note: "Questions that come up when you move in, plan work, or get ready for a season." },
+  { id: "age", name: "By the age of the house", note: "What houses of each era were built with, and what that means now." }
+];
+
+// The care calendar: what to do each season, and where in the model each task can be seen
+const t = (text, go) => ({ text, go });
+export const CALENDAR = [
+  { id: "spring", name: "Spring", months: [2, 3, 4], tasks: [
+    t("Test the sump pump with a bucket of water before the melt", "drainage"),
+    t("Check every downspout extension is attached and pointing downhill", "drainage"),
+    t("Clean the eavestroughs once the trees have flowered", "drainage"),
+    t("Look at the roof from the ground for winter damage and lifted shingles", "roof--roof-layers"),
+    t("Clean the backwater valve's flap", "drains--backwater"),
+    t("Rinse the ventilator's filters", "ventilation"),
+    t("Turn off the furnace humidifier and close its damper", "ventilation--air-quality"),
+    t("Book the air conditioner's service before the first heat wave", "cooling")
+  ] },
+  { id: "summer", name: "Summer", months: [5, 6, 7], tasks: [
+    t("Change the furnace filter: the air conditioner uses it too", "cooling"),
+    t("Rinse the outdoor coil and clear a half metre around the unit", "cooling"),
+    t("Run a dehumidifier in the basement if walls or pipes sweat", "drainage--wet-basement"),
+    t("Check caulking and paint around windows while it is warm and dry", "structure--window"),
+    t("Look for granules at the downspouts after any hail", "roof--hail"),
+    t("Drain a few litres from the water heater to clear sediment", "hot-water"),
+    t("Test the GFCI outlets with their test buttons", "electrical")
+  ] },
+  { id: "autumn", name: "Autumn", months: [8, 9, 10], tasks: [
+    t("Book the furnace or boiler service, and put in a fresh filter", "heating"),
+    t("Disconnect garden hoses and shut off any outdoor taps", "water-supply--frozen"),
+    t("Clean the eavestroughs once the leaves are down", "drainage"),
+    t("Seal drafts at the sill, the attic hatch and around pipes", "envelope"),
+    t("Check the furnace's outdoor vent pipes are clear", "heating"),
+    t("Test smoke and carbon monoxide alarms; replace batteries", "fire-safety"),
+    t("Start a long-term radon test for the heating season", "radon"),
+    t("Turn the furnace humidifier back on, with a new pad", "ventilation--air-quality")
+  ] },
+  { id: "winter", name: "Winter", months: [11, 0, 1], tasks: [
+    t("Check the furnace filter every month", "heating"),
+    t("Keep vent pipes, the gas meter and the outdoor unit clear of snow", "heating--heat-pump"),
+    t("Watch for ice building up at the eaves", "roof--ice-dam"),
+    t("Lower the humidifier setting if windows wet or frost", "ventilation--air-quality"),
+    t("In a deep cold snap, open cabinet doors under sinks on outside walls", "water-supply--frozen"),
+    t("Glance at the radon fan's gauge and listen for the fan", "radon--mitigated"),
+    t("Look in the attic once for frost on the nails", "roof--ice-dam")
+  ] }
+];

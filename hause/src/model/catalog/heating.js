@@ -315,3 +315,5 @@ export const HEATING = {
     }
   ]
 };
+
+export { boiler, radiators, serpentine };

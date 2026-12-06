@@ -8,6 +8,9 @@ import { ENVELOPE, RADON, ROOF } from "./envelope.js";
 import { STRUCTURE, SAFETY, frame } from "./structure.js";
 import { CARE } from "./extras.js";
 import "./more.js";
+import { LUXURY } from "./luxury.js";
+import { heatMap } from "./envelope.js";
+export { HAZARDS, HAZARD_RISKS } from "./hazards.js";
 
 // everything at once: the default layout of each system, one layer per step
 const HOUSE = {
@@ -40,7 +43,7 @@ const HOUSE = {
   ]
 };
 
-export const SYSTEMS = [HOUSE, HEATING, COOLING, VENTILATION, HOTWATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY];
+export const SYSTEMS = [HOUSE, HEATING, COOLING, VENTILATION, HOTWATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY, LUXURY];
 // side-by-side tables below the model: the facts each type of these systems has in common
 HOTWATER.compare = ["Fuel", "Efficiency", "Stores", "Venting", "Typical life"];
 COOLING.compare = ["Uses", "Efficiency", "Shares", "Also heats", "Typical life"];
@@ -54,5 +57,6 @@ export const LAYERS = [
   { id: "drains", name: "Drains and vents", color: "#9fb48a", build(b) { dwv(b, 0); } },
   { id: "power", name: "Wiring", color: "#ffc94a", build(b) { service(b, { st: 0 }); panel(b); circuits(b, { st: 0 }); } },
   { id: "gas", name: "Gas lines", color: "#ffd84d", build(b) { gasLine(b, 0, { all: true, street: true }); } },
-  { id: "frame", name: "Framing", color: "#d9b46a", build(b) { frame(b, { light: true }); } }
+  { id: "frame", name: "Framing", color: "#d9b46a", build(b) { frame(b, { light: true }); } },
+  { id: "thermal", name: "Thermal camera", color: "#ff6a3d", build(b) { heatMap(b, { attic: 0.8, walls: 0.62, windows: 1, door: 0.86, basement: 0.84, rim: 1, slab: 0.45, leak: 0 }); } }
 ];

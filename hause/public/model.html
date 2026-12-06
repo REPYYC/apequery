@@ -53,6 +53,7 @@
       <div class="mdl__tabs" id="mdlTabs" role="tablist" aria-label="Browse by">
         <button type="button" role="tab" data-tab="systems" aria-selected="true">Systems</button>
         <button type="button" role="tab" data-tab="guides" aria-selected="false">Guides</button>
+        <button type="button" role="tab" data-tab="hazards" aria-selected="false">Hazards</button>
       </div>
       <nav class="mdl__systems" id="mdlRail" aria-label="House systems"></nav>
     </div>
@@ -97,16 +98,33 @@
   <section class="mdl__more wrap" aria-labelledby="gd-title">
     <p class="eyebrow"><span class="code">Guides</span> Start with a question</p>
     <h2 id="gd-title">You do not need to know <i>what it is called</i>.</h2>
-    <p class="lede">Each guide answers one question by walking through the model, a stop at a time, across whichever systems are involved.</p>
+    <p class="lede">Each guide answers one question by walking through the model, a stop at a time, across whichever systems are involved. Start with what is wrong, what you are planning, or when the house was built.</p>
     <ul class="mdl__guides" id="mdlGuides"></ul>
   </section>
 
+  <section class="mdl__more wrap" aria-labelledby="hz-title">
+    <p class="eyebrow"><span class="code code--haz">Hazards</span> What can go wrong</p>
+    <h2 id="hz-title">See it happen, then <i>stop it</i> happening.</h2>
+    <p class="lede">Thirteen ways a house gets damaged or makes people ill. Each one is shown in the model as it unfolds, with the warning signs, how to prevent it, and what to do if it happens anyway.</p>
+    <ul class="mdl__guides" id="mdlHazards"></ul>
+  </section>
+
+  <section class="mdl__more wrap" aria-labelledby="cal-title">
+    <p class="eyebrow"><span class="code">Calendar</span> Looking after the house</p>
+    <h2 id="cal-title">A season at a <i>time</i>.</h2>
+    <p class="lede">Most expensive repairs start as a small job that was skipped. Each season has a short list. Tick things off as you go; your list stays on this device.</p>
+    <div class="mdl__tabs2" id="mdlCalTabs" role="tablist" aria-label="Season"></div>
+    <p class="small mdl__calp" id="mdlCalProgress"></p>
+    <ul class="mdl__cal" id="mdlCal"></ul>
+  </section>
+
   <section class="mdl__more wrap" aria-labelledby="cmp-title">
-    <p class="eyebrow"><span class="code">Compare</span> Heating</p>
+    <p class="eyebrow"><span class="code">Compare</span> <span id="mdlCmpWhat">Heating</span></p>
     <h2 id="cmp-title">Ten ways to heat the <i>same</i> house.</h2>
-    <p class="lede">The same rooms, the same winter. What changes is the fuel, how the heat travels, and what else the system can do. Pick a row to see it in the model.</p>
+    <p class="lede" id="mdlCmpLede">The same rooms, the same winter. What changes is the fuel, how the heat travels, and what else the system can do. Pick a row to see it in the model.</p>
+    <div class="mdl__tabs2" id="mdlCmpTabs" role="tablist" aria-label="System to compare"></div>
     <div class="mdl__compare" id="mdlCompare"></div>
-    <p class="small">Efficiency figures are typical rated ranges. AFUE is the share of the fuel's heat that reaches the house over a season. COP is units of heat delivered per unit of electricity used; it falls as the outdoor temperature drops. Your own costs depend on local energy rates and how well the house holds heat.</p>
+    <p class="small">Efficiency figures are typical rated ranges. AFUE is the share of the fuel's heat that reaches the house over a season. COP is units of heat delivered per unit of electricity used; it falls as the outdoor temperature drops. UEF rates water heaters and SEER2 rates cooling; higher is better for both. Your own costs depend on local energy rates and how well the house holds heat.</p>
   </section>
 
   <section class="mdl__more wrap" aria-labelledby="gl-title">
