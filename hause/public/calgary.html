@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en-CA" data-palette="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calgary houses, decade by decade · HAUSE</title>
+<meta name="description" content="What is built into a Calgary house depends on the year it went up and what the weather and the ground do to it here. Pick your house's year and see the pipes, wiring and sewer line it was likely built with, and what to check.">
+<meta name="theme-color" content="#111316">
+<link rel="canonical" href="https://hause.ca/calgary">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HAUSE">
+<meta property="og:title" content="Calgary houses, decade by decade · HAUSE">
+<meta property="og:description" content="Pick the year your house was built and see what went into it, what Calgary's weather and ground do to it, and what to check.">
+<meta property="og:url" content="https://hause.ca/calgary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/hause.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/calgary.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="cg-page">
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar is-solid" id="bar">
+  <div class="bar__in">
+    <a class="brand" href="./" aria-label="HAUSE home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 50 32 13l19 37" fill="none" stroke="#ece6da" stroke-width="7"/><rect x="28" y="34" width="8" height="8" fill="var(--ember)"/></svg>
+      <span class="word" aria-hidden="true">H<b>A</b>USE</span>
+    </a>
+    <nav class="nav cg-nav" aria-label="Site">
+      <a href="./">The house</a>
+      <a href="model.html">The model</a>
+      <a href="calgary.html" class="is-here" aria-current="page">Calgary</a>
+      <a href="./#services">Services</a>
+    </nav>
+    <a class="btn btn--sm" href="./#request">Get matched <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================================================ hero -->
+  <section class="cg-hero" aria-labelledby="cg-title">
+    <canvas class="cg-hero__rings" id="cgRings" aria-hidden="true"></canvas>
+    <div class="cg-hero__in wrap">
+      <p class="eyebrow"><span class="code">Calgary</span> The HAUSE portal</p>
+      <h1 id="cg-title">Calgary houses, <i>decade by decade</i>.</h1>
+      <p class="lede">Every house is a record of the year it was built. The pipes, the wiring and the sewer line are whatever was standard then, and Calgary grew outward from its centre one ring of neighbourhoods at a time. Then the weather goes to work: chinooks, hail, deep cold and spring melt. This is what all of that means for the house you live in.</p>
+      <div class="cg-hero__cta">
+        <a class="btn" href="#decoder">Decode your house <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--ghost" href="model.html">Open the 3D model</a>
+      </div>
+      <ol class="cg-toc" aria-label="On this page">
+        <li><a href="#decoder"><b>01</b>Your house, by its year</a></li>
+        <li><a href="#forces"><b>02</b>The weather and the ground</a></li>
+        <li><a href="#materials"><b>03</b>Materials that need a second look</a></li>
+        <li><a href="#year"><b>04</b>A Calgary year</a></li>
+      </ol>
+    </div>
+    <p class="cg-hero__note small wrap" aria-hidden="true">The rings above are an illustration of a city growing outward, not a map.</p>
+  </section>
+
+  <!-- ============================================================ 01 decoder -->
+  <section class="cg-sec cg-dec" id="decoder" aria-labelledby="dec-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="code">01</span> Your house, by its year</p>
+      <h2 id="dec-title">What went into a house built in <i id="decYearT">1975</i>.</h2>
+      <p class="lede">Drag to the year your house was built. Each part of the drawing shows what was standard at the time, and which parts are worth a closer look. Houses get renovated, so this is where to start looking, not a verdict.</p>
+    </div>
+    <div class="cg-dec__app wrap">
+      <div class="cg-dec__stage">
+        <div class="cg-dec__ctl">
+          <label for="decYear" class="cg-dec__lab"><span>Year built</span><output id="decYearOut" for="decYear">1975</output></label>
+          <input type="range" id="decYear" min="1905" max="2025" step="1" value="1975" aria-describedby="decEra">
+          <div class="cg-dec__ticks" aria-hidden="true"><span>1905</span><span>1925</span><span>1945</span><span>1965</span><span>1985</span><span>2005</span><span>2025</span></div>
+          <div class="cg-dec__jump" role="group" aria-label="Jump to an era" id="decJump"></div>
+          <p class="cg-dec__era" id="decEra" aria-live="polite"></p>
+        </div>
+        <figure class="cg-dec__fig">
+          <svg id="decSvg" viewBox="0 0 820 520" role="img" aria-labelledby="decSvgT"><title id="decSvgT">A cut-away drawing of a two-storey house on a basement, with its pipes, wiring, sewer line and heating coloured by what was standard in the chosen year.</title></svg>
+          <figcaption class="cg-dec__key"><span class="is-ok">Standard, fine</span><span class="is-check">Worth a look</span><span class="is-risk">Known problem material</span></figcaption>
+        </figure>
+      </div>
+      <ul class="cg-dec__cards" id="decCards" aria-label="What to check for this year"></ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ 02 forces -->
+  <section class="cg-sec" id="forces" aria-labelledby="forces-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="code">02</span> The weather and the ground</p>
+      <h2 id="forces-title">What the sky and the ground <i>do</i> to a house here.</h2>
+      <p class="lede">A Calgary house lives through long cold, sudden thaws, summer hail, spring melt over clay soil, and smoke from distant fires. Each one leaves its mark in a particular place in the house.</p>
+    </div>
+    <div class="cg-forces wrap" id="cgForces">
+      <article class="cg-force" id="chinook">
+        <div class="cg-force__fig" data-fig="chinook" aria-hidden="true"></div>
+        <div class="cg-force__txt">
+          <p class="eyebrow"><span class="code">Winter</span> Chinooks</p>
+          <h3>A warm wind, and rain <i>inside</i> the attic.</h3>
+          <p>A chinook is a warm, dry wind off the mountains. It can lift the temperature by twenty degrees in a few hours, in the middle of winter. That swing is hard on a roof.</p>
+          <p>Through a cold stretch, damp air leaking up from the house freezes as frost under the roof deck. A chinook melts weeks of it in an afternoon, and it drips through the ceiling. The same thaw melts snow on the roof, which refreezes at the cold eaves and builds ice dams.</p>
+          <ul class="cg-do"><li>Seal the attic hatch, pot lights and every hole through the top-floor ceiling</li><li>Make sure bath fan ducts are connected, insulated and end outdoors</li><li>Keep winter humidity moderate; streaming windows are a sign it is too high</li><li>Pull snow off the lower roof with a roof rake, from the ground</li></ul>
+          <p class="cg-links"><a href="model.html#hazard-attic-rain">Attic rain in the model</a><a href="model.html#hazard-ice-dams">Ice dams</a><a href="model.html#roof--ice-dam">How the roof ices up</a></p>
+        </div>
+      </article>
+      <article class="cg-force" id="hail">
+        <div class="cg-force__fig" data-fig="hail" aria-hidden="true"></div>
+        <div class="cg-force__txt">
+          <p class="eyebrow"><span class="code">Summer</span> Hail</p>
+          <h3>Bruises you cannot see <i>from the street</i>.</h3>
+          <p>Calgary sits in one of the most active hail areas in Canada. Summer thunderstorms can drop stones large enough to dent eavestroughs, crack siding and break windows. On a roof, hail knocks the protective granules off shingles and bruises the mat underneath, and the damage often shows up as leaks years later.</p>
+          <ul class="cg-do"><li>After a storm, look from the ground for dents in vents, eavestroughs and the air conditioner, and granules at the downspouts</li><li>Photograph the damage with the date before anything is repaired</li><li>Call your insurer before signing with any contractor</li><li>At the next re-roof, ask about impact-rated shingles</li></ul>
+          <p class="cg-links"><a href="model.html#hazard-hail">Hail damage in the model</a><a href="model.html#roof--hail">Hail on a roof, layer by layer</a></p>
+        </div>
+      </article>
+      <article class="cg-force" id="cold">
+        <div class="cg-force__fig" data-fig="cold" aria-hidden="true"></div>
+        <div class="cg-force__txt">
+          <p class="eyebrow"><span class="code">Winter</span> Deep cold</p>
+          <h3>When the house depends on <i>everything working</i>.</h3>
+          <p>In a long cold snap a house leans on its furnace, its vents and its pipes all at once. Pipes in outside walls, crawlspaces and garages can freeze and split. Snow drifting over a side-wall vent can shut a furnace down or push exhaust back inside. The water service in the ground can freeze too where it is shallow or exposed to cold air.</p>
+          <ul class="cg-do"><li>Know where the main water shut-off is, and check it turns</li><li>Disconnect garden hoses before the first frost</li><li>Keep furnace and water heater vents clear of snow and ice</li><li>Keep the heat at 15 °C or more when you are away, and have someone check the house</li></ul>
+          <p class="cg-links"><a href="model.html#hazard-frozen-pipes">Frozen pipes in the model</a><a href="model.html#water-supply--frozen">Where pipes freeze</a><a href="model.html#hazard-carbon-monoxide">Carbon monoxide</a><a href="model.html#guide-going-away">Leaving the house empty in winter</a></p>
+        </div>
+      </article>
+      <article class="cg-force" id="melt">
+        <div class="cg-force__fig" data-fig="melt" aria-hidden="true"></div>
+        <div class="cg-force__txt">
+          <p class="eyebrow"><span class="code">Spring and summer</span> Melt and storms</p>
+          <h3>Water finds the <i>lowest</i> way in.</h3>
+          <p>Most basement water is roof and surface water that was never led away from the house. Spring melt and summer cloudbursts also load the city's sewers. When a sewer main runs full it can push back up a house's lateral and out of the basement floor drain. River flooding, as Calgary saw in 2013, is a third kind of water, and the hardest to stop.</p>
+          <ul class="cg-do"><li>Extend downspouts well away from the foundation, onto your own lawn</li><li>Keep the soil sloping away from the house on every side</li><li>Test the sump pump each spring</li><li>Ask a plumber whether a backwater valve fits your main drain, and clean its flap yearly</li><li>Check what your insurance covers: sewer backup and overland flood are often separate</li></ul>
+          <p class="cg-links"><a href="model.html#hazard-basement-flood">Basement flooding</a><a href="model.html#hazard-sewer-backup">Sewer backup</a><a href="model.html#drains--backwater">The backwater valve</a><a href="model.html#drainage">Rain and groundwater</a></p>
+        </div>
+      </article>
+      <article class="cg-force" id="ground">
+        <div class="cg-force__fig" data-fig="ground" aria-hidden="true"></div>
+        <div class="cg-force__txt">
+          <p class="eyebrow"><span class="code">All year</span> Clay, frost and the foundation</p>
+          <h3>The ground <i>moves</i> under a house.</h3>
+          <p>Much of the city sits on clay-rich soil that swells when it is wet and shrinks when it dries. Water dumped beside a wall soaks in, adds pressure and freezes in winter. Small vertical cracks from concrete shrinking are normal. Cracks that grow, run sideways, or come with a wall that bows inward are a job for a structural engineer.</p>
+          <ul class="cg-do"><li>Keep water away from the foundation: downspouts, grading, window wells</li><li>Mark the ends of a crack and the date in pencil, and check it each season</li><li>Call an engineer for horizontal cracks, bowing walls, or doors and windows that suddenly bind</li></ul>
+          <p class="cg-links"><a href="model.html#drainage--wet-basement">A wet basement</a><a href="model.html#structure--load-path">How the load reaches the ground</a></p>
+        </div>
+      </article>
+      <article class="cg-force" id="radon">
+        <div class="cg-force__fig" data-fig="radon" aria-hidden="true"></div>
+        <div class="cg-force__txt">
+          <p class="eyebrow"><span class="code">All year</span> Radon</p>
+          <h3>A gas from the ground with <i>no</i> warning signs.</h3>
+          <p>Radon is a radioactive gas from uranium in soil and rock. It seeps into basements through cracks and gaps, and it is found in houses in every part of the country, Calgary included. It has no smell and no symptoms, and long-term exposure is the leading cause of lung cancer in people who have never smoked. Neighbouring houses can have very different levels.</p>
+          <ul class="cg-do"><li>Test with a long-term detector for at least 91 days, in the heating season</li><li>Place it on the lowest level where someone spends time</li><li>Above 200 Bq/m³, have a certified mitigation professional install a system</li></ul>
+          <p class="cg-links"><a href="model.html#hazard-radon">Radon in the model</a><a href="model.html#radon--mitigated">How a mitigation system works</a></p>
+        </div>
+      </article>
+      <article class="cg-force" id="smoke">
+        <div class="cg-force__fig" data-fig="smoke" aria-hidden="true"></div>
+        <div class="cg-force__txt">
+          <p class="eyebrow"><span class="code">Summer</span> Wildfire smoke</p>
+          <h3>When the outside air is <i>worse</i> than the inside.</h3>
+          <p>Smoke from wildfires, sometimes hundreds of kilometres away, can settle over the city for days. Fine smoke particles get into a house through every gap and through the ventilation system. The aim on a smoky day is to keep outdoor air out and clean the air you have.</p>
+          <ul class="cg-do"><li>Keep windows and doors closed; follow your ventilator maker's advice for smoky days</li><li>Use the finest filter your furnace can take, and run the fan</li><li>Run a portable air cleaner with a HEPA filter in a bedroom: a clean-air room</li></ul>
+          <p class="cg-links"><a href="model.html#ventilation--air-quality">Filters and air quality</a><a href="model.html#ventilation">Ventilation</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ 03 materials -->
+  <section class="cg-sec" id="materials" aria-labelledby="mat-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="code">03</span> Materials that need a second look</p>
+      <h2 id="mat-title">Built to code then, <i>asked about</i> now.</h2>
+      <p class="lede">Each of these was a normal choice in its day. Some fail with age, and insurers, lenders and buyers ask about all of them. Knowing what you have, and having paperwork for what has been replaced, matters when you insure or sell.</p>
+    </div>
+    <div class="cg-mats wrap" id="cgMats">
+      <article class="cg-mat" id="poly-b">
+        <header><span class="cg-mat__sw" style="--sw:#a8adb3"></span><h3>Polybutylene (poly-B)</h3><p class="cg-mat__yrs">Common in houses built from the late 1970s to the mid 1990s</p></header>
+        <p><b>What it looks like:</b> flexible grey plastic water pipe, often stamped PB, with plastic or metal crimp fittings. Look where the pipes leave the water heater and at the main shut-off.</p>
+        <p><b>Why it matters:</b> it tends to fail at the fittings, often without warning, and many insurers ask about it or limit coverage until it is replaced.</p>
+        <p><b>What to do:</b> confirm what you have, then plan a full replacement with a licensed plumber and keep the paperwork.</p>
+        <p class="cg-links"><a href="model.html#water-supply">The supply lines in the model</a></p>
+      </article>
+      <article class="cg-mat" id="kitec">
+        <header><span class="cg-mat__sw" style="--sw:linear-gradient(90deg,#ff8a3d 50%,#3a7bd5 50%)"></span><h3>Kitec</h3><p class="cg-mat__yrs">Installed in some houses from the mid 1990s to about 2007</p></header>
+        <p><b>What it looks like:</b> flexible pipe, usually orange for hot and blue for cold, with brass fittings. It was also used for in-floor heating.</p>
+        <p><b>Why it matters:</b> the brass fittings can corrode and fail, and the product was the subject of a class action. Insurers ask about it.</p>
+        <p><b>What to do:</b> check exposed pipes near the water heater and under sinks, then talk to a plumber about replacement.</p>
+        <p class="cg-links"><a href="model.html#water-supply">The supply lines in the model</a></p>
+      </article>
+      <article class="cg-mat" id="aluminum">
+        <header><span class="cg-mat__sw" style="--sw:#c9ced6"></span><h3>Aluminum branch wiring</h3><p class="cg-mat__yrs">Used in many houses built from about 1965 to 1978</p></header>
+        <p><b>What it looks like:</b> dull silver conductors where wires connect at the panel, and cable jackets printed AL or ALUMINUM.</p>
+        <p><b>Why it matters:</b> aluminum expands and contracts more than copper, and its connections can loosen and overheat at outlets, switches and splices.</p>
+        <p><b>What to do:</b> do not open devices yourself. Have an electrician inspect it and remediate connections with approved methods, and keep the paperwork for your insurer.</p>
+        <p class="cg-links"><a href="model.html#electrical--old-wiring">Older wiring in the model</a></p>
+      </article>
+      <article class="cg-mat" id="knob">
+        <header><span class="cg-mat__sw" style="--sw:#d9c8a0"></span><h3>Knob-and-tube wiring</h3><p class="cg-mat__yrs">The oldest houses, mostly before about 1950</p></header>
+        <p><b>What it looks like:</b> single wires run separately on white porcelain knobs and through porcelain tubes, in the attic or along the basement ceiling.</p>
+        <p><b>Why it matters:</b> it has no ground, its insulation gets brittle, and it was never meant to be buried in insulation. Some may still be live after a partial rewire.</p>
+        <p><b>What to do:</b> have an electrician trace what is still in use and plan its replacement. Most insurers ask about it.</p>
+        <p class="cg-links"><a href="model.html#electrical--old-wiring">Older wiring in the model</a></p>
+      </article>
+      <article class="cg-mat" id="galv">
+        <header><span class="cg-mat__sw" style="--sw:#9a948a"></span><h3>Galvanized steel and lead</h3><p class="cg-mat__yrs">Houses built before about 1960</p></header>
+        <p><b>What it looks like:</b> grey threaded steel water pipe; a lead service line is dull grey and soft enough to scratch easily, and does not attract a magnet.</p>
+        <p><b>Why it matters:</b> steel rusts from the inside until the pressure drops and the threads leak. Lead can dissolve into drinking water.</p>
+        <p><b>What to do:</b> find out what your service line and pipes are made of. If lead is possible, run the cold tap before drinking and have the water tested.</p>
+        <p class="cg-links"><a href="model.html#water-supply">The water service in the model</a></p>
+      </article>
+      <article class="cg-mat" id="sewer">
+        <header><span class="cg-mat__sw" style="--sw:linear-gradient(90deg,#7a6a62 50%,#b5734a 50%)"></span><h3>Cast iron drains and clay sewer lines</h3><p class="cg-mat__yrs">Common in houses built before about 1980</p></header>
+        <p><b>What it looks like:</b> heavy black drain pipe inside the house. The sewer line to the street, which you cannot see, was often clay tile in short lengths.</p>
+        <p><b>Why it matters:</b> cast iron rusts and cracks along the bottom of horizontal runs. Clay joints let in tree roots, which catch waste and block the line.</p>
+        <p><b>What to do:</b> have the sewer line inspected by camera, especially with mature trees nearby or before you buy.</p>
+        <p class="cg-links"><a href="model.html#drains--gravity">Drains and the sewer line</a><a href="model.html#hazard-sewer-backup">Sewer backup</a></p>
+      </article>
+      <article class="cg-mat" id="asbestos">
+        <header><span class="cg-mat__sw" style="--sw:#ffb347"></span><h3>Vermiculite, asbestos and lead paint</h3><p class="cg-mat__yrs">Possible in houses built before about 1990</p></header>
+        <p><b>What it looks like:</b> grey-gold pebbly attic insulation, textured ceilings, small square vinyl floor tiles, white wrap on old heating pipes, and old paint on trim and windows.</p>
+        <p><b>Why it matters:</b> they are safe when left alone and dangerous when sanded, scraped or torn out.</p>
+        <p><b>What to do:</b> have suspect materials tested before any renovation, and hire certified abatement contractors to remove them.</p>
+        <p class="cg-links"><a href="model.html#hazard-hidden-materials">Asbestos and lead in the model</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ 04 a Calgary year -->
+  <section class="cg-sec" id="year" aria-labelledby="year-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="code">04</span> A Calgary year</p>
+      <h2 id="year-title">Twelve months, <i>twelve</i> short lists.</h2>
+      <p class="lede">The weather here sets the house's calendar. Pick a month to see what to do, and what to watch for.</p>
+      <div class="cg-year" id="cgYear"></div>
+    </div>
+  </section>
+
+  <section class="cg-sec cg-end">
+    <div class="wrap cg-end__in">
+      <h2>See it all <i>in 3D</i>.</h2>
+      <p class="lede">Every part on this page is drawn in the HAUSE model, inside a whole house, with what goes wrong and how to prevent it.</p>
+      <div class="cg-hero__cta"><a class="btn" href="model.html">Open the model <span aria-hidden="true">→</span></a><a class="btn btn--ghost" href="./#request">Get matched with a pro</a></div>
+      <p class="small">General education for Calgary homeowners, not advice for any particular house. Rules and programs change: check with the City and a licensed professional before you act.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span>
+      <p>A home and property-services network within AINT. The work doesn't end at the door.</p>
+    </div>
+    <nav aria-label="Footer"><h2>Explore</h2><a href="./">The house</a><a href="model.html">How a house works</a><a href="calgary.html">Calgary houses</a><a href="./#request">Get matched with a pro</a></nav>
+    <nav aria-label="Group"><h2>Group</h2><a href="https://aint.app/" rel="noopener">AINT ↗</a><a href="mailto:info@hause.ca">info@hause.ca</a></nav>
+  </div>
+  <div class="wrap foot__base"><span>© <span id="yr">2026</span> HAUSE. All rights reserved.</span><span>General education, not a design or an inspection of any particular house.</span></div>
+</footer>
+
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+<script src="assets/calgary.js" defer></script>
+</body>
+</html>

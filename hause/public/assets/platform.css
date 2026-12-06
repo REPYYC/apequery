@@ -293,7 +293,7 @@ html.is-journey .scene .side, html.is-journey .zoom__side, html.is-journey .call
 .mdlband__grid b { font-size: 19px; line-height: 1.2; font-weight: 600; color: var(--cream); }
 .mdlband__grid span { font-size: 14.5px; line-height: 1.5; }
 .mdlband__grid em { margin-top: 6px; font: 500 11px/1 var(--mono); font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember); }
-.mdlband__cta { margin-top: 28px; }
+.mdlband__cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 1000px) { .mdlband__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .mdlband__grid { grid-template-columns: 1fr; } .mdlband__grid a { padding: 18px; } }
 @media (prefers-reduced-motion: reduce) { .mdlband__grid a:hover { transform: none; } }

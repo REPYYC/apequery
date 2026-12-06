@@ -9,6 +9,8 @@ const FIND = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4", GUIDE = "M5 4h9l
 
 // what each troubleshooting tag means
 const TAGS = { check: "Check it yourself", pro: "Call a pro", now: "Act now" };
+// headings in the list of systems
+const SGROUP = { Comfort: "Heating, cooling and air", Water: "Water", Power: "Power and fuel", Shell: "The building", Rooms: "Rooms and appliances", Outside: "Outside", Extras: "Extras and upgrades" };
 // remembered per viewer: guide stops and calendar tasks ticked off (a convenience; the page works without it)
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem("hause.model." + k)) || {}; } catch (e) { return {}; } },
@@ -45,7 +47,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       <span class="mdl-seg3" role="group" aria-label="Browse by">${TABS.map(([id, n]) => `<button type="button" class="mdl-sys mdl-sys--tab" data-tab="${id}" aria-pressed="${state.tab === id}">${n}</button>`).join("")}</span>`;
     const byRisk = Object.entries(risks).map(([rk, rn]) => `<p class="mdl-railh">${esc(rn)}</p>` + hazards.map((h, i) => (h.risk === rk ? `<button type="button" class="mdl-sys mdl-sys--guide mdl-sys--haz is-${rk}" data-h="${i}" aria-pressed="${state.mode === "hazard" && i === state.hazard}">${icon(h.icon)}<span>${esc(h.name)}</span></button>` : "")).join("")).join("");
     rail.innerHTML = tools + (state.tab === "hazards" ? byRisk : state.tab === "systems"
-      ? systems.map((s, i) => `<button type="button" class="mdl-sys" data-i="${i}" aria-pressed="${state.mode === "system" && i === state.sys}">${icon(s.icon)}<span>${esc(s.name)}</span><em>${s.variants.length > 1 ? s.variants.length : ""}</em></button>`).join("")
+      ? systems.map((s, i) => (i && s.group !== systems[i - 1].group && SGROUP[s.group] ? `<p class="mdl-railh">${esc(SGROUP[s.group])}</p>` : "") + `<button type="button" class="mdl-sys" data-i="${i}" aria-pressed="${state.mode === "system" && i === state.sys}">${icon(s.icon)}<span>${esc(s.name)}</span><em>${s.variants.length > 1 ? s.variants.length : ""}</em></button>`).join("")
       : groups.map((gr) => `<p class="mdl-railh">${esc(gr.name)}</p>` + guides.map((g, i) => (g.group === gr.id ? `<button type="button" class="mdl-sys mdl-sys--guide${g.group === "wrong" ? " is-wrong" : ""}" data-g="${i}" aria-pressed="${state.mode === "guide" && i === state.guide}">${icon(g.icon)}<span>${esc(g.name)}</span></button>` : "")).join("")).join(""));
     rail.setAttribute("aria-label", state.tab === "systems" ? "House systems" : state.tab === "guides" ? "Guides" : "Hazards");
     document.querySelectorAll("#mdlTabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
@@ -155,6 +157,16 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
 
   /* ------------------------------------------------------------------ hazard mode */
   const tickList = (key, items, cls) => { const done = store.get("prev")[key] || []; return `<ul class="${cls}">${items.map((x, i) => `<li${done.includes(i) ? ' class="is-ticked"' : ""}><input type="checkbox" id="pv-${key}-${i}" data-prev="${i}"${done.includes(i) ? " checked" : ""}><label for="pv-${key}-${i}">${esc(x.text)}</label>${x.go ? `<button type="button" data-go="${esc(x.go)}">See it</button>` : ""}</li>`).join("")}</ul>`; };
+  // links to other hazards, guides or system views, by id or address
+  function related(ids) {
+    const out = (ids || []).map((id) => {
+      const hz = hazards.find((x) => x.id === id); if (hz) return ["hazard-" + id, hz.name, "Hazard"];
+      const g = guides.find((x) => x.id === id); if (g) return ["guide-" + id, g.name, "Guide"];
+      const [a, b] = id.split("--"), sy = systems.find((x) => x.id === a); if (!sy) return null;
+      const v = b && sy.variants.find((x) => x.id === b); return [id, sy.name + (v && sy.variants.length > 1 ? " · " + v.name : ""), "System"];
+    }).filter(Boolean);
+    return out.length ? `<h3 class="mdl-h">Related</h3><ul class="mdl-rel">${out.map(([go, n, k]) => `<li><button type="button" data-go="${esc(go)}"><em>${k}</em>${esc(n)}</button></li>`).join("")}</ul>` : "";
+  }
   function renderHazard() {
     const h = hazards[state.hazard], v = h.v;
     panel.innerHTML = `
@@ -171,6 +183,9 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       ${tickList(h.id, h.prevent, "mdl__cal mdl__cal--one")}
       <h3 class="mdl-h mdl-h--now">If it happens</h3>
       <ol class="mdl-act">${h.act.map((a) => `<li>${esc(a)}</li>`).join("")}</ol>
+      ${h.call ? `<p class="mdl-call"><b>Who to call</b>${esc(h.call)}</p>` : ""}
+      ${h.myths && h.myths.length ? `<h3 class="mdl-h">Myths and facts</h3><dl class="mdl-myths">${h.myths.map((m) => `<div><dt><i>Myth</i>${esc(m.myth)}</dt><dd><i>In fact</i>${esc(m.truth)}</dd></div>`).join("")}</dl>` : ""}
+      ${related(h.related)}
       ${cta}`;
     panel.scrollTop = 0;
   }
@@ -182,15 +197,19 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
 
   /* ------------------------------------------------------------------ guide mode */
   function renderGuide() {
-    const g = guides[state.guide], gr = groups.find((x) => x.id === g.group), done = store.get("done")[g.id] || [], tick = g.group !== "wrong";
+    const g = guides[state.guide], gr = groups.find((x) => x.id === g.group), done = store.get("done")[g.id] || [], tick = g.group !== "wrong", diy = g.group === "diy";
     panel.innerHTML = `
       <p class="eyebrow"><span class="code">Guide</span> ${esc(gr ? gr.name : "")} · ${esc(g.time)}</p>
       <h2 class="mdl-title mdl-title--guide">${esc(g.name)}</h2>
       <p class="mdl-sum">${esc(g.blurb)}</p>
       ${g.group === "wrong" ? `<p class="mdl-tagkey">${Object.entries(TAGS).map(([k, n]) => `<span class="mdl-tag mdl-tag--${k}">${n}</span>`).join("")}</p>` : ""}
-      ${stepsHead(g.group === "wrong" ? "Work down the list" : "The stops")}
+      ${diy ? `<dl class="mdl-diy"><div><dt>Time</dt><dd>${esc(g.time)}</dd></div>${g.often ? `<div><dt>How often</dt><dd>${esc(g.often)}</dd></div>` : ""}${g.tools && g.tools.length ? `<div class="is-wide"><dt>You need</dt><dd>${esc(g.tools.join(", "))}</dd></div>` : ""}</dl>
+        ${g.safety && g.safety.length ? `<h3 class="mdl-h mdl-h--now">Safety first</h3><ul class="mdl-watch mdl-watch--safe">${g.safety.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}` : ""}
+      ${stepsHead(g.group === "wrong" ? "Work down the list" : diy ? "Step by step" : "The stops")}
       ${tick ? `<p class="mdl-progress" id="mdlProgress"></p>` : ""}
-      <ol class="mdl-steps${tick ? " mdl-steps--tick" : ""}">${g.stops.map((s, i) => { const sy = systems[s.si], v = sy.variants[s.vi], st = v.steps[s.ki]; return `<li class="mdl-step${done.includes(i) ? " is-ticked" : ""}">${tick ? `<input type="checkbox" class="mdl-tick" id="tick-${g.id}-${i}" data-tick="${i}"${done.includes(i) ? " checked" : ""} aria-label="Mark stop ${i + 1} as done">` : ""}<button type="button" data-i="${i}" aria-expanded="false"><b>${pad(i + 1)}</b><span><strong>${esc(st.t)}</strong><span class="mdl-step__from">${s.tag ? `<i class="mdl-tag mdl-tag--${s.tag}">${TAGS[s.tag]}</i>` : ""}${esc(sy.name)}${sy.variants.length > 1 ? " · " + esc(v.name) : ""}</span><span class="mdl-step__d"><span class="mdl-step__why">${esc(s.why)}</span>${esc(st.d)}</span></span></button></li>`; }).join("")}</ol>
+      <ol class="mdl-steps${tick ? " mdl-steps--tick" : ""}">${g.stops.map((s, i) => { const sy = systems[s.si], v = sy.variants[s.vi], st = v.steps[s.ki]; return `<li class="mdl-step${done.includes(i) ? " is-ticked" : ""}">${tick ? `<input type="checkbox" class="mdl-tick" id="tick-${g.id}-${i}" data-tick="${i}"${done.includes(i) ? " checked" : ""} aria-label="Mark stop ${i + 1} as done">` : ""}<button type="button" data-i="${i}" aria-expanded="false"><b>${pad(i + 1)}</b><span><strong>${esc(s.title || st.t)}</strong><span class="mdl-step__from">${s.tag ? `<i class="mdl-tag mdl-tag--${s.tag}">${TAGS[s.tag]}</i>` : ""}${esc(sy.name)}${sy.variants.length > 1 ? " · " + esc(v.name) : ""}</span><span class="mdl-step__d">${s.do ? `<span class="mdl-step__do">${esc(s.do)}</span>${s.careful ? `<span class="mdl-step__care">${esc(s.careful)}</span>` : ""}` : `<span class="mdl-step__why">${esc(s.why)}</span>${esc(st.d)}`}</span></span></button></li>`; }).join("")}</ol>
+      ${diy && g.stopIf && g.stopIf.length ? `<h3 class="mdl-h mdl-h--now">Stop and call a pro if</h3><ul class="mdl-watch">${g.stopIf.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
+      ${related(g.related)}
       <div class="mdl-guide-foot"><button type="button" class="mdl-open" hidden>Open this system <span aria-hidden="true">→</span></button><button type="button" data-tab="guides">All guides</button></div>
       ${cta}`;
     panel.scrollTop = 0; paintProgress();
@@ -289,7 +308,13 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   hazards.forEach((h, i) => index.push({ kind: "Hazard", title: h.name, sub: h.blurb, text: h.name + " " + h.blurb + " " + h.signs.join(" "), run: () => openHazard(i) }));
   glossary.forEach((t) => index.push({ kind: "Term", title: t.term, sub: t.text, text: t.term + " " + t.text, run: () => jump(t.go) }));
   index.forEach((x) => { x.lt = x.title.toLowerCase(); x.lx = x.text.toLowerCase(); });
-  function jump(addr) { if (!addr) return; const [a, b] = addr.split("--"), si = systems.findIndex((s) => s.id === a); if (si < 0) return; go(si, Math.max(0, systems[si].variants.findIndex((v) => v.id === b))); const st = $("mdlStage"); if (st) st.scrollIntoView({ block: "start", behavior: smooth }); }
+  function jump(addr) {
+    if (!addr) return;
+    const st = $("mdlStage"), up = () => { if (st) st.scrollIntoView({ block: "start", behavior: smooth }); };
+    if (addr.startsWith("hazard-")) { const hi = hazards.findIndex((x) => x.id === addr.slice(7)); if (hi >= 0) { openHazard(hi); up(); } return; }
+    if (addr.startsWith("guide-")) { const gi = guides.findIndex((x) => x.id === addr.slice(6)); if (gi >= 0) { openGuide(gi); up(); } return; }
+    const [a, b] = addr.split("--"), si = systems.findIndex((s) => s.id === a); if (si < 0) return; go(si, Math.max(0, systems[si].variants.findIndex((v) => v.id === b))); up();
+  }
   let hits = [], sel = 0;
   function search(q) {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);

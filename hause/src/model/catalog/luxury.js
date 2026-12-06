@@ -37,7 +37,7 @@ HEATING.variants.push({
 /* ------------------------------------------------------------------ comfort and luxury */
 const BATH = [1.3, 3.3, -3.0, -0.6]; // the upstairs bathroom floor, clear of the tub and vanity
 export const LUXURY = {
-  id: "luxury", name: "Comfort and luxury", group: "Comfort", pick: "Feature",
+  id: "luxury", name: "Comfort and luxury", group: "Extras", pick: "Feature",
   icon: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z",
   summary: "The things people add once the house works: warm floors, a driveway that clears itself, a hot tub, a sauna, a fireplace, a house that watches for leaks. Each one leans on a system the house already has, which is what decides whether it is a simple add or a project.",
   care: ["Keep the manual and the installer's details for each feature with the house's other records", "Have the gas fireplace serviced every year, like the furnace", "Test the hot tub's ground-fault breaker monthly with its test button", "Check the snowmelt system's glycol strength each autumn", "Replace leak-sensor batteries yearly, and test the shutoff valve twice a year"],

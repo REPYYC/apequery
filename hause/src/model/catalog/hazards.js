@@ -249,7 +249,7 @@ const FIRES = {
 };
 
 /* ------------------------------------------------------------------ the hazards */
-export const HAZARD_RISKS = { water: "Water damage", health: "Health", fire: "Fire", structure: "Structure and roof" };
+export const HAZARD_RISKS = { water: "Water damage", fire: "Fire", weather: "Storms and weather", structure: "Structure and roof", health: "Health and safety" };
 export const HAZARDS = [
   {
     id: "attic-rain", name: "Attic rain", risk: "water", when: "Late winter, after a cold snap", icon: "M2 13 12 4l10 9M8 16v2M12 15v3M16 16v2",
@@ -340,7 +340,7 @@ export const HAZARDS = [
     act: ["Get everyone out, closing doors behind you", "Call 911 from outside", "Never go back in", "For a small pan fire only: turn off the heat and cover it with a lid; never use water"]
   },
   {
-    id: "hail", name: "Hail damage", risk: "structure", when: "Summer storms", icon: "M7 14a4 4 0 1 1 1.2-7.8A5 5 0 0 1 18 8a3 3 0 0 1 0 6M9 19h.01M13 18h.01M16 20h.01",
+    id: "hail", name: "Hail damage", risk: "weather", when: "Summer storms", icon: "M7 14a4 4 0 1 1 1.2-7.8A5 5 0 0 1 18 8a3 3 0 0 1 0 6M9 19h.01M13 18h.01M16 20h.01",
     blurb: "Bruised shingles that look fine from the street and age twice as fast. The damage shows up as leaks years later.",
     view: "roof--hail",
     signs: ["Dents in roof vents, eavestroughs, downspouts and the air conditioner", "Granules collecting at the downspouts after a storm", "Dark, soft spots on the shingles", "Torn screens and chipped siding on one side of the house"],
