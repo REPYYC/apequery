@@ -67,7 +67,23 @@ export const KIND = {
   mould: { c: 0x7fbf4f, n: "Mould spores" },
   asb: { c: 0xffb347, n: "Possible asbestos" },
   lead: { c: 0x9aa5ff, n: "Possible lead" },
-  fire: { c: 0xff7a2a, n: "Flame" }
+  fire: { c: 0xff7a2a, n: "Flame" },
+  ember: { c: 0xffa040, n: "Embers" },
+  wind: { c: 0xbfe3ff, n: "Wind" },
+  uplift: { c: 0xff5a8a, n: "Wind uplift" },
+  surge: { c: 0xfff27a, n: "Power surge" },
+  crack: { c: 0xff8a5a, n: "Crack" },
+  root: { c: 0xa07a4a, n: "Roots and branches" },
+  creosote: { c: 0x7a4a2a, n: "Creosote" },
+  pest: { c: 0xc8a888, n: "Mice and pests" },
+  risk: { c: 0xffb347, n: "Fall risk" },
+  safe: { c: 0x5fe07a, n: "Safer setup" },
+  polyb: { c: 0xa8adb3, n: "Polybutylene (grey)" },
+  kitec: { c: 0xff8a3d, n: "Kitec, hot side (orange)" },
+  kitecb: { c: 0x3a7bd5, n: "Kitec, cold side (blue)" },
+  galv: { c: 0x9a948a, n: "Galvanized steel" },
+  rust: { c: 0xa0522d, n: "Rust" },
+  castiron: { c: 0x7a6a62, n: "Cast iron drain" }
 };
 
 // equipment tones
