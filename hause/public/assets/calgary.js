@@ -68,8 +68,9 @@
   var M = "model.html#";
   var PARTS = [
     { id: "service", name: "Water service line", where: "Street to the main shut-off", tag: [586, 378], eras: [
-      [1905, 1960, "Lead or steel possible", "risk", "Older water services were sometimes lead, or galvanized steel that rusts inside. Lead can get into drinking water. Find out what your service line is made of, and have the water tested if it might be lead.", "water-supply", "The water service"],
-      [1960, 2026, "Copper or plastic", "ok", "Copper, and later plastic, water services last a long time. Know where the main shut-off is, and check that it turns.", "water-supply", "The water service"]] },
+      [1905, 1939, "Steel or copper", "check", "Older water services may be galvanized steel, which rusts inside and can hold lead from old fittings. Find out what yours is made of; the City can tell you about the public part of the line.", "water-supply", "The water service"],
+      [1939, 1948, "Lead possible", "risk", "The City says lead water service lines were used in Calgary mainly in houses built from 1939 to 1947, when copper was scarce. Call 311 if you think you have one; the City runs a free yearly lead test for homes with lead lines.", "water-supply", "The water service"],
+      [1948, 2026, "Copper or plastic", "ok", "Copper, and later plastic, water services last a long time. Know where the main shut-off is, and check that it turns.", "water-supply", "The water service"]] },
     { id: "supply", name: "Water pipes", where: "Inside the house", tag: [452, 304], eras: [
       [1905, 1955, "Galvanized steel", "risk", "Steel pipe rusts from the inside until the pressure drops and the threads leak. Many have been replaced; look at the pipes near the main shut-off and the water heater.", "water-supply", "The supply lines"],
       [1955, 1978, "Copper", "ok", "Copper is durable. In older runs, look for green crust at the joints and pinhole leaks.", "water-supply", "The supply lines"],

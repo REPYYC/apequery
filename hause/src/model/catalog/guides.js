@@ -2,6 +2,7 @@
 // "wrong" (something is wrong: likely causes, most common first) and "age" (what to expect from a house of an era). Each stop names a system,
 // a type and one of its steps (by the step's title), plus a line on why this stop is in this guide.
 // tag (troubleshooters only): "check" something to look at yourself, "pro" a job for a tradesperson, "now" act at once
+import { DIY_GUIDES } from "./guides-diy.js";
 const stop = (sys, v, t, why, tag) => ({ sys, v, t, why, tag });
 
 export const GUIDES = [
@@ -395,6 +396,7 @@ export const GUIDES = [
 export const GUIDE_GROUPS = [
   { id: "wrong", name: "Something is wrong", note: "Likely causes, most common first. Each stop is marked as something to check yourself, a job for a pro, or a reason to act now." },
   { id: "how", name: "How to, and what to know", note: "Questions that come up when you move in, plan work, or get ready for a season." },
+  { id: "diy", name: "Do it yourself", note: "Hands-on jobs most owners can do with simple tools, step by step, with the point where you stop and call a pro." },
   { id: "age", name: "By the age of the house", note: "What houses of each era were built with, and what that means now." }
 ];
 
@@ -440,3 +442,4 @@ export const CALENDAR = [
     t("Look in the attic once for frost on the nails", "roof--ice-dam")
   ] }
 ];
+GUIDES.push(...DIY_GUIDES);

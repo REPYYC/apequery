@@ -11,6 +11,9 @@ import "./more.js";
 import { LUXURY } from "./luxury.js";
 import { heatMap } from "./envelope.js";
 export { HAZARDS, HAZARD_RISKS } from "./hazards.js";
+import { HAZARDS } from "./hazards.js";
+import { MORE_HAZARDS } from "./hazards-more.js";
+HAZARDS.push(...MORE_HAZARDS);
 
 // everything at once: the default layout of each system, one layer per step
 const HOUSE = {
