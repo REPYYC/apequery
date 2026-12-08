@@ -16,6 +16,7 @@ import { SYSTEMS, LAYERS, HAZARDS, HAZARD_RISKS } from "./catalog/index.js";
 import { GUIDES, GUIDE_GROUPS, CALENDAR } from "./catalog/guides.js";
 import { GLOSSARY } from "./catalog/glossary.js";
 import { mountUI } from "./ui.js";
+import { mountNav } from "./nav.js";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarse = matchMedia("(pointer: coarse)").matches;
@@ -295,5 +296,6 @@ function start() {
   try { engine = createEngine(host, canvas, labelBox); } catch (e) { console.error(e); engine = null; }
   document.documentElement.classList.add(engine ? "has-model" : "no-model");
   window.HAUSE_MODEL = { engine, systems: SYSTEMS, guides: GUIDES, hazards: HAZARDS, ui: mountUI({ systems: SYSTEMS, layers: LAYERS, levels: LEVELS, guides: GUIDES, groups: GUIDE_GROUPS, calendar: CALENDAR, hazards: HAZARDS, risks: HAZARD_RISKS, glossary: GLOSSARY, engine, reduce }) };
+  window.HAUSE_MODEL.nav = mountNav({ ui: window.HAUSE_MODEL.ui, engine, reduce });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

@@ -50,6 +50,7 @@
         <h1>How a house <i>works</i></h1>
         <p>Pick a system and switch its type, or follow a guide that answers one question.</p>
         <button type="button" class="mdl-find" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><span>Search the model</span><kbd>/</kbd></button>
+        <button type="button" class="mdl-explore" data-explore><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg><span><b>Explore</b><small>Every system, guide and hazard</small></span><kbd>E</kbd></button>
       </div>
       <div class="mdl__tabs" id="mdlTabs" role="tablist" aria-label="Browse by">
         <button type="button" role="tab" data-tab="systems" aria-selected="true">Systems</button>
@@ -63,6 +64,8 @@
       <canvas id="mdlCanvas" tabindex="0" aria-label="3D x-ray drawing of a two-storey house showing the selected system. Arrow keys turn it, plus and minus zoom." role="img"></canvas>
       <p class="mdl__loading" aria-hidden="true"><i></i>Drawing the house</p>
       <div class="mdl__labels" id="mdlLabels" aria-hidden="true"></div>
+      <nav class="mdl-crumbs" id="mdlCrumbs" aria-label="You are here"></nav>
+      <button type="button" class="mdl-compass" id="mdlCompass" aria-label="Back to the front view" title="The street side of the house. Click to return to the front view."><i></i><b>Street</b></button>
       <div class="mdl__tools" id="mdlTools" role="group" aria-label="View">
         <button type="button" data-act="home">Reset</button>
         <button type="button" data-act="spin" aria-pressed="false">Spin</button>
@@ -86,6 +89,7 @@
       <div class="mdl__stepper" id="mdlStepper" role="group" aria-label="Tour steps">
         <button type="button" data-d="-1" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <p><b id="mdlStepN"></b><span id="mdlStepT"></span></p>
+        <div class="mdl-dots" id="mdlDots" role="group" aria-label="Jump to a step"></div>
         <button type="button" data-d="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <p class="mdl__hint" id="mdlHint" aria-hidden="true">Drag to rotate · scroll or pinch to zoom</p>

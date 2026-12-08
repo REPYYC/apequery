@@ -42,13 +42,17 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   }));
 
   /* ------------------------------------------------------------------ rail */
+  // folded groups in the list (desktop), remembered for the visit
+  const folded = new Set();
+  const head = (key, name, n, cls = "") => `<button type="button" class="mdl-railh is-fold${cls}" data-fold="${esc(key)}" aria-expanded="${!folded.has(key)}"><i aria-hidden="true"></i><span>${esc(name)}</span><em>${n}</em></button>`;
+  const prog = (on) => (on && state.step != null ? `<i class="mdl-sys__p" style="--p:${((at() + 1) / count()) * 100}%"></i>` : "");
   function renderRail() {
     const tools = `<button type="button" class="mdl-sys mdl-sys--tool" data-act="find" aria-label="Search">${icon(FIND)}<span>Search</span></button>
       <span class="mdl-seg3" role="group" aria-label="Browse by">${TABS.map(([id, n]) => `<button type="button" class="mdl-sys mdl-sys--tab" data-tab="${id}" aria-pressed="${state.tab === id}">${n}</button>`).join("")}</span>`;
-    const byRisk = Object.entries(risks).map(([rk, rn]) => `<p class="mdl-railh">${esc(rn)}</p>` + hazards.map((h, i) => (h.risk === rk ? `<button type="button" class="mdl-sys mdl-sys--guide mdl-sys--haz is-${rk}" data-h="${i}" aria-pressed="${state.mode === "hazard" && i === state.hazard}">${icon(h.icon)}<span>${esc(h.name)}</span></button>` : "")).join("")).join("");
+    const byRisk = Object.entries(risks).map(([rk, rn]) => head("r-" + rk, rn, hazards.filter((h) => h.risk === rk).length, " is-" + rk) + hazards.map((h, i) => (h.risk === rk ? `<button type="button" class="mdl-sys mdl-sys--guide mdl-sys--haz is-${rk}" data-h="${i}" data-grp="r-${rk}" aria-pressed="${state.mode === "hazard" && i === state.hazard}"${folded.has("r-" + rk) ? " hidden" : ""}>${icon(h.icon)}<span>${esc(h.name)}</span>${prog(state.mode === "hazard" && i === state.hazard)}</button>` : "")).join("")).join("");
     rail.innerHTML = tools + (state.tab === "hazards" ? byRisk : state.tab === "systems"
-      ? systems.map((s, i) => (i && s.group !== systems[i - 1].group && SGROUP[s.group] ? `<p class="mdl-railh">${esc(SGROUP[s.group])}</p>` : "") + `<button type="button" class="mdl-sys" data-i="${i}" aria-pressed="${state.mode === "system" && i === state.sys}">${icon(s.icon)}<span>${esc(s.name)}</span><em>${s.variants.length > 1 ? s.variants.length : ""}</em></button>`).join("")
-      : groups.map((gr) => `<p class="mdl-railh">${esc(gr.name)}</p>` + guides.map((g, i) => (g.group === gr.id ? `<button type="button" class="mdl-sys mdl-sys--guide${g.group === "wrong" ? " is-wrong" : g.group === "diy" ? " is-diy" : ""}" data-g="${i}" aria-pressed="${state.mode === "guide" && i === state.guide}">${icon(g.icon)}<span>${esc(g.name)}</span></button>` : "")).join("")).join(""));
+      ? systems.map((s, i) => (i && s.group !== systems[i - 1].group && SGROUP[s.group] ? head("s-" + s.group, SGROUP[s.group], systems.filter((x) => x.group === s.group).length, " is-g-" + s.group.toLowerCase()) : "") + `<button type="button" class="mdl-sys" data-i="${i}" data-grp="s-${esc(s.group)}" aria-pressed="${state.mode === "system" && i === state.sys}"${i && folded.has("s-" + s.group) ? " hidden" : ""}>${icon(s.icon)}<span>${esc(s.name)}</span><em>${s.variants.length > 1 ? s.variants.length : ""}</em>${prog(state.mode === "system" && i === state.sys)}</button>`).join("")
+      : groups.map((gr) => head("g-" + gr.id, gr.name, guides.filter((g) => g.group === gr.id).length, " is-" + gr.id) + guides.map((g, i) => (g.group === gr.id ? `<button type="button" class="mdl-sys mdl-sys--guide${g.group === "wrong" ? " is-wrong" : g.group === "diy" ? " is-diy" : ""}" data-g="${i}" data-grp="g-${gr.id}" aria-pressed="${state.mode === "guide" && i === state.guide}"${folded.has("g-" + gr.id) ? " hidden" : ""}>${icon(g.icon)}<span>${esc(g.name)}</span>${prog(state.mode === "guide" && i === state.guide)}</button>` : "")).join("")).join(""));
     rail.setAttribute("aria-label", state.tab === "systems" ? "House systems" : state.tab === "guides" ? "Guides" : "Hazards");
     document.querySelectorAll("#mdlTabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
     const active = rail.querySelector('.mdl-sys[aria-pressed="true"]');
@@ -56,6 +60,8 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   }
   function setTab(t) { state.tab = t; renderRail(); }
   rail.addEventListener("click", (e) => {
+    const f = e.target.closest("[data-fold]");
+    if (f) { const k = f.dataset.fold; if (folded.has(k)) folded.delete(k); else folded.add(k); f.setAttribute("aria-expanded", String(!folded.has(k))); rail.querySelectorAll(`[data-grp="${k}"]`).forEach((x) => { x.hidden = folded.has(k); }); return; }
     const b = e.target.closest(".mdl-sys"); if (!b) return;
     if (b.dataset.act === "find") openSearch(); else if (b.dataset.tab) setTab(b.dataset.tab);
     else if (b.dataset.g != null) openGuide(+b.dataset.g); else if (b.dataset.h != null) openHazard(+b.dataset.h); else go(+b.dataset.i, 0);
@@ -101,9 +107,12 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     stepT.textContent = i == null ? "" : guide ? guides[state.guide].stops[i].t : curV().steps[i].t;
     stepper.querySelector('[data-d="-1"]').disabled = i == null;
     stepper.querySelector('[data-d="1"]').disabled = i != null && i >= n - 1;
+    const p = rail.querySelector('.mdl-sys[aria-pressed="true"] .mdl-sys__p'), a = rail.querySelector('.mdl-sys[aria-pressed="true"]');
+    if (a && i != null) { if (p) p.style.setProperty("--p", `${((i + 1) / n) * 100}%`); else a.insertAdjacentHTML("beforeend", prog(true)); } else if (p) p.remove();
+    document.dispatchEvent(new CustomEvent("hause:state"));
   }
   if (stepper) stepper.addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return;
     const d = +b.dataset.d, i = at();
     move(d > 0 ? (i == null ? 0 : i + 1) : (i === 0 ? null : i - 1), false, true);
   });
@@ -131,7 +140,8 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     const s = cur(), v = curV(), many = s.variants.length > 1;
     panel.innerHTML = `
       <p class="eyebrow"><span class="code">${pad(state.sys + 1)} / ${pad(systems.length)}</span> ${esc(s.group || "System")}</p>
-      <h2 class="mdl-title">${esc(s.name)}</h2>
+      <h2 class="mdl-title"><span class="mdl-ico is-g-${esc((s.group || "overview").toLowerCase())}">${icon(s.icon)}</span>${esc(s.name)}</h2>
+      <p class="mdl-meta">${many ? `<span><b>${s.variants.length}</b> types</span>` : ""}<span><b>${v.steps.length}</b> steps</span></p>
       <p class="mdl-sum">${esc(s.summary)}</p>
       ${many ? `<h3 class="mdl-h">${esc(s.pick || "Type")}</h3>
       <div class="mdl-variants" role="group" aria-label="${esc(s.pick || "Type")}">${s.variants.map((x, i) => `<button type="button" class="mdl-var" data-i="${i}" aria-pressed="${i === state.variant}">${esc(x.name)}</button>`).join("")}</div>` : ""}
@@ -173,7 +183,8 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     const h = hazards[state.hazard], v = h.v;
     panel.innerHTML = `
       <p class="eyebrow"><span class="code code--haz">Hazard</span> ${esc(risks[h.risk] || "")} · ${esc(h.when)}</p>
-      <h2 class="mdl-title">${esc(h.name)}</h2>
+      <h2 class="mdl-title"><span class="mdl-ico is-${h.risk}">${icon(h.icon)}</span>${esc(h.name)}</h2>
+      <p class="mdl-meta"><span><b>${h.signs.length}</b> warning signs</span><span><b>${h.prevent.length}</b> ways to prevent it</span><span><b>${v.steps.length}</b> steps</span></p>
       <p class="mdl-sum">${esc(h.blurb)}</p>
       <h3 class="mdl-h">Warning signs</h3>
       <ul class="mdl-watch">${h.signs.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
@@ -203,7 +214,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     const g = guides[state.guide], gr = groups.find((x) => x.id === g.group), done = store.get("done")[g.id] || [], tick = g.group !== "wrong", diy = g.group === "diy";
     panel.innerHTML = `
       <p class="eyebrow"><span class="code">Guide</span> ${esc(gr ? gr.name : "")} · ${esc(g.time)}</p>
-      <h2 class="mdl-title mdl-title--guide">${esc(g.name)}</h2>
+      <h2 class="mdl-title mdl-title--guide"><span class="mdl-ico is-${g.group}">${icon(g.icon)}</span>${esc(g.name)}</h2>
       <p class="mdl-sum">${esc(g.blurb)}</p>
       ${g.group === "wrong" ? `<p class="mdl-tagkey">${Object.entries(TAGS).map(([k, n]) => `<span class="mdl-tag mdl-tag--${k}">${n}</span>`).join("")}</p>` : ""}
       ${diy ? `<dl class="mdl-diy"><div><dt>Time</dt><dd>${esc(g.time)}</dd></div>${g.often ? `<div><dt>How often</dt><dd>${esc(g.often)}</dd></div>` : ""}${g.tools && g.tools.length ? `<div class="is-wide"><dt>You need</dt><dd>${esc(g.tools.join(", "))}</dd></div>` : ""}</dl>
@@ -429,5 +440,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     hcards.innerHTML = Object.entries(risks).map(([rk, rn]) => `<li class="mdl__guides-h"><h3>${esc(rn)}</h3></li>` + hazards.map((h, i) => (h.risk === rk ? `<li><button type="button" data-h="${i}" class="is-${rk}">${icon(h.icon)}<strong>${esc(h.name)}</strong><span>${esc(h.blurb)}</span><em>${esc(h.when)} →</em></button></li>` : "")).join("")).join("");
     hcards.addEventListener("click", (e) => { const b = e.target.closest("[data-h]"); if (b) { openHazard(+b.dataset.h); toTop(); } });
   }
-  return { go, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, guides, hazards };
+  // tab counts in the rail head
+  document.querySelectorAll("#mdlTabs button").forEach((b) => { const n = { systems: systems.length, guides: guides.length, hazards: hazards.length }[b.dataset.tab]; if (n && !b.querySelector("em")) b.insertAdjacentHTML("beforeend", `<em>${n}</em>`); });
+  return { go, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
 }
