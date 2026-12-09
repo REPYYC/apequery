@@ -594,3 +594,4 @@
 .mdl-mat b { color: var(--cream); margin-right: 4px; }
 .mdl-mat__go { display: flex; flex-wrap: wrap; gap: 6px; }
 .mdl-mat__go button { padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), 0.5); background: none; color: var(--ember); font-size: 12px; cursor: pointer; }
+@media (max-width: 1000px) { .mdl__tools { left: 104px; justify-content: flex-end; overflow-x: auto; scrollbar-width: none; } .mdl__tools::-webkit-scrollbar { display: none; } .mdl__tools button { flex: none; } .mdl__tools [data-st="compare"] { display: none; } }
