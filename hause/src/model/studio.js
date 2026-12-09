@@ -2,6 +2,7 @@
 // outdoor temperature (the thermal camera reacts), inspect mode (every labelled part opens a card), a side-by-side
 // compare of two types of the same system, and a card that says what changed when you swap types.
 import { GLOSSARY } from "./catalog/glossary.js";
+import { ROOFS, SIDINGS } from "./dollhouse.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -33,12 +34,18 @@ export function mountStudio({ ui, engine }) {
   const view = () => (state.mode === "hazard" ? hazards[state.hazard].v : systems[state.sys].variants[state.variant]);
 
   /* ---------------------------------------------------------------- the controls sheet */
-  tools.insertAdjacentHTML("beforeend", `<button type="button" data-st="inspect" aria-pressed="false" title="Show every part of this view, and click one to learn about it">Inspect</button><button type="button" data-st="compare" aria-pressed="false" title="Two types side by side">Compare</button><button type="button" data-st="controls" aria-expanded="false" aria-controls="mdlStudio">Controls</button>`);
+  tools.insertAdjacentHTML("beforeend", `<button type="button" data-st="inspect" aria-pressed="false" title="Show every part of this view, and click one to learn about it">Inspect</button><button type="button" data-st="compare" aria-pressed="false" title="Two types side by side">Compare</button><button type="button" data-st="doll" aria-pressed="false" title="A solid house with real materials, its near walls cut away">Dollhouse</button><button type="button" data-st="controls" aria-expanded="false" aria-controls="mdlStudio">Controls</button>`);
   const sheet = document.createElement("div");
   sheet.className = "mdl__view mdl-studio"; sheet.id = "mdlStudio"; sheet.hidden = true;
   const seg = (key, list, on) => `<div class="mdl__seg mdl-studio__seg" data-key="${key}">${list.map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(on)}">${n}</button>`).join("")}</div>`;
   const pipes = engine.pipes();
   sheet.innerHTML = `<div class="mdl__view-head"><b>Controls</b><button type="button" data-st="close" aria-label="Close controls">Close</button></div>
+    <p class="mdl__view-h">Look</p>${seg("look", [["xray", "X-ray"], ["doll", "Dollhouse"], ["both", "Both"]], "xray")}
+    <label class="mdl__check" for="mdlCut"><input type="checkbox" id="mdlCut" checked><span>Cut away the walls facing you</span></label>
+    <p class="mdl__view-h">Roof</p>${seg("roof", ROOFS.map((r) => [r.id, r.name.split(" ")[0] === "Low-slope" ? "Flat" : r.name.split(" ")[0]]), "asphalt")}
+    <p class="mdl__view-h">Siding</p>${seg("siding", SIDINGS.map((r) => [r.id, r.name]), "vinyl")}
+    <p class="mdl__view-h">Weather on the house</p>${seg("weather", [["", "None"], ["hail", "Hail"], ["rain", "Rain"]], "")}
+    <div class="mdl-mat" id="mdlMat"></div>
     <p class="mdl__view-h">Camera</p>${seg("view", VIEWS, "")}
     <p class="mdl__view-h">Show</p><div class="mdl__seg mdl-studio__seg" data-key="proxy"><button type="button" data-v="spin" aria-pressed="false">Spin</button><button type="button" data-v="labels" aria-pressed="true">Labels</button><button type="button" data-v="glass" aria-pressed="false">Inside the equipment</button></div>
     <p class="mdl__view-h">Animation speed</p>${seg("speed", SPEEDS, 1)}
@@ -57,11 +64,30 @@ export function mountStudio({ ui, engine }) {
     const key = b.parentElement.dataset.key, v = b.dataset.v;
     if (key === "proxy") { const t = tools.querySelector(`[data-act="${v}"]`); if (t) { t.click(); b.setAttribute("aria-pressed", t.getAttribute("aria-pressed")); } return; }
     if (key !== "view") b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    if (key === "view") engine.view(v);
+    if (key === "look") setLook(v);
+    else if (key === "roof") { engine.doll.setRoof(v); look === "xray" && setLook("both"); matCard("roof", v); }
+    else if (key === "siding") { engine.doll.setSiding(v); look === "xray" && setLook("both"); matCard("siding", v); }
+    else if (key === "weather") { engine.doll.setWeather(v); if (v && look === "xray") setLook("both"); if (v) { $("mdlCut").checked = false; engine.doll.setCutaway(false); } }
+    else if (key === "view") engine.view(v);
     else if (key === "speed") engine.setSpeed(+v);
     else if (key === "supply") { legendFrom(engine.setPipes(v, null)); note("mdlMatS", "supply", v); }
     else if (key === "drain") { legendFrom(engine.setPipes(null, v)); note("mdlMatD", "drain", v); }
   });
+  // the look, and a card on the material just chosen
+  let look = "xray";
+  function setLook(v) {
+    look = v; engine.setLook(v);
+    sheet.querySelectorAll('[data-key="look"] button').forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === v)));
+    tools.querySelector('[data-st="doll"]').setAttribute("aria-pressed", String(v !== "xray"));
+    stage.classList.toggle("is-doll", v !== "xray");
+  }
+  function matCard(kind, id) {
+    const m = (kind === "roof" ? ROOFS : SIDINGS).find((x) => x.id === id), box = $("mdlMat"); if (!m || !box) return;
+    box.innerHTML = `<p class="eyebrow"><span class="code">${kind === "roof" ? "Roof" : "Siding"}</span> ${esc(m.name)}</p><p>${esc(m.what)}</p><p><b>Hail</b> ${esc(m.hail)}</p><p><b>Watch for</b> ${esc(m.watch)}</p>
+      <p class="mdl-mat__go"><button type="button" data-go="${kind === "roof" ? "roof--roof-layers" : "structure--wall-layers"}">See the layers behind it →</button><button type="button" data-go="hazard-hail">Hail damage →</button></p>`;
+  }
+  $("mdlCut").addEventListener("change", (e) => engine.doll.setCutaway(e.target.checked));
+  sheet.addEventListener("click", (e) => { const g = e.target.closest("[data-go]"); if (g) { const a = g.dataset.go; location.hash = a; } });
   const temp = $("mdlTemp"), tOut = $("mdlTempOut");
   temp.addEventListener("input", () => {
     const t = +temp.value, k = Math.max(0, Math.min(1, (20 - t) / 55));
@@ -119,6 +145,7 @@ export function mountStudio({ ui, engine }) {
   tools.addEventListener("click", (e) => {
     const b = e.target.closest("[data-st]"); if (!b) return;
     if (b.dataset.st === "controls") openSheet(sheet.hidden);
+    if (b.dataset.st === "doll") { setLook(look === "xray" ? "both" : "xray"); if (look !== "xray") openSheet(true); }
     if (b.dataset.st === "inspect") setInspect(!inspecting);
     if (b.dataset.st === "compare") setCompare(!cmpOn);
   });

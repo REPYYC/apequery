@@ -586,3 +586,11 @@
 .mdl-diff s { color: var(--cream-3); margin-right: 6px; }
 @media (max-width: 1000px) { .mdl-part { top: 52px; } .mdl-diff { top: 52px; } .mdl-cmp__t { font-size: 11.5px; } .mdl-cmp__t th { display: none; } }
 @media (max-width: 1000px) { .mdl__tools [data-act="home"] { display: none; } .mdl__tools { gap: 4px; } .mdl__tools button { padding: 0 9px; font-size: 11px; min-height: 32px; } }
+/* the dollhouse controls and material card */
+.mdl__tools [data-st="doll"][aria-pressed="true"] { color: var(--on-accent); background: var(--ember); border-color: var(--ember); }
+.mdl-mat { display: grid; gap: 6px; margin: 8px 0 4px; }
+.mdl-mat:empty { display: none; }
+.mdl-mat p { margin: 0; color: var(--cream-2); font-size: 12.5px; line-height: 1.5; }
+.mdl-mat b { color: var(--cream); margin-right: 4px; }
+.mdl-mat__go { display: flex; flex-wrap: wrap; gap: 6px; }
+.mdl-mat__go button { padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), 0.5); background: none; color: var(--ember); font-size: 12px; cursor: pointer; }

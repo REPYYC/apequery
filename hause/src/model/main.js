@@ -18,6 +18,7 @@ import { GLOSSARY } from "./catalog/glossary.js";
 import { mountUI } from "./ui.js";
 import { mountNav } from "./nav.js";
 import { mountStudio } from "./studio.js";
+import { createDollhouse } from "./dollhouse.js";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarse = matchMedia("(pointer: coarse)").matches;
@@ -47,6 +48,7 @@ function createEngine(host, canvas, labelBox) {
   scene.add(new THREE.HemisphereLight(0xe6eef7, 0x2a3038, 1.9));
   const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(6, 12, 9); scene.add(sun);
   const shell = createShell(liftable); scene.add(shell.group);
+  const doll = createDollhouse(liftable); scene.add(doll.group);
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.enablePan = false; controls.rotateSpeed = 0.7; controls.zoomSpeed = 0.7;
@@ -277,6 +279,7 @@ function createEngine(host, canvas, labelBox) {
       paintClip(); if (current) current.spinners.forEach((s) => { s.holder.position.y = lift(s.f.at[1], s.f.at[2]); });
     }
     if (current) current.spinners.forEach((s) => { s.g.rotation.y += dt * s.speed * (reduce ? 0.2 : 1); });
+    doll.update(camera, controls.target, dt);
     if (cmp && current) {
       const w = Math.floor(W / 2), a0 = camera.aspect;
       camera.aspect = w / H; camera.updateProjectionMatrix(); renderer.setScissorTest(true);
@@ -326,6 +329,9 @@ function createEngine(host, canvas, labelBox) {
       if (P) flyTo({ ...h, az: pose().az, ...P, target: P.target ? [P.target[0], lift(P.target[1], 0), P.target[2]] : h.target });
     },
     setSpeed(m) { speedMul = Math.max(0, Math.min(3, m)); },
+    // the look: x-ray lines, the solid dollhouse, or both together
+    setLook(look) { doll.setOn(look !== "xray"); shell.group.visible = look !== "doll"; },
+    doll,
     // how strongly background layers (such as the thermal camera) are drawn
     setOverlayGain(g) { overlayUniforms.uGain.value = Math.max(0.1, Math.min(1, g)); },
     debug: { camera, controls, uniforms, scene, pose, renderer, state, ratio: () => ratio, overlays }
