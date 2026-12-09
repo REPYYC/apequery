@@ -17,6 +17,7 @@ import { GUIDES, GUIDE_GROUPS, CALENDAR } from "./catalog/guides.js";
 import { GLOSSARY } from "./catalog/glossary.js";
 import { mountUI } from "./ui.js";
 import { mountNav } from "./nav.js";
+import { mountStudio } from "./studio.js";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarse = matchMedia("(pointer: coarse)").matches;
@@ -62,13 +63,22 @@ function createEngine(host, canvas, labelBox) {
   let apartTween = null;
   const overlays = new Map();
 
+  // ---- pipe materials: the same plumbing drawn in another material (water lines and drains)
+  const pipes = { supply: "pex", drain: "abs" };
+  const PIPE_MAP = {
+    copper: { cold: "copperc", hot: "copperh" }, polyb: { cold: "polyb", hot: "polyb" }, kitec: { cold: "kitecb", hot: "kitec" },
+    galv: { cold: "galv", hot: "galv" }, castiron: { drain: "castiron", vent: "castiron" }
+  };
+  const remap = (k) => (PIPE_MAP[pipes.supply] && PIPE_MAP[pipes.supply][k]) || (PIPE_MAP[pipes.drain] && PIPE_MAP[pipes.drain][k]) || k;
+  let speedMul = 1, inspect = false, onInspect = null, cmp = null;
+
   // ---- one system view, built from a variant's build(b)
   function build(variant, uni, quiet) {
     const solid = new Solid(), flows = new Flows(), emit = new Emit(), panels = new Panels(), fans = [], labs = [], kinds = [];
     const note = (k, o) => { if (o && o.legend === false) return; if (!kinds.includes(k)) kinds.push(k); };
     let maxSt = 0; const seen = (st) => { if (st > maxSt) maxSt = st; return st || 0; };
     const b = {
-      pipe(kind, pts, o = {}) { note(kind, o); if (o.to) note(o.to, o); flows.pipe(pts, o.r || 0.04, seen(o.st), o.speed == null ? 0.6 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
+      pipe(kind, pts, o = {}) { kind = remap(kind); note(kind, o); if (o.to) note(o.to, o); flows.pipe(pts, o.r || 0.04, seen(o.st), o.speed == null ? 0.6 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
       duct(kind, pts, o = {}) { note(kind, o); if (o.to) note(o.to, o); flows.duct(pts, o.w || 0.4, o.h || 0.24, seen(o.st), o.speed == null ? 0.8 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
       wire(kind, pts, o = {}) { note(kind, o); flows.pipe(pts, o.r || 0.018, seen(o.st), o.speed == null ? 1.7 : o.speed, KIND[kind].c, null); },
       emit(kind, o) { if (quiet) return; note(kind, o); seen(o.st); emit.add({ ...o, color: KIND[kind].c }); },
@@ -135,9 +145,11 @@ function createEngine(host, canvas, labelBox) {
   function setLabels(step) {
     labelBox.textContent = ""; labels = []; marker = null;
     if (!current) return;
-    current.labels.filter((l) => (step == null ? l.key : l.st === step)).forEach((l) => {
-      const el = document.createElement(step == null ? "button" : "span"); el.className = "mdl-label" + (step == null ? " is-link" : ""); el.textContent = l.text;
-      if (step == null) { el.type = "button"; el.tabIndex = -1; el.addEventListener("click", () => onLabel(l)); }
+    const seen = new Set(), all = inspect ? current.labels.filter((l) => { if (seen.has(l.text)) return false; seen.add(l.text); return true; }) : null;
+    (all || current.labels.filter((l) => (step == null ? l.key : l.st === step))).forEach((l) => {
+      const link = inspect || step == null;
+      const el = document.createElement(link ? "button" : "span"); el.className = "mdl-label" + (link ? " is-link" : "") + (inspect ? " is-inspect" : ""); el.textContent = l.text;
+      if (link) { el.type = "button"; el.tabIndex = -1; el.addEventListener("click", () => (inspect && onInspect ? onInspect(l) : onLabel(l))); }
       labelBox.appendChild(el); labels.push({ el, at: l.at });
     });
     if (step != null && current.steps[step] && current.steps[step].at) {
@@ -170,7 +182,8 @@ function createEngine(host, canvas, labelBox) {
   // ---- public actions
   function select(variant) {
     if (current) dispose(current.group);
-    current = build(variant, uniforms, false); current.steps = variant.steps || [];
+    current = build(variant, uniforms, false); current.steps = variant.steps || []; current.variant = variant;
+    if (cmp) { dispose(cmp.group); cmp = null; labelBox.hidden = false; }
     scene.add(current.group);
     shell.setStrength(variant.shell == null ? 1 : variant.shell);
     uniforms.uFocus.value = -1; state.step = null; state.glassStep = false; paintGlass();
@@ -251,7 +264,7 @@ function createEngine(host, canvas, labelBox) {
     const now = performance.now(), raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now;
     if (!visible || document.hidden || lost) return;
     tune(raw);
-    time = (time + dt * (reduce ? 0.25 : 1)) % 3600; uniforms.uTime.value = time;
+    time = (time + dt * (reduce ? 0.25 : 1) * speedMul) % 3600; uniforms.uTime.value = time;
     if (reveal) { const t = Math.min(1, (now - reveal.t0) / reveal.ms); uniforms.uReveal.value = reveal.from + (reveal.to - reveal.from) * t; if (t >= 1) { uniforms.uReveal.value = reveal.done; reveal = null; } }
     if (tween) {
       const t = Math.min(1, (now - tween.t0) / tween.ms), k = ease(t), a = tween.from, z = tween.to;
@@ -264,7 +277,12 @@ function createEngine(host, canvas, labelBox) {
       paintClip(); if (current) current.spinners.forEach((s) => { s.holder.position.y = lift(s.f.at[1], s.f.at[2]); });
     }
     if (current) current.spinners.forEach((s) => { s.g.rotation.y += dt * s.speed * (reduce ? 0.2 : 1); });
-    renderer.render(scene, camera);
+    if (cmp && current) {
+      const w = Math.floor(W / 2), a0 = camera.aspect;
+      camera.aspect = w / H; camera.updateProjectionMatrix(); renderer.setScissorTest(true);
+      [[0, current.group, cmp.group], [w, cmp.group, current.group]].forEach(([x, on, off]) => { on.visible = true; off.visible = false; renderer.setViewport(x, 0, w, H); renderer.setScissor(x, 0, w, H); renderer.render(scene, camera); });
+      current.group.visible = true; cmp.group.visible = false; renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); camera.aspect = a0; camera.updateProjectionMatrix();
+    } else renderer.render(scene, camera);
     labels.forEach((l) => place(l.el, l.at)); if (marker) place(marker.el, marker.at);
   }
   requestAnimationFrame(frame);
@@ -285,6 +303,31 @@ function createEngine(host, canvas, labelBox) {
       if (state.step == null) { const h = homePose(); flyTo({ ...h, az: pose().az }, quick ? 0 : 900); }
     },
     onUser(fn) { onUser = fn; }, onLabel(fn) { onLabel = fn; },
+    // inspect: every labelled part of the view becomes a button that calls fn(label)
+    setInspect(on, fn) { inspect = !!on; onInspect = fn || null; setLabels(state.step); },
+    stepLabels(i) { return current ? current.labels.filter((l) => l.st === i).map((l) => l.text) : []; },
+    // the same plumbing in another material: supply pex|copper|polyb|kitec|galv, drain abs|castiron
+    setPipes(supply, drain) {
+      if (supply) pipes.supply = supply; if (drain) pipes.drain = drain;
+      if (!current) return null; const st = state.step, v = current.variant, out = select(v); if (st != null) step(st); return out;
+    },
+    pipes() { return { ...pipes }; },
+    // a second house beside the first, built from another type, seen from the same camera (null to close)
+    compare(variant) {
+      if (cmp) { dispose(cmp.group); cmp = null; }
+      if (variant && current) { cmp = build(variant, uniforms, true); cmp.group.visible = false; scene.add(cmp.group); labelBox.hidden = true; uniforms.uReveal.value = 99; reveal = null; }
+      else labelBox.hidden = false;
+    },
+    comparing() { return !!cmp; },
+    // camera presets
+    view(name) {
+      const h = homePose(), P = { front: { az: 0, el: 0.22 }, back: { az: Math.PI, el: 0.22 }, left: { az: -Math.PI / 2, el: 0.24 }, right: { az: Math.PI / 2, el: 0.24 }, top: { az: 0.001, el: 1.45 },
+        basement: { target: [0, -1.2, 0], dist: 15, el: 0.22 }, attic: { target: [0, 7.3, 0], dist: 15, el: 0.32 } }[name];
+      if (P) flyTo({ ...h, az: pose().az, ...P, target: P.target ? [P.target[0], lift(P.target[1], 0), P.target[2]] : h.target });
+    },
+    setSpeed(m) { speedMul = Math.max(0, Math.min(3, m)); },
+    // how strongly background layers (such as the thermal camera) are drawn
+    setOverlayGain(g) { overlayUniforms.uGain.value = Math.max(0.1, Math.min(1, g)); },
     debug: { camera, controls, uniforms, scene, pose, renderer, state, ratio: () => ratio, overlays }
   };
 }
@@ -297,5 +340,6 @@ function start() {
   document.documentElement.classList.add(engine ? "has-model" : "no-model");
   window.HAUSE_MODEL = { engine, systems: SYSTEMS, guides: GUIDES, hazards: HAZARDS, ui: mountUI({ systems: SYSTEMS, layers: LAYERS, levels: LEVELS, guides: GUIDES, groups: GUIDE_GROUPS, calendar: CALENDAR, hazards: HAZARDS, risks: HAZARD_RISKS, glossary: GLOSSARY, engine, reduce }) };
   window.HAUSE_MODEL.nav = mountNav({ ui: window.HAUSE_MODEL.ui, engine, reduce });
+  window.HAUSE_MODEL.studio = mountStudio({ ui: window.HAUSE_MODEL.ui, engine });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

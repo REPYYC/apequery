@@ -83,7 +83,8 @@ export const KIND = {
   kitecb: { c: 0x3a7bd5, n: "Kitec, cold side (blue)" },
   galv: { c: 0x9a948a, n: "Galvanized steel" },
   rust: { c: 0xa0522d, n: "Rust" },
-  castiron: { c: 0x7a6a62, n: "Cast iron drain" }
+  castiron: { c: 0x7a6a62, n: "Cast iron drain" },
+  copperh: { c: 0xd9824a, n: "Copper, hot side" }, copperc: { c: 0xa86a40, n: "Copper, cold side" }
 };
 
 // equipment tones

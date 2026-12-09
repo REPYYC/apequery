@@ -539,3 +539,50 @@
   .mdl-ico svg { stroke: #111 !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10px; }
 }
+
+/* ======================================================================== controls, inspect, compare, what changed */
+.mdl__tools [data-act="spin"], .mdl__tools [data-act="labels"], .mdl__tools [data-act="glass"] { display: none; }
+.mdl__tools [data-st="inspect"][aria-pressed="true"], .mdl__tools [data-st="compare"][aria-pressed="true"] { color: var(--on-accent); background: var(--ember); border-color: var(--ember); }
+.mdl-studio { max-height: calc(100% - 70px); overflow-y: auto; }
+.mdl-studio__seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.mdl-studio__seg button { flex: 1 1 auto; }
+.mdl-studio__note { margin: 6px 0 2px; color: var(--cream-3); font-size: 12.5px; line-height: 1.5; min-height: 1.5em; }
+/* inspect: every part is a link */
+.is-inspecting .mdl-label.is-inspect { pointer-events: auto; cursor: help; border-color: rgba(var(--accent-rgb), 0.55); }
+.is-inspecting .mdl-label.is-inspect:hover { background: var(--ember); color: var(--on-accent); }
+.is-inspecting #mdlCanvas { outline: 2px solid rgba(var(--accent-rgb), 0.35); outline-offset: -2px; }
+.mdl-part { position: absolute; left: 14px; top: 62px; z-index: 6; width: min(340px, calc(100% - 28px)); max-height: calc(100% - 140px); overflow-y: auto; display: grid; gap: 8px; padding: 16px; border-radius: 16px; border: 1px solid rgba(var(--accent-rgb), 0.45); background: rgba(var(--bg-rgb), 0.94); backdrop-filter: blur(12px); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8); animation: mdl-rise 0.3s ease both; }
+.mdl-part h3 { font-size: 20px; letter-spacing: -0.02em; }
+.mdl-part p { color: var(--cream-2); font-size: 13.5px; line-height: 1.55; margin: 0; }
+.mdl-part p b { display: block; color: var(--cream); font-size: 13px; margin-bottom: 2px; }
+.mdl-part__x { position: absolute; right: 8px; top: 6px; width: 30px; height: 30px; border: 0; background: none; color: var(--cream-3); font-size: 20px; cursor: pointer; }
+.mdl-part__go { justify-self: start; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--ember); background: rgba(var(--accent-rgb), 0.12); color: var(--ember); font-size: 13px; cursor: pointer; }
+/* compare: a divider down the middle, captions and a facts table */
+.is-comparing::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; z-index: 2; background: linear-gradient(transparent, rgba(var(--accent-rgb), 0.7), transparent); }
+.is-comparing .mdl__legend, .is-comparing .mdl__stepper, .is-comparing .mdl-compass, .is-comparing .mdl__hint { display: none; }
+.mdl-cmp { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 12px 14px 14px; background: linear-gradient(transparent, rgba(var(--bg-rgb), 0.95) 24%); }
+.mdl-cmp__top { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+.mdl-cmp__top p { margin: 0; font-size: 14px; color: var(--cream); }
+.mdl-cmp__top select { width: 100%; min-height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(var(--accent-rgb), 0.5); background: var(--ink-2); color: var(--cream); font: 600 14px var(--font); }
+.mdl-cmp__top button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--cream-2); cursor: pointer; }
+.mdl-cmp__t { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.mdl-cmp__t td, .mdl-cmp__t th { padding: 5px 8px; border-top: 1px solid var(--line); color: var(--cream-2); vertical-align: top; }
+.mdl-cmp__t th { width: 22%; text-align: center; font: 500 10px/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cream-3); }
+.mdl-cmp__t td:last-child { text-align: right; }
+.mdl-cmp__t tr.is-diff td { color: var(--cream); }
+.mdl-cmp__t tr.is-diff th { color: var(--ember); }
+/* what changed */
+.mdl-diff { position: absolute; left: 50%; top: 62px; z-index: 6; width: min(460px, calc(100% - 28px)); display: grid; gap: 8px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(var(--accent-rgb), 0.5); background: rgba(var(--bg-rgb), 0.94); backdrop-filter: blur(12px); transform: translate(-50%, -8px); opacity: 0; transition: opacity 0.3s, transform 0.3s; cursor: pointer; }
+.mdl-diff.is-in { opacity: 1; transform: translate(-50%, 0); }
+.mdl-diff__r { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 0; }
+.mdl-diff__r b { width: 46px; font: 600 10.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.mdl-diff__r i { padding: 3px 8px; border-radius: 999px; font-style: normal; font-size: 12px; }
+.mdl-diff__r.is-add b { color: var(--good); } .mdl-diff__r.is-add i { background: rgba(143, 211, 166, 0.14); color: #b9f0c9; }
+.mdl-diff__r.is-rem b { color: #ff8a6a; } .mdl-diff__r.is-rem i { background: rgba(255, 138, 106, 0.12); color: #ffb39e; }
+.mdl-diff dl { display: grid; gap: 4px; margin: 2px 0 0; }
+.mdl-diff dl div { display: grid; grid-template-columns: 110px 1fr; gap: 8px; font-size: 12.5px; }
+.mdl-diff dt { font: 500 10px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cream-3); }
+.mdl-diff dd { margin: 0; color: var(--cream); }
+.mdl-diff s { color: var(--cream-3); margin-right: 6px; }
+@media (max-width: 1000px) { .mdl-part { top: 52px; } .mdl-diff { top: 52px; } .mdl-cmp__t { font-size: 11.5px; } .mdl-cmp__t th { display: none; } }
+@media (max-width: 1000px) { .mdl__tools [data-act="home"] { display: none; } .mdl__tools { gap: 4px; } .mdl__tools button { padding: 0 9px; font-size: 11px; min-height: 32px; } }
