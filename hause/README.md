@@ -78,9 +78,6 @@ repository REPYYC/apequery, root directory `hause`, build command `npm ci && nod
 `npx wrangler deploy`. Every push to the connected branch then builds and deploys. The GitHub Actions workflow is the
 other route: it deploys only when the repository secret `CLOUDFLARE_API_TOKEN` is set.
 
-```
-```
-
 Preview locally with any static server from `public/`, e.g. `python3 -m http.server 8080 -d public`.
 
 ## How the page and the stage talk
