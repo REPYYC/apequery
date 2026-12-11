@@ -73,6 +73,14 @@ npm run network               # refresh the directory block after editing data/n
 npx wrangler deploy           # publish (needs Cloudflare credentials)
 ```
 
+Going live from GitHub (no token needed): in Cloudflare, Workers & Pages → hause-ca → Settings → Build → Connect,
+repository REPYYC/apequery, root directory `hause`, build command `npm ci && node scripts/build.mjs`, deploy command
+`npx wrangler deploy`. Every push to the connected branch then builds and deploys. The GitHub Actions workflow is the
+other route: it deploys only when the repository secret `CLOUDFLARE_API_TOKEN` is set.
+
+```
+```
+
 Preview locally with any static server from `public/`, e.g. `python3 -m http.server 8080 -d public`.
 
 ## How the page and the stage talk
