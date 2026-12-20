@@ -111,6 +111,27 @@ it) and rebuild the model bundle with `node scripts/build.mjs --model`.
 The numbers in a lesson are an illustrative steady-state model, and `evidence.json` says which values are assumptions.
 Have a licensed technician read a lesson before it is relied on.
 
+There are 13 lessons, one for each major mechanical part of a house:
+
+| Lesson | Opens from |
+|---|---|
+| `furnace-he` high-efficiency furnace | Heating: furnace, dual fuel |
+| `heat-pump` air-source heat pump | Heating: heat pump, dual fuel; Cooling: heat pump, central air |
+| `boiler` hot-water boiler | Heating: boiler, radiant floor |
+| `water-heater-tank` gas tank water heater | Hot water: gas tank, solar-assisted tank |
+| `tankless` tankless water heater | Hot water: tankless |
+| `hpwh` heat pump water heater | Hot water: heat pump |
+| `hrv` heat recovery ventilator | Ventilation: HRV, ERV |
+| `humidifier` furnace humidifier | Ventilation: air quality |
+| `sump-pump` sump pump | Drainage: rain, wet basement |
+| `backwater-valve` backwater valve | Drains: backwater, gravity |
+| `well-pump` well pump and pressure tank | Water supply: private well |
+| `radon-fan` radon fan system | Radon: with and without mitigation |
+| `gas-fireplace` direct-vent gas fireplace | Luxury: fireplace |
+
+Each lesson was checked by two independent reviewers, one for the physics and wording, one for the drawing, and
+passed the toolkit's review gate (`scripts/studio-review.mjs verify`) before it counts as done.
+
 ## How the page and the stage talk
 
 `window.HAUSE_STAGE` (from stage.js) exposes `set(state)`, `settle()`, `pause()/resume()`, `projectAnchors()`,

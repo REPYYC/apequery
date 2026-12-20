@@ -3,4 +3,17 @@
   <url><loc>https://hause.ca/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://hause.ca/model</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://hause.ca/calgary</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hause.ca/lessons/furnace-he</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/water-heater-tank</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/hrv</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/heat-pump</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/boiler</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/tankless</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/sump-pump</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/humidifier</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/backwater-valve</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/hpwh</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/gas-fireplace</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/well-pump</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hause.ca/lessons/radon-fan</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
