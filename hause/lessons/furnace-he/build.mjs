@@ -109,7 +109,7 @@ const STEPS = [
     tryOut: {
       prompt: "Lower Airflow in Tune until the limit switch opens. If it does not open, raise Burner.",
       checkSrc: "(sim) => sim.limitOpen === true",
-      successText: "The air would leave at 75 degrees Celsius or more, so the limit switch has shut the burner off.",
+      successText: "In this model the air would leave at 75 degrees Celsius or more, so the limit switch has shut the burner off.",
     },
   },
 ];

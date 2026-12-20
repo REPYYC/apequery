@@ -168,8 +168,8 @@
         5
       ],
       "when": "success",
-      "text": "The challenge is met when the air would leave at 75 C (degrees Celsius) or more, which opens the limit switch and turns the burner off.",
-      "basis": "Model rule: limitOpen is true exactly when 20 C + temperature rise is at least 75 C. At full fire that first happens at 51 % airflow: 22.464 / (0.792 x 0.51 x 1.006) = 55.3 K, so 75.3 C. The 75 C set point is an assumption; while the limit is open the readout shows the temperature the air would reach, and the heat delivered is zero.",
+      "text": "In this model the challenge is met when the air would leave at 75 C (degrees Celsius) or more, which opens the limit switch and turns the burner off.",
+      "basis": "Model rule: limitOpen is true when 20 C + temperature rise, rounded to one decimal as the readout shows it, is at least 75.0 C. At full fire that first happens at 51 % airflow: 22.464 / (0.792 x 0.51 x 1.006) = 55.3 K, so 75.3 C. The 75 C set point is an assumption; while the limit is open the readout shows the temperature the air would reach, and the heat delivered is zero.",
       "checks": [
         {
           "field": "limitOpen",
@@ -318,7 +318,7 @@
         "airflowPct": 100,
         "firingPct": 100
       },
-      "basis": "2.258 m3/h x 1.53 kg/m3 x 0.65 = 2.25 L/h, shown as 2.2.",
+      "basis": "2.258 m3/h x 1.53 kg/m3 x 0.65 = 2.246 L/h, shown as 2.2.",
       "checks": [
         {
           "field": "condensateLph",
