@@ -23,7 +23,10 @@ const STEPS = [
     tab: "Overview",
     title: "Moving heat instead of making it",
     narration:
-      "A heat pump does not make heat by burning fuel. It moves heat that is already there. A fluid called refrigerant travels in a loop between a coil in the outdoor unit and a coil above the blower indoors, and carries heat with it. Two copper lines join them through the house wall: a fat, insulated line for gas and a thin line for liquid. Switch to Cooling to run the loop the other way. A central air conditioner is the same machine built to run only that way.",
+      "A heat pump does not burn fuel. It moves heat that is already there. A fluid called refrigerant carries it in a loop between a coil outdoors and a coil indoors. Two copper lines, drawn see-through, join them through the wall: a fat, insulated one for gas and a thin one for liquid. Refrigerant is pink, violet and light blue. Air is green, then orange when warmed or teal when cooled. Switch to Cooling to run the loop the other way, as a central air conditioner does.",
+    narrationByVariant: {
+      cool: "A heat pump does not burn fuel. It moves heat that is already there. A fluid called refrigerant carries it in a loop between a coil outdoors and a coil indoors. Two copper lines, drawn see-through, join them through the wall: a fat, insulated one for gas and a thin one for liquid. Refrigerant is pink, violet and light blue. Air is green, then orange when warmed or teal when cooled. In Cooling the loop runs the other way, as a central air conditioner does.",
+    },
     focus: null,
     reveal: ALL_PARTS,
     camera: { preset: "hero", zoom: 1.0 },
@@ -38,11 +41,11 @@ const STEPS = [
     tab: "Compressor",
     title: "The compressor squeezes the gas and makes it hot",
     narration:
-      "The compressor is an electric pump for gas, and it uses most of the electricity. It draws in cool refrigerant gas, shown in light blue, and squeezes it. Squeezing a gas heats it, so the gas leaves hot and at high pressure, shown in pink. Just above the compressor, the reversing valve steers the hot gas. In heating it goes to the indoor coil. In cooling it goes to the outdoor coil.",
+      "The compressor is an electric pump for gas, and it uses most of the heat pump's electricity. It draws in cool refrigerant gas, shown in light blue, and squeezes it. Squeezing a gas heats it, so the gas leaves hot and at high pressure, shown in pink. Above the compressor and to one side, the reversing valve steers the hot gas. In heating it goes to the indoor coil. In cooling it goes to the outdoor coil.",
     focus: ["compressor", "reversing_valve"],
     accents: { compressor: "orange", reversing_valve: "gold" },
     reveal: ALL_PARTS,
-    camera: { preset: "compressor", zoom: 1.12 },
+    camera: { preset: "compressor", zoom: 1.1 },
     callouts: [
       { target: "compressor", label: "Compressor", place: "right" },
       { target: "reversing_valve", label: "Reversing valve", place: "top" },
@@ -56,7 +59,7 @@ const STEPS = [
     narration:
       "In heating, the hot gas travels through the fat line to the coil indoors. The blower pushes house air up through that coil. The gas is hotter than the air, so heat flows into the air and the air leaves warm. As the gas gives up its heat it condenses, which means it turns to liquid, shown in violet.",
     narrationByVariant: {
-      cool: "In cooling, the valve sends the hot gas to the outdoor coil instead. The fan pulls outdoor air through that coil. The gas is hotter than the outdoor air, so the heat taken from the house flows out into that air. As the gas gives up its heat it condenses, which means it turns to liquid, shown in violet.",
+      cool: "In cooling, the valve sends the hot gas to the outdoor coil instead. The fan pulls outdoor air through that coil. The gas is hotter than the outdoor air, so the heat taken from the house, plus the heat from the compressor's electricity, flows out into that air. As the gas gives up its heat it condenses, which means it turns to liquid, shown in violet.",
     },
     focus: ["hot_coil", "hot_air"],
     accents: { hot_coil: "ember", hot_air: "orange" },
@@ -70,14 +73,14 @@ const STEPS = [
     tab: "Expansion",
     title: "The expansion device drops the pressure",
     narration:
-      "The liquid is still warm and under high pressure. In heating it flows back outdoors through the thin line to an expansion device, a valve with a very small opening. Past that opening the pressure is much lower, and the refrigerant turns very cold, colder than the outdoor air. A second expansion device at the indoor coil is bypassed in heating.",
+      "The liquid is still warm and under high pressure. In heating it flows back outdoors through the thin line to an expansion device, a valve with a very small opening. Past that opening the pressure is much lower, and the refrigerant turns very cold, colder than the outdoor air. Part of it turns to gas, and this cold mix of liquid and gas is shown in light blue. A second expansion device at the indoor coil is bypassed in heating.",
     narrationByVariant: {
-      cool: "The liquid is still warm and under high pressure. In cooling it flows indoors through the thin line to an expansion device at the indoor coil, a valve with a very small opening. Past that opening the pressure is much lower, and the refrigerant turns very cold, colder than the house air. A second expansion device in the outdoor unit is bypassed in cooling.",
+      cool: "The liquid is still warm and under high pressure. In cooling it flows indoors through the thin line to an expansion device at the indoor coil, a valve with a very small opening. Past that opening the pressure is much lower, and the refrigerant turns very cold, colder than the house air. Part of it turns to gas, and this cold mix of liquid and gas is shown in light blue. A second expansion device in the outdoor unit is bypassed in cooling.",
     },
     focus: ["expansion", "line_liquid"],
-    accents: { expansion: "orange", line_liquid: "teal" },
+    accents: { expansion: "orange", line_liquid: "orange" },
     reveal: ALL_PARTS,
-    camera: { preset: "expansion", zoom: 1.15 },
+    camera: { preset: "expansion", zoom: 1.1 },
     callouts: [
       { target: "expansion", label: "Expansion device", place: "bottom" },
       { target: "line_liquid", label: "Thin liquid line", place: "bottom" },
@@ -94,10 +97,10 @@ const STEPS = [
       cool: "In cooling, the cold coil is the one indoors. House air passing through it gives up heat to the refrigerant and leaves cool. That heat boils the refrigerant back into gas, which carries it outdoors through the fat line. At 30 degrees Celsius outdoors, the model takes 4.5 kW of heat out of the house using 1.2 kW of electricity. That is 3.8 units of heat moved for each unit of electricity, a ratio the trade calls the coefficient of performance, or COP.",
     },
     focus: ["cold_coil", "cold_air"],
-    accents: { cold_coil: "cobalt", cold_air: "teal" },
+    accents: { cold_coil: "orange", cold_air: "teal" },
     reveal: ALL_PARTS,
     camera: { preset: "cold", zoom: 1.1 },
-    callouts: [{ target: "cold_coil", label: "Cold coil", place: "left" }],
+    callouts: [{ target: "cold_coil", label: "Cold coil", place: "right" }],
     tryOut: null,
   },
   {
@@ -105,13 +108,13 @@ const STEPS = [
     tab: "Try it",
     title: "Why a heat pump needs backup in deep cold",
     narration:
-      "As the outdoor air gets colder, the house loses heat faster. At the same time the heat pump can move less heat, because the gas returning to the compressor gets thinner. The temperature where the two meet is called the balance point. Below it, a backup heater has to add the rest. Open Tune and lower the outdoor temperature to find it.",
+      "As the outdoor air gets colder, the house loses heat faster. At the same time the heat pump can move less heat, because the gas returning to the compressor gets thinner. The temperature where the two meet is called the balance point. In this model it is about minus 15 degrees Celsius. Below it, a backup heater has to add the rest. Open Tune and lower the outdoor temperature to find where the backup heater comes on.",
     narrationByVariant: {
       cool: "In cooling, this heat pump always keeps up, because the house gains much less heat on a hot day than it loses on a very cold one. Switch to Heating, then open Tune and lower the outdoor temperature until the backup heater comes on.",
     },
     variant: "heat",
-    focus: ["backup_heat", "outdoor_coil", "compressor"],
-    accents: { backup_heat: "gold", outdoor_coil: "cobalt", compressor: "orange" },
+    focus: ["backup_heat", "outdoor_coil"],
+    accents: { backup_heat: "orange", outdoor_coil: "orange" },
     reveal: ALL_PARTS,
     camera: { preset: "backup", zoom: 1.0 },
     callouts: [
@@ -121,7 +124,7 @@ const STEPS = [
     tryOut: {
       prompt: "In Heating, lower Outdoor temperature in Tune until the backup heater comes on.",
       checkSrc: "(sim) => sim.backupOn === true",
-      successText: "The house now loses more heat than the heat pump can move, so the backup heater adds the rest. In this model that starts at minus 16 degrees Celsius.",
+      successText: "The house now loses more heat than the heat pump can move, so the backup heater adds the rest. In this model that starts at minus 16 degrees Celsius, the first whole degree below the balance point.",
     },
   },
 ];
@@ -139,7 +142,7 @@ await buildLesson({
   ],
   controls: [{ id: "outdoorC", label: "Outdoor temperature", min: -30, max: 35, step: 1, unit: "°C" }],
   telemetry: [
-    { id: "heatKW", label: "Heat moved", formatSrc: "(s) => !s.running ? `0 kW, off` : s.backupOn ? `${s.heatKW.toFixed(1)} of ${s.needKW.toFixed(1)} kW` : `${s.heatKW.toFixed(1)} kW ${s.heating ? `in` : `out`}`" },
+    { id: "heatKW", label: "House heat", formatSrc: "(s) => !s.running ? `0 kW, off` : s.backupOn ? `${s.heatKW.toFixed(1)} of ${s.needKW.toFixed(1)} kW` : `${s.heatKW.toFixed(1)} kW ${s.heating ? `in` : `out`}`" },
     { id: "powerKW", label: "Electricity", formatSrc: "(s) => s.backupOn ? `${s.powerKW.toFixed(1)} + ${s.backupKW.toFixed(1)} kW backup` : `${s.powerKW.toFixed(1)} kW`" },
     { id: "cop", label: "Per unit", formatSrc: "(s) => s.running ? `${s.cop.toFixed(1)} units of heat` : `off`" },
   ],

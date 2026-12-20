@@ -3,8 +3,8 @@
   "sources": [],
   "limits": [
     "This is one common layout: a ducted split system with the outdoor unit beside the house and the indoor coil above a blower. Makers arrange the coils, valves and expansion devices differently, and many heat pumps are ductless or have no backup heater in the indoor unit.",
-    "The numbers come from a simple steady-state model of an illustrative heat pump of about 10 kW on an illustrative house. It does not predict the performance of any particular heat pump or house. It reports steady averages; a single-speed heat pump cycles on and off to match the house.",
-    "These values are assumptions made for the model: the house loses 0.25 kW for each degree of difference from outdoors, with 3.0 kW of indoor and solar gains in cooling; the thermostat is at 20 C in heating and 24 C in cooling; the heat pump can deliver 10.0 kW at 0 C, falling by 0.08 kW per degree colder, and can remove 10.5 kW at 35 C; the refrigerant is at 45 C in the indoor coil in heating and 7 C in cooling, and 10 degrees away from the outdoor air in the outdoor coil; and the heat pump reaches 45 % of the ideal (Carnot) ratio. They were chosen to agree with each other.",
+    "The numbers come from a simple steady-state model of an illustrative heat pump of about 10 kW on an illustrative house. It does not predict the performance of any particular heat pump or house. The heat pump in the model is a variable-speed one that slows down to match the house. A single-speed heat pump would instead cycle on and off, and the numbers would be its average. Readouts are rounded to one decimal place, so they do not always divide out exactly.",
+    "These values are assumptions made for the model: the house loses 0.25 kW for each degree of difference from outdoors, with 3.0 kW of indoor and solar gains in cooling; the thermostat is at 20 C in heating and 24 C in cooling; the heat pump can deliver 10.0 kW at 0 C, falling by 0.08 kW per degree colder, and can remove 10.5 kW at 35 C, rising by 0.1 kW per degree cooler; the refrigerant is at 45 C in the indoor coil in heating and 7 C in cooling, and 10 degrees away from the outdoor air in the outdoor coil; the gap between the two coils is never taken as less than 20 degrees, which sets the ratio between 13 C and 16 C outdoors in cooling; the indoor airflow is 0.55 cubic metres per second; and the heat pump reaches 45 % of the ideal (Carnot) ratio. They were chosen to agree with each other.",
     "In heating the outdoor coil runs below freezing and frost builds up on it. A real heat pump pauses now and then to melt the frost, which is called a defrost cycle and uses energy. The model leaves out frost and defrost, the electricity used by the fan and blower, and the moisture taken out of the air in cooling.",
     "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
     "Nothing here is a repair instruction. The refrigerant circuit is serviced by licensed refrigeration and air conditioning mechanics, and the wiring by licensed electricians.",
@@ -17,8 +17,8 @@
       "steps": [
         0
       ],
-      "text": "A heat pump moves heat from one place to another instead of making it by burning fuel. A fluid called refrigerant circulates in a closed loop between a coil in the outdoor unit and a coil in the indoor unit and carries the heat with it.",
-      "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. The electricity that drives the compressor also ends up as heat in the refrigerant."
+      "text": "A heat pump moves heat from one place to another instead of making it by burning fuel. A fluid called refrigerant circulates in a closed loop between a coil in the outdoor unit and a coil in the indoor unit and carries the heat with it. The electricity that drives it also ends up as heat.",
+      "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. The electricity that drives the compressor ends up as heat in the refrigerant. In heating that heat reaches the house; in cooling it goes outdoors with the rest. In the model at 0 C, 1.9 kW of the 5.0 kW delivered is that electricity."
     },
     {
       "id": "drawing",
@@ -32,7 +32,7 @@
         5
       ],
       "text": "The cutaway shows one common ducted split layout: an outdoor unit with its near panels removed (compressor, reversing valve, a coil around two sides, a fan on top), a section of house wall, and an indoor unit with the coil above the blower and an electric backup heater above the coil. The refrigerant pipes are drawn see-through so the flow inside can be seen.",
-      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. The two units are drawn closer together and on one level. Labels name the part each leader points at. The labels Hot coil, Cold coil and Expansion device move to the part that plays that role in the mode being shown. The check valves that let refrigerant pass around the idle expansion device are not drawn."
+      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. The two units are drawn closer together and on one level. A real outdoor coil usually wraps three or four sides of the unit and is split into several circuits, and in a snowy place the unit stands on a stand or brackets well above the expected snow, not on short legs as drawn. Labels name the part each leader points at. The labels Hot coil, Cold coil and Expansion device move to the part that plays that role in the mode being shown. The check valves that let refrigerant pass around the idle expansion device are not drawn. Also left out: the tank that keeps liquid out of the compressor (suction accumulator), the filter-drier, the control box, the defrost sensor and the condensate drain. Many air handlers with electric heat put the blower above the coil rather than below it."
     },
     {
       "id": "colours",
@@ -45,8 +45,8 @@
         4,
         5
       ],
-      "text": "Colours are a key, not what the fluids look like. Refrigerant is pink as hot gas, violet as liquid and light blue as cool gas. House air is blue-violet going in, orange when it leaves warmed and light blue when it leaves cooled.",
-      "basis": "Drawing convention for this lesson. Real refrigerant is colourless inside copper pipe, and the change from gas to liquid happens gradually along a coil rather than at one point."
+      "text": "Colours are a key, not what the fluids look like. Refrigerant is pink as hot gas, violet as liquid and light blue as cold, low-pressure refrigerant: a cold mix of liquid and gas from the expansion device through the cold coil, and cool gas by the time it returns to the compressor. Air is green going in, both house air and outdoor air, orange when it leaves warmed and teal when it leaves cooled.",
+      "basis": "Drawing convention for this lesson. Real refrigerant is colourless inside copper pipe, and the change from gas to liquid in the hot coil happens gradually along the coil rather than at one point. Boiling in the cold coil, like condensing, also happens gradually along the coil. The copper lines are drawn see-through so the colours inside show. The air colours differ from the house model so that air cannot be mistaken for refrigerant."
     },
     {
       "id": "two-lines",
@@ -56,7 +56,7 @@
         3
       ],
       "text": "Two copper lines join the outdoor unit and the indoor coil through the house wall: a larger, insulated line that carries refrigerant gas and a smaller line that carries liquid.",
-      "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. Gas takes up far more room than liquid, so its line is larger. Line sizes and lengths are set by the maker's instructions."
+      "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. Gas takes up far more room than liquid, so its line is larger, often about twice the size. Line sizes and lengths are set by the maker's instructions. In heat pumps that meter the refrigerant only in the outdoor unit, the small line carries a cold mix in cooling and both lines are insulated. The drawing shows the lines see-through."
     },
     {
       "id": "cooling-reversed",
@@ -74,8 +74,8 @@
       "steps": [
         1
       ],
-      "text": "The compressor is an electrically driven pump for gas and uses most of the electricity the system draws. It takes in cool, low-pressure refrigerant gas and compresses it, and compressing a gas raises its temperature, so the gas leaves hot and at high pressure.",
-      "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. The fans and controls use the rest of the electricity; the model counts only the compressor and the backup heater."
+      "text": "The compressor is an electrically driven pump for gas and uses most of the electricity the heat pump itself draws. It takes in cool, low-pressure refrigerant gas and compresses it, and compressing a gas raises its temperature, so the gas leaves hot and at high pressure.",
+      "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. The fans and controls use the rest of that. A backup heater, when it is on, can draw as much as the compressor or more. The model counts only the compressor and the backup heater."
     },
     {
       "id": "reversing-valve",
@@ -85,7 +85,7 @@
         2
       ],
       "text": "The reversing valve sits in the outdoor unit and steers the hot gas from the compressor: to the indoor coil in heating and to the outdoor coil in cooling. It also returns cool gas from the other coil to the compressor.",
-      "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. In the drawing it is mounted just above the compressor."
+      "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. In the drawing it is mounted above the compressor and to one side. It also switches over during a defrost cycle, which the lesson leaves out."
     },
     {
       "id": "condense",
@@ -93,7 +93,7 @@
       "steps": [
         2
       ],
-      "text": "In the hot coil the refrigerant is hotter than the air passing over it, so heat flows from the refrigerant into the air. Giving up that heat condenses the refrigerant, which means it changes from gas to liquid. In heating the hot coil is the indoor coil, reached through the fat line, and the blower pushes house air up through it so the air leaves warm. In cooling the hot coil is the outdoor coil, and the fan pulls outdoor air through it to carry away the heat taken from the house.",
+      "text": "In the hot coil the refrigerant is hotter than the air passing over it, so heat flows from the refrigerant into the air. Giving up that heat condenses the refrigerant, which means it changes from gas to liquid. In heating the hot coil is the indoor coil, reached through the fat line, and the blower pushes house air up through it so the air leaves warm. In cooling the hot coil is the outdoor coil, and the fan pulls outdoor air through it to carry away the heat taken from the house plus the heat from the compressor's electricity.",
       "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. Heat only flows from warmer to cooler, which is why the refrigerant has to be made hotter than the air it heats."
     },
     {
@@ -102,7 +102,7 @@
       "steps": [
         3
       ],
-      "text": "Liquid refrigerant leaving the hot coil is still warm and under high pressure. It travels through the thin line to an expansion device, a metering valve with a very small opening. Past the opening the pressure is much lower and the refrigerant becomes very cold, colder than the air at the coil it feeds. In heating the expansion device in the outdoor unit does this work and the one at the indoor coil is bypassed. In cooling the one at the indoor coil does it and the one in the outdoor unit is bypassed.",
+      "text": "Liquid refrigerant leaving the hot coil is still warm and under high pressure. It travels through the thin line to an expansion device, a metering valve with a very small opening. Past the opening the pressure is much lower and the refrigerant becomes very cold, colder than the air at the coil it feeds. Part of the liquid turns to gas there, so a cold mix of liquid and gas enters the cold coil. In heating the expansion device in the outdoor unit does this work and the one at the indoor coil is bypassed. In cooling the one at the indoor coil does it and the one in the outdoor unit is bypassed.",
       "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. Some heat pumps use a single two-way expansion valve instead of one at each coil."
     },
     {
@@ -174,8 +174,8 @@
       "steps": [
         4
       ],
-      "text": "The ratio of heat moved to electricity used is called the coefficient of performance, or COP. It is higher when the two coils are closer in temperature.",
-      "basis": "Standard definition. Published ratings are measured at set test conditions and include fan power, which the model leaves out."
+      "text": "The ratio of heat delivered to the house in heating, or removed from it in cooling, to the electricity used is called the coefficient of performance, or COP. It is higher when the two coils are closer in temperature.",
+      "basis": "Standard definition. Published ratings are measured at set test conditions and include fan power, which the model leaves out. In heating the heat delivered includes the electricity itself. In the model the House heat readout shows the heat delivered in heating and the heat removed in cooling."
     },
     {
       "id": "balance",
@@ -184,7 +184,16 @@
         5
       ],
       "text": "As the outdoor air gets colder a house loses heat faster. At the same time an air-source heat pump can move less heat, because the cold refrigerant gas returning to the compressor is thinner, so each stroke of the compressor moves less of it. The outdoor temperature at which the heat pump's output just matches the heat the house loses is called the balance point. Below it a backup heater adds the rest.",
-      "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. Backup heat is often electric resistance elements in the indoor unit, as drawn, or a furnace. Heat pumps designed for cold climates hold their output to lower temperatures than the one in this model."
+      "basis": "General description of an air-source heat pump; not pinned to a source text. Details vary by maker and installation. Backup heat is often electric resistance elements in the indoor unit, as drawn, or a furnace. In many Calgary homes the indoor part is a gas furnace with the coil on top, and the furnace itself is the backup: it takes over from the heat pump instead of adding to it. The heat pump in this model holds its output the way a cold-climate model does, about 83 % of its mild-weather output at -15 C. Many ordinary heat pumps lose output faster and need backup at milder temperatures."
+    },
+    {
+      "id": "balance-point-model",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "In this model the balance point is about minus 15 degrees Celsius (-15 C).",
+      "basis": "Model with assumed inputs. House loss 0.25 x (20 - T) kW equals the most the heat pump can deliver, 10.0 + 0.08 x T kW, when 5.0 = 0.33 x T, so T = -15.15 C. The house loss and the capacity line are assumptions made for the model."
     },
     {
       "id": "backup-on",
@@ -193,8 +202,8 @@
         5
       ],
       "when": "success",
-      "text": "In this model the challenge is met when the backup heater is on. That happens in heating when the house loses more heat than the heat pump can move, which starts at minus 16 degrees Celsius (-16 C). The Outdoor temperature slider in Tune sets the outdoor air temperature.",
-      "basis": "Model rule: backupOn is true when the house heat loss, 0.25 kW per degree x (20 - outdoor), is greater than the most the heat pump can deliver, 10.0 + 0.08 x outdoor kW. At -15 C that is 8.75 kW against 8.80 kW, so the heat pump keeps up. At -16 C it is 9.00 kW against 8.72 kW, short by 0.28 kW. The house loss and the capacity line are assumptions made for the model.",
+      "text": "In this model the challenge is met when the backup heater is on. That happens in heating when the house loses more heat than the heat pump can move, which starts at minus 16 degrees Celsius (-16 C), the first whole degree below the model's balance point of about -15.2 C. The Outdoor temperature slider in Tune sets the outdoor air temperature.",
+      "basis": "Model rule: backupOn is true when the house heat loss, 0.25 kW per degree x (20 - outdoor), is greater than the most the heat pump can deliver, 10.0 + 0.08 x outdoor kW. The two are equal at 0.25 x (20 - T) = 10.0 + 0.08 x T, so T = -5.0 / 0.33 = -15.15 C, the balance point. The slider moves in whole degrees. At -15 C that is 8.75 kW against 8.80 kW, so the heat pump keeps up. At -16 C it is 9.00 kW against 8.72 kW, short by 0.28 kW. The house loss and the capacity line are assumptions made for the model.",
       "checks": [
         {
           "field": "backupOn",
@@ -221,13 +230,21 @@
         "moves-heat",
         "two-lines",
         "cooling-reversed",
-        "drawing"
+        "drawing",
+        "colours"
       ],
       "callout.0": [
         "drawing"
       ],
       "callout.1": [
         "drawing"
+      ],
+      "variant.cool": [
+        "moves-heat",
+        "two-lines",
+        "cooling-reversed",
+        "drawing",
+        "colours"
       ]
     },
     {
@@ -270,11 +287,13 @@
       ],
       "narration": [
         "expansion",
-        "two-lines"
+        "two-lines",
+        "colours"
       ],
       "variant.cool": [
         "expansion",
-        "two-lines"
+        "two-lines",
+        "colours"
       ],
       "callout.0": [
         "drawing"
@@ -306,7 +325,9 @@
         "balance"
       ],
       "narration": [
-        "balance"
+        "balance",
+        "balance-point-model",
+        "backup-on"
       ],
       "variant.cool": [
         "cooling-keeps-up",

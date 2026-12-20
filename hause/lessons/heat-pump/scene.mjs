@@ -31,18 +31,20 @@ import { FLOW, clay, plate, rod, sceneHandle, solid } from "../_shared/scene-kit
  *     drawn on one level and much closer together than in a real house.
  *   - Refrigerant pipes are drawn see-through so the flow inside shows. The black sleeve on the fat line is its
  *     insulation, opened toward the camera.
- *   - Colours follow the house model: refrigerant hot gas pink, liquid violet, cold low-pressure refrigerant
- *     light blue; house air returning violet-blue, leaving warm orange or cooled light blue; outdoor air mint.
+ *   - Refrigerant colours follow the house model: hot gas pink, liquid violet, cold low-pressure refrigerant
+ *     light blue. Air is recoloured in this lesson so it can never be mistaken for refrigerant: all air going in
+ *     (house air and outdoor air) is mint green, air leaving warmed is orange, air leaving cooled is teal. The
+ *     house model's return-air violet-blue and cooled-air light blue sit too close to the refrigerant colours.
  *
  * Coordinates: 1 unit is about 0.45 m. Y is up, the floor is at y = -1.6. Outdoors is at -X, indoors at +X.
  * Outdoor unit X -3.0..-1.3, wall X -0.55..-0.25, indoor cabinet X 0.7..2.0. The camera sits on the +Z side.
  */
 
 const CAMERA_PRESETS = {
-  hero: { position: [1.9, 2.55, 9.6], target: [-0.3, 0.05, 0], zoom: 1.0 },
-  outdoor: { position: [0.65, 2.1, 9.2], target: [-1.55, -0.35, 0.1], zoom: 1.12 },
-  indoor: { position: [2.75, 2.2, 9.4], target: [0.9, 0.0, 0], zoom: 1.1 },
-  exp_out: { position: [0.75, 2.3, 9.2], target: [-1.55, -0.4, 0.2], zoom: 1.15 },
+  hero: { position: [1.9, 2.55, 9.6], target: [-0.3, -0.12, 0], zoom: 1.0 },
+  outdoor: { position: [0.65, 2.1, 9.2], target: [-1.55, -0.22, 0.1], zoom: 1.1 },
+  indoor: { position: [2.75, 2.2, 9.4], target: [0.15, 0.0, 0], zoom: 1.1 },
+  exp_out: { position: [0.2, 2.3, 9.4], target: [-0.8, -0.2, 0.1], zoom: 1.1 },
   exp_in: { position: [2.3, 1.95, 9.4], target: [0.7, -0.1, 0], zoom: 1.08 },
   backup: { position: [0.4, 2.6, 9.6], target: [-1.5, 0.05, 0], zoom: 1.0 },
 };
@@ -64,8 +66,13 @@ const ALIAS = {
   cold_air: { heat: "outdoor_air", cool: "house_air" },
 };
 
+// Air colours for this lesson only (see the note above). Mint and orange are the shared ones; teal is local.
+const AIR = { in: FLOW.freshAir, warm: FLOW.supplyAir, cool: 0x14b496 };
+
 const V = (p) => new THREE.Vector3(p[0], p[1], p[2]);
 const rev = (pts) => pts.slice().reverse();
+// Large flat panels near the lines and the coil take soft, smeared shadows that read as dirt. They are left unshadowed.
+const noShadow = (obj) => { obj.traverse((m) => { if (m.isMesh) m.receiveShadow = false; }); return obj; };
 const pathLength = (pts) => pts.reduce((s, p, i) => (i ? s + V(p).distanceTo(V(pts[i - 1])) : 0), 0);
 
 // A path through corner points with each corner rounded off. Tubes and flow ribbons are both built from the
@@ -113,6 +120,7 @@ const OC_Y = [0.4, 0.1, -0.2, -0.5, -0.8, -1.1];   // outdoor coil tube rows, ga
 const OC_X = -2.86, OC_Z = -0.76, OC_XR = -1.5, OC_ZF = 0.6;
 const SV_GAS = [-1.24, -0.75, 0.35], SV_LIQ = [-1.24, -1.02, 0.35];  // service valves
 const EXP_OUT_X = -2.2;
+const EXP_OUT_ANCHOR = [EXP_OUT_X + 0.04, -1.13, 0.88];      // lower front of the outdoor expansion device
 
 // outdoor coil row k, from the gas end toward the liquid end, with the U-bend that leads to the next row
 function outdoorRow(k) {
@@ -134,6 +142,7 @@ const SLAB_S = [0.86, 0.72, 0.58, 0.44, 0.3, 0.16]; // tube rows along the slope
 const IC_XL = 0.97, IC_XR = 1.9, HEADER_X = 0.8;
 const GROMMET_GAS = [0.7, 0.931, 0.35], GROMMET_LIQ = [0.7, 0.56, 0.35];
 const EXP_IN = [HEADER_X, 0.56, 0.35];
+const EXP_IN_ANCHOR = [EXP_IN[0], EXP_IN[1] - 0.05, EXP_IN[2] + 0.06]; // lower front of the indoor expansion device
 
 // a point on a coil slab: x along the ridge, s up the slope from the bottom edge, o out from the slab's middle
 const slabPt = (side, x, s, o = 0) => [x, 0.15 + s * A_COS + o * A_SIN, side * (0.5 - s * A_SIN + o * A_COS)];
@@ -194,7 +203,7 @@ export function mount(canvas, ctx = {}) {
   /* ---------------------------------------------------------------- cabinet, pad and legs */
   const cabinet = new THREE.Group(); cabinet.name = "part_outdoor_cabinet";
   cabinet.add(plate(2.0, 0.1, 2.0, [OX, -1.56, 0], "clayDark"));                          // pad
-  [[-0.72, -0.72], [0.72, -0.72], [-0.72, 0.72], [0.72, 0.72]].forEach(([x, z]) => cabinet.add(plate(0.14, 0.2, 0.14, [OX + x, -1.42, z], "clayMid"))); // legs that keep it above the snow
+  [[-0.72, -0.72], [0.72, -0.72], [-0.72, 0.72], [0.72, 0.72]].forEach(([x, z]) => cabinet.add(plate(0.14, 0.2, 0.14, [OX + x, -1.42, z], "clayMid"))); // short legs; a real unit in a snowy place stands higher, above the snow
   cabinet.add(plate(1.74, 0.05, 1.74, [OX, -1.3, 0], "clayMid"));                         // base pan
   [[-0.84, -0.84], [0.84, -0.84], [-0.84, 0.84], [0.84, 0.84]].forEach(([x, z]) => cabinet.add(plate(0.06, 1.9, 0.06, [OX + x, -0.325, z], "clayLight"))); // corner posts
   const topShape = new THREE.Shape();
@@ -281,13 +290,13 @@ export function mount(canvas, ctx = {}) {
   refFlow(expOut, "heat", [liqToDevice], FLOW.refLiquid);
   refFlow(expOut, "heat", [deviceToCoil], FLOW.refCoolGas);
   refFlow(expOut, "cool", [rev(deviceToCoil), rev(liqToDevice)], FLOW.refLiquid);
-  stage.registerPart("exp_outdoor", expOut, { anchor: [EXP_OUT_X, -0.93, 0.86], accent: "orange" });
+  stage.registerPart("exp_outdoor", expOut, { anchor: EXP_OUT_ANCHOR, accent: "orange" });
 
   /* ================================================================ HOUSE WALL */
   const wall = new THREE.Group(); wall.name = "part_house_wall";
-  wall.add(plate(0.06, 2.75, 1.8, [-0.52, -0.225, 0], "clayMid"));            // cladding, outdoor face
-  wall.add(plate(0.2, 2.75, 1.8, [-0.4, -0.225, 0], "clayLight"));            // framing and insulation
-  wall.add(plate(0.04, 2.75, 1.8, [-0.27, -0.225, 0], "clayMid"));            // interior board
+  wall.add(noShadow(plate(0.06, 2.75, 1.8, [-0.52, -0.225, 0], "clayMid")));  // cladding, outdoor face
+  wall.add(noShadow(plate(0.2, 2.75, 1.8, [-0.4, -0.225, 0], "clayLight")));  // framing and insulation
+  wall.add(noShadow(plate(0.04, 2.75, 1.8, [-0.27, -0.225, 0], "clayMid")));  // interior board
   const siding = finArray({ count: 12, spacing: 0.225, w: 0.02, h: 0.012, d: 1.8, axis: "y", tone: "clayDark" });
   siding.position.set(-0.558, -0.3, 0); wall.add(siding);
   [[SV_GAS[1], 0.15], [SV_LIQ[1], 0.085]].forEach(([y, r]) => [-0.565, -0.235].forEach((x) => wall.add(rod(r, 0.04, [x, y, 0.35], "x", "clayDark")))); // sleeves where the lines pass through
@@ -305,9 +314,9 @@ export function mount(canvas, ctx = {}) {
   lineGas.add(rod(0.08, 0.13, SV_GAS, "x", "clayDark"), rod(0.045, 0.1, [SV_GAS[0], SV_GAS[1], 0.45], "z", "clayMid")); // service valve and its cap
   const sleeve = (axis, x0, length, at, startDeg) => { const c = cutawayCylinder({ axis, x0, length, rOuter: 0.115, rInner: 0.075, openDeg: 130, startDeg, tone: "graphite", segments: 40, roughness: 0.9 }); c.position.set(...at); return c; };
   lineGas.add(sleeve("x", -1.14, 0.54, [0, -0.75, 0.35], 83));                  // insulation, outdoors
-  lineGas.add(sleeve("x", -0.2, 0.26, [0, -0.75, 0.35], 83));                   // indoors, up to the bend
-  lineGas.add(sleeve("y", -0.58, 1.34, [0.2, 0, 0.35], 113));                   // riser
-  lineGas.add(sleeve("x", 0.36, 0.3, [0, GROMMET_GAS[1], 0.35], 83));           // across to the coil case
+  lineGas.add(sleeve("x", -0.2, 0.515, [0, -0.75, 0.35], 83));                  // indoors, through the lower bend
+  lineGas.add(sleeve("y", -0.75, 1.681, [0.2, 0, 0.35], 113));                  // riser, bend to bend
+  lineGas.add(sleeve("x", 0.085, 0.575, [0, GROMMET_GAS[1], 0.35], 83));        // through the upper bend to the coil case
   refPair(lineGas, [gasInside], FLOW.refHotGas, FLOW.refCoolGas, { radius: 0.018 });
   refPair(lineGas, [gasToWall, gasRise], FLOW.refHotGas, FLOW.refCoolGas, { radius: 0.024 });
   refPair(lineGas, [gasHeader], FLOW.refHotGas, FLOW.refCoolGas, { radius: 0.018 });
@@ -328,13 +337,16 @@ export function mount(canvas, ctx = {}) {
   const handler = new THREE.Group(); handler.name = "part_air_handler";
   const box = (y0, y1, tone) => {                                              // back, left and right panels of one section
     const h = y1 - y0, yc = (y0 + y1) / 2;
-    handler.add(plate(1.34, h, 0.04, [IX, yc, -0.6], tone), plate(0.04, h, 1.2, [0.7, yc, 0], tone));
+    handler.add(plate(1.34, h, 0.04, [IX, yc, -0.6], tone), noShadow(plate(0.04, h, 1.2, [0.7, yc, 0], tone)));
     return (yr0) => handler.add(plate(0.04, y1 - yr0, 1.2, [2.0, (yr0 + y1) / 2, 0], tone));
   };
   box(-1.6, -0.02, "clayLight")(-0.3);                                        // air handler: right panel only above the return opening
   box(0.02, 1.23, "clayMid")(0.02);                                           // coil case
   box(1.27, 1.75, "clayLight")(1.27);                                         // supply plenum, open at the top to the ducts
   handler.add(plate(1.34, 0.04, 1.2, [IX, -1.6, 0], "clayMid"));               // floor of the cabinet
+  // supply duct stub on top of the plenum: a flange, then back and side walls (the near wall is cut away)
+  handler.add(plate(1.34, 0.04, 0.12, [IX, 1.77, -0.54], "clayMid"), plate(0.13, 0.04, 1.2, [0.765, 1.77, 0], "clayMid"), plate(0.13, 0.04, 1.2, [1.935, 1.77, 0], "clayMid"));
+  handler.add(plate(1.1, 0.32, 0.04, [IX, 1.95, -0.5], "clayLight"), plate(0.04, 0.32, 1.0, [0.82, 1.95, 0], "clayLight"), plate(0.04, 0.32, 1.0, [1.88, 1.95, 0], "clayLight"));
   handler.add(plate(0.04, 0.14, 1.2, [2.0, -1.53, 0], "clayLight"));           // sill under the return opening
   handler.add(plate(0.25, 0.04, 1.2, [0.815, 0, 0], "clayMid"), plate(0.35, 0.04, 1.2, [1.825, 0, 0], "clayMid")); // deck, open over the blower outlet
   handler.add(plate(0.5, 0.04, 1.2, [2.25, -0.3, 0], "clayMid"), plate(0.5, 0.04, 1.2, [2.25, -1.46, 0], "clayMid"), plate(0.5, 1.2, 0.04, [2.25, -0.88, -0.6], "clayMid")); // return duct stub
@@ -390,7 +402,7 @@ export function mount(canvas, ctx = {}) {
   expIn.add(rod(0.055, 0.15, EXP_IN, "y", "clayLight", { metalness: 0.35, roughness: 0.4 }));        // valve body
   expIn.add(rod(0.075, 0.03, [EXP_IN[0], EXP_IN[1] + 0.09, EXP_IN[2]], "y", "clayDark"));            // its sensing head
   refPair(expIn, [feedNear, feedFar], FLOW.refLiquid, FLOW.refCoolGas, { radius: 0.012 });
-  stage.registerPart("exp_indoor", expIn, { anchor: [EXP_IN[0], EXP_IN[1] + 0.02, EXP_IN[2] + 0.06], accent: "orange" });
+  stage.registerPart("exp_indoor", expIn, { anchor: EXP_IN_ANCHOR, accent: "orange" });
 
   /* ---------------------------------------------------------------- electric backup heater in the supply plenum */
   const backup = new THREE.Group(); backup.name = "part_backup_heat";
@@ -406,7 +418,7 @@ export function mount(canvas, ctx = {}) {
   });
   backup.add(plate(0.05, 0.2, 0.9, [0.745, 1.5, 0], "clayDark"), plate(0.05, 0.2, 0.9, [1.955, 1.5, 0], "clayDark")); // end brackets on the panels
   glowGroup.visible = false; backup.add(glowGroup);
-  stage.registerPart("backup_heat", backup, { anchor: [1.45, 1.56, 0.34], accent: "ember" });
+  stage.registerPart("backup_heat", backup, { anchor: [1.7, 1.56, 0.37], accent: "ember" });
 
   /* ================================================================ AIR */
 
@@ -414,11 +426,11 @@ export function mount(canvas, ctx = {}) {
   const SIDE_Z = [0.5, -0.5];
   const airIn = flowRibbon({
     curves: SIDE_Z.map((z) => [[2.85, -0.9, z * 0.8], [2.2, -0.9, z * 0.8], [1.85, -0.88, z * 1.02], [1.55, -0.86, z], [BX, BY, z * 0.5], [BX, -0.45, z * 0.4], [BX, -0.04, z * 0.36]]),
-    radius: 0.036, color: FLOW.returnAir, speed: 0.6, particleCount: 14, opacity: 0.55,
+    radius: 0.036, color: AIR.in, speed: 0.6, particleCount: 14, opacity: 0.55,
   });
   const airOut = flowRibbon({
     curves: [1.1, 1.62].flatMap((x) => SIDE_Z.map((z) => { const s = Math.sign(z); return [[x, -0.02, s * 0.16], [x, 0.36, s * 0.12], [x, 0.62, s * 0.3], [x, 0.98, s * 0.5], [x, 1.36, s * 0.42], [x, 1.78, s * 0.38], [x, 2.25, s * 0.36]]; })),
-    radius: 0.036, color: FLOW.supplyAir, colorStops: { start: FLOW.returnAir, end: FLOW.supplyAir, midAt: 0.26 }, speed: 0.6, particleCount: 24, opacity: 0.55,
+    radius: 0.036, color: AIR.warm, colorStops: { start: AIR.in, end: AIR.warm, midAt: 0.26 }, speed: 0.6, particleCount: 24, opacity: 0.55,
   });
   const houseAir = new THREE.Group(); houseAir.add(airIn.group, airOut.group);
   stage.registerPart("house_air", houseAir, { anchor: [1.62, 1.95, 0.38], accent: "orange" });
@@ -426,18 +438,18 @@ export function mount(canvas, ctx = {}) {
   /* ---------------------------------------------------------------- outdoor air: in through the coil on two sides, out the top */
   const outAir = flowRibbon({
     curves: [
-      ...[-2.6, -1.75].map((x) => [[x, -0.4, -1.75], [x, -0.4, -1.0], [x, -0.3, -0.6], [OX + (x - OX) * 0.75, 0.1, -0.38], [OX + (x - OX) * 0.6, 0.6, -0.3], [OX + (x - OX) * 0.6, 1.5, -0.3]]),
-      ...[-0.25, 0.45].map((z) => [[-3.85, -0.4, z], [-3.1, -0.4, z], [-2.7, -0.3, z], [-2.52, 0.1, z * 0.75], [-2.45, 0.6, z * 0.6], [-2.45, 1.5, z * 0.6]]),
+      ...[-2.6, -1.75].map((x) => [[x, -0.4, -1.5], [x, -0.4, -1.0], [x, -0.3, -0.6], [OX + (x - OX) * 0.75, 0.1, -0.38], [OX + (x - OX) * 0.6, 0.6, -0.3], [OX + (x - OX) * 0.6, 1.5, -0.3]]),
+      ...[-0.25, 0.45].map((z) => [[-3.5, -0.4, z], [-3.1, -0.4, z], [-2.7, -0.3, z], [-2.52, 0.1, z * 0.75], [-2.45, 0.6, z * 0.6], [-2.45, 1.5, z * 0.6]]),
     ],
-    radius: 0.036, color: FLOW.freshAir, colorStops: { start: FLOW.freshAir, end: FLOW.coolAir, midAt: 0.4 }, speed: 0.6, particleCount: 24, opacity: 0.5,
+    radius: 0.036, color: AIR.in, colorStops: { start: AIR.in, end: AIR.cool, midAt: 0.4 }, speed: 0.6, particleCount: 24, opacity: 0.5,
   });
   const outdoorAir = new THREE.Group(); outdoorAir.add(outAir.group);
   stage.registerPart("outdoor_air", outdoorAir, { anchor: [-2.45, 1.3, 0.27], accent: "teal" });
 
   /* ---------------------------------------------------------------- names that follow the mode (hot coil, cold coil, working expansion device) */
   const ANCHOR = {
-    indoor_coil: slabPt(1, 1.5, 0.5, 0.07), outdoor_coil: [-2.62, -0.35, -0.72],
-    exp_outdoor: [EXP_OUT_X, -0.93, 0.86], exp_indoor: [EXP_IN[0], EXP_IN[1] + 0.02, EXP_IN[2] + 0.06],
+    indoor_coil: slabPt(1, 1.5, 0.5, 0.07), outdoor_coil: [-1.72, 0.06, -0.74],
+    exp_outdoor: EXP_OUT_ANCHOR, exp_indoor: EXP_IN_ANCHOR,
     house_air: [1.62, 1.95, 0.38], outdoor_air: [-2.45, 1.3, 0.27],
   };
   const markers = {};
@@ -484,8 +496,8 @@ export function mount(canvas, ctx = {}) {
     // house air leaves warm in heating and cool in cooling; outdoor air leaves cooled in heating and warmed in cooling
     const house = { speedScale: on ? 0.35 + blowN : 0, opacityScale: on ? 0.65 + 0.45 * blowN : 0.04 };
     airIn.update(d, house);
-    airOut.update(d, { ...house, colorHex: heat ? FLOW.supplyAir : FLOW.coolAir });
-    outAir.update(d, { speedScale: on ? 0.35 + fanN : 0, opacityScale: on ? 0.6 + 0.5 * fanN : 0.04, colorHex: heat ? FLOW.coolAir : FLOW.supplyAir });
+    airOut.update(d, { ...house, colorHex: heat ? AIR.warm : AIR.cool });
+    outAir.update(d, { speedScale: on ? 0.35 + fanN : 0, opacityScale: on ? 0.6 + 0.5 * fanN : 0.04, colorHex: heat ? AIR.cool : AIR.warm });
 
     // backup heater glows only when the model says it is helping
     const b = Number(sim.backupNorm ?? 0);
