@@ -7,7 +7,7 @@
     "These values are assumptions made for the model: a largest gas input of 8.8 kW (about 30,000 BTU/h) and a flame range of 50 to 100 % of it; natural gas at 37.3 MJ/m3 and 0.68 kg/m3; a fixed 25 % of the heat in the gas leaving through the glass; 35 % picked up by room air with the fan stopped and 45 % at full fan speed, in a straight line between; 10 % carried off as water vapour in the exhaust; air drawn in at 2.5 times the least needed to burn the gas; a 0.5 m2 glass panel with an emissivity of 0.9 that loses 8 W/(m2 K) to still air; a 20 C room. In a real fireplace the fan also cools the firebox and glass a little, which the model leaves out, and the heat to the room is counted the same whether it is radiant or carried by air.",
     "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
     "Nothing here is a repair instruction. Gas fireplaces, their gas piping, venting and wiring are installed and serviced by licensed gas fitters.",
-    "The glass stays dangerously hot while the fireplace runs and for a long time after the flame goes out. Keep children and pets away, keep the safety screen in place, and never touch the glass."
+    "The glass stays dangerously hot while the fireplace runs and for a long time after the flame goes out. Keep children and pets away, keep the safety screen in place, and never touch the glass. Have a working carbon monoxide alarm on each floor of the home. Carbon monoxide is a poison gas in exhaust that you cannot see or smell."
   ],
   "claims": [
     {
@@ -21,8 +21,8 @@
       "id": "drawing",
       "kind": "illustrative",
       "steps": [0, 1, 2, 3, 4, 5],
-      "text": "The cutaway shows one common layout of a direct-vent fireplace against an outside wall. The right side of the cabinet and of the firebox is removed, the lower grille is off, the vent pipes and the cap are cut open, and a slice of the wall is cut away where the vent passes through. Coloured ribbons show what moves: outdoor air in mint, exhaust in red fading to grey, room air in violet-blue warming to orange, and gas in yellow. Pale warm streaks in front of the glass stand for the heat it gives off.",
-      "basis": "Chosen for clarity. Part shapes, sizes and positions are schematic and are not any maker's product. The streaks are a symbol for radiant heat, which cannot be seen. The close-ups of the pilot and of the glass show only the fireplace, with the vent cut short just above the cabinet and without the wall or the flows through the vent; the pilot close-up also leaves out the safety screen. The pilot, igniter and flame sensor are drawn about one and a half times real size so they can be seen. Labels name the part each leader points at."
+      "text": "The cutaway shows one common layout of a direct-vent fireplace against an outside wall. The right side of the cabinet and of the firebox is removed, the lower grille is off, the vent pipes and the cap are cut open, and a slice of the wall is cut away where the vent passes through. Coloured ribbons show what moves: outdoor air in mint, exhaust in red, room air in violet-blue warming to orange, and gas in yellow. Pale warm streaks in front of the glass stand for the heat it gives off.",
+      "basis": "Chosen for clarity. Part shapes, sizes and positions are schematic and are not any maker's product. The streaks are a symbol for radiant heat, which cannot be seen. The close-ups of the pilot and of the glass show only the fireplace, with the vent cut short just above the cabinet and without the wall or the flows through the vent; the pilot close-up also leaves out the safety screen. The pilot, igniter and flame sensor are drawn about one and a half times real size so they can be seen. The cut faces of the wall carry a section fill: drywall, insulated stud space, sheathing and siding. The fan's power lead plugs into a junction box on the cabinet floor. Labels name the part each leader points at."
     },
     {
       "id": "coaxial",
@@ -35,7 +35,7 @@
       "id": "sealed",
       "kind": "estimated",
       "steps": [1],
-      "text": "This arrangement is called sealed combustion. The flame takes no air from the room, and while the glass and its seals are whole, the exhaust cannot get into the room. The fire never shares air with the room.",
+      "text": "This arrangement is called sealed combustion. The flame takes no air from the room, and while the glass, its seals and the vent pipe joints are whole, the exhaust stays out of the room. The fire never shares air with the room.",
       "basis": "General description of sealed-combustion (direct-vent) appliances; not pinned to a source text. A cracked glass panel, a damaged gasket or a vent joint that has come apart breaks the seal, which is one reason a licensed gas fitter inspects the fireplace."
     },
     {
@@ -49,15 +49,15 @@
       "id": "flame-sensor",
       "kind": "estimated",
       "steps": [2],
-      "text": "A flame sensor sits in the pilot flame. Only while the sensor feels flame does the gas valve send gas to the main burner. If the flame goes out, the sensor stops proving it and the valve shuts off the gas.",
-      "basis": "General description of flame supervision on a gas appliance; not pinned to a source text. A thermocouple or thermopile makes a small voltage while it is heated; a flame rod passes a tiny current through the flame. Either way, no flame means the valve closes. How quickly it closes depends on the type."
+      "text": "A flame sensor sits in the pilot flame. Only while the sensor feels flame does the gas valve send gas to the main burner. If the pilot flame goes out, the sensor can no longer feel it and the valve shuts off the gas.",
+      "basis": "General description of flame supervision on a gas appliance; not pinned to a source text. A thermocouple or thermopile makes a small voltage while it is heated; a flame rod passes a tiny current through the flame. Either way, no pilot flame means the valve closes. If only the main burner flame goes out while the pilot still burns, the pilot lights it again. How quickly it closes depends on the type."
     },
     {
       "id": "heat-paths",
       "kind": "estimated",
       "steps": [3],
-      "text": "Heat leaves the fireplace three ways. The hot glass sends heat straight out to the room as radiant heat, like sunshine on skin. Room air warms around the outside of the sealed firebox and flows back out through the louvre above the glass, pushed by the fan when it runs. The rest goes up the vent with the exhaust.",
-      "basis": "General description of heat transfer from a direct-vent fireplace; not pinned to a source text. The glass also warms the room air that touches it; the model counts that with the glass. Details vary by maker and installation."
+      "text": "Heat leaves the fireplace three ways. The hot glass sends heat straight out to the room. Most of the heat that leaves through the glass is radiant heat, like sunshine on your skin. Room air warms around the outside of the sealed firebox and flows back out through the louvre above the glass, pushed by the fan when it runs. The rest goes up the vent with the exhaust.",
+      "basis": "General description of heat transfer from a direct-vent fireplace; not pinned to a source text. The glass also warms the room air that touches it, and the model counts that with the glass. In the model's own balance for the glass at 181 C, about 1,794 of 3,082 W/m2 (58 %) leaves as radiation and the rest warms the air touching the glass. Real ceramic glass also lets some radiation from the flames pass straight through. Details vary by maker and installation."
     },
     {
       "id": "fan-drift",
@@ -114,22 +114,22 @@
       "id": "burn",
       "kind": "estimated",
       "steps": [4],
-      "text": "Touching glass that hot burns skin at once, and the glass stays hot for a long time after the flame goes out. The glass front gets very hot.",
-      "basis": "General statement; not pinned to a source text. Skin burns within about a second on contact with surfaces well above 70 C. The glass, the firebox and the logs hold their heat and cool slowly once the flame is off."
+      "text": "Touching glass that hot burns skin at once, and the glass stays hot for a long time after the flame goes out. The glass front gets very hot. Real glass can run even hotter than this model shows.",
+      "basis": "General statement; not pinned to a source text. Skin burns within about a second on contact with surfaces well above 70 C. The glass, the firebox and the logs hold their heat and cool slowly once the flame is off. The model treats the glass as one even panel losing heat to still room air; a real panel is hotter in the middle and near the top, and its temperature depends on the fireplace, so real glass can be hotter than the model shows."
     },
     {
       "id": "screen",
       "kind": "estimated",
       "steps": [4],
-      "text": "Many gas fireplaces have a fine mesh safety screen in front of the glass so that a hand cannot reach it. Keep the screen in place, keep children and pets away, and never touch the glass.",
-      "basis": "General safety guidance for glass-fronted gas fireplaces; not pinned to a source text. Newer fireplaces come with a barrier screen; older ones may not have one."
+      "text": "A fine mesh safety screen in front of the glass keeps a hand from reaching it. Newer fireplaces come with one. If yours has none, ask a gas fitter about adding one. Keep the screen in place, keep children and pets away, and never touch the glass.",
+      "basis": "General safety guidance for glass-fronted gas fireplaces; not pinned to a source text. Newer fireplaces come with a barrier screen; older ones may not have one, and a gas fitter can say whether one made for that fireplace can be added."
     },
     {
       "id": "fan-stops",
       "kind": "estimated",
       "steps": [5],
-      "text": "On many fireplaces the flame keeps burning when the fan stops, for example in a power cut. Less of the heat then reaches the room, and more goes up the vent.",
-      "basis": "General description; not pinned to a source text. Fireplaces with a standing pilot and a valve powered by the pilot's own thermopile can run without house power. Others need power or a battery to light. In the model, stopping the fan moves 10 % of the heat in the gas from the room air to the vent."
+      "text": "On many fireplaces the flame keeps burning when the fan stops, for example in a power cut. Less of the heat then reaches the room, and more goes up the vent. In a real fireplace the glass also gets hotter when the fan stops.",
+      "basis": "General description; not pinned to a source text. Fireplaces with a standing pilot and a valve powered by the pilot's own thermopile can run without house power. Others need power or a battery to light. In the model, stopping the fan moves 10 % of the heat in the gas from the room air to the vent. The air the fan moves also cools the firebox and the glass a little, so without it a real firebox and glass run hotter. The model holds the glass share fixed, so its glass reading changes only with the flame setting."
     },
     {
       "id": "tryit-fanoff",

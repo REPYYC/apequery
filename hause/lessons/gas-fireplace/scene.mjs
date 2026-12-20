@@ -20,11 +20,12 @@ import { FLOW, glow, plate, rod, sceneHandle, solid } from "../_shared/scene-kit
  *     under the firebox, up the back of the cabinet, over the top and out through the louvre above the glass.
  *   - Under the firebox, behind the open lower grille: the gas valve on the left and the fan on the right.
  *     The gas line comes out of the wall in a collar and passes through the cabinet back in a grommet. The fan's
- *     power lead passes through another grommet in the cabinet back to a receptacle on the wall.
+ *     power lead plugs into a receptacle on a junction box on the cabinet floor; the house wiring reaches that box
+ *     from the wall through another grommet in the cabinet back.
  *     A burner tube, a pilot tube and the flame sensor lead go up through fittings in the firebox floor.
  *   - A safety screen (a fine mesh barrier) hangs in front of the glass.
  *   - Colours follow the house model: room air violet-blue warming to orange, outdoor air mint, exhaust red
- *     fading to pale grey, gas yellow. Heat given off by the glass is drawn as pale warm streaks,
+ *     (kept red all the way out of the cap, so it cannot be mistaken for the pipe metal or for room air), gas yellow. Heat given off by the glass is drawn as pale warm streaks,
  *     in a colour no flow uses.
  *
  * Coordinates: 1 unit is about 0.3 m. Y is up, the floor is at Y -1.7. The wall is at the back (-Z), its room
@@ -37,9 +38,9 @@ const CAMERA_PRESETS = {
   hero: { position: [6.0, 3.4, 10], target: [0.3, 0.45, -0.4], zoom: 0.7 },
   air: { position: [7.5, 3.6, 8], target: [0.2, 0.15, -0.6], zoom: 0.7 },
   ignite: { position: [3.2, 2.2, 10], target: [-0.55, -0.5, 0.0], zoom: 1.05 },
-  heat: { position: [7.0, 2.8, 9], target: [0.35, 0.45, -0.3], zoom: 0.72 },
+  heat: { position: [7.0, 2.8, 9], target: [0.35, 0.2, -0.3], zoom: 0.67 },
   glass: { position: [4.4, 1.9, 10], target: [0.1, -0.15, 0.2], zoom: 0.95 },
-  tryit: { position: [6.0, 3.4, 10], target: [0.3, 0.45, -0.4], zoom: 0.7 },
+  tryit: { position: [6.0, 3.4, 10], target: [0.3, 0.2, -0.4], zoom: 0.66 },
 };
 
 /* ------------------------------------------------------------------ fixed positions */
@@ -81,6 +82,16 @@ function frames(pts) {
     const a = OPEN.clone().addScaledVector(t, -OPEN.dot(t)).normalize();
     return { p, t, a, b: new THREE.Vector3().crossVectors(t, a) };
   });
+}
+
+// A soft flame shape: round at the bottom and drawn out to a point at the top, widest at r, h tall.
+function flameGeo(r, h) {
+  const pts = [];
+  for (let i = 0; i <= 16; i++) {
+    const u = i / 16;
+    pts.push(new THREE.Vector2(r * Math.sin(Math.PI * Math.pow(u, 0.6)) * (1 - 0.25 * u), u * h));
+  }
+  return new THREE.LatheGeometry(pts, 20);
 }
 
 // A pipe wall of radius r and thickness th that follows a polyline, cut open along its length on the OPEN
@@ -158,6 +169,47 @@ function wallLayer(z0, z1, tone) {
   return m;
 }
 
+// Section fill for the faces where the wall is cut: bands across the wall thickness for the drywall, the
+// insulated stud space (hatched), the sheathing and the siding, so the cut reads as a cut through a real wall.
+let sectionTex = null;
+function sectionMaterial() {
+  if (!sectionTex && typeof document !== "undefined") {
+    const c = document.createElement("canvas"); c.width = 228; c.height = 64;
+    const g = c.getContext("2d");
+    const t = WALL.zIn - WALL.zOut, px = (dz) => Math.round((dz / t) * c.width);
+    const a = px(0.04), b = px(WALL.zIn - 0.04 + 1.47 + 0.04), d = px(WALL.zIn + 1.51);
+    g.fillStyle = "#ece9e1"; g.fillRect(0, 0, c.width, c.height);              // drywall and siding
+    g.fillStyle = "#e3d3ad"; g.fillRect(a, 0, b - a, c.height);                // insulation in the stud space
+    g.save(); g.beginPath(); g.rect(a, 0, b - a, c.height); g.clip();
+    g.strokeStyle = "#a8916a"; g.lineWidth = 2;
+    for (let x = a - 64; x < b; x += 16) { g.beginPath(); g.moveTo(x, c.height); g.lineTo(x + 64, 0); g.stroke(); }
+    g.restore();
+    g.fillStyle = "#9c968a"; g.fillRect(b, 0, d - b, c.height);                // sheathing
+    g.fillStyle = "#ece9e1"; g.fillRect(d, 0, c.width - d, c.height);          // siding
+    g.fillStyle = "#7d786d"; [a, b, d].forEach((x) => g.fillRect(x - 1, 0, 2, c.height));
+    sectionTex = new THREE.CanvasTexture(c);
+    sectionTex.wrapS = THREE.ClampToEdgeWrapping; sectionTex.wrapT = THREE.RepeatWrapping;
+    sectionTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  return new THREE.MeshStandardMaterial({ map: sectionTex, color: 0xffffff, roughness: 0.9, side: THREE.DoubleSide });
+}
+
+// A flat cut face: a quad from `a` to `b` along the wall (the length), spanning the wall thickness in Z.
+// `lift` nudges it off the wall surface along `n` so it does not flicker.
+function sectionFace(a, b, n) {
+  const p = [], len = new THREE.Vector3(...a).distanceTo(new THREE.Vector3(...b));
+  const corner = (q, z) => [q[0] + n[0] * 0.004, q[1] + n[1] * 0.004, z];
+  [corner(a, WALL.zIn), corner(a, WALL.zOut), corner(b, WALL.zOut), corner(b, WALL.zIn)].forEach((q) => p.push(...q));
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, len / 0.35, 0, len / 0.35], 2));
+  geo.setIndex([0, 1, 2, 0, 2, 3]);
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, sectionMaterial());
+  m.receiveShadow = true;
+  return m;
+}
+
 /* ------------------------------------------------------------------ scene */
 
 export function mount(canvas, ctx = {}) {
@@ -181,6 +233,14 @@ export function mount(canvas, ctx = {}) {
   const sleevePts = [new THREE.Vector3(V.x, VENT_Y, WALL.zIn + 0.02), new THREE.Vector3(V.x, VENT_Y, WALL.zOut - 0.01)];
   wall.add(cutPipe(sleevePts, V.rOut + 0.05, 0.025, 180, "clayDark"));
   wall.add(plate(0.42, 0.84, 0.02, [V.x - 0.21, VENT_Y, WALL.zIn + 0.01], "clayDark"));
+  // section fill on the cut faces: the face beside the vent (above and below the hole), the ledge under the
+  // cut-away corner, and the tops of the wall slice
+  const rh = V.rOut + 0.05;
+  wall.add(sectionFace([V.x, WALL.notchY, 0], [V.x, VENT_Y - rh, 0], [1, 0, 0]));
+  wall.add(sectionFace([V.x, VENT_Y + rh, 0], [V.x, WALL.top, 0], [1, 0, 0]));
+  wall.add(sectionFace([V.x, WALL.notchY, 0], [WALL.notchX, WALL.notchY, 0], [0, 1, 0]));
+  wall.add(sectionFace([WALL.x0, WALL.top, 0], [V.x, WALL.top, 0], [0, 1, 0]));
+  wall.add(sectionFace([WALL.notchX, WALL.top, 0], [WALL.x1, WALL.top, 0], [0, 1, 0]));
   stage.registerPart("wall", wall, { anchor: [-1.9, 2.9, WALL.zIn + 0.01], accent: "cobalt" });
 
   /* ---------------------------------------------------------------- cabinet (right side panel removed) */
@@ -286,9 +346,10 @@ export function mount(canvas, ctx = {}) {
   const flames = [];
   [-0.95, -0.62, -0.3, 0.02, 0.34, 0.66, 0.98].forEach((x, i) => {
     const g = new THREE.Group();
-    const outer = glow(new THREE.ConeGeometry(0.13, 1, 18, 1, true).translate(0, 0.5, 0), 0xff8a3c, 0.75);
-    const inner = glow(new THREE.ConeGeometry(0.07, 0.6, 14, 1, true).translate(0, 0.3, 0), 0xffd36a, 0.9);
-    const base = glow(new THREE.SphereGeometry(0.07, 12, 8), 0x4f86ff, 0.6);
+    // soft, see-through flame shapes that lick up between and in front of the logs
+    const outer = glow(flameGeo(0.14, 1), 0xff8a3c, 0.5);
+    const inner = glow(flameGeo(0.075, 0.6), 0xffd36a, 0.7);
+    const base = glow(new THREE.SphereGeometry(0.06, 12, 8), 0x4f86ff, 0.5);
     g.add(outer, inner, base);
     g.position.set(x, BURNER.y + 0.05, BURNER.z + (i % 2 ? 0.06 : -0.04));
     g.userData.phase = i * 1.7;
@@ -306,7 +367,11 @@ export function mount(canvas, ctx = {}) {
   const fl = (FB.y0 + 0.02 - PILOT[1]) / PS;                                                        // the firebox floor, in the pilot's own scale
   pk.add(plate(0.1, 0.12, 0.1, [0, 0, 0], "clayDark"));                                             // pilot burner body
   pk.add(plate(0.14, 0.03, 0.12, [0.03, 0.075, 0], "clayDark"));                                    // its hood
-  const pilotFlame = glow(new THREE.ConeGeometry(0.045, 0.22, 14, 1, true).translate(0, 0.11, 0), 0x4f86ff, 0.85);
+  // The pilot flame is drawn in warm amber with a pale core, a colour no air flow in this scene uses, so it
+  // cannot be mistaken for the violet-blue room air that passes under the firebox.
+  const pilotFlame = new THREE.Group();
+  pilotFlame.add(glow(flameGeo(0.05, 0.24), 0xffa53a, 0.85));
+  pilotFlame.add(glow(flameGeo(0.025, 0.14), 0xffe6a0, 0.95));
   pilotFlame.rotation.z = -1.25;                                                                    // points along the burner
   pilotFlame.position.set(0.06, 0.02, 0);
   pk.add(pilotFlame);
@@ -321,23 +386,42 @@ export function mount(canvas, ctx = {}) {
   /* ---------------------------------------------------------------- gas valve and gas lines */
   const gas = new THREE.Group(); gas.name = "part_gas_valve";
   gas.add(plate(0.42, 0.26, 0.3, VALVE, "clayMid"));                                                  // valve body
-  gas.add(rod(0.07, 0.06, [VALVE[0] - 0.06, VALVE[1] + 0.16, VALVE[2] + 0.06], "y", "clayLight"));     // control knob
-  gas.add(rod(0.035, 0.05, [VALVE[0] + 0.12, VALVE[1] + 0.155, VALVE[2] + 0.07], "y", "clayDark"));    // igniter button
-  const GAS_IN = [[-1.35, -1.47, WALL.zIn], [-1.35, -1.47, -0.4], [-1.35, -1.47, VALVE[2]], [VALVE[0] - 0.21, -1.47, VALVE[2]]];
+  // controls at the front of the valve top, gas outlets at the back
+  gas.add(rod(0.06, 0.06, [VALVE[0] - 0.02, VALVE[1] + 0.16, VALVE[2] + 0.07], "y", "clayLight"));     // control knob
+  gas.add(rod(0.03, 0.05, [VALVE[0] + 0.15, VALVE[1] + 0.155, VALVE[2] + 0.09], "y", "clayDark"));     // igniter button
+  // the supply runs forward along the left of the cabinet floor, clear of the valve, then turns into its side
+  const GX = -1.55;
+  const GAS_IN = [[GX, -1.47, WALL.zIn], [GX, -1.47, -0.4], [GX, -1.47, VALVE[2]], [VALVE[0] - 0.21, -1.47, VALVE[2]]];
   gas.add(beam(GAS_IN[0], GAS_IN[1], 0.035, "clayDark"), beam(GAS_IN[1], GAS_IN[2], 0.035, "clayDark"), beam(GAS_IN[2], GAS_IN[3], 0.035, "clayDark"));
-  gas.add(rod(0.07, 0.04, [-1.35, -1.47, WALL.zIn + 0.02], "z", "clayDark"));                         // collar where it leaves the wall
-  gas.add(rod(0.065, 0.04, [-1.35, -1.47, CAB.z0 + 0.02], "z", "clayDark"));                          // grommet in the cabinet back
-  gas.add(rod(0.055, 0.12, [-1.35, -1.47, -0.62], "z", "clayDark"));                                  // shut-off valve
-  gas.add(plate(0.03, 0.03, 0.18, [-1.35, -1.39, -0.62], "clayLight"));                               // its handle, in line (open)
+  const inBend = solid(new THREE.SphereGeometry(0.045, 16, 12), "clayDark");                         // the bend in the supply line
+  inBend.position.set(GAS_IN[2][0], GAS_IN[2][1], GAS_IN[2][2]);
+  gas.add(inBend);
+  gas.add(rod(0.06, 0.06, [VALVE[0] - 0.235, -1.47, VALVE[2]], "x", "clayLight"));                     // nut where the supply enters the valve
+  gas.add(rod(0.07, 0.04, [GX, -1.47, WALL.zIn + 0.02], "z", "clayDark"));                           // collar where it leaves the wall
+  gas.add(rod(0.065, 0.04, [GX, -1.47, CAB.z0 + 0.02], "z", "clayDark"));                            // grommet in the cabinet back
+  gas.add(rod(0.055, 0.12, [GX, -1.47, -0.45], "z", "clayDark"));                                    // shut-off valve
+  gas.add(plate(0.05, 0.02, 0.02, [GX + 0.065, -1.47, -0.45], "clayDark"));                         // its stem
+  gas.add(plate(0.03, 0.03, 0.18, [GX + 0.1, -1.47, -0.45], "clayLight"));                            // its handle, in line with the pipe (open)
   // burner tube from the valve to the floor fitting under the burner, and the pilot tube
-  const BTUBE = [[VALVE[0] + 0.12, VALVE[1] + 0.13, VALVE[2]], [VALVE[0] + 0.12, -1.12, VALVE[2]], [0, -1.12, BURNER.z], [0, FB.y0 - 0.02, BURNER.z]];
+  const BTUBE = [[VALVE[0] + 0.12, VALVE[1] + 0.13, VALVE[2] - 0.06], [VALVE[0] + 0.12, -1.12, VALVE[2] - 0.06], [0, -1.12, BURNER.z], [0, FB.y0 - 0.02, BURNER.z]];
   for (let i = 0; i < 3; i++) gas.add(beam(BTUBE[i], BTUBE[i + 1], 0.03, "clayDark"));
-  const PTUBE = [[VALVE[0] - 0.14, VALVE[1] + 0.13, VALVE[2] + 0.05], [VALVE[0] - 0.14, -1.06, PILOT[2]], [PILOT[0], -1.06, PILOT[2]], [PILOT[0], FB.y0 - 0.02, PILOT[2]]];
-  for (let i = 0; i < 3; i++) gas.add(beam(PTUBE[i], PTUBE[i + 1], 0.016, "clayDark"));
+  // the pilot tube runs in square bends: up from the valve, forward, across to the pilot, and up through the floor
+  const PTUBE = [[VALVE[0] - 0.14, VALVE[1] + 0.13, VALVE[2] - 0.06], [VALVE[0] - 0.14, -1.06, VALVE[2] - 0.06], [VALVE[0] - 0.14, -1.06, PILOT[2]], [PILOT[0], -1.06, PILOT[2]], [PILOT[0], FB.y0 - 0.02, PILOT[2]]];
+  for (let i = 0; i < 4; i++) gas.add(beam(PTUBE[i], PTUBE[i + 1], 0.016, "clayDark"));
+  // round bends where each tube turns, and a nut where each tube meets the valve top and the firebox floor
+  [...BTUBE.slice(1, 3), ...PTUBE.slice(1, 4)].forEach((p, i) => {
+    const b = solid(new THREE.SphereGeometry(i < 2 ? 0.03 : 0.016, 14, 10), "clayDark");
+    b.position.set(p[0], p[1], p[2]);
+    gas.add(b);
+  });
+  gas.add(rod(0.05, 0.05, [BTUBE[0][0], VALVE[1] + 0.155, BTUBE[0][2]], "y", "clayLight"));
+  gas.add(rod(0.032, 0.05, [PTUBE[0][0], VALVE[1] + 0.155, PTUBE[0][2]], "y", "clayLight"));
+  gas.add(rod(0.05, 0.05, [BTUBE[3][0], FB.y0 - 0.045, BTUBE[3][2]], "y", "clayLight"));
+  gas.add(rod(0.032, 0.05, [PTUBE[4][0], FB.y0 - 0.045, PTUBE[4][2]], "y", "clayLight"));
   const gasFlow = flowRibbon({
     curves: [
-      [[-1.35, -1.4, WALL.zIn + 0.02], [-1.35, -1.4, -0.4], [-1.33, -1.4, -0.12], [-1.2, -1.4, -0.02], [VALVE[0] - 0.23, -1.4, -0.02]],
-      [[VALVE[0] + 0.18, VALVE[1] + 0.13, VALVE[2] + 0.04], [VALVE[0] + 0.18, -1.08, VALVE[2] + 0.04], [0.05, -1.08, BURNER.z + 0.05], [0.06, FB.y0 - 0.04, BURNER.z + 0.05]],
+      [[GX, -1.4, WALL.zIn + 0.02], [GX, -1.4, -0.4], [GX + 0.02, -1.4, -0.12], [GX + 0.12, -1.4, -0.02], [VALVE[0] - 0.27, -1.4, -0.02]],
+      BTUBE.map((p, i) => [p[0] + (i < 2 ? 0.05 : 0.0), p[1] + (i === 3 ? -0.04 : 0.04), p[2] + 0.04]),
     ],
     radius: 0.018, color: FLOW.gas, speed: 0.6, particleCount: 12, opacity: 0.9,
   });
@@ -354,11 +438,6 @@ export function mount(canvas, ctx = {}) {
   // outlet duct from the top of the housing back into the channel behind the air box
   fan.add(plate(0.42, 0.04, 0.5, [FAN.x, -0.97, -0.68], "clayMid"));
   fan.add(plate(0.42, 0.3, 0.03, [FAN.x, -1.1, -0.45], "clayMid"));
-  // power lead from the motor, back through a grommet in the cabinet back to a receptacle on the wall
-  const LEAD = [[FAN.x + FAN.len / 2 + 0.2, FAN.y, FAN.z], [1.42, FAN.y, FAN.z], [1.42, -1.5, -0.6], [1.42, -1.5, WALL.zIn + 0.03]];
-  for (let i = 0; i < 3; i++) fan.add(beam(LEAD[i], LEAD[i + 1], 0.015, "clayDark"));
-  fan.add(rod(0.04, 0.04, [1.42, -1.5, CAB.z0 + 0.02], "z", "clayDark"));                           // grommet
-  fan.add(plate(0.14, 0.2, 0.03, [1.42, -1.5, WALL.zIn + 0.015], "clayLight"));                     // receptacle
   const wheel = new THREE.Group();
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2;
@@ -370,6 +449,22 @@ export function mount(canvas, ctx = {}) {
   wheel.position.set(FAN.x, FAN.y, FAN.z);
   fan.add(wheel);
   stage.registerPart("fan", fan, { anchor: [FAN.x + 0.05, FAN.y + 0.14, FAN.z + 0.2], accent: "orange" });
+
+  /* ---------------------------------------------------------------- the fan's power supply */
+  const power = new THREE.Group(); power.name = "part_power";
+  // power: the motor's lead plugs into a receptacle on a junction box at the back right of the cabinet floor.
+  // The house wiring reaches the box from the wall through a grommet in the cabinet back.
+  const JB = { x: 1.42, y: CAB.y0 + 0.04 + 0.12, z: -0.8 };                                          // box 0.24 wide, tall and deep
+  power.add(plate(0.24, 0.24, 0.24, [JB.x, JB.y, JB.z], "clayLight"));                                 // junction box
+  power.add(plate(0.14, 0.16, 0.015, [JB.x, JB.y + 0.01, JB.z + 0.125], "clayMid"));                   // receptacle face
+  power.add(plate(0.07, 0.08, 0.06, [JB.x, JB.y + 0.02, JB.z + 0.16], "clayDark"));                    // plug in the receptacle
+  const LEAD = [[FAN.x + FAN.len / 2 + 0.2, FAN.y, FAN.z], [JB.x, FAN.y, FAN.z], [JB.x, JB.y + 0.02, FAN.z], [JB.x, JB.y + 0.02, JB.z + 0.19]];
+  for (let i = 0; i < 3; i++) power.add(beam(LEAD[i], LEAD[i + 1], 0.015, "clayDark"));
+  [LEAD[1], LEAD[2]].forEach((p) => { const b = solid(new THREE.SphereGeometry(0.015, 10, 8), "clayDark"); b.position.set(p[0], p[1], p[2]); power.add(b); });
+  power.add(beam([JB.x, JB.y, JB.z - 0.12], [JB.x, JB.y, WALL.zIn + 0.02], 0.025, "clayDark"));         // house wiring in a sleeve
+  power.add(rod(0.045, 0.04, [JB.x, JB.y, CAB.z0 + 0.02], "z", "clayDark"));                           // grommet in the cabinet back
+  power.add(rod(0.05, 0.03, [JB.x, JB.y, WALL.zIn + 0.015], "z", "clayDark"));                         // where the wiring leaves the wall
+  stage.registerPart("power", power, { anchor: [JB.x, JB.y + 0.12, JB.z + 0.12], accent: "gold" });
 
   /* ---------------------------------------------------------------- co-axial vent and the cap outside */
   const vent = new THREE.Group(); vent.name = "part_vent";
@@ -431,8 +526,9 @@ export function mount(canvas, ctx = {}) {
     curves: [
       ...exhaustInside.map((c) => [...c, ...exhaustUp, [V.x, VENT_Y + 0.05, CAP.z1 - 0.25], [V.x, VENT_Y + 0.2, CAP.z1 - 0.5]]),
     ],
-    radius: 0.028, color: FLOW.flueCool, colorStops: { start: FLOW.flueHot, mid: FLOW.flueHot, end: FLOW.flueCool, midAt: 0.35 },
-    speed: 0.7, particleCount: 34, opacity: 0.88,
+    // The exhaust keeps its red all the way out of the cap, so it can be followed through the elbow and the wall.
+    radius: 0.028, color: FLOW.flueHot,
+    speed: 0.7, particleCount: 34, opacity: 0.9,
   });
   const exhaustPart = new THREE.Group(); exhaustPart.add(exhaust.group);
   stage.registerPart("exhaust", exhaustPart, { anchor: [-0.25, 0.55, -0.27], accent: "ember" });
@@ -441,15 +537,15 @@ export function mount(canvas, ctx = {}) {
   // and in through the slots under the logs
   const annulus = (deg) => insideVent(ventLine(PLENUM_TOP + 0.05, CAP.z0 - 0.04), (V.rIn + V.rOut) / 2, deg).reverse();
   const airTails = [
-    [[0.35, 1.1, -0.45], [1.38, 1.08, -0.6], [1.48, 0.6, -0.675], [1.48, -0.4, -0.675], [1.46, -0.78, -0.62], [1.3, -0.84, -0.48], [0.95, -0.8, -0.3]],
-    [[-0.35, 1.1, -0.45], [-1.2, 1.08, -0.6], [-1.3, 0.6, -0.675], [-1.3, -0.4, -0.675], [-1.28, -0.78, -0.62], [-1.12, -0.84, -0.48], [-0.85, -0.8, -0.3]],
+    [[0.35, 1.1, -0.45], [1.38, 1.08, -0.6], [1.48, 0.6, -0.675], [1.48, -0.4, -0.675], [1.46, -0.78, -0.62], [1.3, -0.84, -0.48], [0.95, -0.8, -0.3], [0.7, -0.78, -0.2]],
+    [[-0.35, 1.1, -0.45], [-1.2, 1.08, -0.6], [-1.3, 0.6, -0.675], [-1.3, -0.4, -0.675], [-1.28, -0.78, -0.62], [-1.12, -0.84, -0.48], [-0.85, -0.8, -0.3], [-0.6, -0.78, -0.2]],
   ];
   const outdoorAir = flowRibbon({
     curves: [
       [[V.x + 0.55, VENT_Y - 0.25, CAP.z1 + 0.02], [V.x + 0.3, VENT_Y - 0.2, CAP.z0 - 0.12], ...annulus(55), [V.x + 0.12, PLENUM_TOP - 0.04, V.z + 0.05], ...airTails[0]],
       [[V.x - 0.2, VENT_Y + 0.6, CAP.z0 - 0.2], [V.x - 0.1, VENT_Y + 0.3, CAP.z0 - 0.15], ...annulus(-55), [V.x - 0.12, PLENUM_TOP - 0.04, V.z + 0.05], ...airTails[1]],
     ],
-    radius: 0.026, color: FLOW.freshAir, speed: 0.6, particleCount: 30, opacity: 0.88,
+    radius: 0.03, color: FLOW.freshAir, speed: 0.6, particleCount: 30, opacity: 0.92,
   });
   const outdoorPart = new THREE.Group(); outdoorPart.add(outdoorAir.group);
   stage.registerPart("outdoor_air", outdoorPart, { anchor: [1.48, 0.2, -0.675], accent: "teal" });
@@ -478,7 +574,7 @@ export function mount(canvas, ctx = {}) {
   radiant.add(rays.group);
   stage.registerPart("radiant", radiant, { anchor: [1.13, 0.49, GLASS.z + 0.9], accent: "ember" });
 
-  return sceneHandle(stage, (d, sim, t) => {
+  const handle = sceneHandle(stage, (d, sim, t) => {
     const flame = Math.max(0, Math.min(1, Number(sim.flameNorm ?? 0.7)));
     const fanN = Math.max(0, Math.min(1, Number(sim.fanNorm ?? 1)));
     const air = Math.max(0, Math.min(1, Number(sim.airNorm ?? 1)));
@@ -505,6 +601,7 @@ export function mount(canvas, ctx = {}) {
     warmth.material.opacity = 0.02 + 0.07 * hot;
     rays.update(d, { speedScale: 0.6 + 0.6 * hot, opacityScale: 0.35 + 0.75 * hot });
   });
+  return handle;
 }
 
 globalThis.STUDIO_SCENE = { mount };
