@@ -1,0 +1,1008 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout: a string of panels with a rapid shutdown device under each one, DC in conduit through the attic to one inverter that also runs the battery, and a backup switch between the meter and the main panel. Makers and installers differ. Some put a small inverter on each panel, run the conduit down the outside wall, use a separate inverter for the battery, back up only a few circuits, or build the backup switch into the meter base.",
+    "The numbers come from an illustrative steady-state model of one moment, with the sunlight and the house load held steady. They do not predict the output, the savings or the backup time of any real system. Clouds, the angle of the sun, dirt, wiring losses, losses inside the battery, cold and how full the battery is change real results.",
+    "These values are assumptions made for the model: 20 panels of 400 W (8.0 kW); 20 C air; cells that run at 45 C in 800 W/m2 of sun, so they warm 25 degrees for each 800 W/m2; 0.35 % less output for each degree above 25 C; an inverter that passes 96 % of the DC as AC, from the panels and from the battery alike, at every power (real inverters do worse at very small loads, where their own standby use is a bigger share, so at a few hundred watts real backup times are shorter than the model shows); a battery with 10 kWh that can be used in its cells and a 5 kW limit counted on the house side of the inverter. Battery power in the model is counted on the house side: when the battery gives the house P kW of AC, its cells drain P / 0.96 kW, so about 9.6 of the 10 kWh reach the house. Losses while charging are left out. The model does not track how full the battery is. With the grid up, the battery is taken to be part full. In an outage, backup time is counted from a full battery, any sun the battery takes is taken to be stored, and the battery is taken to be warm enough to give all its energy; a battery in a cold garage may give less. Backup times longer than 24 hours, or with a battery that is not draining, are shown as over 24 h. The challenge's 16.5 hours is the December night in Calgary, about 16 hours from sunset to sunrise near the shortest day, with half an hour to spare.",
+    "The drawing squeezes the heights, draws the small roof parts and the equipment larger than life, and shows only 4 of the 20 panels.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Only electricians and qualified solar installers work on these systems, including the panels, the wiring, the inverter, the battery and the backup switch.",
+    "Panels make electricity whenever light falls on them, and the inverter and the battery hold energy even after a shutdown, so never open a junction box, the inverter, the battery cabinet or the panel, never climb onto the roof to clear snow from the panels, and keep cars clear of the battery cabinet."
+  ],
+  "claims": [
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The drawing is a section through the yard, the outside wall, the garage and its roof: everything in front of the cut is removed. Heights are squeezed, small roof parts are drawn larger than life, and only 4 of the 20 panels are shown. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. Shapes, sizes and positions are schematic and are not any maker's product. The two front panels and one junction box are drawn cut open. Only the front ceiling joist is cut; the ones behind it are drawn whole. A steel post stands in front of the battery cabinet. Flows are drawn in colours chosen for this lesson: solar DC orange, AC to the house pink, battery green, grid blue, sunlight yellow."
+    },
+    {
+      "id": "system",
+      "kind": "estimated",
+      "steps": [
+        0,
+        3,
+        4
+      ],
+      "text": "Solar panels on the roof turn sunlight into electricity. An inverter changes it into the kind of electricity the house uses. A home battery stores some for later, and while the grid is up the house sends extra power to the grid or takes what it is missing from it.",
+      "basis": "General description of a grid-tied home solar system with a battery; not pinned to a source text."
+    },
+    {
+      "id": "outage-overview",
+      "kind": "estimated",
+      "steps": [
+        0
+      ],
+      "text": "When the grid is down, a backup switch cuts the house off from the grid, and the battery can run the house. With no sun on a winter evening, the battery is the only source.",
+      "basis": "General description of battery backup; not pinned to a source text. The model's Power outage preset has no sun."
+    },
+    {
+      "id": "array-size",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "The model's array is 20 panels of 400 W, 8.0 kilowatts of DC when the cells are at 25 degrees in full sun.",
+      "basis": "Assumed sizing for one detached house: 20 x 400 W = 8,000 W. Not any maker's product."
+    },
+    {
+      "id": "cells",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "A solar panel, also called a module, is a sheet of glass over rows of dark silicon cells, with a white backing and an aluminium frame. Light frees electrons in the cells and pushes them one way, so the panel makes direct current (DC). Panels make DC whenever light falls on them. The junction box on the back holds bypass diodes. Warm cells make a little less.",
+      "basis": "General description of crystalline silicon modules; not pinned to a source text."
+    },
+    {
+      "id": "cell-heat",
+      "kind": "simulated",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "grid",
+      "text": "In this model, full sun of 1000 watts per square metre warms the cells to about 51 °C from 20 °C air, and the 20 panels make about 7.3 kilowatts of DC.",
+      "basis": "Tcell = 20 + 1000 x 25 / 800 = 51.25, about 51; factor 1 - 0.0035 x (51.25 - 25) = 0.908125; DC = 8.0 x 1000 / 1000 x 0.908125 = 7.265, shown as 7.3.",
+      "checks": [
+        {
+          "field": "sunWm2",
+          "eq": 1000
+        },
+        {
+          "field": "cellC",
+          "eq": 51.25
+        },
+        {
+          "field": "dcAvailKW",
+          "eq": 7.27
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "kind": "simulated",
+      "steps": [
+        1,
+        2
+      ],
+      "when": "preset",
+      "variant": "outage",
+      "text": "At the Power outage preset it is night (no sunlight), so in this model the panels make nothing and no DC flows.",
+      "basis": "Sunlight 0 gives DC = 8.0 x 0 / 1000 x factor = 0.",
+      "checks": [
+        {
+          "field": "sunWm2",
+          "eq": 0
+        },
+        {
+          "field": "dcAvailKW",
+          "eq": 0
+        },
+        {
+          "field": "solarKW",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "tune",
+      "kind": "illustrative",
+      "steps": [
+        1
+      ],
+      "text": "Raising Sunlight in Tune makes the panels in the model give power again.",
+      "basis": "DC in the model rises with sunlight."
+    },
+    {
+      "id": "racking",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "In one common layout, aluminium rails sit on feet fastened with lag screws through metal flashing into the rafters. A rapid shutdown device is clipped to the rail under each panel, and the panel plugs into it. A cable joins the devices to a box on the roof beside the array, and from there DC runs in metal conduit through the attic to the inverter.",
+      "basis": "General description of a pitched-roof rail system with module-level rapid shutdown; not pinned to a source text. Layouts differ: some run the conduit down the outside wall, some use other attachments."
+    },
+    {
+      "id": "rapid-shutdown",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "The system's shutdown switch, often beside the meter or the inverter, makes the rapid shutdown devices lower the voltage on the roof within 30 seconds. The inverter and the battery still hold energy.",
+      "basis": "General description of module-level rapid shutdown; not pinned to a source text. Codes that require it set a limit of 30 seconds for the drop on the roof. The switch location varies with the installer and the local rules. A battery stays charged, and an inverter can hold charge for a while."
+    },
+    {
+      "id": "trades",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Only electricians and qualified solar installers work on these systems.",
+      "basis": "Electrical and solar work is licensed work; the lesson gives no repair instructions."
+    },
+    {
+      "id": "inverter",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "The inverter turns DC into alternating current (AC), the kind lights and outlets use. The AC goes to a breaker in the main panel, and the panel sends it out on the house circuits. What the house is not using goes to the battery or out to the grid. In this layout the battery is joined to the inverter on the DC side, so the share that charges it stays DC and never leaves the inverter as AC. With no sun, the inverter takes DC from the battery instead and turns it into AC.",
+      "basis": "General description of a hybrid inverter with a DC-coupled battery; not pinned to a source text. Some systems use a separate battery inverter instead."
+    },
+    {
+      "id": "inverter-eff",
+      "kind": "illustrative",
+      "steps": [
+        3
+      ],
+      "text": "In this model 96 percent of the DC comes out as AC, whether the DC comes from the panels or the battery.",
+      "basis": "Assumed inverter efficiency of 0.96, held the same at every power and applied both to the panels' DC and to the battery's DC. Losses while charging the battery are left out."
+    },
+    {
+      "id": "grid-preset",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "when": "preset",
+      "variant": "grid",
+      "text": "At the Grid up preset the panels make 7.3 kilowatts of DC, worth 7.0 kilowatts of AC after the inverter. The house uses 1.0, the battery takes 5.0 and 1.0 goes out to the grid.",
+      "basis": "DC = 8.0 x 0.908125 = 7.265, shown as 7.3. Its AC worth = 7.265 x 0.96 = 6.97, shown as 7.0. Surplus 6.97 - 1.0 = 5.97; the battery takes its 5.0 limit (counted on the house side, as AC worth); 5.97 - 5.0 = 0.97, shown as 1.0, goes to the grid.",
+      "checks": [
+        {
+          "field": "dcAvailKW",
+          "eq": 7.27
+        },
+        {
+          "field": "solarKW",
+          "eq": 7
+        },
+        {
+          "field": "loadKW",
+          "eq": 1
+        },
+        {
+          "field": "batteryKW",
+          "eq": 5
+        },
+        {
+          "field": "gridKW",
+          "eq": -1
+        }
+      ]
+    },
+    {
+      "id": "inverter-out",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "when": "preset",
+      "variant": "grid",
+      "text": "In this model, at the Grid up preset, only 2.0 kilowatts leaves the inverter as AC: the panels' 7.0 kilowatts of AC worth minus the 5.0 that goes to the battery.",
+      "basis": "AC out of the inverter = solar AC used - battery charge + battery discharge = 6.974 - 5.0 = 1.974, shown as 2.0. That is the house's 1.0 plus the 0.97 sent to the grid.",
+      "checks": [
+        {
+          "field": "solarKW",
+          "eq": 7
+        },
+        {
+          "field": "batteryKW",
+          "eq": 5
+        },
+        {
+          "field": "invAcKW",
+          "eq": 2
+        }
+      ]
+    },
+    {
+      "id": "outage-preset",
+      "kind": "simulated",
+      "steps": [
+        3,
+        4,
+        5
+      ],
+      "when": "preset",
+      "variant": "outage",
+      "text": "At the Power outage preset there is no sun and the house uses 2.0 kilowatts at night, so in this model the battery gives the house the whole 2.0 kilowatts through the inverter.",
+      "basis": "Sunlight 0, so solar is 0 and the battery gives the whole 2.0 kilowatts, counted on the house side of the inverter.",
+      "checks": [
+        {
+          "field": "sunWm2",
+          "eq": 0
+        },
+        {
+          "field": "solarKW",
+          "eq": 0
+        },
+        {
+          "field": "loadKW",
+          "eq": 2
+        },
+        {
+          "field": "batteryKW",
+          "eq": -2
+        }
+      ]
+    },
+    {
+      "id": "battery-drain",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "when": "preset",
+      "variant": "outage",
+      "text": "In this model, to give the house 2.0 kilowatts of AC at the Power outage preset, the inverter draws about 2.08 kilowatts of DC from the battery.",
+      "basis": "2.0 / 0.96 = 2.083, shown as 2.08.",
+      "checks": [
+        {
+          "field": "batteryKW",
+          "eq": -2
+        },
+        {
+          "field": "battDrainKW",
+          "eq": 2.08
+        }
+      ]
+    },
+    {
+      "id": "outage-backup",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "outage",
+      "text": "At the Power outage preset the house uses 2.0 kilowatts at night. In this model about 9.6 of the battery's 10 kilowatt hours reach the house through the inverter, so a full battery lasts 4.8 hours.",
+      "basis": "10 x 0.96 = 9.6 kWh at the house. The cells drain 2.0 / 0.96 = 2.083 kW; backup = 10 / 2.083 = 9.6 / 2.0 = 4.8 hours.",
+      "checks": [
+        {
+          "field": "sunWm2",
+          "eq": 0
+        },
+        {
+          "field": "loadKW",
+          "eq": 2
+        },
+        {
+          "field": "battDrainKW",
+          "eq": 2.08
+        },
+        {
+          "field": "backupH",
+          "eq": 4.8
+        }
+      ]
+    },
+    {
+      "id": "battery-size",
+      "kind": "illustrative",
+      "steps": [
+        4,
+        5,
+        7
+      ],
+      "text": "The model's battery holds 10 kilowatt hours that can be used, and it can take in or give the house up to 5 kilowatts.",
+      "basis": "Assumed size for one home battery cabinet: 10 kWh usable in the cells, and at most 5 kW in or out, counted on the house side of the inverter. Not any maker's product."
+    },
+    {
+      "id": "balance",
+      "kind": "illustrative",
+      "steps": [
+        4,
+        7
+      ],
+      "text": "In this model, while the grid is up, extra sun charges the battery and the rest goes to the grid; when the sun falls short, the battery covers the gap and the grid covers anything beyond 5 kilowatts. So while the grid is up it fills any gap.",
+      "basis": "Model rule: surplus = AC - load. If surplus >= 0, battery = min(5, surplus) and the rest is sent out; otherwise battery gives min(5, gap) and the grid gives the rest."
+    },
+    {
+      "id": "soc",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "text": "With the grid up the battery is taken to be part full, so it can charge or discharge.",
+      "basis": "Assumption: the model does not track the state of charge while the grid is up."
+    },
+    {
+      "id": "backup-switch",
+      "kind": "estimated",
+      "steps": [
+        4,
+        5
+      ],
+      "text": "The backup switch sits between the meter and the main panel. While the grid is up it stays closed. When the grid fails it opens and cuts the house off from the grid, and the inverter and the battery run the house alone. The two-way meter counts the energy, in kilowatt hours, coming in and going out.",
+      "basis": "General description of a whole-home backup switch (sometimes built into a gateway); not pinned to a source text. Some systems back up only a subpanel of chosen circuits."
+    },
+    {
+      "id": "bollard",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "A battery on a garage floor usually has a steel post or a barrier in front of it to guard it from cars.",
+      "basis": "General description of vehicle-impact protection for home batteries in garages; not pinned to a source text. The rules and the kind of barrier vary."
+    },
+    {
+      "id": "outage-rules",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "In this model, during an outage, sun beyond what the house and the battery can take is turned down, and if the house asks for more than the sun plus 5 kilowatts, the system cannot carry it and shuts off.",
+      "basis": "Model rule with the grid down: battery charge = min(5, surplus) and the rest is curtailed; if load - AC > 5 the system is shown off."
+    },
+    {
+      "id": "grid-up-switch",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "grid",
+      "text": "At the Grid up preset the grid is still up and the switch is closed.",
+      "basis": "In the Grid up variant the model keeps the backup switch closed.",
+      "checks": [
+        {
+          "field": "outage",
+          "eq": false
+        },
+        {
+          "field": "switchOpen",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "anti-islanding",
+      "kind": "estimated",
+      "steps": [
+        5,
+        6
+      ],
+      "text": "Without a battery, a grid-tied inverter must shut off in an outage, so no power flows back onto the lines where crews are working. A house with solar panels but no battery usually goes dark, and its panels usually give no power in an outage.",
+      "basis": "General description of anti-islanding protection in grid-tied inverters; not pinned to a source text. Some inverters offer a daytime emergency outlet or sunlight-only backup, which is why this says usually."
+    },
+    {
+      "id": "winter-problems",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Snow can sit on panels and block most of the light. On a sunny day it often slides off, sometimes all at once onto whatever is below the eave. Panels are tested against hail, but large hail can still crack the glass.",
+      "basis": "General description; not pinned to a source text."
+    },
+    {
+      "id": "shade",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "When one panel is shaded by a chimney or a tree, the panels wired with it make less too. Bypass diodes limit that loss by letting current go around the shaded cells.",
+      "basis": "General description of series strings and bypass diodes; not pinned to a source text. Systems with a small inverter or optimizer on each panel lose less."
+    },
+    {
+      "id": "cold-battery",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "A lithium battery in an unheated garage cannot charge below freezing unless it can warm itself, so on cold days it may not take the extra sun. Deep cold, often below about minus 20 °C, can also stop it giving power and cuts how much energy it can give.",
+      "basis": "General description of lithium-ion temperature limits; not pinned to a source text. Many home batteries heat themselves, and the exact limits vary."
+    },
+    {
+      "id": "essentials",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "In an outage at night the battery is the only source, and how long it lasts depends on how much the house draws. The furnace fan, the fridge, the sump pump and a few lights need much less than the whole house.",
+      "basis": "General statement about essential loads; not pinned to a source text. The model takes backup time as 9.6 kWh at the house divided by the load."
+    },
+    {
+      "id": "night-length",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "A December night in Calgary is about 16 hours long.",
+      "basis": "At about 51 degrees north, near the shortest day the sun is up for about 8 hours, so the night from sunset to sunrise is about 16 hours. General astronomy; not pinned to a source text."
+    },
+    {
+      "id": "warm-battery",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "The model takes the battery to be warm enough to give all 10 kilowatt hours, and about 9.6 of them reach the house through the inverter.",
+      "basis": "Assumption: the model has no temperature effect on the battery. 10 x 0.96 = 9.6 kWh reach the house."
+    },
+    {
+      "id": "cold-less",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "A battery in a cold garage may give less than the model shows.",
+      "basis": "General description of lithium-ion batteries in the cold: usable energy and power fall at low temperature unless the battery heats itself. Not pinned to a source text; the model has no temperature effect."
+    },
+    {
+      "id": "threshold",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "With Sunlight at 0 W/m² and the grid down, about 9.6 of a full battery's 10 kWh reach the house, so it lasts at least 16.5 hours when the load is 9.6 / 16.5 = 0.58 kilowatts or less; in this model a House load of 0.5 passes and 0.6 does not. 16.5 hours is the 16 hour night with a little to spare.",
+      "basis": "Sunlight 0: 9.6 / 0.5 = 19.2 hours; 9.6 / 0.6 = 16.0 hours. The 16.5 hour target (the night with half an hour to spare), the full battery and the warm battery are assumptions."
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model the challenge is met when the grid is down, sunlight is 0 W/m² and a full 10 kWh battery lasts 16.5 hours or more at the chosen load.",
+      "basis": "Model rule: backup = 10 / ((load - solar) / 0.96) in an outage, rounded to 0.1 hour, capped at 24 hours when the battery would last longer or is not draining. At 0.5 kilowatts it is 19.2 hours.",
+      "checks": [
+        {
+          "field": "outage",
+          "eq": true
+        },
+        {
+          "field": "sunWm2",
+          "eq": 0
+        },
+        {
+          "field": "backupH",
+          "min": 16.5
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "system",
+        "drawing"
+      ],
+      "narration": [
+        "system",
+        "drawing"
+      ],
+      "variant.outage": [
+        "system",
+        "outage-overview",
+        "drawing"
+      ],
+      "callout.0": [
+        "drawing",
+        "system"
+      ],
+      "callout.1": [
+        "drawing",
+        "system"
+      ]
+    },
+    {
+      "title": [
+        "cells"
+      ],
+      "narration": [
+        "cells",
+        "cell-heat",
+        "array-size"
+      ],
+      "variant.outage": [
+        "cells",
+        "night",
+        "tune"
+      ],
+      "callout.0": [
+        "drawing",
+        "cells"
+      ],
+      "callout.1": [
+        "drawing",
+        "cells"
+      ]
+    },
+    {
+      "title": [
+        "racking",
+        "drawing"
+      ],
+      "narration": [
+        "racking",
+        "rapid-shutdown",
+        "trades"
+      ],
+      "variant.outage": [
+        "racking",
+        "night",
+        "rapid-shutdown",
+        "trades"
+      ],
+      "callout.0": [
+        "drawing",
+        "racking"
+      ],
+      "callout.1": [
+        "drawing",
+        "racking"
+      ]
+    },
+    {
+      "title": [
+        "inverter"
+      ],
+      "narration": [
+        "inverter",
+        "inverter-eff",
+        "grid-preset",
+        "inverter-out",
+        "system"
+      ],
+      "variant.outage": [
+        "inverter",
+        "inverter-eff",
+        "outage-preset",
+        "battery-drain"
+      ],
+      "callout.0": [
+        "drawing",
+        "inverter"
+      ],
+      "callout.1": [
+        "drawing",
+        "inverter"
+      ]
+    },
+    {
+      "title": [
+        "battery-size",
+        "backup-switch"
+      ],
+      "narration": [
+        "battery-size",
+        "balance",
+        "soc",
+        "backup-switch",
+        "bollard"
+      ],
+      "variant.outage": [
+        "battery-size",
+        "balance",
+        "backup-switch",
+        "outage-preset",
+        "bollard"
+      ],
+      "callout.0": [
+        "drawing",
+        "battery-size"
+      ],
+      "callout.1": [
+        "drawing",
+        "backup-switch"
+      ]
+    },
+    {
+      "title": [
+        "backup-switch"
+      ],
+      "narration": [
+        "backup-switch",
+        "outage-rules",
+        "anti-islanding",
+        "outage-preset",
+        "outage-backup"
+      ],
+      "variant.grid": [
+        "backup-switch",
+        "outage-rules",
+        "anti-islanding",
+        "grid-up-switch"
+      ],
+      "callout.0": [
+        "drawing",
+        "backup-switch"
+      ],
+      "callout.1": [
+        "drawing",
+        "backup-switch"
+      ]
+    },
+    {
+      "title": [
+        "winter-problems",
+        "shade",
+        "cold-battery"
+      ],
+      "narration": [
+        "winter-problems",
+        "shade",
+        "cold-battery",
+        "anti-islanding"
+      ],
+      "callout.0": [
+        "drawing",
+        "winter-problems"
+      ],
+      "callout.1": [
+        "drawing",
+        "cold-battery"
+      ]
+    },
+    {
+      "title": [
+        "essentials",
+        "night-length",
+        "threshold"
+      ],
+      "narration": [
+        "essentials",
+        "night-length",
+        "warm-battery",
+        "cold-less",
+        "threshold"
+      ],
+      "variant.grid": [
+        "essentials",
+        "night-length",
+        "warm-battery",
+        "cold-less",
+        "balance",
+        "threshold"
+      ],
+      "callout.0": [
+        "drawing",
+        "battery-size"
+      ],
+      "callout.1": [
+        "drawing",
+        "essentials"
+      ],
+      "prompt": [
+        "challenge",
+        "threshold"
+      ],
+      "success": [
+        "challenge"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "grid-preset",
+      "claim": "grid-preset",
+      "step": 3,
+      "variant": "grid",
+      "params": {
+        "sunWm2": 1000,
+        "loadKW": 1.0
+      },
+      "basis": "Tcell 51.25; DC 7.265, rounded to 7.27; AC 6.974, shown as 7.0; battery takes 5.0; 0.974, shown as 1.0, goes to the grid.",
+      "checks": [
+        {
+          "field": "dcAvailKW",
+          "eq": 7.27
+        },
+        {
+          "field": "solarKW",
+          "eq": 7
+        },
+        {
+          "field": "batteryKW",
+          "eq": 5
+        },
+        {
+          "field": "gridKW",
+          "eq": -1
+        },
+        {
+          "field": "loadKW",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "grid-preset-inverter-out",
+      "claim": "inverter-out",
+      "step": 3,
+      "variant": "grid",
+      "params": {
+        "sunWm2": 1000,
+        "loadKW": 1.0
+      },
+      "basis": "AC worth 6.974; the battery takes 5.0 on the DC side; 6.974 - 5.0 = 1.974, shown as 2.0, leaves the inverter as AC (1.0 to the house, 0.97 to the grid).",
+      "checks": [
+        {
+          "field": "solarKW",
+          "eq": 7
+        },
+        {
+          "field": "batteryKW",
+          "eq": 5
+        },
+        {
+          "field": "invAcKW",
+          "eq": 2
+        }
+      ]
+    },
+    {
+      "id": "grid-preset-cells",
+      "claim": "cell-heat",
+      "step": 1,
+      "variant": "grid",
+      "params": {
+        "sunWm2": 1000,
+        "loadKW": 1.0
+      },
+      "basis": "20 + 1000 x 25 / 800 = 51.25; 8.0 x 0.908125 = 7.265, rounded to 7.27.",
+      "checks": [
+        {
+          "field": "sunWm2",
+          "eq": 1000
+        },
+        {
+          "field": "cellC",
+          "eq": 51.25
+        },
+        {
+          "field": "dcAvailKW",
+          "eq": 7.27
+        }
+      ]
+    },
+    {
+      "id": "outage-preset",
+      "claim": "outage-backup",
+      "step": 5,
+      "variant": "outage",
+      "params": {
+        "sunWm2": 0,
+        "loadKW": 2.0
+      },
+      "basis": "No sun, so the battery gives the house 2.0 kilowatts; its cells drain 2.0 / 0.96 = 2.083 kW; 10 / 2.083 = 9.6 / 2.0 = 4.8 hours.",
+      "checks": [
+        {
+          "field": "sunWm2",
+          "eq": 0
+        },
+        {
+          "field": "loadKW",
+          "eq": 2
+        },
+        {
+          "field": "batteryKW",
+          "eq": -2
+        },
+        {
+          "field": "battDrainKW",
+          "eq": 2.08
+        },
+        {
+          "field": "backupH",
+          "eq": 4.8
+        }
+      ]
+    },
+    {
+      "id": "outage-preset-drain",
+      "claim": "battery-drain",
+      "step": 3,
+      "variant": "outage",
+      "params": {
+        "sunWm2": 0,
+        "loadKW": 2.0
+      },
+      "basis": "2.0 kW to the house; 2.0 / 0.96 = 2.083 kW from the cells, rounded to 2.08.",
+      "checks": [
+        {
+          "field": "batteryKW",
+          "eq": -2
+        },
+        {
+          "field": "battDrainKW",
+          "eq": 2.08
+        }
+      ]
+    },
+    {
+      "id": "outage-preset-power",
+      "claim": "outage-preset",
+      "step": 4,
+      "variant": "outage",
+      "params": {
+        "sunWm2": 0,
+        "loadKW": 2.0
+      },
+      "basis": "No sun: the battery gives the house the whole 2.0 kW.",
+      "checks": [
+        {
+          "field": "sunWm2",
+          "eq": 0
+        },
+        {
+          "field": "solarKW",
+          "eq": 0
+        },
+        {
+          "field": "loadKW",
+          "eq": 2
+        },
+        {
+          "field": "batteryKW",
+          "eq": -2
+        }
+      ]
+    },
+    {
+      "id": "outage-preset-night",
+      "claim": "night",
+      "step": 1,
+      "variant": "outage",
+      "params": {
+        "sunWm2": 0,
+        "loadKW": 2.0
+      },
+      "basis": "Sunlight 0 gives no DC.",
+      "checks": [
+        {
+          "field": "sunWm2",
+          "eq": 0
+        },
+        {
+          "field": "dcAvailKW",
+          "eq": 0
+        },
+        {
+          "field": "solarKW",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "grid-switch-closed",
+      "claim": "grid-up-switch",
+      "step": 5,
+      "variant": "grid",
+      "params": {
+        "sunWm2": 1000,
+        "loadKW": 1.0
+      },
+      "basis": "Grid up: the switch stays closed.",
+      "checks": [
+        {
+          "field": "outage",
+          "eq": false
+        },
+        {
+          "field": "switchOpen",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "essentials-pass",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "outage",
+      "params": {
+        "sunWm2": 0,
+        "loadKW": 0.5
+      },
+      "accepted": true,
+      "basis": "9.6 / 0.5 = 19.2 hours, at least 16.5.",
+      "checks": [
+        {
+          "field": "backupH",
+          "eq": 19.2
+        },
+        {
+          "field": "outage",
+          "eq": true
+        },
+        {
+          "field": "sunWm2",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "one-step-more-fails",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "outage",
+      "params": {
+        "sunWm2": 0,
+        "loadKW": 0.6
+      },
+      "accepted": false,
+      "basis": "One slider step more: 9.6 / 0.6 = 16.0 hours, half an hour under 16.5.",
+      "checks": [
+        {
+          "field": "backupH",
+          "eq": 16
+        }
+      ]
+    },
+    {
+      "id": "outage-preset-not-met",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "outage",
+      "params": {
+        "sunWm2": 0,
+        "loadKW": 2.0
+      },
+      "accepted": false,
+      "basis": "The preset 2.0 kilowatt load gives 9.6 / 2.0 = 4.8 hours, under 16.5.",
+      "checks": [
+        {
+          "field": "backupH",
+          "eq": 4.8
+        }
+      ]
+    },
+    {
+      "id": "grid-up-not-met",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "grid",
+      "params": {
+        "sunWm2": 0,
+        "loadKW": 0.5
+      },
+      "accepted": false,
+      "basis": "With the grid up there is no outage, so the challenge is not met even at a low load.",
+      "checks": [
+        {
+          "field": "outage",
+          "eq": false
+        },
+        {
+          "field": "backupH",
+          "eq": 0
+        }
+      ]
+    }
+  ]
+}

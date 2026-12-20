@@ -156,6 +156,13 @@ export const LESSONS = [
     guides: ["storm", "emergency"], hazards: ["power", "carbon-monoxide"],
     words: "generator standby generator backup generator transfer switch automatic transfer switch power outage blackout natural gas propane exhaust carbon monoxide kilowatt kW surge starting current air conditioner sump pump essential circuits whole house load shed",
   },
+  {
+    id: "solar-battery", name: "Inside rooftop solar and a home battery", kind: "Electrical", steps: 8,
+    blurb: "Follow sunlight from the roof panels through the inverter to the house, the battery and the grid, then find how small a load lets the battery last a December night.",
+    for: ["electrical--solar", "electrical--solar-battery"],
+    guides: ["go-electric", "storm"], hazards: ["battery-fire", "power"],
+    words: "solar panels solar pv photovoltaic rooftop solar inverter home battery battery backup net metering export grid tied power outage rapid shutdown kilowatt kWh backup switch microgeneration lithium battery essential loads winter night",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
