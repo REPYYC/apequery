@@ -1,0 +1,1121 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout: an outdoor unit on a stand beside the house, a line set in a cover up the outside wall, and one wall-mounted head high in a room. Makers differ, and many homes have other layouts, such as a wall bracket, a floor console, a ceiling cassette or several heads on one outdoor unit.",
+    "The numbers come from an illustrative steady-state model: the unit is taken to run steadily with nothing changing. It does not show start-up, defrost cycles, frost growing over time, or the room warming and cooling through the day. When the need is below the slowest speed, it shows only the share of time the unit would run.",
+    "These values are assumptions chosen to show the trends, not measurements of any real unit: a room held at 21 °C in heating and 24 °C in cooling; a zone that loses or gains 120 W for each degree, adjustable from 60 to 200; 0.6 kW of inside gains in cooling and none counted in heating; 5.0 kW of top output, held in heating down to minus 15 °C and then falling 0.15 kW for each degree colder; a slowest speed of 1.0 kW; 45 per cent of the ideal efficiency; an outdoor coil 6 degrees colder than the air in heating and 12 degrees hotter in cooling; a head coil at 45 °C in heating and 6 °C in cooling; and a quarter of the cooling going to drying the air, which is on the high side for Calgary's dry summers.",
+    "The drawing is simplified but drawn close to real size. Some covers are drawn off to show the inside: the outdoor unit's near end panel in every step; its front and top panels in every step after the overview; the line-set cover in the line-set close-up; and the head's front panel in the head close-up. The head's near end sits on the cut plane, so its inside shows in section. The breaker panel wiring inside the house is not drawn.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing in this lesson is a repair instruction. Refrigerant work belongs to a licensed refrigeration technician, and electrical work to a licensed electrician. Refrigerant must never be let out into the air.",
+    "For safety, do not open the outdoor unit or the head, because they hold high voltage and moving parts. Keep the outdoor unit clear of snow and ice, and never chip ice off the coil."
+  ],
+  "claims": [
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "text": "The drawing shows one common layout of a ductless mini-split: an outdoor unit on a stand beside the house, a line set in a cover up the outside wall, one sleeved hole through the wall, and a wall-mounted head high in one room. Parts are simplified and drawn close to real size, and some covers are drawn off to show the inside.",
+      "basis": "Drawn for teaching from the general arrangement of ductless mini-splits. The wall is a 2 by 6 wall at true thickness (about 185 mm), the ceiling is 2.4 m high, and the head, the outdoor unit and the line route are drawn about life size. Makers and installations differ.",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "what-it-is",
+      "kind": "estimated",
+      "text": "A ductless mini-split is a heat pump in two parts, an outdoor unit and an indoor head, joined by refrigerant lines. It heats or cools one room or zone without ducts. In winter the refrigerant loop gathers heat from the outdoor air and moves it into the room.",
+      "basis": "General description of ductless mini-split heat pumps.",
+      "steps": [
+        0
+      ]
+    },
+    {
+      "id": "bundle",
+      "kind": "estimated",
+      "text": "Two copper refrigerant lines, a power and control cable and a condensate drain hose usually run together between the outdoor unit and the head through one small hole in the wall. The outdoor unit is often set on a stand or wall bracket above the snow line.",
+      "basis": "General description of mini-split installations.",
+      "steps": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "reverse",
+      "kind": "estimated",
+      "text": "A reversing valve, a sliding valve beside the compressor, switches which coil gets the hot gas. In heating the head coil is hot and the outdoor coil is cold. In cooling the loop runs the other way, so the head coil is cold, the outdoor coil is hot, and heat moves out of the room to the outdoor air.",
+      "basis": "General description of reversible heat pump refrigerant circuits.",
+      "steps": [
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "eev",
+      "kind": "estimated",
+      "text": "Liquid refrigerant passes through an expansion valve, on most mini-splits a motor-driven needle valve. Its pressure drops, so it boils at a much lower temperature and can soak up heat even from cold outdoor air.",
+      "basis": "General description of electronic expansion valves in heat pumps.",
+      "steps": [
+        1
+      ]
+    },
+    {
+      "id": "fan-fins",
+      "kind": "estimated",
+      "text": "A propeller fan pulls outdoor air through the thin aluminium fins of the outdoor coil, which wraps the back and one side of the cabinet. In heating the air leaves colder because the coil took heat from it. In cooling the coil is hot and the air carries its heat away.",
+      "basis": "General description of mini-split outdoor units. Coil shape and fan layout differ between models.",
+      "steps": [
+        1
+      ]
+    },
+    {
+      "id": "ref-temps",
+      "kind": "illustrative",
+      "text": "The model takes the refrigerant in the outdoor coil to boil 6 degrees colder than the outdoor air in heating, and to sit 12 degrees hotter than the outdoor air in cooling. It takes the head coil to run at 45 degrees in heating and 6 degrees in cooling.",
+      "basis": "Assumed values chosen to look like a typical unit. Real temperatures change with the speed, the airflow and the weather.",
+      "steps": [
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "outdoor-heat",
+      "kind": "illustrative",
+      "text": "In this model, heating on a minus 12 degree day, the refrigerant boils at about minus 18 degrees in the outdoor coil. Of the 3.96 kW delivered to the room, 2.22 kW comes from the outdoor air and the rest is the electricity that runs the compressor.",
+      "basis": "Hand calculation: need = 120 W per degree x (21 - (-12)) = 3960 W = 3.96 kW. Coil = -12 - 6 = -18 degrees. COP = 0.45 x (45 + 273.15) / (45 - (-18)) = 2.27, electricity = 3.96 / 2.27 = 1.74 kW, so 3.96 - 1.74 = 2.22 kW from the outdoor air.",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "heat",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -12
+        },
+        {
+          "field": "uaWK",
+          "eq": 120
+        },
+        {
+          "field": "outdoorRefC",
+          "eq": -18
+        },
+        {
+          "field": "heatKW",
+          "eq": 3.96
+        },
+        {
+          "field": "outdoorAirKW",
+          "eq": 2.22
+        }
+      ]
+    },
+    {
+      "id": "outdoor-cool",
+      "kind": "illustrative",
+      "text": "In this model, cooling on a 30 degree day, the refrigerant in the outdoor coil sits at about 42 degrees. The coil gives off 1.70 kW to the outdoor air: the 1.32 kW taken from the room plus the 0.38 kW of electricity that ran the compressor.",
+      "basis": "Hand calculation: coil = 30 + 12 = 42 degrees. Need = 120 W per degree x (30 - 24) + 600 W = 1320 W = 1.32 kW. COP = 0.45 x (6 + 273.15) / (42 - 6) = 3.49, electricity = 1.32 / 3.49 = 0.38 kW, so 1.32 + 0.38 = 1.70 kW.",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "cool",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": 30
+        },
+        {
+          "field": "uaWK",
+          "eq": 120
+        },
+        {
+          "field": "outdoorRefC",
+          "eq": 42
+        },
+        {
+          "field": "heatKW",
+          "eq": 1.32
+        },
+        {
+          "field": "outdoorAirKW",
+          "eq": 1.7
+        }
+      ]
+    },
+    {
+      "id": "compressor",
+      "kind": "estimated",
+      "text": "The compressor is a sealed pump. Squeezing the refrigerant gas raises its pressure, and that makes it hot, hotter than the coil it is going to.",
+      "basis": "General description of the vapour compression cycle.",
+      "steps": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "lines",
+      "kind": "estimated",
+      "text": "Both copper lines are wrapped in black foam insulation and joined to the outdoor unit's service valves with flare nuts. The larger line carries gas and the smaller line carries liquid. In heating, hot gas climbs to the head in the larger line and liquid comes back in the smaller one. In cooling, a cold mix of liquid and vapour goes to the head in the smaller line and cool gas comes back in the larger one. A plastic cover on the wall protects the lines from sun and damage.",
+      "basis": "General description of mini-split line sets and line-set covers. In cooling the expansion valve sits in the outdoor unit, so the small line carries refrigerant that has already partly boiled.",
+      "steps": [
+        2
+      ]
+    },
+    {
+      "id": "hole",
+      "kind": "estimated",
+      "text": "The lines, cable and drain hose usually pass through one sleeved hole about 75 mm wide. The hole slopes down toward the outside so water drains outward and not into the wall.",
+      "basis": "Common installation practice for mini-split wall penetrations. Hole sizes vary with the unit and the line sizes, from about 50 to 90 mm; 65 to 75 mm is common for a head of this size. The sleeve in the drawing is 75 mm across.",
+      "steps": [
+        3
+      ]
+    },
+    {
+      "id": "licensed",
+      "kind": "estimated",
+      "text": "Refrigerant work belongs to a licensed refrigeration technician, and refrigerant must never be let out into the air. A unit that runs but barely heats or cools may have a leak in the sealed loop.",
+      "basis": "Refrigerant handling in Canada is limited to certified technicians. General description of a sealed refrigerant loop.",
+      "steps": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "head-parts",
+      "kind": "estimated",
+      "text": "Room air is pulled in through the grille on top of the head and the filter screens, then across a curved, finned coil. A long crossflow fan, shaped like a paddle wheel, pushes the air out the bottom, and a motorised vane aims it. A drain pan under the coil catches water and sends it to the drain hose. The front panel lifts up for filter cleaning.",
+      "basis": "General description of wall-mounted mini-split heads.",
+      "steps": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "vane-aim",
+      "kind": "estimated",
+      "text": "Warm air rises and cool air sinks, so heads usually aim warm air down toward the floor and cool air out level across the ceiling.",
+      "basis": "General description of how wall-mounted heads set their vanes.",
+      "steps": [
+        3
+      ]
+    },
+    {
+      "id": "head-heat",
+      "kind": "illustrative",
+      "text": "In this model, the head coil runs at about 45 degrees in heating.",
+      "basis": "Assumed condensing temperature, fixed in the model.",
+      "steps": [
+        3
+      ],
+      "when": "preset",
+      "variant": "heat",
+      "checks": [
+        {
+          "field": "indoorRefC",
+          "eq": 45
+        }
+      ]
+    },
+    {
+      "id": "head-cool",
+      "kind": "illustrative",
+      "text": "In this model, the head coil runs at about 6 degrees in cooling.",
+      "basis": "Assumed boiling temperature, fixed in the model.",
+      "steps": [
+        3,
+        6
+      ],
+      "when": "preset",
+      "variant": "cool",
+      "checks": [
+        {
+          "field": "indoorRefC",
+          "eq": 6
+        }
+      ]
+    },
+    {
+      "id": "inverter",
+      "kind": "estimated",
+      "text": "An inverter board changes the compressor speed to match what the room needs, instead of switching a fixed-speed compressor on and off. Each mini-split has a slowest speed, and below that it has to stop and start.",
+      "basis": "General description of inverter-driven compressors.",
+      "steps": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": "zone-heat",
+      "kind": "illustrative",
+      "text": "In this model the zone loses 120 watts for each degree between 21 degrees inside and the outdoor air. At minus 12 degrees that is 3.96 kW, so the compressor runs at about 79 per cent of its 5.0 kW top output. The electricity readout is 1.74 kW, so each kW of electricity delivers 2.27 kW of heat. The slowest speed still gives 1.0 kW.",
+      "basis": "Hand calculation: 120 x (21 - (-12)) = 3960 W = 3.96 kW. 3.96 / 5.0 = 79.2 per cent. COP = 0.45 x 318.15 / 63 = 2.27. Electricity = 3.96 / 2.27 = 1.74 kW. The 1.0 kW slowest speed is assumed.",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "heat",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -12
+        },
+        {
+          "field": "uaWK",
+          "eq": 120
+        },
+        {
+          "field": "needKW",
+          "eq": 3.96
+        },
+        {
+          "field": "mostKW",
+          "eq": 5
+        },
+        {
+          "field": "speedPct",
+          "eq": 79
+        },
+        {
+          "field": "elecKW",
+          "eq": 1.74
+        },
+        {
+          "field": "cop",
+          "eq": 2.27
+        },
+        {
+          "field": "minKW",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "zone-cool",
+      "kind": "illustrative",
+      "text": "In this model the room gains 120 watts for each degree the outdoor air is above 24 degrees, plus 0.6 kW from sun, people and appliances. On a 30 degree day that is 1.32 kW, so the compressor runs at only about 26 per cent of its 5.0 kW top output. Each kW of electricity moves 3.49 kW of heat out. The slowest speed still moves 1.0 kW.",
+      "basis": "Hand calculation: 120 x (30 - 24) + 600 = 1320 W = 1.32 kW. 1.32 / 5.0 = 26.4 per cent. COP = 0.45 x 279.15 / 36 = 3.49. The 0.6 kW of inside gains and the 1.0 kW slowest speed are assumed.",
+      "steps": [
+        4,
+        6
+      ],
+      "when": "preset",
+      "variant": "cool",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": 30
+        },
+        {
+          "field": "uaWK",
+          "eq": 120
+        },
+        {
+          "field": "needKW",
+          "eq": 1.32
+        },
+        {
+          "field": "mostKW",
+          "eq": 5
+        },
+        {
+          "field": "speedPct",
+          "eq": 26
+        },
+        {
+          "field": "cop",
+          "eq": 3.49
+        },
+        {
+          "field": "minKW",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "cop-model",
+      "kind": "illustrative",
+      "text": "The model takes the unit to reach 45 per cent of the best possible heat pump efficiency for its two coil temperatures. So the colder it is outside, the less heat each kW of electricity moves.",
+      "basis": "Assumed share of the ideal (Carnot) efficiency, chosen to give believable numbers. Real units differ by model and speed.",
+      "steps": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "cop-word",
+      "kind": "estimated",
+      "text": "COP, short for coefficient of performance, is the heat a heat pump moves for each unit of electricity it uses. A COP of 2 means 2 kW of heat for each kW of electricity.",
+      "basis": "Standard definition of the coefficient of performance of a heat pump or air conditioner.",
+      "steps": [
+        4
+      ]
+    },
+    {
+      "id": "capacity",
+      "kind": "illustrative",
+      "text": "The model gives the unit 5.0 kW of top output down to minus 15 degrees outdoors. Below minus 15 degrees it loses 0.15 kW for each degree colder, so on the coldest days it can fall short of what the zone needs.",
+      "basis": "Assumed values in the style of a cold-climate unit. Real output curves differ by model.",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "heat",
+      "checks": [
+        {
+          "field": "mostKW",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "frost",
+      "kind": "estimated",
+      "text": "In heating, the outdoor coil runs below freezing on cold days, so frost builds on its fins. Every so often the unit runs a defrost, reversing for a few minutes to warm the coil, and the head stops blowing while it does. Meltwater and a little steam from the outdoor unit are normal during a defrost.",
+      "basis": "General description of heat pump defrost cycles.",
+      "steps": [
+        5
+      ]
+    },
+    {
+      "id": "snow-ice",
+      "kind": "estimated",
+      "text": "Snow and ice that build up against the outdoor unit block the air through the coil. Keep the unit clear and never chip ice off the coil, because the thin fins and tubes puncture easily.",
+      "basis": "General owner guidance for outdoor heat pump units.",
+      "steps": [
+        5
+      ]
+    },
+    {
+      "id": "filter-drain",
+      "kind": "estimated",
+      "text": "A dirty filter cuts the airflow through the head and the heat or cooling it gives. The head makes water when it cools or dries the air, and a little during a defrost. If the drain hose freezes, clogs, kinks or slopes the wrong way, that water can back up and drip from the head down the wall inside.",
+      "basis": "General description of mini-split head problems. In steady heating the head coil is hot and makes no water, so a blocked hose matters for water from cooling, dry mode or a defrost.",
+      "steps": [
+        5
+      ]
+    },
+    {
+      "id": "summer-problems",
+      "kind": "estimated",
+      "text": "A dirty indoor coil slows the air and cuts cooling. Leaves, grass or plants against the outdoor coil block its air and make the unit work harder on hot days.",
+      "basis": "General description of cooling problems.",
+      "steps": [
+        5
+      ]
+    },
+    {
+      "id": "dehumidify",
+      "kind": "estimated",
+      "text": "In cooling, room air that touches the cold coil is cooled below its dew point, so water forms on the fins. It drips into the drain pan and runs out the drain hose, usually through the same hole as the lines, to the outdoors.",
+      "basis": "General description of how cooling coils remove moisture.",
+      "steps": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "condensate",
+      "kind": "illustrative",
+      "text": "In this model a quarter of the cooling goes to drying the air. On a 30 degree day that is about 0.5 litres of water an hour.",
+      "basis": "The 25 per cent share is assumed. Hand calculation: 0.25 x 1.32 kW = 0.33 kW; it takes about 0.68 kWh to condense one litre, so 0.33 / 0.68 = 0.49, about 0.5 litres an hour.",
+      "steps": [
+        6
+      ],
+      "when": "preset",
+      "variant": "cool",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": 30
+        },
+        {
+          "field": "condensateLph",
+          "eq": 0.5
+        }
+      ]
+    },
+    {
+      "id": "cycling-wear",
+      "kind": "estimated",
+      "text": "When the room needs less than the slowest speed gives, the unit has to stop and start. Frequent stops and starts wear the compressor, make the room temperature swing, and in cooling dry the air less.",
+      "basis": "General description of short cycling in heat pumps.",
+      "steps": [
+        7
+      ]
+    },
+    {
+      "id": "min-speed",
+      "kind": "illustrative",
+      "text": "In this model the slowest compressor speed gives 1.0 kW. When the zone needs less than 1.0 kW, the unit stops and starts.",
+      "basis": "Assumed value, 20 per cent of the 5.0 kW top output.",
+      "steps": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "text": "In this model the answer is the mildest outdoor temperature where the zone still needs at least 1.0 kW, so one degree milder it needs less and the unit must stop and start. With a zone heat loss of 120 watts per degree that is 12 degrees in heating and 28 degrees in cooling. A zone that loses less heat reaches that point on a colder day: with 60 watts per degree it is 4 degrees in heating.",
+      "basis": "Computed with the model formulas. Heating: 120 x (21 - 12) = 1080 W, steady; at 13 degrees 120 x 8 = 960 W, below 1000 W. With 60 W per degree: 60 x (21 - 4) = 1020 W, steady; at 5 degrees 960 W. Cooling: 120 x (28 - 24) + 600 = 1080 W, steady; at 27 degrees 960 W.",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "checks": [
+        {
+          "field": "atSteadyEdge",
+          "eq": true
+        },
+        {
+          "field": "needKW",
+          "min": 1
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "what-it-is",
+        "drawing"
+      ],
+      "narration": [
+        "what-it-is",
+        "bundle",
+        "drawing"
+      ],
+      "variant.cool": [
+        "what-it-is",
+        "bundle",
+        "reverse",
+        "drawing"
+      ],
+      "callout.0": [
+        "what-it-is",
+        "drawing"
+      ],
+      "callout.1": [
+        "what-it-is",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "fan-fins",
+        "eev"
+      ],
+      "narration": [
+        "eev",
+        "fan-fins",
+        "ref-temps",
+        "outdoor-heat",
+        "drawing"
+      ],
+      "variant.cool": [
+        "fan-fins",
+        "eev",
+        "ref-temps",
+        "outdoor-cool",
+        "drawing"
+      ],
+      "callout.0": [
+        "fan-fins"
+      ],
+      "callout.1": [
+        "fan-fins"
+      ]
+    },
+    {
+      "title": [
+        "compressor",
+        "lines"
+      ],
+      "narration": [
+        "compressor",
+        "reverse",
+        "lines",
+        "licensed",
+        "drawing"
+      ],
+      "variant.cool": [
+        "compressor",
+        "reverse",
+        "lines",
+        "licensed",
+        "drawing"
+      ],
+      "callout.0": [
+        "compressor"
+      ],
+      "callout.1": [
+        "lines",
+        "bundle"
+      ]
+    },
+    {
+      "title": [
+        "head-parts"
+      ],
+      "narration": [
+        "head-parts",
+        "head-heat",
+        "ref-temps",
+        "vane-aim",
+        "hole",
+        "drawing"
+      ],
+      "variant.cool": [
+        "head-parts",
+        "head-cool",
+        "ref-temps",
+        "vane-aim",
+        "dehumidify",
+        "hole",
+        "drawing"
+      ],
+      "callout.0": [
+        "head-parts"
+      ],
+      "callout.1": [
+        "head-parts"
+      ]
+    },
+    {
+      "title": [
+        "inverter",
+        "compressor"
+      ],
+      "narration": [
+        "inverter",
+        "zone-heat",
+        "cop-model",
+        "cop-word",
+        "min-speed"
+      ],
+      "variant.cool": [
+        "inverter",
+        "zone-cool",
+        "cop-model",
+        "cop-word",
+        "min-speed"
+      ],
+      "callout.0": [
+        "inverter"
+      ],
+      "callout.1": [
+        "compressor"
+      ]
+    },
+    {
+      "title": [
+        "frost",
+        "filter-drain",
+        "summer-problems"
+      ],
+      "narration": [
+        "frost",
+        "snow-ice",
+        "filter-drain",
+        "capacity"
+      ],
+      "variant.cool": [
+        "filter-drain",
+        "summer-problems",
+        "licensed"
+      ],
+      "callout.0": [
+        "frost",
+        "snow-ice"
+      ],
+      "callout.1": [
+        "filter-drain"
+      ]
+    },
+    {
+      "title": [
+        "reverse",
+        "dehumidify"
+      ],
+      "narration": [
+        "reverse",
+        "dehumidify"
+      ],
+      "variant.cool": [
+        "reverse",
+        "head-cool",
+        "dehumidify",
+        "condensate",
+        "zone-cool"
+      ],
+      "callout.0": [
+        "reverse"
+      ],
+      "callout.1": [
+        "dehumidify",
+        "head-parts"
+      ]
+    },
+    {
+      "title": [
+        "challenge",
+        "cycling-wear"
+      ],
+      "narration": [
+        "min-speed",
+        "cycling-wear",
+        "challenge"
+      ],
+      "variant.cool": [
+        "min-speed",
+        "cycling-wear",
+        "challenge"
+      ],
+      "callout.0": [
+        "inverter"
+      ],
+      "callout.1": [
+        "min-speed"
+      ],
+      "prompt": [
+        "challenge",
+        "min-speed"
+      ],
+      "success": [
+        "challenge",
+        "min-speed"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "outdoor-heat-preset",
+      "claim": "outdoor-heat",
+      "step": 1,
+      "variant": "heat",
+      "params": {
+        "outdoorC": -12,
+        "uaWK": 120
+      },
+      "basis": "Need 120 x 33 = 3.96 kW; coil -12 - 6 = -18; COP 2.27; electricity 1.74; outdoor air 3.96 - 1.74 = 2.22 kW.",
+      "checks": [
+        {
+          "field": "outdoorRefC",
+          "eq": -18
+        },
+        {
+          "field": "heatKW",
+          "eq": 3.96
+        },
+        {
+          "field": "outdoorAirKW",
+          "eq": 2.22
+        }
+      ]
+    },
+    {
+      "id": "outdoor-cool-preset",
+      "claim": "outdoor-cool",
+      "step": 1,
+      "variant": "cool",
+      "params": {
+        "outdoorC": 30,
+        "uaWK": 120
+      },
+      "basis": "Need 120 x 6 + 600 = 1.32 kW; coil 30 + 12 = 42; COP 3.49; electricity 0.38; heat rejected 1.32 + 0.38 = 1.70 kW.",
+      "checks": [
+        {
+          "field": "outdoorRefC",
+          "eq": 42
+        },
+        {
+          "field": "heatKW",
+          "eq": 1.32
+        },
+        {
+          "field": "outdoorAirKW",
+          "eq": 1.7
+        }
+      ]
+    },
+    {
+      "id": "head-heat-preset",
+      "claim": "head-heat",
+      "step": 3,
+      "variant": "heat",
+      "params": {
+        "outdoorC": -12,
+        "uaWK": 120
+      },
+      "basis": "The head coil is fixed at 45 degrees in heating.",
+      "checks": [
+        {
+          "field": "indoorRefC",
+          "eq": 45
+        }
+      ]
+    },
+    {
+      "id": "head-cool-preset",
+      "claim": "head-cool",
+      "step": 3,
+      "variant": "cool",
+      "params": {
+        "outdoorC": 30,
+        "uaWK": 120
+      },
+      "basis": "The head coil is fixed at 6 degrees in cooling.",
+      "checks": [
+        {
+          "field": "indoorRefC",
+          "eq": 6
+        }
+      ]
+    },
+    {
+      "id": "zone-heat-preset",
+      "claim": "zone-heat",
+      "step": 4,
+      "variant": "heat",
+      "params": {
+        "outdoorC": -12,
+        "uaWK": 120
+      },
+      "basis": "120 x 33 = 3960 W; 3.96 / 5.0 = 79 per cent; COP 0.45 x 318.15 / 63 = 2.27; 3.96 / 2.27 = 1.74 kW.",
+      "checks": [
+        {
+          "field": "needKW",
+          "eq": 3.96
+        },
+        {
+          "field": "speedPct",
+          "eq": 79
+        },
+        {
+          "field": "cop",
+          "eq": 2.27
+        },
+        {
+          "field": "elecKW",
+          "eq": 1.74
+        },
+        {
+          "field": "mostKW",
+          "eq": 5
+        },
+        {
+          "field": "minKW",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "zone-cool-preset",
+      "claim": "zone-cool",
+      "step": 4,
+      "variant": "cool",
+      "params": {
+        "outdoorC": 30,
+        "uaWK": 120
+      },
+      "basis": "120 x 6 + 600 = 1320 W; 1.32 / 5.0 = 26 per cent; COP 0.45 x 279.15 / 36 = 3.49.",
+      "checks": [
+        {
+          "field": "needKW",
+          "eq": 1.32
+        },
+        {
+          "field": "speedPct",
+          "eq": 26
+        },
+        {
+          "field": "cop",
+          "eq": 3.49
+        },
+        {
+          "field": "mostKW",
+          "eq": 5
+        },
+        {
+          "field": "minKW",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "capacity-heat-preset",
+      "claim": "capacity",
+      "step": 5,
+      "variant": "heat",
+      "params": {
+        "outdoorC": -12,
+        "uaWK": 120
+      },
+      "basis": "At minus 12 degrees, warmer than minus 15, the full 5.0 kW is available.",
+      "checks": [
+        {
+          "field": "mostKW",
+          "eq": 5
+        },
+        {
+          "field": "steady",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "capacity-cold",
+      "claim": "capacity",
+      "step": 5,
+      "variant": "heat",
+      "params": {
+        "outdoorC": -18,
+        "uaWK": 120
+      },
+      "basis": "At minus 18: 5.0 - 0.15 x 3 = 4.55 kW available; need 120 x 39 = 4.68 kW, so it falls 0.13 kW short.",
+      "checks": [
+        {
+          "field": "mostKW",
+          "eq": 4.55
+        },
+        {
+          "field": "needKW",
+          "eq": 4.68
+        },
+        {
+          "field": "short",
+          "eq": true
+        },
+        {
+          "field": "shortKW",
+          "eq": 0.13
+        }
+      ]
+    },
+    {
+      "id": "condensate-cool-preset",
+      "claim": "condensate",
+      "step": 6,
+      "variant": "cool",
+      "params": {
+        "outdoorC": 30,
+        "uaWK": 120
+      },
+      "basis": "0.25 x 1.32 kW / 0.68 kWh per litre = 0.49, shown as 0.5 litres an hour.",
+      "checks": [
+        {
+          "field": "condensateLph",
+          "eq": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-heat-start",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "heat",
+      "params": {
+        "outdoorC": -12,
+        "uaWK": 120
+      },
+      "basis": "The step opens at minus 12 degrees: need 3.96 kW, steady, but one degree milder still needs far more than 1.0 kW, so this is not the edge.",
+      "checks": [
+        {
+          "field": "atSteadyEdge",
+          "eq": false
+        },
+        {
+          "field": "needKW",
+          "eq": 3.96
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "try-heat-12",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "heat",
+      "params": {
+        "outdoorC": 12,
+        "uaWK": 120
+      },
+      "basis": "120 x (21 - 12) = 1080 W, steady; at 13 degrees 960 W, below 1000 W, so 12 is the edge.",
+      "checks": [
+        {
+          "field": "atSteadyEdge",
+          "eq": true
+        },
+        {
+          "field": "needKW",
+          "eq": 1.08
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "id": "try-heat-11",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "heat",
+      "params": {
+        "outdoorC": 11,
+        "uaWK": 120
+      },
+      "basis": "120 x 10 = 1200 W; one degree milder still needs 1080 W, so this is not the mildest.",
+      "checks": [
+        {
+          "field": "atSteadyEdge",
+          "eq": false
+        },
+        {
+          "field": "steady",
+          "eq": true
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "try-heat-13",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "heat",
+      "params": {
+        "outdoorC": 13,
+        "uaWK": 120
+      },
+      "basis": "120 x 8 = 960 W, below 1000 W, so the unit stops and starts.",
+      "checks": [
+        {
+          "field": "atSteadyEdge",
+          "eq": false
+        },
+        {
+          "field": "cycling",
+          "eq": true
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "try-heat-ua60",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "heat",
+      "params": {
+        "outdoorC": 4,
+        "uaWK": 60
+      },
+      "basis": "60 x (21 - 4) = 1020 W, steady; at 5 degrees 60 x 16 = 960 W, so 4 is the edge for this zone.",
+      "checks": [
+        {
+          "field": "atSteadyEdge",
+          "eq": true
+        },
+        {
+          "field": "needKW",
+          "eq": 1.02
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "id": "try-cool-start",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "cool",
+      "params": {
+        "outdoorC": 30,
+        "uaWK": 120
+      },
+      "basis": "At 30 degrees the need is 1.32 kW; one degree milder (29) still needs 1.2 kW, so this is not the edge.",
+      "checks": [
+        {
+          "field": "atSteadyEdge",
+          "eq": false
+        },
+        {
+          "field": "needKW",
+          "eq": 1.32
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "try-cool-28",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "cool",
+      "params": {
+        "outdoorC": 28,
+        "uaWK": 120
+      },
+      "basis": "120 x 4 + 600 = 1080 W, steady; at 27 degrees 960 W, so 28 is the edge.",
+      "checks": [
+        {
+          "field": "atSteadyEdge",
+          "eq": true
+        },
+        {
+          "field": "needKW",
+          "eq": 1.08
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "id": "try-cool-29",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "cool",
+      "params": {
+        "outdoorC": 29,
+        "uaWK": 120
+      },
+      "basis": "120 x 5 + 600 = 1200 W; one degree milder still needs 1080 W.",
+      "checks": [
+        {
+          "field": "atSteadyEdge",
+          "eq": false
+        },
+        {
+          "field": "steady",
+          "eq": true
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "try-cool-27",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "cool",
+      "params": {
+        "outdoorC": 27,
+        "uaWK": 120
+      },
+      "basis": "120 x 3 + 600 = 960 W, below 1000 W, so it stops and starts.",
+      "checks": [
+        {
+          "field": "atSteadyEdge",
+          "eq": false
+        },
+        {
+          "field": "cycling",
+          "eq": true
+        }
+      ],
+      "accepted": false
+    }
+  ]
+}

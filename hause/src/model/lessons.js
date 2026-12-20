@@ -128,6 +128,13 @@ export const LESSONS = [
     guides: ["breaker-trips", "older-home"], hazards: ["house-fire", "power"],
     words: "electrical panel breaker box service meter main breaker bus bar neutral ground rod circuit breaker trip overload amps watts gfci afci 100 amp 200 amp upgrade ev charger space heater wire cable heat",
   },
+  {
+    id: "mini-split", name: "Inside a ductless mini-split", kind: "Heating", steps: 8,
+    blurb: "Follow refrigerant from the outdoor unit through a small hole in the wall to a head high in the room, then find the coldest day one head can heat on its own.",
+    for: ["heating--mini-split", "cooling--ductless-cool"],
+    guides: ["heat-pump-fit", "ac-weak", "cold-room"], hazards: [],
+    words: "ductless mini-split heat pump indoor head wall unit outdoor unit inverter compressor refrigerant line set wall sleeve drain hose defrost frost cop zone heating cooling air conditioner cold climate",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
