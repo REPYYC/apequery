@@ -11,6 +11,8 @@ public/                     everything that is served
   model.html                "How a house works": the teaching model (16 systems, 60 switchable types, 28 guides,
                             13 hazards, search, glossary, care calendar). Addresses: model#heating--heat-pump,
                             model#guide-moved-in, model#hazard-sewer-backup
+  lessons/<id>.html         3D lessons: one self-contained page per piece of equipment, BUILT from lessons/<id>/
+                            (do not edit by hand). The model opens them in a layer: model#lesson-furnace-he
   404.html, robots.txt, sitemap.xml
   assets/
     hause.css / hause.js    base styles, the scroll director that drives the 3D stage, page interactions, lead form
@@ -56,6 +58,13 @@ src/model/                  teaching model source (its own bundle; shares nothin
     guides.js               guides: a question answered by stops taken from several systems (matched by step title)
     glossary.js             plain-language terms, each pointing at where it can be seen
     index.js                the list of systems and the background layers
+  lessons.js                the 3D lessons registry (which views, guides and hazards offer each lesson) and the layer
+                            a lesson opens in; adds lessons to the search, the Explore launcher and the page
+lessons/                    3D lesson sources, one folder per lesson (see "3D lessons" below)
+  _shared/                  build-lesson.mjs (page builder, HAUSE look), scene-kit.mjs (flow colours, small parts),
+                            hause-lesson.css (palette)
+  <id>/                     model.mjs (physics), model.test.mjs, scene.mjs (3D cutaway), build.mjs (steps),
+                            evidence.json (every claim, its kind and the hand calculation behind it)
 scripts/
   build.mjs                 bundles src/stage → public/assets/stage.js
   render-network.mjs        regenerates the network directory block in index.html from data/network.json
@@ -79,6 +88,28 @@ repository REPYYC/apequery, root directory `hause`, build command `npm ci && nod
 other route: it deploys only when the repository secret `CLOUDFLARE_API_TOKEN` is set.
 
 Preview locally with any static server from `public/`, e.g. `python3 -m http.server 8080 -d public`.
+
+## 3D lessons
+
+A lesson is a cutaway of one machine with narrated steps, live readouts from a small physics model and a closing
+challenge. Lessons are built with a third-party MIT lesson toolkit that is not vendored here. To rebuild one:
+
+```
+git clone https://github.com/Aaryan1524/Visualize lessons/.toolkit   # pinned to commit b4811cf (v4.0.0); gitignored
+(cd lessons/.toolkit && git checkout b4811cf && npm ci)
+cd lessons/furnace-he                                                 # Node 24 or newer
+node --test model.test.mjs
+node build.mjs --no-voice                                             # writes public/lessons/furnace-he.html
+node "$(realpath ../.toolkit)/scripts/check-studio.mjs" ../../public/lessons/furnace-he.html --evidence --shots shots
+```
+
+Run the checker through its real path as shown; through the symlink it exits without checking anything. It rejects
+any outside request, so lesson pages carry their own fonts and icon. To add a lesson: copy a lesson folder, change its
+five files, build it, then add an entry to `LESSONS` in `src/model/lessons.js` (`for` lists the model views that offer
+it) and rebuild the model bundle with `node scripts/build.mjs --model`.
+
+The numbers in a lesson are an illustrative steady-state model, and `evidence.json` says which values are assumptions.
+Have a licensed technician read a lesson before it is relied on.
 
 ## How the page and the stage talk
 

@@ -49,7 +49,8 @@ export async function buildLesson(def) {
     target: ["es2022"],
     minify: true,
     nodePaths: [join(TOOLKIT, "node_modules")],
-    alias: { "lesson-engine": join(TOOLKIT, "src/studio/engine-a.ts") },
+    // one copy of three.js: the scene must use the engine's, not the site's (hause/node_modules), or two get bundled
+    alias: { "lesson-engine": join(TOOLKIT, "src/studio/engine-a.ts"), three: join(TOOLKIT, "node_modules/three") },
     plugins: [retint],
   });
 
