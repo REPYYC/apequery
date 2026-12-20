@@ -1,0 +1,481 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout: a normally open mainline valve with a flap that floats shut, set in the building drain under the basement floor. Makers shape the body, flap, floats and cover differently, and other kinds of backwater valve work in other ways.",
+    "The numbers come from an illustrative steady-state water level model of one house drain. It does not predict what any particular house, valve or storm will do.",
+    "These values are assumptions made for the model: a 100 mm pipe, 12 m of it behind the valve, a 2 percent slope, the bottom of the pipe 0.50 m below the floor at the valve, the flap fully shut once the sewer water reaches the middle of the pipe (0.45 m below the floor), the floor drain rim at floor level, and a flap that seals with no leak. They were chosen to agree with each other. The water already in the pipe when the flap shuts, the branch pipes and the risers are left out.",
+    "The slider sets the sewer level directly. How high a real sewer rises in a storm, and for how long, depends on the street, the storm and the city's system, and is not modelled. With no valve the model shows the level the basement would reach if the sewer stayed that high.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. A licensed plumber installs, inspects and services a backwater valve, and the work usually needs a permit.",
+    "Water that comes up from a drain during a backup can carry sewage. Keep people and pets out of it, and stay away from wet electrical equipment."
+  ],
+  "claims": [
+    {
+      "id": "building-drain",
+      "kind": "estimated",
+      "steps": [0],
+      "text": "The drains of a house, including the basement floor drain, join into one pipe under the basement floor, the building drain. It slopes down toward the city sewer under the street, so waste leaves by gravity.",
+      "basis": "General description of house drainage; not pinned to a source text. Details vary by house and by city. Some houses have more than one connection, and some pump their basement drains up to the building drain."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [0, 1, 2, 3, 4, 5],
+      "text": "The drawing is a cutaway through the basement floor. It shows the building drain arriving from the house on the left, the valve body cut open with its flap, floats, seat and clear cover, the access box up to a lid in the floor, the floor drain with its trap and branch pipe, and the pipe leaving for the city sewer on the right.",
+      "basis": "Chosen for clarity. Part shapes and proportions are schematic and are not any maker's product. Labels name the part each leader points at. The soil in front of and around the parts is left out so they show. The 2 percent slope is not drawn, and only a short piece of the pipe behind the valve fits in the view. The glass tube at the right end is a gauge added for the drawing; a real pipe has none. Colours: house waste grey-green, sewer water coming back a deeper blue, clean water in the floor drain trap light blue. The No valve view replaces the valve with plain pipe and a whole floor. The two close-up steps leave out the level gauge so the valve can be drawn larger, and in the No valve view the Flap shuts step shows the whole floor instead of the close-up."
+    },
+    {
+      "id": "valve-purpose",
+      "kind": "estimated",
+      "steps": [0],
+      "text": "A mainline backwater valve is set in the building drain. It lets waste flow out to the sewer and shuts when sewer water starts to flow back toward the house.",
+      "basis": "General description of a mainline backwater valve; not pinned to a source text. Details vary by maker and installation. A valve protects only the drains that join the pipe on the house side of it."
+    },
+    {
+      "id": "lowest-opening",
+      "kind": "estimated",
+      "steps": [0, 4],
+      "text": "The basement floor drain is usually the lowest opening into the drains of a house, so water that backs up in the pipes comes out there first.",
+      "basis": "General description; not pinned to a source text. Water in connected pipes rises to the same level everywhere, so it spills first at the lowest open point. In some basements a shower, a laundry standpipe or a toilet is as low or lower. The model puts the floor drain rim at floor level."
+    },
+    {
+      "id": "older-houses",
+      "kind": "estimated",
+      "steps": [0],
+      "text": "Many older houses were built with no backwater valve on the building drain.",
+      "basis": "General statement; not pinned to a source text. When and where a valve became required differs from city to city, so the share of houses without one is not given."
+    },
+    {
+      "id": "normally-open",
+      "kind": "estimated",
+      "steps": [1],
+      "text": "In a normally open backwater valve the flap, also called a gate, lies flat in the bottom of the valve body when nothing is coming back. Waste from the house flows over it by gravity, and air can move along the pipe past it.",
+      "basis": "General description of a normally open mainline valve; not pinned to a source text. Details vary by maker and installation. Plumbing systems rely on air moving through the drains and vents, which is one reason this kind is used on the main building drain. Other kinds of valve rest shut and are pushed open by the flow."
+    },
+    {
+      "id": "access",
+      "kind": "estimated",
+      "steps": [1],
+      "text": "The valve has a clear cover on top, and an access box with a lid in the floor above it, so the flap can be looked at and cleaned from the basement.",
+      "basis": "General description; not pinned to a source text. Details vary by maker and installation. Grit or debris on the seat can keep a flap from sealing, which is why access matters. The model assumes a clean flap that seals with no leak."
+    },
+    {
+      "id": "none-normal",
+      "kind": "estimated",
+      "steps": [1],
+      "text": "With no backwater valve, waste flows along the building drain to the city sewer by gravity. While the sewer is running normally, a house with no valve drains the same way as a house with one.",
+      "basis": "General description; not pinned to a source text. The difference only shows when the sewer level rises to the height of the pipe."
+    },
+    {
+      "id": "dry-day",
+      "kind": "illustrative",
+      "steps": [1],
+      "when": "preset",
+      "text": "At the opening settings of both views the model has the sewer 1.5 m below the basement floor, 6 L/min of house water draining to the sewer, the flap (where there is one) lying open, and a dry basement.",
+      "basis": "Model at -1.5 m and 6 L/min: the sewer is 1.0 m below the bottom of the pipe (-0.50 m), so no sewer water is at the valve, the flap lift is 0 and all 6 L/min leaves. The levels and the flow are assumptions chosen for the model.",
+      "checks": [
+        { "field": "valveClosed", "eq": false },
+        { "field": "drainLpm", "eq": 6 },
+        { "field": "basementWet", "eq": false }
+      ]
+    },
+    {
+      "id": "surcharge",
+      "kind": "estimated",
+      "steps": [2],
+      "text": "In a heavy rainstorm more water can reach a city sewer than it can carry away. The sewer fills and the water level in it rises. When that level reaches the height of a house's building drain, water starts to push back up the pipe toward the house.",
+      "basis": "General description of a sewer backing up; not pinned to a source text. How often and how high this happens depends on the city's system, the street and the storm. Blockages in the sewer can cause the same thing without rain."
+    },
+    {
+      "id": "gauge",
+      "kind": "illustrative",
+      "steps": [2],
+      "text": "The glass tube at the right end of the drawing is a gauge added for teaching. It shows the level of the water in the city sewer. The Sewer level control gives that level in metres measured from the basement floor, and a minus sign means below the floor.",
+      "basis": "Chosen for clarity. A real building drain has no such gauge. The marks on the tube are 10 cm apart and the pointer marks floor level. Below the top of the pipe the level shows as water in the pipe itself."
+    },
+    {
+      "id": "storm-preset",
+      "kind": "illustrative",
+      "steps": [2],
+      "when": "preset",
+      "text": "On this step the model has the sewer 0.47 m below the floor, which puts sewer water in the pipe at the valve. The basement is dry in both views.",
+      "basis": "Model at -0.47 m: the bottom of the pipe at the valve is at -0.50 m, so the water there is 0.03 m deep. The flap is not yet fully shut, and the level is far below the floor drain at 0 m. The pipe depth is an assumption chosen for the model.",
+      "checks": [
+        { "field": "sewerLevelM", "eq": -0.47 },
+        { "field": "sewerAtValve", "eq": true },
+        { "field": "valveClosed", "eq": false },
+        { "field": "basementWet", "eq": false }
+      ]
+    },
+    {
+      "id": "flap-lift",
+      "kind": "illustrative",
+      "steps": [2],
+      "when": "preset",
+      "variant": "valve",
+      "text": "With the sewer water just into the valve body, the model has the flap partly lifted and not yet shut.",
+      "basis": "Model rule: lift = (sewer level + 0.50 m) / 0.05 m, held between 0 and 1. At -0.47 m that is 0.03 / 0.05 = 0.6. The even rise is an assumption; a real flap also gets pushed by the moving water.",
+      "checks": [
+        { "field": "flapLift", "eq": 0.6 }
+      ]
+    },
+    {
+      "id": "float-close",
+      "kind": "estimated",
+      "steps": [3],
+      "text": "The flap carries a float on each side. Sewer water rising in the valve body lifts the floats, which swing the flap up against a rubber ring around the inlet, the seat. The pressure of the sewer water then holds the flap shut.",
+      "basis": "General description of a normally open mainline valve with a floating flap; not pinned to a source text. Makers differ in where the hinge and floats sit and in how the seal is made."
+    },
+    {
+      "id": "close-level",
+      "kind": "illustrative",
+      "steps": [3],
+      "text": "The model has the flap fully shut once the sewer water reaches the middle of the pipe at the valve, 0.45 m below the floor.",
+      "basis": "A level chosen for the model. The pipe is 0.10 m across with its bottom at -0.50 m, so its middle is at -0.45 m. At -0.46 m the model's flap is 0.8 of the way up and not shut; at -0.45 m it is shut."
+    },
+    {
+      "id": "held-preset",
+      "kind": "illustrative",
+      "steps": [3],
+      "when": "preset",
+      "variant": "valve",
+      "text": "On this step the model has the sewer 0.30 m, which is 30 centimetres, above the basement floor, with no water in use in the house. The flap is shut and the basement is dry.",
+      "basis": "Model at 0.30 m and 0 L/min: 0.30 m is above the shut level of -0.45 m, so the flap is shut. With no house water arriving, nothing collects behind it. The model assumes the shut flap does not leak.",
+      "checks": [
+        { "field": "sewerLevelM", "eq": 0.3 },
+        { "field": "houseFlowLpm", "eq": 0 },
+        { "field": "valveClosed", "eq": true },
+        { "field": "basementWet", "eq": false }
+      ]
+    },
+    {
+      "id": "water-level",
+      "kind": "estimated",
+      "steps": [3, 4],
+      "text": "With no valve, the house pipes and the sewer are one connected body of water, and water in connected pipes settles at one level. When the sewer stands higher than the floor drain, sewage comes up through the drain, and water sent down a drain in the house has nowhere to go.",
+      "basis": "Connected water at rest stands at the same level everywhere (hydrostatics). General description; not pinned to a source text."
+    },
+    {
+      "id": "none-flood",
+      "kind": "illustrative",
+      "steps": [3, 4],
+      "when": "preset",
+      "variant": "none",
+      "text": "With no valve and the sewer 0.30 m above the floor, the model fills the basement to the same level, 30 centimetres deep, for as long as the sewer stays that high.",
+      "basis": "Model rule with no valve: when the sewer level is above the floor drain rim at 0 m, flood depth = sewer level - 0 m = 0.30 m = 30 centimetres. This is the level reached if the sewer stays that high long enough; a short surge would leave less.",
+      "checks": [
+        { "field": "sewageIn", "eq": true },
+        { "field": "floodDepthCm", "eq": 30 }
+      ]
+    },
+    {
+      "id": "blocked",
+      "kind": "estimated",
+      "steps": [4, 5],
+      "text": "A shut flap stops flow in both directions for as long as the sewer stands higher than the water behind it. A backwater valve keeps sewer water out, but it does not remove the water used in the house. That water collects in the pipe behind the valve, and once the pipe is full it comes up at the floor drain.",
+      "basis": "General description; not pinned to a source text. In the model the flap can hold house water back only up to the sewer level. If the sewer is above the valve but not above the floor, the house water backs up to the sewer level and then pushes past the flap, and the basement stays dry."
+    },
+    {
+      "id": "storage",
+      "kind": "illustrative",
+      "steps": [4, 5],
+      "text": "The model counts 12 m of 100 mm pipe behind the valve as the room for house water. That pipe holds about 94 litres.",
+      "basis": "Volume = pi / 4 x 0.10 m x 0.10 m x 12 m = 0.0942 m3 = 94.2 L, about 94 litres. The length and size are assumptions for one house. The top of the far end of the pipe is at -0.50 + 12 x 0.02 + 0.10 = -0.16 m, under the floor, so the whole pipe fills before water reaches the floor drain.",
+      "checks": [
+        { "field": "storageL", "eq": 94.2 }
+      ]
+    },
+    {
+      "id": "fill-time",
+      "kind": "illustrative",
+      "steps": [4, 5],
+      "when": "preset",
+      "variant": "valve",
+      "text": "With the sewer above the floor, the flap shut and one tap running at 6 litres a minute, the model takes about 16 minutes (15.7) for the house water to fill the pipe and reach the floor drain.",
+      "basis": "Model: 94.2 L / 6 L/min = 15.7 min, about 16 minutes. The 6 L/min stands for one tap and is an assumption. The model leaves out about 4 L already in the pipe when the flap shuts, which would shorten the time, and the branch pipes and risers, which would lengthen it.",
+      "checks": [
+        { "field": "overflow", "eq": true },
+        { "field": "minutesToFloor", "eq": 15.7 }
+      ]
+    },
+    {
+      "id": "more-water-sooner",
+      "kind": "derived",
+      "steps": [5],
+      "text": "The time to fill a fixed amount of pipe is that amount divided by the flow, so the more water the house uses, the sooner the floor drain overflows.",
+      "basis": "Time = 94.2 L / flow. At 6 L/min that is 15.7 min, at 10 L/min 9.4 min and at 30 L/min 3.1 min."
+    },
+    {
+      "id": "stop-using",
+      "kind": "estimated",
+      "steps": [5],
+      "text": "While a backwater valve is shut during a sewer backup, people in the house are advised to stop running taps, showers, toilets and washers until the sewer level drops and the flap opens again.",
+      "basis": "General advice given with these valves; not pinned to a source text. It follows from the valve blocking the pipe in both directions while the sewer is high."
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "steps": [5],
+      "when": "success",
+      "text": "In this model the challenge is met when the flap is shut, the sewer is above the floor so that house water is held back, and the 94 litres of pipe behind the flap divided by the house flow comes to under 10 minutes. The floor drain then overflows.",
+      "basis": "Model rule: overflow is true when there is a valve, the sewer level is above 0 m and the house flow is above 0. The time is 94.2 L / flow, rounded to one decimal as the readout shows it, and must be below 10. That first happens at 10 L/min: 94.2 / 10 = 9.4 min. At 9 L/min it is 10.5 min.",
+      "checks": [
+        { "field": "overflow", "eq": true },
+        { "field": "minutesToFloor", "max": 9.9 }
+      ]
+    },
+    {
+      "id": "challenge-setup",
+      "kind": "illustrative",
+      "steps": [5],
+      "text": "The challenge opens in the With valve view with the sewer 0.30 m above the floor and 6 L/min in use. The 10 minute mark is chosen for the challenge.",
+      "basis": "Chosen for teaching. At the opening settings the time is 15.7 min, so the challenge is not yet met. The sewer level, the pipe size and the pipe length are assumptions."
+    },
+    {
+      "id": "none-challenge",
+      "kind": "illustrative",
+      "steps": [5],
+      "text": "The No valve view has no flap to shut, so it cannot meet the challenge. The learner is told to choose With valve.",
+      "basis": "Model rule: overflow needs a valve. With no valve and the sewer above the floor the model reports sewage in the basement instead."
+    }
+  ],
+  "coverage": [
+    {
+      "title": ["building-drain"],
+      "narration": ["building-drain", "drawing", "valve-purpose", "lowest-opening"],
+      "variant.none": ["building-drain", "drawing", "older-houses", "lowest-opening"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["normally-open"],
+      "narration": ["normally-open", "access", "dry-day"],
+      "variant.none": ["none-normal", "dry-day"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["surcharge"],
+      "narration": ["surcharge", "gauge", "storm-preset", "flap-lift"],
+      "variant.none": ["surcharge", "gauge", "storm-preset"],
+      "callout.0": ["gauge", "drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["float-close"],
+      "narration": ["float-close", "close-level", "held-preset"],
+      "variant.none": ["water-level", "none-flood"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["blocked"],
+      "narration": ["blocked", "storage", "lowest-opening", "fill-time"],
+      "variant.none": ["water-level", "none-flood"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["stop-using"],
+      "narration": ["blocked", "more-water-sooner", "stop-using"],
+      "variant.none": ["blocked", "more-water-sooner", "stop-using", "none-challenge"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"],
+      "prompt": ["challenge", "challenge-setup"],
+      "success": ["challenge"]
+    }
+  ],
+  "cases": [
+    {
+      "id": "valve-preset",
+      "claim": "dry-day",
+      "step": 1,
+      "variant": "valve",
+      "params": { "sewerLevelM": -1.5, "houseFlowLpm": 6 },
+      "basis": "The sewer at -1.5 m is 1.0 m below the bottom of the pipe at -0.50 m. Lift = (-1.5 + 0.50) / 0.05 is below 0, so it is held at 0 and the flap lies open. All 6 L/min leaves.",
+      "checks": [
+        { "field": "flapLift", "eq": 0 },
+        { "field": "valveClosed", "eq": false },
+        { "field": "drainLpm", "eq": 6 },
+        { "field": "basementWet", "eq": false }
+      ]
+    },
+    {
+      "id": "none-preset",
+      "claim": "dry-day",
+      "step": 1,
+      "variant": "none",
+      "params": { "sewerLevelM": -1.5, "houseFlowLpm": 6 },
+      "basis": "With no valve and the sewer at -1.5 m, below the floor drain at 0 m, nothing comes in and all 6 L/min leaves.",
+      "checks": [
+        { "field": "hasValve", "eq": false },
+        { "field": "drainLpm", "eq": 6 },
+        { "field": "basementWet", "eq": false }
+      ]
+    },
+    {
+      "id": "storm-reaches-valve",
+      "claim": "storm-preset",
+      "step": 2,
+      "variant": "valve",
+      "params": { "sewerLevelM": -0.47, "houseFlowLpm": 6 },
+      "basis": "-0.47 m is 0.03 m above the bottom of the pipe at -0.50 m and 0.02 m below the shut level of -0.45 m.",
+      "checks": [
+        { "field": "sewerAtValve", "eq": true },
+        { "field": "valveClosed", "eq": false },
+        { "field": "basementWet", "eq": false }
+      ]
+    },
+    {
+      "id": "flap-partly-up",
+      "claim": "flap-lift",
+      "step": 2,
+      "variant": "valve",
+      "params": { "sewerLevelM": -0.47, "houseFlowLpm": 6 },
+      "basis": "Lift = (-0.47 + 0.50) / 0.05 = 0.03 / 0.05 = 0.6.",
+      "checks": [
+        { "field": "flapLift", "eq": 0.6 }
+      ]
+    },
+    {
+      "id": "flap-not-yet-shut",
+      "claim": "close-level",
+      "step": 3,
+      "variant": "valve",
+      "params": { "sewerLevelM": -0.46, "houseFlowLpm": 0 },
+      "basis": "Lift = (-0.46 + 0.50) / 0.05 = 0.8, below 1, so the flap is not shut.",
+      "checks": [
+        { "field": "flapLift", "eq": 0.8 },
+        { "field": "valveClosed", "eq": false }
+      ]
+    },
+    {
+      "id": "flap-just-shut",
+      "claim": "close-level",
+      "step": 3,
+      "variant": "valve",
+      "params": { "sewerLevelM": -0.45, "houseFlowLpm": 0 },
+      "basis": "Lift = (-0.45 + 0.50) / 0.05 = 1, so the flap is shut.",
+      "checks": [
+        { "field": "flapLift", "eq": 1 },
+        { "field": "valveClosed", "eq": true }
+      ]
+    },
+    {
+      "id": "sewer-held-back",
+      "claim": "held-preset",
+      "step": 3,
+      "variant": "valve",
+      "params": { "sewerLevelM": 0.3, "houseFlowLpm": 0 },
+      "basis": "0.30 m is above -0.45 m, so the flap is shut. No house water is arriving, so none collects and none spills.",
+      "checks": [
+        { "field": "valveClosed", "eq": true },
+        { "field": "overflow", "eq": false },
+        { "field": "basementWet", "eq": false }
+      ]
+    },
+    {
+      "id": "no-valve-floods",
+      "claim": "none-flood",
+      "step": 3,
+      "variant": "none",
+      "params": { "sewerLevelM": 0.3, "houseFlowLpm": 0 },
+      "basis": "With no valve the basement shares the sewer level: 0.30 m above the floor drain rim at 0 m is 30 centimetres.",
+      "checks": [
+        { "field": "sewageIn", "eq": true },
+        { "field": "floodDepthCm", "eq": 30 }
+      ]
+    },
+    {
+      "id": "pipe-storage",
+      "claim": "storage",
+      "step": 4,
+      "variant": "valve",
+      "params": { "sewerLevelM": 0.3, "houseFlowLpm": 6 },
+      "basis": "0.7854 x 0.10 x 0.10 x 12 = 0.094248 m3 = 94.2 L.",
+      "checks": [
+        { "field": "storageL", "eq": 94.2 }
+      ]
+    },
+    {
+      "id": "one-tap",
+      "claim": "fill-time",
+      "step": 4,
+      "variant": "valve",
+      "params": { "sewerLevelM": 0.3, "houseFlowLpm": 6 },
+      "basis": "94.248 L / 6 L/min = 15.708 min, shown as 15.7.",
+      "checks": [
+        { "field": "overflow", "eq": true },
+        { "field": "minutesToFloor", "eq": 15.7 }
+      ]
+    },
+    {
+      "id": "overflow-under-ten",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "valve",
+      "params": { "sewerLevelM": 0.3, "houseFlowLpm": 10 },
+      "accepted": true,
+      "basis": "94.248 L / 10 L/min = 9.42 min, shown as 9.4, under 10.",
+      "checks": [
+        { "field": "overflow", "eq": true },
+        { "field": "minutesToFloor", "eq": 9.4 }
+      ]
+    },
+    {
+      "id": "overflow-over-ten",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "valve",
+      "params": { "sewerLevelM": 0.3, "houseFlowLpm": 9 },
+      "accepted": false,
+      "basis": "94.248 L / 9 L/min = 10.47 min, shown as 10.5, not under 10.",
+      "checks": [
+        { "field": "overflow", "eq": true },
+        { "field": "minutesToFloor", "eq": 10.5 }
+      ]
+    },
+    {
+      "id": "sewer-at-floor",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "valve",
+      "params": { "sewerLevelM": 0, "houseFlowLpm": 10 },
+      "accepted": false,
+      "basis": "With the sewer level with the floor, the house water rises to 0 m and then pushes past the flap, so nothing spills at the floor drain.",
+      "checks": [
+        { "field": "valveClosed", "eq": true },
+        { "field": "overflow", "eq": false },
+        { "field": "drainLpm", "eq": 10 }
+      ]
+    },
+    {
+      "id": "sewer-just-above-floor",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "valve",
+      "params": { "sewerLevelM": 0.01, "houseFlowLpm": 10 },
+      "accepted": true,
+      "basis": "One slider step above the floor the flap holds the house water back until it spills: 94.248 / 10 = 9.4 min.",
+      "checks": [
+        { "field": "overflow", "eq": true },
+        { "field": "minutesToFloor", "eq": 9.4 }
+      ]
+    },
+    {
+      "id": "no-valve-cannot",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "none",
+      "params": { "sewerLevelM": 0.3, "houseFlowLpm": 30 },
+      "accepted": false,
+      "basis": "With no valve there is no flap to hold house water back. The model reports sewage 30 centimetres deep instead.",
+      "checks": [
+        { "field": "overflow", "eq": false },
+        { "field": "sewageIn", "eq": true },
+        { "field": "floodDepthCm", "eq": 30 }
+      ]
+    }
+  ]
+}

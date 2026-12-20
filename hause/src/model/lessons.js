@@ -58,6 +58,20 @@ export const LESSONS = [
     guides: ["water-on-floor", "basement", "diy-sump"], hazards: ["basement-flood", "power"],
     words: "sump pump pit weeping tile float switch check valve discharge backup battery basement flood ground water storm power cut",
   },
+  {
+    id: "humidifier", name: "Inside a furnace humidifier", kind: "Ventilation", steps: 6,
+    blurb: "Take the cover off a humidifier on the ductwork, follow warm air through the wet pad, then find out why the setting has to come down when it gets colder outside.",
+    for: ["ventilation--air-quality"],
+    guides: ["damp-air"], hazards: ["mould"],
+    words: "humidifier furnace bypass water panel pad humidistat dry air humidity dew point condensation frost window solenoid valve",
+  },
+  {
+    id: "backwater-valve", name: "Inside a backwater valve", kind: "Drains", steps: 6,
+    blurb: "Cut through the basement floor, watch waste flow out past the open flap, then raise the sewer and find out how fast the house can flood its own floor drain.",
+    for: ["drains--backwater", "drains--gravity"],
+    guides: ["diy-backwater"], hazards: ["sewer-backup"],
+    words: "backwater valve sewer backup flap float seat building drain floor drain trap storm flood main drain",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
