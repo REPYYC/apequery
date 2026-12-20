@@ -53,7 +53,7 @@ const STEPS = [
     tab: "Frost",
     title: "The water leaves the well below the frost line",
     narration:
-      "Water in a pipe near the surface could freeze in a Calgary winter. So the water leaves the well deep underground, through a fitting called a pitless adapter. It passes through the side of the casing, so the top of the well needs no heated pit. The water line and the pump's power cable then run in a trench to the house. In this drawing they are about 2.4 metres down, below the depth frost usually reaches. The line enters the basement through a sealed sleeve in the foundation wall.",
+      "Water in a pipe near the surface could freeze in a Calgary winter. So the water leaves the well deep underground, through a fitting called a pitless adapter. It passes through the side of the casing, so no pit has to be dug around the top of the well. The water line and the pump's power cable then run in a trench to the house. In this drawing they are about 2.4 metres down, below the depth frost usually reaches. The line enters the basement through a sealed sleeve in the foundation wall.",
     focus: ["pitless", "water_line", "frost_line", "cable", "well_flow"],
     accents: { pitless: "orange", water_line: "cobalt", frost_line: "cobalt", cable: "gold", well_flow: "cobalt" },
     reveal: ALL_PARTS,
@@ -89,13 +89,13 @@ const STEPS = [
     tab: "Switch",
     title: "A pressure switch starts and stops the pump",
     narration:
-      "A pressure switch on the pipe below the tank senses the water pressure. When it falls to 280 kilopascals, or kPa, the switch starts the pump. That is about 40 pounds per square inch, or psi, the unit on many gauges. It is called the cut-in pressure. At 420 kPa, about 60 psi, the cut-out pressure, the switch stops it. The gauge needle swings between the two. If the switch ever failed to stop the pump, the relief valve would open at 520 kPa. With one tap running at 6 litres a minute, the pump in this model runs for about 56 seconds, then rests for about 5.3 minutes.",
+      "A pressure switch on the pipe below the tank senses the water pressure. When it falls to 280 kilopascals, or kPa, the switch starts the pump. That is about 40 pounds per square inch, or psi, the unit on many gauges. It is called the cut-in pressure. At 420 kPa, about 60 psi, the cut-out pressure, the switch stops it. The gauge needle swings between the two. If the switch ever failed to stop the pump, the relief valve could open at 520 kPa. With one tap running at 6 litres a minute, the pump in this model runs for about 56 seconds, then rests for about 5.3 minutes.",
     narrationByVariant: {
       waterlogged:
-        "A pressure switch on the pipe below the tank senses the water pressure. When it falls to 280 kilopascals, or kPa, the switch starts the pump. That is about 40 pounds per square inch, or psi, the unit on many gauges. It is called the cut-in pressure. At 420 kPa, about 60 psi, the cut-out pressure, the switch stops it. The gauge needle swings between the two. If the switch ever failed to stop the pump, the relief valve would open at 520 kPa. With one tap running at 6 litres a minute, the pump in this model runs for about 30 seconds, then rests for only about 2.8 minutes.",
+        "A pressure switch on the pipe below the tank senses the water pressure. When it falls to 280 kilopascals, or kPa, the switch starts the pump. That is about 40 pounds per square inch, or psi, the unit on many gauges. It is called the cut-in pressure. At 420 kPa, about 60 psi, the cut-out pressure, the switch stops it. The gauge needle swings between the two. If the switch ever failed to stop the pump, the relief valve could open at 520 kPa. With one tap running at 6 litres a minute, the pump in this model runs for about 30 seconds, then rests for only about 2.8 minutes.",
     },
-    focus: ["switch", "gauge", "relief", "tee"],
-    accents: { switch: "orange", gauge: "teal", relief: "ember", tee: "cobalt" },
+    focus: ["switch", "gauge", "relief", "tee", "house_flow"],
+    accents: { switch: "orange", gauge: "teal", relief: "ember", tee: "cobalt", house_flow: "cobalt" },
     reveal: BASEMENT,
     camera: { preset: "switch", zoom: 1.1 },
     callouts: [
@@ -114,8 +114,8 @@ const STEPS = [
       waterlogged:
         "When the tank gives only a little water each time, the pump has to start again and again in short bursts. This is called short cycling. Each start heats the pump motor and wears the switch, so a short cycling pump can fail early. This tank has lost much of its air and holds too much water, so it is called waterlogged. In this model it already starts the pump 18.1 times an hour with one tap running. Open Tune and raise Water use a little.",
     },
-    focus: ["tank_air", "bladder", "switch"],
-    accents: { tank_air: "orange", bladder: "cobalt", switch: "orange" },
+    focus: ["tank_air", "bladder", "switch", "house_flow"],
+    accents: { tank_air: "orange", bladder: "cobalt", switch: "orange", house_flow: "cobalt" },
     reveal: BASEMENT,
     camera: { preset: "tryit", zoom: 1.0 },
     callouts: [
@@ -123,7 +123,7 @@ const STEPS = [
       { target: "switch", label: "Pressure switch", place: "left" },
     ],
     tryOut: {
-      prompt: "Find settings where the pump starts more than 20 times an hour. Lower Tank air charge or change Water use in Tune.",
+      prompt: "Find settings where the pump starts more than 20 times an hour. Lower Tank air charge, or with the waterlogged tank raise Water use, in Tune.",
       checkSrc: "(sim) => sim.shortCycling === true",
       successText: "In this model the pump now starts more than 20 times an hour, which this lesson counts as short cycling.",
     },

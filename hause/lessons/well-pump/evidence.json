@@ -31,7 +31,7 @@
         5
       ],
       "text": "The cutaway shows one common layout: the yard and the basement wall cut open, a drilled well with a submersible pump, a pitless adapter, a buried water line and a bladder pressure tank drawn cut open, with its tank tee, pressure switch, gauge and relief valve. The labels name the part each leader points at.",
-      "basis": "Chosen for clarity. The well is drawn far shorter than a real one, pipe and casing sizes are enlarged, the pressure tank is drawn larger than a 120 L tank, and the distance from the well to the house is shortened. Part shapes are schematic and are not any maker's product. Close-up steps hide the yard so the tank can be seen, and cut the basement walls, the house supply pipe and the panel cable at one height."
+      "basis": "Chosen for clarity. Depths below the trench are compressed, including under the house: the well is drawn far shorter than a real one, and the water-bearing layer and the static water level are drawn much nearer the surface and the basement floor than they would be; pipe and casing sizes are enlarged, the pressure tank is drawn larger than a 120 L tank, and the distance from the well to the house is shortened. Part shapes are schematic and are not any maker's product. Close-up steps hide the yard so the tank can be seen, and cut the basement walls, the house supply pipe and the panel cable at one height, the top of the cut walls."
     },
     {
       "id": "air-cushion",
@@ -125,7 +125,7 @@
       "steps": [
         2
       ],
-      "text": "A pitless adapter carries the water out through the side of the casing below the frost line, so the top of the well needs no heated pit. The water line and the pump's power cable run in a trench to the house and enter through a sealed sleeve in the foundation wall.",
+      "text": "A pitless adapter carries the water out through the side of the casing below the frost line, so no pit has to be dug around the top of the well. The water line and the pump's power cable run in a trench to the house and enter through a sealed sleeve in the foundation wall.",
       "basis": "General description of a pitless adapter installation; not pinned to a source text. Some installers run the cable in its own conduit or route it differently into the house."
     },
     {
@@ -516,7 +516,10 @@
       ],
       "prompt": [
         "challenge",
-        "threshold"
+        "threshold",
+        "healthy-limit",
+        "waterlogged-starts",
+        "one-tap"
       ],
       "success": [
         "challenge",

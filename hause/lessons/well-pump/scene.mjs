@@ -21,13 +21,14 @@ import { FLOW, glow, plate, rod, sceneHandle, solid } from "../_shared/scene-kit
  *     the same sleeve.
  *   - Basement (right): the line feeds a horizontal tank tee, and the tee feeds the bottom of a bladder pressure
  *     tank. Along the tee, in flow order: the pressure switch, the pressure gauge, the relief valve (its
- *     discharge pipe ends just above the floor), the house supply riser (with a shut-off valve), then the elbow
- *     that rises into the port in the bottom of the tank. The pressure switch is wired to the pump cable and to
+ *     discharge pipe ends just above the floor), the house supply riser (with a shut-off valve and a union; it
+ *     turns back to the basement wall and runs up it), then the elbow that rises into the port in the bottom of
+ *     the tank. The pressure switch is wired to the pump cable and to
  *     a cable from the house panel.
  *   - The tank is drawn cut open: the water is inside a rubber bladder at the bottom, the air charge fills the
  *     rest of the steel shell above it, with the air valve on top. The tank is drawn larger than 120 L.
  *   - The close-up steps cut the basement walls, the house supply riser and the panel cable at one height,
- *     shown by a flat cut face on the pipe and the cable.
+ *     the top of the cut walls, shown by a flat cut face on the pipe and the cable where they meet the wall top.
  *   - Canonical numbers used by the model: pump 40 L/min, cut-in 280 kPa, cut-out 420 kPa, relief 520 kPa,
  *     tank 120 L with a 265 kPa air charge when healthy; healthy tank 36.5 L of water at cut-out and 4.9 L at
  *     cut-in; the waterlogged tank (100 kPa charge) 75.4 L and 58.5 L.
@@ -36,8 +37,9 @@ import { FLOW, glow, plate, rod, sceneHandle, solid } from "../_shared/scene-kit
  * Animation: the scene plays the model's on and off cycle on a shortened clock. The share of each cycle the pump
  * runs is the model's; one full cycle lasts a few seconds, faster when the model gives more starts an hour.
  *
- * Coordinates: 1 unit is about 1 m near the surface; below the trench the well is drawn much shorter than a real
- * one. Y is up, the ground surface is at Y 0. The section is cut through the well, the trench and the tank, in the
+ * Coordinates: 1 unit is about 1 m near the surface; below the trench the depths are compressed, so the well is
+ * drawn much shorter than a real one and the water-bearing layer and the static water level sit far closer to the
+ * surface, and to the basement floor, than they would. Y is up, the ground surface is at Y 0. The section is cut through the well, the trench and the tank, in the
  * plane Z 0; the camera looks from +Z. The yard soil's cut face is at Z -0.25, behind the well and the line.
  * The yard runs X -4.1..1.0, the foundation wall X 1.0..1.25, the basement X 1.25..3.6 with its floor at Y -2.65.
  */
@@ -54,7 +56,7 @@ const CAMERA_PRESETS = {
 /* ------------------------------------------------------------------ fixed positions */
 
 const WELL = { x: -2.45, r: 0.17, ri: 0.15, top: 0.45, bottom: -4.4 };
-const SCREEN_TOP = -3.96, STATIC_Y = -2.75;           // the screen sits below the pump motor
+const SCREEN_TOP = -3.96, STATIC_Y = -2.55;           // the screen sits below the pump motor; the pump hangs well under the water
 const SOIL = { x0: -3.45, x1: 1.0, z0: -1.6, z1: -0.25, bottom: -4.55 };
 const AQ_TOP = -3.05, TILL_TOP = -0.3, FROST_Y = -1.8;
 const LINE_Y = -2.4, CABLE_Y = -2.29;
@@ -64,7 +66,10 @@ const WALL = { x0: 1.0, x1: 1.25, top: 0.3, zf: 0.45 };
 const FLOOR_Y = -2.65, ROOM_X1 = 3.75;
 const SWITCH_X = 1.78, GAUGE_X = 2.03, RELIEF_X = 2.25, RISER_X = 2.47;
 const CUT_Y = -1.05;                                 // close-up steps cut the basement walls, riser and cable here
-const UNION_Y = -1.45;                               // union on the house supply
+const UNION_Y = -1.55;                               // union on the house supply
+const OFF_Y = -1.36;                                 // the house supply turns back to the wall here
+const BACK_Z = SOIL.z0 + 0.2;                        // face of the basement back wall
+const RISER_Z = BACK_Z + 0.06;                       // the house supply runs up the back wall at this depth
 const BOX = { x: SWITCH_X + 0.05, y: -1.5 };         // electrical box on the back wall, for the power from the house panel
 const TANK = { x: 3.0, z: 0, r: 0.36, y0: -2.15, y1: -0.95 };
 const PORT_Y = TANK.y0 - 0.07;                       // bottom of the water port under the tank
@@ -89,6 +94,31 @@ function route(pts, f = 0.1) {
   return out;
 }
 const shift = (pts, dx, dy, dz) => pts.map(([x, y, z]) => [x + dx, y + dy, z + dz]);
+// Resamples a polyline at even steps along its length, so a flow ribbon's fade and particles spread evenly.
+function even(pts, step = 0.04) {
+  const v = pts.map((p) => new THREE.Vector3(...p));
+  const cum = [0];
+  for (let i = 1; i < v.length; i++) cum.push(cum[i - 1] + v[i].distanceTo(v[i - 1]));
+  const total = cum[cum.length - 1], n = Math.max(2, Math.round(total / step));
+  const out = [];
+  for (let k = 0, i = 1; k <= n; k++) {
+    const s = (k / n) * total;
+    while (i < v.length - 1 && cum[i] < s) i++;
+    const seg = Math.max(1e-9, cum[i] - cum[i - 1]);
+    out.push(v[i - 1].clone().lerp(v[i], Math.min(1, Math.max(0, (s - cum[i - 1]) / seg))).toArray());
+  }
+  return out;
+}
+// Cables and conduit stay dark charcoal in both themes: they sit on the pale soil and wall, not on the page ground.
+function keepDark(obj, shadow = true) {
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    o.userData.keepDark = true;
+    if (o.material) o.material.userData.keepDark = true;
+    if (!shadow) o.castShadow = false;
+  });
+  return obj;
+}
 const tube = (pts, r, tone = "clayMid", extra = {}) =>
   pipe({ points: route(pts), r, tone, flanges: false, tubularSegments: Math.max(40, pts.length * 30), radialSegments: 14, ...extra });
 // a soil layer: a block behind the cut face, tinted, whose front face is the cut
@@ -197,19 +227,18 @@ export function mount(canvas, ctx = {}) {
   const cable = new THREE.Group(); cable.name = "part_cable";
   const CX = WELL.x + 0.08, CZ = 0.05, OUT_X = WELL.x + 0.44;
   const CABLE = [
-    [DROP_X + 0.07, PY + 0.35, 0.03], [CX, PY + 0.6, CZ], [CX, LINE_Y - 0.04, CZ], [CX, WELL.top + 0.15, CZ], [CX, WELL.top + 0.28, CZ],
-    [OUT_X, WELL.top + 0.28, CZ], [OUT_X, 0.0, CZ], [OUT_X, CABLE_Y, CZ], [WALL.x0 + 0.02, CABLE_Y, CZ],
+    [DROP_X + 0.07, PY + 0.35, 0.03], [CX, PY + 0.6, CZ], [CX, LINE_Y - 0.04, CZ], [CX, WELL.top + 0.12, CZ], [CX, WELL.top + 0.2, CZ],
+    [OUT_X, WELL.top + 0.2, CZ], [OUT_X, 0.0, CZ], [OUT_X, CABLE_Y, CZ], [WALL.x0 + 0.02, CABLE_Y, CZ],
   ];
-  cable.add(tube(CABLE, 0.014, "graphite", { roughness: 0.6 }));
+  cable.add(keepDark(tube(CABLE, 0.014, "graphite", { roughness: 0.6 })));
   cable.add(rod(0.03, 0.05, [CX, WELL.top + 0.1, CZ], "y", "clayDark"));                                // grommet in the cap
-  cable.add(rod(0.028, 0.34, [OUT_X, WELL.top + 0.06, CZ], "y", "clayDark"));                          // conduit down to the ground
+  cable.add(rod(0.028, WELL.top + 0.1, [OUT_X, (WELL.top + 0.1) / 2, CZ], "y", "clayDark"));          // conduit down into the ground
   stage.registerPart("cable", cable, { anchor: [OUT_X, -0.6, CZ + 0.02], accent: "gold" });
 
   /* ---------------------------------------------------------------- the house: foundation wall, footing, floor */
   // Split at CUT_Y: the close-up steps show only the lower part, as if the walls were cut away above.
   const house = new THREE.Group(); house.name = "part_house";
   const zMid = (SOIL.z0 + WALL.zf) / 2, zLen = WALL.zf - SOIL.z0;
-  const BACK_Z = SOIL.z0 + 0.2;                                                                          // face of the back wall
   house.add(plate(WALL.x1 - WALL.x0, CUT_Y - FLOOR_Y + 0.1, zLen, [(WALL.x0 + WALL.x1) / 2, (CUT_Y + FLOOR_Y - 0.1) / 2, zMid], "clayMid"));
   house.add(plate(0.7, 0.2, zLen, [WALL.x0 + 0.17, FLOOR_Y - 0.2, zMid], "clayMid"));                   // footing
   house.add(plate(ROOM_X1 - WALL.x1, 0.1, zLen, [(WALL.x1 + ROOM_X1) / 2, FLOOR_Y - 0.05, zMid], "clayLight"));  // floor slab
@@ -225,11 +254,11 @@ export function mount(canvas, ctx = {}) {
   upper.add(plate(ROOM_X1 - WALL.x1, WALL.top - CUT_Y, 0.2, [(WALL.x1 + ROOM_X1) / 2, (WALL.top + CUT_Y) / 2, SOIL.z0 + 0.1], "clayMid"));
   upper.add(plate(ROOM_X1 - WALL.x0, 0.14, 0.5, [(WALL.x0 + ROOM_X1) / 2, WALL.top + 0.07, SOIL.z0 + 0.25], "clayLight"));      // main floor, back strip
   upper.add(plate(0.3, 0.12, zLen, [WALL.x0 + 0.13, WALL.top + 0.06, zMid], "clayLight", { tintHex: 0xd8c3a0, lockColor: true })); // sill plate
-  const RISER_UP = [[RISER_X, CUT_Y - 0.01, 0], [RISER_X, -0.15, 0], [RISER_X, -0.15, -1.2], [RISER_X, WALL.top, -1.2]];
-  upper.add(tube(RISER_UP, 0.035, "clayLight", { metalness: 0.25 }));
-  upper.add(rod(0.06, 0.04, [RISER_X, WALL.top - 0.01, -1.2], "y", "clayDark"));                       // collar at the floor
+  // the house supply carries on straight up the back wall to the main floor
+  upper.add(rod(0.035, WALL.top - CUT_Y + 0.01, [RISER_X, (WALL.top + CUT_Y - 0.01) / 2, RISER_Z], "y", "clayLight", { metalness: 0.25 }));
+  upper.add(rod(0.06, 0.04, [RISER_X, WALL.top - 0.01, RISER_Z], "y", "clayDark"));                    // collar at the floor
   const PANEL_UP = [[BOX.x, CUT_Y - 0.01, BACK_Z + 0.03], [BOX.x, WALL.top, BACK_Z + 0.03]];
-  upper.add(tube(PANEL_UP, 0.014, "graphite", { roughness: 0.6 }));
+  upper.add(keepDark(tube(PANEL_UP, 0.014, "graphite", { roughness: 0.6 }), false));
   stage.registerPart("house_upper", upper, { anchor: [ROOM_X1 - 0.3, WALL.top + 0.14, SOIL.z0 + 0.3], accent: "cobalt" });
 
   /* ---------------------------------------------------------------- tank tee, house riser and piping */
@@ -239,23 +268,21 @@ export function mount(canvas, ctx = {}) {
   tee.add(tube([[WALL.x1 - 0.03, LINE_Y, 0], [TEE_END + 0.06, LINE_Y, 0], [TANK.x, LINE_Y, 0], [TANK.x, PORT_Y + 0.03, 0]], 0.04, "clayLight", { metalness: 0.25 }));
   tee.add(rod(0.07, 0.05, [TEE_END, LINE_Y, 0], "x", "clayDark"));                                     // grommet where it enters the tank stand
   [SWITCH_X, GAUGE_X, RELIEF_X, RISER_X].forEach((x) => tee.add(rod(0.058, 0.09, [x, LINE_Y, 0], "x", "clayDark"))); // tee fittings
-  // the house supply: up through a shut-off valve and a union to where the close-ups cut it
-  tee.add(rod(0.035, CUT_Y - LINE_Y, [RISER_X, (CUT_Y + LINE_Y) / 2, 0], "y", "clayLight", { metalness: 0.25 }));
+  // the house supply: up through a shut-off valve and a union, back to the wall, then straight up the wall
+  // to the cut, level with the top of the cut walls and the panel cable beside it
+  tee.add(tube([[RISER_X, LINE_Y, 0], [RISER_X, OFF_Y, 0], [RISER_X, OFF_Y, RISER_Z], [RISER_X, CUT_Y, RISER_Z]], 0.035, "clayLight", { metalness: 0.25 }));
   tee.add(plate(0.1, 0.12, 0.1, [RISER_X, -1.75, 0], "clayDark"));                                     // shut-off valve
   tee.add(plate(0.04, 0.03, 0.18, [RISER_X, -1.67, 0.08], "clayLight"));                               // its handle, in line (open)
   tee.add(rod(0.055, 0.07, [RISER_X, UNION_Y, 0], "y", "clayDark"));                                   // union
-  // the power cable from the house panel, down the back wall to the electrical box
-  tee.add(tube([[BOX.x, CUT_Y - 0.01, BACK_Z + 0.03], [BOX.x, BOX.y + 0.08, BACK_Z + 0.03]], 0.014, "graphite", { roughness: 0.6 }));
   stage.registerPart("tee", tee, { anchor: [RISER_X - 0.035, -2.05, 0.04], accent: "cobalt" });
 
   // close-ups only: the riser and the panel cable end at a flat cut face, level with the cut walls
   const stubs = new THREE.Group(); stubs.name = "part_stubs";
-  stubs.add(rod(0.045, 0.03, [RISER_X, CUT_Y - 0.005, 0], "y", "clayDark"));                           // collar at the cut
-  stubs.add(rod(0.045, 0.006, [RISER_X, CUT_Y + 0.013, 0], "y", "clayLight"));                          // flat cut face of the pipe wall
-  const bore = new THREE.Mesh(new THREE.CylinderGeometry(0.027, 0.027, 0.02, 24), new THREE.MeshStandardMaterial({ color: FLOW.coldWater, roughness: 0.4 }));
-  bore.position.set(RISER_X, CUT_Y + 0.006, 0); stubs.add(bore);                                       // the water inside, seen in section
+  stubs.add(rod(0.036, 0.012, [RISER_X, CUT_Y + 0.006, RISER_Z], "y", "clayLight"));                   // flat cut face of the pipe wall
+  const bore = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.016, 24), new THREE.MeshStandardMaterial({ color: FLOW.coldWater, roughness: 0.4 }));
+  bore.position.set(RISER_X, CUT_Y + 0.006, RISER_Z); stubs.add(bore);                                 // the water inside, seen in section
   stubs.add(rod(0.022, 0.016, [BOX.x, CUT_Y, BACK_Z + 0.03], "y", "clayLight"));                     // cut face of the cable
-  stage.registerPart("stubs", stubs, { anchor: [RISER_X, CUT_Y, 0.04], accent: "cobalt" });
+  stage.registerPart("stubs", stubs, { anchor: [RISER_X, CUT_Y, RISER_Z + 0.04], accent: "cobalt" });
 
   /* ---------------------------------------------------------------- pressure tank, cut open */
   const tank = new THREE.Group(); tank.name = "part_tank";
@@ -267,6 +294,11 @@ export function mount(canvas, ctx = {}) {
   top.position.set(TANK.x, TANK.y1, TANK.z); tank.add(top);
   const bottomPlate = solid(new THREE.CylinderGeometry(TANK.r, TANK.r, 0.02, 36), "clayMid");
   bottomPlate.position.set(TANK.x, TANK.y0 + 0.01, TANK.z); tank.add(bottomPlate);
+  // darker seams where the shell meets its top and bottom, so the tank's outline holds against the pale wall
+  [TANK.y1, TANK.y0 + 0.01].forEach((y) => {
+    const seam = solid(new THREE.TorusGeometry(TANK.r + 0.002, 0.009, 8, 64).rotateX(Math.PI / 2), "clayDark");
+    seam.position.set(TANK.x, y, TANK.z); tank.add(seam);
+  });
   const skirt = cutawayCylinder({ axis: "y", x0: FLOOR_Y, length: TANK.y0 - FLOOR_Y, rOuter: 0.24, rInner: 0.225, openDeg: OPEN, startDeg: START, tone: "clayMid" });
   skirt.position.set(TANK.x, 0, TANK.z);
   tank.add(skirt);
@@ -290,7 +322,7 @@ export function mount(canvas, ctx = {}) {
   bladder.add(bagScale);
   // a sphere's phi runs the other way round from the cutaway's angle: the solid part is phi 155 to 385 degrees
   const PHI0 = THREE.MathUtils.degToRad(180 - (START + 30) - (360 - OPEN) + 360), PHIL = THREE.MathUtils.degToRad(360 - OPEN);
-  const bagTop = solid(new THREE.SphereGeometry(RB, 40, 10, PHI0, PHIL, 0, Math.PI / 2).scale(1, 0.42, 1), "clayMid", { roughness: 0.85, side: THREE.DoubleSide });
+  const bagTop = solid(new THREE.SphereGeometry(RB, 40, 10, PHI0, PHIL, 0, Math.PI / 2).scale(1, 0.55, 1), "clayMid", { roughness: 0.85, side: THREE.DoubleSide });
   // dark rubber, kept dark in both themes: it sits inside the pale tank, not on the dark ground
   [bagWall.userData.shellMesh, bagTop].forEach((m) => {
     m.material.color.setHex(RUBBER); m.material.userData.baseColorHex = RUBBER; m.material.userData.keepDark = true; m.userData.keepDark = true;
@@ -299,7 +331,7 @@ export function mount(canvas, ctx = {}) {
   bladder.add(bagTop);
   // the water fills the bag right up into its rounded top
   const domeWaterMat = new THREE.MeshStandardMaterial({ color: FLOW.coldWater, emissive: FLOW.coldWater, emissiveIntensity: 0.12, roughness: 0.3, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
-  const domeWater = new THREE.Mesh(new THREE.SphereGeometry(RB - 0.012, 40, 10, PHI0, PHIL, 0, Math.PI / 2).scale(1, 0.4, 1), domeWaterMat);
+  const domeWater = new THREE.Mesh(new THREE.SphereGeometry(RB - 0.012, 40, 10, PHI0, PHIL, 0, Math.PI / 2).scale(1, 0.53, 1), domeWaterMat);
   domeWater.renderOrder = 3;
   domeWater.position.copy(bagTop.position);
   bladder.add(domeWater);
@@ -322,9 +354,11 @@ export function mount(canvas, ctx = {}) {
   lamp.position.set(SWITCH_X + 0.06, -2.08, 0.07); sw.add(lamp);
   // cables: pump cable in from the sleeve below; house power from the panel above
   const SW_CABLE = [[WALL.x1 - 0.02, CABLE_Y, CZ], [SWITCH_X - 0.06, CABLE_Y, CZ], [SWITCH_X - 0.06, -2.14, CZ]];
-  sw.add(tube(SW_CABLE, 0.014, "graphite", { roughness: 0.6 }));
+  sw.add(keepDark(tube(SW_CABLE, 0.014, "graphite", { roughness: 0.6 })));
   const PANEL = [[BOX.x, -1.9, 0], [BOX.x, BOX.y, 0], [BOX.x, BOX.y, SOIL.z0 + 0.24]];
-  sw.add(tube(PANEL, 0.014, "graphite", { roughness: 0.6 }));
+  sw.add(keepDark(tube(PANEL, 0.014, "graphite", { roughness: 0.6 }), false));
+  // the power cable from the house panel, down the back wall to the electrical box
+  sw.add(keepDark(tube([[BOX.x, CUT_Y - 0.01, BACK_Z + 0.03], [BOX.x, BOX.y + 0.08, BACK_Z + 0.03]], 0.014, "graphite", { roughness: 0.6 }), false));
   sw.add(plate(0.16, 0.2, 0.07, [BOX.x, BOX.y, SOIL.z0 + 0.235], "clayDark"));                       // electrical box on the back wall
   stage.registerPart("switch", sw, { anchor: [SWITCH_X - 0.11, -2.0, 0.05], accent: "orange" });
 
@@ -369,11 +403,12 @@ export function mount(canvas, ctx = {}) {
   stage.registerPart("well_flow", wellFlow, { anchor: [-1.5, LINE_Y, 0.07], accent: "cobalt" });
 
   const houseFlow = new THREE.Group(); houseFlow.name = "part_house_flow";
-  const Z = 0.07;
+  // ribbons ride just in front of each pipe (and on top of the run back to the wall), clear of every fitting
+  const Z = 0.075;
   const fromWall = flowRibbon({ curves: [[[WALL.x1 - 0.05, LINE_Y, Z], [RISER_X, LINE_Y, Z]]], radius: 0.026, color: FLOW.coldWater, speed: 0.8, particleCount: 6, opacity: 0.95 });
   // along the tee, up the elbow, and just inside the water port under the tank
   // a smooth quarter circle at the elbow, so the ribbon bends cleanly instead of crossing over itself
-  const ER = 0.11, TZ = 0.05;
+  const ER = 0.11, TZ = 0.075;
   const elbow = Array.from({ length: 9 }, (_, i) => {
     const a = (i / 8) * (Math.PI / 2);
     return [TANK.x - ER + ER * Math.sin(a), LINE_Y + ER - ER * Math.cos(a), TZ];
@@ -382,9 +417,16 @@ export function mount(canvas, ctx = {}) {
   const intoTank = flowRibbon({ curves: [TANK_PATH], radius: 0.021, color: FLOW.coldWater, speed: 0.8, particleCount: 14, opacity: 0.95, swirlAmp: 0 });
   const outOfTank = flowRibbon({ curves: [[...TANK_PATH].reverse()], radius: 0.021, color: FLOW.coldWater, speed: 0.8, particleCount: 14, opacity: 0.95, swirlAmp: 0 });
   // up the house supply; in the close-ups it stops just inside the cut face
-  const toHouse = flowRibbon({ curves: [[[RISER_X + 0.015, LINE_Y, 0.05], [RISER_X + 0.015, CUT_Y - 0.1, 0.05], [RISER_X + 0.005, CUT_Y - 0.05, 0.02], [RISER_X, CUT_Y - 0.01, 0.0]]], radius: 0.024, color: FLOW.coldWater, speed: 0.7, particleCount: 10, opacity: 0.95 });
-  houseFlow.add(fromWall.group, intoTank.group, outOfTank.group, toHouse.group);
-  const toHouseUp = flowRibbon({ curves: [route([[RISER_X, CUT_Y - 0.1, 0], ...RISER_UP.slice(1)], 0.1).map(([x, y, z]) => [x + 0.015, y, z + 0.05])], radius: 0.024, color: FLOW.coldWater, speed: 0.7, particleCount: 14, opacity: 0.95 });
+  // Two overlapping ribbons, because a ribbon fades out over the last part of its length: one up the riser and
+  // round the bend, one along the run back to the wall and up it. In the close-ups the second stops well inside
+  // the pipe, below the cut face, with no turn at its end.
+  const RY = OFF_Y + 0.055, RZF = RISER_Z + 0.07;
+  const riser = { radius: 0.018, color: FLOW.coldWater, speed: 0.7, opacity: 0.95, swirlAmp: 0.006 };
+  const toHouse = flowRibbon({ ...riser, particleCount: 8, curves: [even(route([[RISER_X, LINE_Y + 0.03, Z], [RISER_X, RY, Z], [RISER_X, RY, -0.4]], 0.1), 0.03)] });
+  const toWall = flowRibbon({ ...riser, particleCount: 10, curves: [even(route([[RISER_X, RY, -0.2], [RISER_X, RY, RZF], [RISER_X, CUT_Y - 0.1, RZF]], 0.1), 0.03)] });
+  houseFlow.add(fromWall.group, intoTank.group, outOfTank.group, toHouse.group, toWall.group);
+  // with the full house shown, the water carries on up the wall to the main floor
+  const toHouseUp = flowRibbon({ ...riser, particleCount: 8, curves: [even([[RISER_X, CUT_Y - 0.28, RZF], [RISER_X, WALL.top - 0.06, RZF]], 0.03)] });
   upper.add(toHouseUp.group);
   stage.registerPart("house_flow", houseFlow, { anchor: [RISER_X + 0.05, -1.3, 0.06], accent: "cobalt" });
 
@@ -393,7 +435,7 @@ export function mount(canvas, ctx = {}) {
   cable.add(power.group);
 
   // flows are light, not solid: they cast no shadow (a ribbon's shadow showed as a dark smear on the basement wall)
-  [seep, lift, fromWall, intoTank, outOfTank, toHouse, toHouseUp, power].forEach((f) => f.group.traverse((o) => { o.castShadow = false; o.receiveShadow = false; }));
+  [seep, lift, fromWall, intoTank, outOfTank, toHouse, toWall, toHouseUp, power].forEach((f) => f.group.traverse((o) => { o.castShadow = false; o.receiveShadow = false; }));
   [column.group, water.group, air.group].forEach((g) => g.traverse((o) => { o.castShadow = false; }));
 
   /* ---------------------------------------------------------------- animation */
@@ -430,10 +472,12 @@ export function mount(canvas, ctx = {}) {
     // the round base and its shadow show only with the yard, so the close-ups have no stray shadow below the basement
     ground0.visible = ground.visible;
     const flowOn = { speedScale: 1, opacityScale: on ? 1 : 0.0 };
-    seep.update(d, flowOn); lift.update(d, flowOn); fromWall.update(d, flowOn); intoTank.update(d, flowOn);
+    seep.update(d, flowOn); lift.update(d, flowOn); intoTank.update(d, flowOn);
+    // the line from the wall stays full of still water while the pump rests: a faint, unmoving tint
+    fromWall.update(d, on ? flowOn : { speedScale: 0, opacityScale: 0.3 });
     power.update(d, flowOn);
     outOfTank.update(d, { speedScale: 0.4 + 0.9 * use, opacityScale: on ? 0 : 1 });
-    [toHouse, toHouseUp].forEach((f) => f.update(d, { speedScale: 0.4 + 0.9 * use, opacityScale: 0.75 + 0.25 * use }));
+    [toHouse, toWall, toHouseUp].forEach((f) => f.update(d, { speedScale: 0.4 + 0.9 * use, opacityScale: 0.75 + 0.25 * use }));
   });
 }
 
