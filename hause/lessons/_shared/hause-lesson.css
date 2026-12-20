@@ -18,7 +18,7 @@ body[data-theme="dark"] {
   --verified: #c6f24e;
   --verified-bg: rgba(198, 242, 78, 0.12);
   --verified-hair: rgba(198, 242, 78, 0.36);
-  --leader-stroke: rgba(238, 240, 234, 0.42);
+  --leader-stroke: rgba(238, 240, 234, 0.92);
   --leader-halo: rgba(11, 12, 14, 0.9);
 }
 html[data-theme="light"],
@@ -39,7 +39,7 @@ body[data-theme="light"] {
   --verified: #3f6a0c;
   --verified-bg: rgba(79, 125, 18, 0.1);
   --verified-hair: rgba(79, 125, 18, 0.34);
-  --leader-stroke: rgba(17, 19, 22, 0.4);
+  --leader-stroke: rgba(17, 19, 22, 0.78);
   --leader-halo: rgba(241, 243, 236, 0.9);
 }
 /* link back to the matching part of the house model */
@@ -55,3 +55,9 @@ body[data-theme="light"] {
 .hz-home:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 html[data-embed] .hz-home { display: none; }
 @media (max-width: 760px) { .hz-home span { display: none; } }
+/* leader lines cross both pale hardware and the dark ground, so each one carries an outline in the
+   opposite tone: it stays readable whatever it passes over, in either theme */
+.sd-callout-line {
+  stroke-width: 1.25;
+  filter: drop-shadow(0 0 0.6px var(--leader-halo)) drop-shadow(0 0 1.2px var(--leader-halo)) drop-shadow(0 0 1.2px var(--leader-halo));
+}

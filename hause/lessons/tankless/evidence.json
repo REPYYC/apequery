@@ -1,0 +1,394 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout: a wall-hung, gas-fired, condensing unit with the burner under the heat exchanger. Makers differ. Some fire the burner downward from the top, some have no secondary heat exchanger, and the cold, hot and gas connections are not always on the sides drawn here.",
+    "The numbers come from an illustrative steady-state heat balance. It shows the settled result only: no start-up delay, no burst of cold water between uses, no overshoot. It does not predict the performance of any particular water heater.",
+    "These values are assumptions made for the model: the largest gas input (58.3 kW), the smallest (3.5 kW), a fixed 95 % efficiency, the 49 C set point, the 2 L/min flow needed to fire, and the incoming water temperatures (4 C for winter, 15 C for summer). Water is taken as 1 kg per litre and 4.186 kJ/(kg K).",
+    "When more hot water is asked for than the burner can heat, the model lets the temperature drop. Many real units hold the flow back with a built-in valve instead, so the water stays hot but the taps run weaker.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Gas piping, venting and the burner are the work of a licensed gas fitter, and the water piping is the work of a licensed plumber.",
+    "Water at 49 C can still scald, and it does so faster on a child's skin. If you smell gas, leave the house and call the gas utility from outside. Condensate is mildly acidic."
+  ],
+  "claims": [
+    {
+      "id": "on-demand",
+      "kind": "estimated",
+      "steps": [0],
+      "text": "A tankless water heater stores no hot water. It heats water only while a hot tap is open, as the water passes through the unit.",
+      "basis": "General description of a gas tankless (on-demand) water heater; not pinned to a source text. Details vary by maker and installation. Some units add a small buffer tank or a recirculation pump, which this lesson leaves out."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [0, 1, 2, 3, 4, 5],
+      "text": "The cutaway shows one common wall-hung layout that burns natural gas, with the front cover and the near side panel removed. Cold water enters at the bottom right and hot water leaves at the bottom left. The plastic vent pipes are drawn see-through, and the coloured ribbons ride just in front of the pipes they belong to.",
+      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. Labels name the part each leader points at. Which side the cold, hot and gas connections sit on differs between makers. The water, gas and drain pipes are shown turning into the wall just below the unit to keep the picture compact."
+    },
+    {
+      "id": "tap-flow",
+      "kind": "estimated",
+      "steps": [1],
+      "text": "With every hot tap closed, no water moves through the unit and the burner is off. When a tap opens, the water flowing in spins a small wheel inside a flow sensor, and the control board counts the turns to learn how much water is moving.",
+      "basis": "General description of a gas tankless water heater; not pinned to a source text. Details vary by maker and installation. Most units use a small turbine with a magnetic pickup; some use another kind of flow sensor."
+    },
+    {
+      "id": "min-flow",
+      "kind": "illustrative",
+      "steps": [1],
+      "text": "In the model the burner fires only when the flow is 2 litres a minute or more. Below that the water passes through unheated, so a thin trickle from a hot tap stays cold.",
+      "basis": "A threshold chosen for the model, inside the range real units are built with (roughly 1.5 to 3 litres a minute). At 1.5 L/min the model leaves the burner off and the water leaves at the incoming temperature. At 2 L/min with 4 C water it needs 2 / 60 x 4.186 x 45 = 6.3 kW and fires."
+    },
+    {
+      "id": "ignition",
+      "kind": "estimated",
+      "steps": [2],
+      "text": "Once the control board sees enough flow, it starts the fan, opens the gas valve and lights the burner with a spark.",
+      "basis": "General description of a gas tankless water heater; not pinned to a source text. Details vary by maker and installation. Real units also check for a flame with a sensor and shut the gas off if none is found, which the lesson does not show."
+    },
+    {
+      "id": "combustion-air",
+      "kind": "estimated",
+      "steps": [2],
+      "text": "In a sealed-combustion installation the fan draws outdoor air in through its own pipe and blows it into the burner, where it mixes with the gas. The flames burn in rows in a chamber directly under the heat exchanger.",
+      "basis": "General description of a gas tankless water heater; not pinned to a source text. Details vary by maker and installation. The drawing lets the air enter the top of the sealed cabinet and travel down to the fan, which is one common arrangement. Some units take the air for the flame from the room instead."
+    },
+    {
+      "id": "no-contact",
+      "kind": "estimated",
+      "steps": [3],
+      "text": "The water never touches the flame. It runs inside metal tubes, and the hot exhaust flows over the tubes and their fins and gives up its heat through the metal.",
+      "basis": "General description of a gas tankless water heater; not pinned to a source text. Details vary by maker and installation."
+    },
+    {
+      "id": "two-exchangers",
+      "kind": "estimated",
+      "steps": [3],
+      "text": "In a condensing unit the incoming water first crosses a small second (secondary) heat exchanger, where it takes heat from exhaust that has already passed the primary one. It then snakes through the finned tubes of the primary heat exchanger right above the flames.",
+      "basis": "General description of a condensing gas tankless water heater; not pinned to a source text. Details vary by maker and installation. Drawn as two passes at the top and three passes above the burner; real tube counts differ. Non-condensing units have only the primary heat exchanger."
+    },
+    {
+      "id": "vent-drain",
+      "kind": "estimated",
+      "steps": [3],
+      "text": "After both heat exchangers the exhaust is cool enough to leave through a plastic vent pipe. Water vapour in the exhaust condenses on the secondary heat exchanger, and that water runs through a trap to a drain.",
+      "basis": "General description of a condensing gas tankless water heater; not pinned to a source text. Details vary by maker and installation. Natural gas exhaust starts to condense when it is cooled below roughly 55 C. The model does not work out an exhaust temperature or an amount of condensate. Vent materials are set by the maker's instructions and local code."
+    },
+    {
+      "id": "modulation",
+      "kind": "estimated",
+      "steps": [4],
+      "text": "A temperature sensor on the hot outlet pipe tells the control board how warm the water is as it leaves. The board turns the flame up when more water flows and down when less does, to keep the water at the set point.",
+      "basis": "General description of a modulating gas tankless water heater; not pinned to a source text. Details vary by maker and installation. Real units also read the incoming temperature and the flow, and take a moment to settle; the lesson shows only the settled result."
+    },
+    {
+      "id": "set-point",
+      "kind": "illustrative",
+      "steps": [4, 5],
+      "text": "The model uses a set point of 49 degrees Celsius and holds it exactly whenever the burner can supply the heat needed.",
+      "basis": "49 C is a common setting for household hot water, chosen for the model. Within the slider range the heat needed while firing never falls below the burner's lowest output (3.5 kW gas input x 0.95 = 3.3 kW; the least needed is 2 / 60 x 4.186 x 29 = 4.0 kW), so the model never has to switch the burner on and off to hold the temperature.",
+      "checks": [
+        { "field": "setPointC", "eq": 49 }
+      ]
+    },
+    {
+      "id": "heat-needed",
+      "kind": "derived",
+      "steps": [4],
+      "text": "The heat the water needs, in kW, is the flow in litres a minute divided by 60, times 4.186, times the temperature rise in degrees. More flow needs more heat in direct proportion, so the burner has to follow the flow.",
+      "basis": "Heat = mass flow x specific heat x temperature rise, with water at 1 kg per litre and 4.186 kJ/(kg K). Doubling the flow doubles the heat: 8 L/min warmed by 45 degrees takes 25.1 kW and 16 L/min takes 50.2 kW."
+    },
+    {
+      "id": "heat-winter",
+      "kind": "simulated",
+      "steps": [4],
+      "when": "preset",
+      "variant": "winter",
+      "text": "At the Winter water preset, warming 8 L/min by 45 degrees takes 25.1 kW.",
+      "basis": "Model: 8 / 60 x 4.186 x 45 = 25.116 kW. The 45 degree rise is the 49 C set point minus the 4 C incoming water.",
+      "checks": [
+        { "field": "heatKW", "eq": 25.1 },
+        { "field": "riseC", "eq": 45 }
+      ]
+    },
+    {
+      "id": "heat-summer",
+      "kind": "simulated",
+      "steps": [4],
+      "when": "preset",
+      "variant": "summer",
+      "text": "At the Summer water preset, warming 8 L/min by 34 degrees takes 19.0 kW.",
+      "basis": "Model: 8 / 60 x 4.186 x 34 = 18.977 kW. The 34 degree rise is the 49 C set point minus the 15 C incoming water.",
+      "checks": [
+        { "field": "heatKW", "eq": 19 },
+        { "field": "riseC", "eq": 34 }
+      ]
+    },
+    {
+      "id": "fire-share",
+      "kind": "illustrative",
+      "steps": [4],
+      "text": "The readout shows the heat going into the water as a share of the most the burner can give. One 8 L/min draw runs the model's burner at 45 % of full fire with winter water and 34 % with summer water.",
+      "basis": "Most heat into the water: 58.3 kW gas input x 0.95 = 55.385 kW. Winter: 25.116 / 55.385 = 45.3 %, gas input 25.116 / 0.95 = 26.4 kW. Summer: 18.977 / 55.385 = 34.3 %, gas input 20.0 kW. The burner size and the efficiency are assumptions."
+    },
+    {
+      "id": "calgary-water",
+      "kind": "estimated",
+      "steps": [5],
+      "text": "Water arrives at a Calgary house at about 4 degrees Celsius in winter and about 15 degrees Celsius in summer.",
+      "basis": "Round values for a cold-climate city that draws its water from rivers; not pinned to a source text. The real temperature changes through the year and from one neighbourhood to the next. The Incoming water slider covers 2 to 20 C."
+    },
+    {
+      "id": "colder-more-heat",
+      "kind": "derived",
+      "steps": [5],
+      "text": "Every litre needs more heat in winter than it does in summer, because it has further to go. Warming a litre from 4 degrees Celsius to 49 takes 188 kJ. Warming it from 15 degrees Celsius to 49 takes 142 kJ, so each litre needs less heat in summer than it does in winter.",
+      "basis": "4.186 kJ per litre per degree. 4.186 x 45 = 188.4 kJ; 4.186 x 34 = 142.3 kJ; 188.4 / 142.3 = 1.32, so winter water needs about a third more heat per litre."
+    },
+    {
+      "id": "burner-limit",
+      "kind": "illustrative",
+      "steps": [5],
+      "text": "The burner has a top limit. In the model it can put at most 55.4 kW into the water. That holds 49 degrees Celsius up to 17.6 L/min with winter water and up to 23.3 L/min with summer water, so in summer the burner can keep up with more open taps.",
+      "basis": "58.3 kW largest gas input (a common whole-house size) x 0.95 efficiency = 55.385 kW. Winter: 55.385 x 60 / (4.186 x 45) = 17.64 L/min. Summer: 55.385 x 60 / (4.186 x 34) = 23.35 L/min. Both are rounded down. The input, the efficiency and the set point are assumptions, and a real unit's efficiency shifts a little with firing rate and water temperature.",
+      "checks": [
+        { "field": "maxHeatKW", "eq": 55.4 }
+      ]
+    },
+    {
+      "id": "lukewarm",
+      "kind": "estimated",
+      "steps": [5],
+      "text": "When the open taps ask for more heat than the burner's top limit, the water leaves cooler than the set point. That is why the water can run lukewarm in winter when several taps are open at once.",
+      "basis": "General description of a gas tankless water heater; not pinned to a source text. Details vary by maker and installation. Many units instead hold the flow back with a built-in valve, so the water stays hot but the taps run weaker. Either way the house gets less hot water than it asked for. The model shows only the drop in temperature."
+    },
+    {
+      "id": "shortfall",
+      "kind": "simulated",
+      "steps": [5],
+      "when": "success",
+      "text": "In the model the challenge is met when the heat needed to bring the flow up to the set point of 49 degrees Celsius is more than the 55.4 kW the burner can give. The burner is then at full fire and the water leaves cooler than the set point. With winter water that first happens at 18 L/min. With summer water it first happens at 23.5 L/min, close to the top of the Flow slider's range of 25 L/min, or sooner if Incoming water is lowered.",
+      "basis": "Model rule: shortfall is true exactly when the burner is firing and flow / 60 x 4.186 x (49 - incoming temperature) is more than 55.385 kW. Winter: 17.5 L/min needs 54.9 kW and holds 49 C; 18 L/min needs 56.5 kW, so the water leaves at 4 + 55.385 / (18 / 60 x 4.186) = 48.1 C. Summer: 23 L/min needs 54.6 kW and holds; 23.5 L/min needs 55.7 kW and leaves at 48.8 C. This is arithmetic from the stated inputs; the inputs themselves (the 49 C set point, the 58.3 kW burner and the 95 % efficiency) are assumptions.",
+      "checks": [
+        { "field": "shortfall", "eq": true },
+        { "field": "firingPct", "eq": 100 },
+        { "field": "outletC", "max": 48.9 }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": ["on-demand"],
+      "narration": ["on-demand", "drawing"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["tap-flow"],
+      "narration": ["tap-flow", "min-flow"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["ignition"],
+      "narration": ["ignition", "combustion-air"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["no-contact"],
+      "narration": ["no-contact", "two-exchangers", "vent-drain"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["modulation"],
+      "narration": ["modulation", "set-point", "heat-needed", "fire-share", "heat-winter", "heat-summer"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["lukewarm"],
+      "narration": ["calgary-water", "colder-more-heat", "burner-limit", "lukewarm"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"],
+      "prompt": ["shortfall", "set-point"],
+      "success": ["shortfall"],
+      "variant.summer": ["calgary-water", "colder-more-heat", "burner-limit", "shortfall"]
+    }
+  ],
+  "cases": [
+    {
+      "id": "trickle-stays-off",
+      "claim": "min-flow",
+      "step": 1,
+      "variant": "winter",
+      "params": { "flowLpm": 1.5, "inletC": 4 },
+      "basis": "1.5 L/min is under the 2 L/min needed to fire, so the burner stays off and the water leaves at the 4 C it came in at.",
+      "checks": [
+        { "field": "firing", "eq": false },
+        { "field": "heatKW", "eq": 0 },
+        { "field": "outletC", "eq": 4 }
+      ]
+    },
+    {
+      "id": "two-litres-fires",
+      "claim": "min-flow",
+      "step": 1,
+      "variant": "winter",
+      "params": { "flowLpm": 2, "inletC": 4 },
+      "basis": "2 L/min meets the threshold. 2 / 60 x 4.186 x 45 = 6.279 kW, shown as 6.3, and the water leaves at 49 C.",
+      "checks": [
+        { "field": "firing", "eq": true },
+        { "field": "heatKW", "eq": 6.3 },
+        { "field": "outletC", "eq": 49 }
+      ]
+    },
+    {
+      "id": "winter-preset",
+      "claim": "heat-winter",
+      "step": 4,
+      "variant": "winter",
+      "params": { "flowLpm": 8, "inletC": 4 },
+      "basis": "49 - 4 = 45 degrees of rise. 8 / 60 = 0.1333 kg/s. 0.1333 x 4.186 x 45 = 25.116 kW, shown as 25.1.",
+      "checks": [
+        { "field": "heatKW", "eq": 25.1 },
+        { "field": "riseC", "eq": 45 },
+        { "field": "outletC", "eq": 49 }
+      ]
+    },
+    {
+      "id": "summer-preset",
+      "claim": "heat-summer",
+      "step": 4,
+      "variant": "summer",
+      "params": { "flowLpm": 8, "inletC": 15 },
+      "basis": "49 - 15 = 34 degrees of rise. 0.1333 x 4.186 x 34 = 18.977 kW, shown as 19.",
+      "checks": [
+        { "field": "heatKW", "eq": 19 },
+        { "field": "riseC", "eq": 34 },
+        { "field": "outletC", "eq": 49 }
+      ]
+    },
+    {
+      "id": "winter-fire-share",
+      "claim": "fire-share",
+      "step": 4,
+      "variant": "winter",
+      "params": { "flowLpm": 8, "inletC": 4 },
+      "basis": "25.116 / 55.385 = 0.4535, shown as 45 %. Gas input 25.116 / 0.95 = 26.44 kW, shown as 26.4.",
+      "checks": [
+        { "field": "firingPct", "eq": 45 },
+        { "field": "inputKW", "eq": 26.4 }
+      ]
+    },
+    {
+      "id": "summer-fire-share",
+      "claim": "fire-share",
+      "step": 4,
+      "variant": "summer",
+      "params": { "flowLpm": 8, "inletC": 15 },
+      "basis": "18.977 / 55.385 = 0.3426, shown as 34 %. Gas input 18.977 / 0.95 = 19.98 kW, shown as 20.",
+      "checks": [
+        { "field": "firingPct", "eq": 34 },
+        { "field": "inputKW", "eq": 20 }
+      ]
+    },
+    {
+      "id": "set-point-held",
+      "claim": "set-point",
+      "step": 4,
+      "variant": "winter",
+      "params": { "flowLpm": 12, "inletC": 4 },
+      "basis": "12 / 60 x 4.186 x 45 = 37.674 kW, under the 55.385 kW the burner can give, so the water leaves at the 49 C set point.",
+      "checks": [
+        { "field": "setPointC", "eq": 49 },
+        { "field": "outletC", "eq": 49 },
+        { "field": "heatKW", "eq": 37.7 }
+      ]
+    },
+    {
+      "id": "winter-limit",
+      "claim": "burner-limit",
+      "step": 5,
+      "variant": "winter",
+      "params": { "flowLpm": 8, "inletC": 4 },
+      "accepted": false,
+      "basis": "58.3 x 0.95 = 55.385 kW, shown as 55.4. 55.385 x 60 / (4.186 x 45) = 3323.1 / 188.37 = 17.64 L/min, rounded down to 17.6. The 8 L/min preset is well under it.",
+      "checks": [
+        { "field": "maxHeatKW", "eq": 55.4 },
+        { "field": "maxFlowLpm", "eq": 17.6 },
+        { "field": "shortfall", "eq": false }
+      ]
+    },
+    {
+      "id": "summer-limit",
+      "claim": "burner-limit",
+      "step": 5,
+      "variant": "summer",
+      "params": { "flowLpm": 8, "inletC": 15 },
+      "accepted": false,
+      "basis": "55.385 x 60 / (4.186 x 34) = 3323.1 / 142.324 = 23.35 L/min, rounded down to 23.3.",
+      "checks": [
+        { "field": "maxHeatKW", "eq": 55.4 },
+        { "field": "maxFlowLpm", "eq": 23.3 },
+        { "field": "shortfall", "eq": false }
+      ]
+    },
+    {
+      "id": "winter-runs-short",
+      "claim": "shortfall",
+      "step": 5,
+      "variant": "winter",
+      "params": { "flowLpm": 18, "inletC": 4 },
+      "accepted": true,
+      "basis": "18 / 60 x 4.186 x 45 = 56.51 kW, more than 55.385. The water leaves at 4 + 55.385 / (0.3 x 4.186) = 4 + 44.10 = 48.1 C.",
+      "checks": [
+        { "field": "shortfall", "eq": true },
+        { "field": "firingPct", "eq": 100 },
+        { "field": "outletC", "eq": 48.1 }
+      ]
+    },
+    {
+      "id": "winter-still-holds",
+      "claim": "shortfall",
+      "step": 5,
+      "variant": "winter",
+      "params": { "flowLpm": 17.5, "inletC": 4 },
+      "accepted": false,
+      "basis": "17.5 / 60 x 4.186 x 45 = 54.94 kW, less than 55.385, so the burner holds 49 C at 54.94 / 55.385 = 99 % of full fire.",
+      "checks": [
+        { "field": "shortfall", "eq": false },
+        { "field": "firingPct", "eq": 99 },
+        { "field": "outletC", "eq": 49 }
+      ]
+    },
+    {
+      "id": "summer-runs-short",
+      "claim": "shortfall",
+      "step": 5,
+      "variant": "summer",
+      "params": { "flowLpm": 23.5, "inletC": 15 },
+      "accepted": true,
+      "basis": "23.5 / 60 x 4.186 x 34 = 55.74 kW, more than 55.385. The water leaves at 15 + 55.385 / (23.5 / 60 x 4.186) = 15 + 33.78 = 48.8 C.",
+      "checks": [
+        { "field": "shortfall", "eq": true },
+        { "field": "firingPct", "eq": 100 },
+        { "field": "outletC", "eq": 48.8 }
+      ]
+    },
+    {
+      "id": "summer-still-holds",
+      "claim": "shortfall",
+      "step": 5,
+      "variant": "summer",
+      "params": { "flowLpm": 23, "inletC": 15 },
+      "accepted": false,
+      "basis": "23 / 60 x 4.186 x 34 = 54.56 kW, less than 55.385, so the burner holds 49 C.",
+      "checks": [
+        { "field": "shortfall", "eq": false },
+        { "field": "outletC", "eq": 49 }
+      ]
+    }
+  ]
+}

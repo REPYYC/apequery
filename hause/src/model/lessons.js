@@ -30,6 +30,27 @@ export const LESSONS = [
     guides: ["damp-air", "diy-hrv"], hazards: ["mould"],
     words: "hrv erv heat recovery ventilator core fresh air stale air defrost filter fan condensation humidity",
   },
+  {
+    id: "heat-pump", name: "Inside a heat pump", kind: "Heating and cooling", steps: 6,
+    blurb: "Follow the refrigerant around the loop between the outdoor unit and the indoor coil, switch it to cooling, then find out why it needs backup heat in deep cold.",
+    for: ["heating--heat-pump", "cooling--hp-cool", "cooling--central-ac", "heating--dual-fuel"],
+    guides: ["heat-pump-fit", "go-electric", "ac-weak", "diy-ac-spring"], hazards: [],
+    words: "heat pump air conditioner ac compressor refrigerant coil condenser evaporator expansion reversing valve outdoor unit backup heat cold cooling",
+  },
+  {
+    id: "tankless", name: "Inside a tankless water heater", kind: "Hot water", steps: 6,
+    blurb: "Take the front cover off, watch the burner light when a tap opens, then find out why the water turns lukewarm when too many taps run at once.",
+    for: ["hot-water--tankless"],
+    guides: ["no-hot-water"], hazards: [],
+    words: "tankless on demand water heater instant heat exchanger burner flow sensor lukewarm cold water inlet winter",
+  },
+  {
+    id: "sump-pump", name: "Inside a sump pit", kind: "Drainage", steps: 6,
+    blurb: "Cut through the yard, the wall and the floor, follow ground water to the pit, then find out what happens when the line outside is blocked or the power goes out.",
+    for: ["drainage--rain", "drainage--wet-basement"],
+    guides: ["water-on-floor", "basement", "diy-sump"], hazards: ["basement-flood", "power"],
+    words: "sump pump pit weeping tile float switch check valve discharge backup battery basement flood ground water storm power cut",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {

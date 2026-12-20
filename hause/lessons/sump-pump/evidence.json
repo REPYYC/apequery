@@ -1,0 +1,688 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout. Builders and makers arrange the pit, the pump, the float and the discharge line differently. Many houses have no backup pump, and some drain their weeping tile to a storm sewer and have no pit.",
+    "The numbers come from an illustrative steady-state water balance with straight-line pump curves. It compares rates and reports times. It does not predict the performance of any particular pump or how much water reaches any particular house. The drawing moves the pit level much faster than real time.",
+    "The pit size (0.45 m across, 0.75 m deep), the 0.20 m between the float's two levels, the 3.0 m lift, both pump curves, the 38 mm pipe bore, the 20 and 60 L/min inflows and the rule that turns a blocked line into extra head are assumptions made for the model. Pipe friction on a clear line and water stored in the gravel and weeping tile are left out. On mains power the model does not add the backup pump.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Sump pumps and discharge lines are installed and serviced by licensed plumbers, and the wiring and outlets that feed them by licensed electricians.",
+    "Water on a basement floor can carry electricity from outlets, cords and appliances. Stay out of standing water until the power to that area is off."
+  ],
+  "claims": [
+    {
+      "id": "groundwater",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "Rain and snowmelt soak into the soil beside a house, and a basement floor sits below that wet ground. Foundation drainage collects the water at the bottom of the wall and leads it away before it can reach the floor.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Many houses lead this water to a sump pit. Others drain it by gravity to a storm sewer or to open ground and have no pit, and some older houses have no drain pipe at the footing at all."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "text": "The cutaway shows one common layout, cut through the yard, the foundation wall, the basement floor and the pit liner. The pit cover is left off. The water pipes are drawn see-through and a little thicker than real pipe. One short piece of weeping tile stands for the pipe that runs around the footing. Groundwater and discharge water share one colour.",
+      "basis": "Chosen for clarity. Part shapes, sizes and proportions are schematic and are not any maker's product. The pit level moves much faster than real time. Labels name the part each leader points at."
+    },
+    {
+      "id": "weeping-tile",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1,
+        2
+      ],
+      "text": "Weeping tile is a slotted or perforated drain pipe laid beside the footing in gravel. The footing is the wide concrete base under the foundation wall. Water in the soil drains through the gravel into the pipe, and a solid pipe carries it under or through the footing to the sump pit by gravity.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Newer weeping tile is plastic pipe and older houses used short clay tiles. Whether the pipe to the pit passes under or through the footing varies."
+    },
+    {
+      "id": "pump-works",
+      "kind": "estimated",
+      "steps": [
+        0,
+        3
+      ],
+      "text": "A submersible sump pump sits under water at the bottom of the pit. A sealed electric motor spins a wheel called an impeller, which drives the water up the discharge pipe and back outdoors.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Pedestal pumps, with the motor above the pit, are also used. The impeller is inside the pump body and is not shown."
+    },
+    {
+      "id": "pit",
+      "kind": "illustrative",
+      "steps": [
+        2
+      ],
+      "text": "The model's sump pit is a round plastic liner set into the basement floor, 0.45 m across inside and 0.75 m deep.",
+      "basis": "Sizes chosen for the model, inside the range of common house pit liners. Each metre of depth holds pi / 4 x 0.45 x 0.45 x 1000 = 159.04 L.",
+      "checks": [
+        {
+          "field": "pitDepthM",
+          "eq": 0.75
+        }
+      ]
+    },
+    {
+      "id": "float-switch",
+      "kind": "estimated",
+      "steps": [
+        2,
+        4
+      ],
+      "text": "A float rides on the water in the pit. At the top of its travel it closes a switch that starts the pump. As the pump empties the pit the float drops, the switch opens and the pump stops. The pit then fills again and the cycle repeats for as long as water keeps arriving.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. The drawing shows a float that slides on a rod. Floats on a tether, pressure switches and electronic sensors do the same job."
+    },
+    {
+      "id": "fill-time",
+      "kind": "simulated",
+      "steps": [
+        2
+      ],
+      "when": "preset",
+      "text": "With 20 L/min coming in, the pit takes about 1.6 minutes to fill the 31.8 L between the level where the pump stops and the level where it starts.",
+      "basis": "Model: 159.04 L per metre x 0.20 m between the two levels = 31.8 L. 31.8 / 20 = 1.59 min, shown as 1.6. The 0.20 m band and the 20 L/min inflow are assumptions. The result is the same on mains power and on a power cut.",
+      "checks": [
+        {
+          "field": "fillMin",
+          "eq": 1.59
+        },
+        {
+          "field": "cycleL",
+          "eq": 31.8
+        }
+      ]
+    },
+    {
+      "id": "pump-curve",
+      "kind": "illustrative",
+      "steps": [
+        3,
+        5
+      ],
+      "text": "The model gives each pump a straight-line curve: flow = max flow x (1 - head / shutoff head). The main pump has a max flow of 200 L/min and a shutoff head of 7.5 m. The backup pump has 100 L/min and 6.0 m. The lift from the pit water to the high point of the pipe is fixed at 3.0 m.",
+      "basis": "Values chosen for the model, inside the range of small house sump pumps. Real pump curves are curved, and the lift changes a little as the pit level moves. Pipe friction on a clear line is left out. Check: 120 L/min lifted 3 m is 0.002 m3/s x 1000 kg/m3 x 9.81 x 3 = 59 W of useful work."
+    },
+    {
+      "id": "main-flow",
+      "kind": "simulated",
+      "steps": [
+        3,
+        5
+      ],
+      "when": "preset",
+      "variant": "mains",
+      "text": "On mains power with a clear line, the model's main pump moves 120 L/min up a lift of 3 m.",
+      "basis": "Model: 200 x (1 - 3.0 / 7.5) = 120 L/min. The 200 L/min, the 7.5 m and the 3.0 m are assumptions.",
+      "checks": [
+        {
+          "field": "pumpLpm",
+          "eq": 120
+        },
+        {
+          "field": "liftM",
+          "eq": 3
+        }
+      ]
+    },
+    {
+      "id": "check-valve",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "A check valve in the discharge pipe is a flap that lets water pass upward only. When the pump stops it closes and holds the water above it, so that water does not fall back into the pit.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Without a check valve the water in the pipe would drain back and the pump would lift it again on the next cycle."
+    },
+    {
+      "id": "held-water",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "text": "In the model the pipe above the check valve holds about 2.5 L.",
+      "basis": "Model: pi / 4 x 0.038 x 0.038 x 2.2 x 1000 = 2.495 L, shown as 2.5. The 38 mm bore and the 2.2 m of pipe between the valve and the high point are assumptions.",
+      "checks": [
+        {
+          "field": "heldL",
+          "eq": 2.5
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "kind": "estimated",
+      "steps": [
+        3,
+        5
+      ],
+      "text": "Some pits have a second, smaller pump that runs from a battery when the power is out. Its float is set higher than the main pump's float, so it starts only when the main pump has not kept the water down. It has its own check valve and joins the same discharge line.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Many houses have no backup pump. Other kinds of backup exist. The drawing leaves out the charger that keeps the battery full."
+    },
+    {
+      "id": "backup-flow",
+      "kind": "simulated",
+      "steps": [
+        3,
+        5
+      ],
+      "when": "preset",
+      "variant": "outage",
+      "text": "On a power cut with a clear line, the model's backup pump moves 50 L/min up the same lift of 3 m.",
+      "basis": "Model: 100 x (1 - 3.0 / 6.0) = 50 L/min. The 100 L/min, the 6.0 m and the 3.0 m are assumptions.",
+      "checks": [
+        {
+          "field": "pumpLpm",
+          "eq": 50
+        },
+        {
+          "field": "liftM",
+          "eq": 3
+        }
+      ]
+    },
+    {
+      "id": "outdoors",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "The discharge pipe climbs the basement wall and leaves the house above ground level, here through the rim joist, the board that sits on top of the foundation wall. Outdoors it ends away from the wall, on a splash pad, on ground that slopes away from the house.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Water left beside the wall would soak back down to the weeping tile. Where sump water may be sent is set by local rules, and the outdoor end can freeze in winter."
+    },
+    {
+      "id": "run-time",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "mains",
+      "text": "On mains power with 20 L/min coming in, the pump runs about 19 seconds each cycle.",
+      "basis": "Model: while the pump runs the pit empties at 120 - 20 = 100 L/min. 31.8 / 100 = 0.318 min, reported as 0.32 min, which is 19 s.",
+      "checks": [
+        {
+          "field": "runMin",
+          "eq": 0.32
+        },
+        {
+          "field": "netLpm",
+          "eq": 100
+        }
+      ]
+    },
+    {
+      "id": "storm",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "The challenge starts with a storm sending 60 L/min into the pit.",
+      "basis": "An inflow chosen for the challenge, half of the main pump's 120 L/min. Real inflow depends on the soil, the water table, the lot and the storm."
+    },
+    {
+      "id": "blocked-line",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "Ice or debris in the discharge line holds water back. The model treats the blocked share of the line as extra head: head = 3.0 m + blocked share x (shutoff head - 3.0 m). The flow falls in step with the blockage and reaches zero when the line is fully blocked.",
+      "basis": "A simplifying rule chosen for the model. With a straight-line pump curve it is the same as clear-line flow x (1 - blocked share): at 51 % blocked the main pump moves 120 x 0.49 = 58.8 L/min. A real blockage does not act in such even steps."
+    },
+    {
+      "id": "keeps-up",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "A pump keeps up when it can move at least as much water as arrives. With 60 L/min arriving and a clear line, the main pump's 120 L/min keeps up and the backup pump's 50 L/min does not.",
+      "basis": "120 is more than 60. 50 is 10 L/min short of 60, so the 52.5 L between the backup pump's start level and the floor fill in 52.5 / 10 = 5.3 min after rounding. The backup pump keeps up once the inflow is 50 L/min or less."
+    },
+    {
+      "id": "overflow",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "success",
+      "text": "In this model the challenge is met when the pump in use moves less water than is coming in. The pit then keeps rising past the float and spills onto the basement floor.",
+      "basis": "Model rule: flooding is true when the inflow is greater than the pump flow, both taken to 0.1 L/min, which is the same as a net rate of -0.1 L/min or lower. With 60 L/min on mains power that first happens at 51 % blocked: 120 x (1 - 0.51) = 58.8 L/min. The 68.4 L between the start level and the floor then fill in 68.4 / (60 - 58.8) = 57 min. On mains power the model does not add the backup pump, which in a real pit would start once the water reached its float.",
+      "checks": [
+        {
+          "field": "flooding",
+          "eq": true
+        },
+        {
+          "field": "netLpm",
+          "max": -0.1
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "groundwater"
+      ],
+      "narration": [
+        "groundwater",
+        "drawing",
+        "weeping-tile",
+        "pump-works"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "weeping-tile"
+      ],
+      "narration": [
+        "weeping-tile",
+        "groundwater"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "float-switch"
+      ],
+      "narration": [
+        "pit",
+        "weeping-tile",
+        "float-switch",
+        "fill-time"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "pump-works"
+      ],
+      "narration": [
+        "pump-works",
+        "pump-curve",
+        "main-flow",
+        "check-valve",
+        "held-water"
+      ],
+      "variant.outage": [
+        "backup",
+        "pump-curve",
+        "backup-flow",
+        "check-valve"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "outdoors",
+        "float-switch"
+      ],
+      "narration": [
+        "outdoors",
+        "float-switch",
+        "run-time"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "keeps-up"
+      ],
+      "narration": [
+        "storm",
+        "main-flow",
+        "keeps-up",
+        "blocked-line",
+        "overflow"
+      ],
+      "variant.outage": [
+        "storm",
+        "backup",
+        "backup-flow",
+        "keeps-up",
+        "blocked-line"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ],
+      "prompt": [
+        "overflow",
+        "blocked-line"
+      ],
+      "success": [
+        "overflow"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "pit-depth",
+      "claim": "pit",
+      "step": 2,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0
+      },
+      "basis": "The pit depth is a constant in the model: 0.75 m from the pit floor to the top of the basement floor.",
+      "checks": [
+        {
+          "field": "pitDepthM",
+          "eq": 0.75
+        }
+      ]
+    },
+    {
+      "id": "mains-preset-fill",
+      "claim": "fill-time",
+      "step": 2,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0
+      },
+      "basis": "pi / 4 x 0.45 x 0.45 x 1000 = 159.04 L per metre. 159.04 x 0.20 = 31.8 L. 31.8 / 20 = 1.59 min.",
+      "checks": [
+        {
+          "field": "cycleL",
+          "eq": 31.8
+        },
+        {
+          "field": "fillMin",
+          "eq": 1.59
+        }
+      ]
+    },
+    {
+      "id": "outage-preset-fill",
+      "claim": "fill-time",
+      "step": 2,
+      "variant": "outage",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0
+      },
+      "basis": "The backup pump's two levels are also 0.20 m apart, so the same 31.8 L fill in 31.8 / 20 = 1.59 min.",
+      "checks": [
+        {
+          "field": "cycleL",
+          "eq": 31.8
+        },
+        {
+          "field": "fillMin",
+          "eq": 1.59
+        }
+      ]
+    },
+    {
+      "id": "mains-preset-flow",
+      "claim": "main-flow",
+      "step": 3,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0
+      },
+      "basis": "200 x (1 - 3.0 / 7.5) = 200 x 0.6 = 120 L/min at a head of 3.0 m.",
+      "checks": [
+        {
+          "field": "pumpLpm",
+          "eq": 120
+        },
+        {
+          "field": "liftM",
+          "eq": 3
+        },
+        {
+          "field": "headM",
+          "eq": 3
+        }
+      ]
+    },
+    {
+      "id": "held-in-pipe",
+      "claim": "held-water",
+      "step": 3,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0
+      },
+      "basis": "pi / 4 x 0.038 x 0.038 = 0.001134 m2. 0.001134 x 2.2 x 1000 = 2.495 L, shown as 2.5.",
+      "checks": [
+        {
+          "field": "heldL",
+          "eq": 2.5
+        }
+      ]
+    },
+    {
+      "id": "outage-preset-flow",
+      "claim": "backup-flow",
+      "step": 3,
+      "variant": "outage",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0
+      },
+      "basis": "100 x (1 - 3.0 / 6.0) = 100 x 0.5 = 50 L/min at a head of 3.0 m.",
+      "checks": [
+        {
+          "field": "pumpLpm",
+          "eq": 50
+        },
+        {
+          "field": "liftM",
+          "eq": 3
+        },
+        {
+          "field": "activePump",
+          "eq": "backup"
+        }
+      ]
+    },
+    {
+      "id": "mains-preset-run",
+      "claim": "run-time",
+      "step": 4,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0
+      },
+      "basis": "120 - 20 = 100 L/min net. 31.8 / 100 = 0.318 min, reported as 0.32. The pump runs 20 / 120 = 17 % of the time.",
+      "checks": [
+        {
+          "field": "netLpm",
+          "eq": 100
+        },
+        {
+          "field": "runMin",
+          "eq": 0.32
+        },
+        {
+          "field": "dutyPct",
+          "eq": 17
+        }
+      ]
+    },
+    {
+      "id": "storm-holds",
+      "claim": "overflow",
+      "step": 5,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 60,
+        "blockedPct": 50
+      },
+      "accepted": false,
+      "basis": "Head = 3.0 + 0.50 x (7.5 - 3.0) = 5.25 m. 200 x (1 - 5.25 / 7.5) = 60.0 L/min, equal to the 60 L/min coming in, so the level holds and the pit does not overflow.",
+      "checks": [
+        {
+          "field": "flooding",
+          "eq": false
+        },
+        {
+          "field": "holding",
+          "eq": true
+        },
+        {
+          "field": "pumpLpm",
+          "eq": 60
+        },
+        {
+          "field": "netLpm",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "storm-floods",
+      "claim": "overflow",
+      "step": 5,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 60,
+        "blockedPct": 51
+      },
+      "accepted": true,
+      "basis": "Head = 3.0 + 0.51 x 4.5 = 5.295 m. 200 x (1 - 5.295 / 7.5) = 58.8 L/min, which is 1.2 L/min less than the 60 coming in. 68.4 / 1.2 = 57 min to the floor.",
+      "checks": [
+        {
+          "field": "flooding",
+          "eq": true
+        },
+        {
+          "field": "pumpLpm",
+          "eq": 58.8
+        },
+        {
+          "field": "netLpm",
+          "eq": -1.2
+        },
+        {
+          "field": "floodMin",
+          "eq": 57
+        }
+      ]
+    },
+    {
+      "id": "storm-power-cut",
+      "claim": "overflow",
+      "step": 5,
+      "variant": "outage",
+      "params": {
+        "inflowLpm": 60,
+        "blockedPct": 0
+      },
+      "accepted": true,
+      "basis": "The backup pump moves 100 x (1 - 3.0 / 6.0) = 50 L/min, 10 less than the 60 coming in. Its start level is 0.42 m above the pit floor, so 159.04 x (0.75 - 0.42) = 52.5 L remain below the floor. 52.5 / 10 = 5.25 min, reported as 5.3.",
+      "checks": [
+        {
+          "field": "flooding",
+          "eq": true
+        },
+        {
+          "field": "pumpLpm",
+          "eq": 50
+        },
+        {
+          "field": "netLpm",
+          "eq": -10
+        },
+        {
+          "field": "floodMin",
+          "eq": 5.3
+        }
+      ]
+    },
+    {
+      "id": "power-cut-keeps-up",
+      "claim": "overflow",
+      "step": 5,
+      "variant": "outage",
+      "params": {
+        "inflowLpm": 50,
+        "blockedPct": 0
+      },
+      "accepted": false,
+      "basis": "With the inflow lowered to 50 L/min the backup pump's 50 L/min matches it, so the level holds.",
+      "checks": [
+        {
+          "field": "flooding",
+          "eq": false
+        },
+        {
+          "field": "holding",
+          "eq": true
+        },
+        {
+          "field": "netLpm",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "storm-main-clear",
+      "claim": "main-flow",
+      "step": 5,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 60,
+        "blockedPct": 0
+      },
+      "accepted": false,
+      "basis": "A clear line leaves the main pump at 200 x (1 - 3.0 / 7.5) = 120 L/min, twice the 60 L/min coming in. 31.8 / (120 - 60) = 0.53 min of running each cycle.",
+      "checks": [
+        {
+          "field": "pumpLpm",
+          "eq": 120
+        },
+        {
+          "field": "cycling",
+          "eq": true
+        },
+        {
+          "field": "runMin",
+          "eq": 0.53
+        }
+      ]
+    }
+  ]
+}
