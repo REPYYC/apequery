@@ -1,0 +1,1190 @@
+{
+ "version": 2,
+ "sources": [],
+ "limits": [
+  "This is one common layout: a closed loop of plastic pipe in the yard, either in three vertical boreholes or in long horizontal trenches (one is drawn), a flow centre with two pumps, and a water-to-air heat pump in the basement that heats the house through ducts. Makers, drillers and installers differ. Many systems use more or fewer bores, coiled pipe in the trenches, a pond loop, an open well system, or a heat pump that heats water for floors.",
+  "The numbers come from an illustrative steady-state model: the house, the ground and the heat pump are taken to run steadily with nothing changing. It does not show the heat pump cycling on and off, the ground cooling over a season or over many years, or the house warming through the day. When the heat pump stops on low temperature, the model shows only the stopped state. The heat pump is taken to be big enough to carry any load on the slider; a real heat pump has a set size, and backup heat covers the rest.",
+  "These values are assumptions chosen to show the trends, not measurements of any real system or site: deep ground at 7 °C for the bores and 2 °C at about 2 m for the trench in late winter; 4 W per metre of borehole and 3 W per metre of trench (Loop length is the total of all the bores or all the trenches) for each degree the loop water runs colder than the ground; refrigerant boiling 5 degrees below the loop water coming in; refrigerant condensing at 45 °C to heat the air; a heat pump that reaches half of the ideal heating COP; a loop flow of 0.05 L/s for each kW of heat load; loop water with antifreeze at 1.02 kg per litre and 3.9 kJ per kg per degree; a stop when the water leaving the heat pump would fall below -9 °C; and a design limit of -1 °C for the loop water coming back. Real loops are sized from a site's soil or rock tests and the house's heat loss.",
+  "The Electricity readout counts only the heat pump itself. The two loop pumps and the blower also use electricity, and they are left out.",
+  "The Water back readout is rounded to 0.1 °C, and the model compares the rounded value with the -1 °C limit, so the readout and the challenge always agree. A value such as -1.02 °C shows as -1.0 °C and counts as meeting the limit.",
+  "The drawing is simplified. Depths and distances in the yard are squeezed to fit, and a zigzag band in the soil, tagged depth squeezed to fit, marks depth left out. The soil in front of the pipes is cut back so the pipes show; in a real loop the trench is backfilled and the bores are filled with grout. The front panel of the heat pump and the fronts of the ducts are drawn off. The power wiring, the thermostat, the condensate drain and any hot water connections are not drawn.",
+  "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+  "Nothing in this lesson is a repair instruction. Refrigerant work belongs to a licensed refrigeration technician, electrical work to a licensed electrician, drilling to a licensed water well driller, and loop work to a qualified installer. Check the permits and licences your province requires.",
+  "For safety, before you dig, plant trees or drive posts in the yard, call the locate service for utility lines, and get the loop's location from the installer's loop drawing or a private locator, because a locate service may not mark a private ground loop. Do not open the heat pump cabinet, because it holds high voltage and moving parts."
+ ],
+ "claims": [
+  {
+   "id": "gshp-basic",
+   "kind": "estimated",
+   "text": "A ground-source heat pump heats a house with heat taken from the ground. Water with antifreeze runs through a closed loop of plastic pipe buried in the yard, picks up heat from the soil, and carries it to a heat pump indoors, which lifts it to a higher temperature and heats the house air.",
+   "basis": "General description of closed-loop ground-source heat pumps.",
+   "steps": [
+    0
+   ]
+  },
+  {
+   "id": "drawing",
+   "kind": "illustrative",
+   "text": "The drawing shows one common layout as a section through the back yard, the foundation wall and the basement. Depths and distances in the yard are squeezed to fit, and a zigzag band tagged depth squeezed to fit marks depth left out. The soil in front of the pipes is cut back so they show, and some covers are drawn off.",
+   "basis": "Drawn for teaching from the general arrangement of closed-loop systems. Makers, drillers and installers differ.",
+   "steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "loop-versions",
+   "kind": "illustrative",
+   "text": "The Vertical bores version runs the loop down three deep holes called boreholes. The Horizontal loop version lays it in long trenches; the drawing shows one of them, and the trench lengths add up to the Loop length.",
+   "basis": "Two common loop layouts, chosen to compare. A real horizontal loop uses several parallel trenches, or coiled pipe in a few trenches, never one very long trench. Many systems use more bores.",
+   "steps": [
+    0,
+    1,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "frost-line",
+   "kind": "estimated",
+   "text": "The dashed line shows roughly how deep frost reaches under a lawn in a cold winter. Below it, the soil stays above freezing, and the deeper you go, the less it changes from season to season. Below about 10 metres it hardly changes at all.",
+   "basis": "General behaviour of ground temperature with depth: the yearly swing fades with depth and is nearly gone at about 10 to 15 metres. Just below the frost line the soil still swings several degrees between summer and winter. Frost depth varies with the winter, the snow cover and the soil; the line is drawn at about 1.4 m, a rough depth for a lawn under snow in a cold Calgary winter. Bare or cleared ground can freeze deeper. The header trench and the horizontal trench are drawn well below the line.",
+   "steps": [
+    1
+   ]
+  },
+  {
+   "id": "bore-depth",
+   "kind": "estimated",
+   "text": "Boreholes for a house loop are often 50 to 120 metres deep, and often reach rock.",
+   "basis": "Typical range for residential vertical bores. Real depths depend on the site and the design.",
+   "steps": [
+    1
+   ]
+  },
+  {
+   "id": "grout",
+   "kind": "estimated",
+   "text": "Grout, a cement or clay mix, fills each borehole around the pipes. It seals the hole and helps heat pass from the ground to the pipe.",
+   "basis": "General description of grouted vertical bores.",
+   "steps": [
+    1
+   ]
+  },
+  {
+   "id": "ground-vertical",
+   "kind": "illustrative",
+   "text": "This model takes the deep ground around the bores at 7 degrees all winter.",
+   "basis": "Assumed value for deep ground in Calgary. Real ground temperature depends on the site.",
+   "steps": [
+    1
+   ],
+   "when": "preset",
+   "variant": "vertical",
+   "checks": [
+    {
+     "field": "groundC",
+     "eq": 7
+    }
+   ]
+  },
+  {
+   "id": "ground-horizontal",
+   "kind": "illustrative",
+   "text": "The trenches are about 2 metres deep, below the frost. Shallow ground is still cooled by the winter, so this model takes it at 2 degrees in late winter.",
+   "basis": "Assumed values for a Calgary yard. Real trench depth and soil temperature depend on the site and the winter.",
+   "steps": [
+    1
+   ],
+   "when": "preset",
+   "variant": "horizontal",
+   "checks": [
+    {
+     "field": "groundC",
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "id": "horizontal-yard",
+   "kind": "estimated",
+   "text": "A horizontal loop needs a lot of yard, because the trenches must be long.",
+   "basis": "General comparison of horizontal and vertical loops.",
+   "steps": [
+    1
+   ]
+  },
+  {
+   "id": "drill-permit",
+   "kind": "estimated",
+   "text": "Drilling boreholes needs a licensed driller, and digging and loop work need a qualified installer. Permit and licence rules differ between provinces, so check what your province requires.",
+   "basis": "General description of how ground loop work is done in Canada. Provinces differ in which permits and licences they ask for, and this lesson does not name them.",
+   "steps": [
+    1
+   ]
+  },
+  {
+   "id": "headers-sleeves",
+   "kind": "estimated",
+   "text": "Two main pipes, called headers, pass through the foundation wall in sleeves. Sealant fills each sleeve at both wall faces, so water and soil gas stay out, as long as the sealant at both faces stays whole and the pipe is not pulled or cracked.",
+   "basis": "General description of loop entries through a basement wall. The seal depends on the sealant at both faces and on the pipe and sleeve staying undamaged.",
+   "steps": [
+    2
+   ]
+  },
+  {
+   "id": "flow-centre",
+   "kind": "estimated",
+   "text": "The flow centre on the wall holds two circulator pumps that push the loop water through the ground and the heat pump.",
+   "basis": "General description of a pump module for a closed loop. The drawing runs both loop lines through it, as packaged flow centres usually do. Some systems use one pump.",
+   "steps": [
+    2
+   ]
+  },
+  {
+   "id": "thermometer",
+   "kind": "illustrative",
+   "text": "The dial thermometer on the line from the flow centre to the heat pump shows the loop water coming back from the ground, which the Water back readout also shows.",
+   "basis": "Drawn for teaching. Many systems read this temperature on the heat pump's control instead of a dial.",
+   "steps": [
+    2,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "preset-vertical",
+   "kind": "illustrative",
+   "text": "In this model, with Vertical bores at a 10 kW load and 180 metres of borehole, the pumps move 30 litres a minute. The loop water leaves the heat pump at -5.7 degrees and comes back at -2.3 degrees, 9.3 degrees below the ground. The refrigerant boils at -7.3 degrees. The loop takes 6.71 kW from the ground, and the heat pump gives the air 10 kW for 3.29 kW of electricity, a COP of 3.04.",
+   "basis": "Hand calculation in the model: D = 10,000 / (4 x 180) = 13.889 K; x = (318.15 - 275.15 + 13.889) / (159.075 + 13.889) = 0.32890, COP = 3.040; ground 10 x (1 - 0.32890) = 6.711 kW; water back 7 - 6711 / 720 = -2.32; electricity 3.289 kW; flow 0.05 x 10 x 60 = 30 L/min; drop 6.711 / (0.5 x 1.02 x 3.9) = 3.37, so out at -5.69; refrigerant -2.32 - 5 = -7.32. All rest on the assumed values in the limits.",
+   "steps": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "when": "preset",
+   "variant": "vertical",
+   "checks": [
+    {
+     "field": "heatLoadKW",
+     "eq": 10
+    },
+    {
+     "field": "loopM",
+     "eq": 180
+    },
+    {
+     "field": "flowLpm",
+     "eq": 30
+    },
+    {
+     "field": "leaveC",
+     "eq": -5.7
+    },
+    {
+     "field": "ewtC",
+     "eq": -2.3
+    },
+    {
+     "field": "evapC",
+     "eq": -7.3
+    },
+    {
+     "field": "groundKW",
+     "eq": 6.71
+    },
+    {
+     "field": "elecKW",
+     "eq": 3.29
+    },
+    {
+     "field": "cop",
+     "eq": 3.04
+    }
+   ]
+  },
+  {
+   "id": "preset-horizontal",
+   "kind": "illustrative",
+   "text": "In this model, with the Horizontal loop at a 10 kW load and 400 metres of trench, the pumps move 30 litres a minute. The loop water leaves the heat pump at -6.9 degrees and comes back at -3.5 degrees, 5.5 degrees below the ground. The refrigerant boils at -8.5 degrees. The loop takes 6.63 kW from the ground, and the heat pump gives the air 10 kW for 3.37 kW of electricity, a COP of 2.97.",
+   "basis": "Hand calculation in the model: D = 10,000 / (3 x 400) = 8.333 K; x = (318.15 - 270.15 + 8.333) / (159.075 + 8.333) = 0.33651, COP = 2.972; ground 10 x (1 - 0.33651) = 6.635 kW; water back 2 - 6635 / 1200 = -3.53; electricity 3.365 kW; flow 30 L/min; drop 6.635 / 1.989 = 3.34, so out at -6.86; refrigerant -3.53 - 5 = -8.53. All rest on the assumed values in the limits.",
+   "steps": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "when": "preset",
+   "variant": "horizontal",
+   "checks": [
+    {
+     "field": "heatLoadKW",
+     "eq": 10
+    },
+    {
+     "field": "loopM",
+     "eq": 400
+    },
+    {
+     "field": "flowLpm",
+     "eq": 30
+    },
+    {
+     "field": "leaveC",
+     "eq": -6.9
+    },
+    {
+     "field": "ewtC",
+     "eq": -3.5
+    },
+    {
+     "field": "evapC",
+     "eq": -8.5
+    },
+    {
+     "field": "groundKW",
+     "eq": 6.63
+    },
+    {
+     "field": "elecKW",
+     "eq": 3.37
+    },
+    {
+     "field": "cop",
+     "eq": 2.97
+    }
+   ]
+  },
+  {
+   "id": "preset-below-limit",
+   "kind": "illustrative",
+   "text": "In this model, at each version's starting setting, the loop water comes back colder than the -1.0 °C design limit used in the last step: -2.3 degrees with Vertical bores and -3.5 degrees with the Horizontal loop.",
+   "basis": "From the preset cases: vertical -2.32, horizontal -3.53, both below the assumed -1 degree limit, so meetsLimit is false. The limit itself is an illustrative design choice.",
+   "steps": [
+    2
+   ],
+   "when": "preset",
+   "checks": [
+    {
+     "field": "meetsLimit",
+     "eq": false
+    }
+   ]
+  },
+  {
+   "id": "coax",
+   "kind": "estimated",
+   "text": "The coaxial heat exchanger is a pipe inside a pipe. Loop water flows through the inner copper pipe. When heating, refrigerant flows the other way in the space between that pipe and the outer steel pipe, so heat passes through the copper wall from the water to the refrigerant.",
+   "basis": "General description of coaxial water-to-refrigerant heat exchangers in water-source and ground-source heat pumps: water in the inner tube (copper, or cupronickel for open loops), refrigerant in the space around it inside a steel shell. Some heat pumps use a brazed plate exchanger instead. In cooling the reversing valve turns the refrigerant round while the water keeps its direction, so the two then flow the same way.",
+   "steps": [
+    3
+   ]
+  },
+  {
+   "id": "refrigerant",
+   "kind": "estimated",
+   "text": "Refrigerant is a fluid that boils at a low temperature. Boiling colder than the loop water, it takes heat from the water.",
+   "basis": "General description of the vapour compression cycle.",
+   "steps": [
+    3
+   ]
+  },
+  {
+   "id": "front-panel",
+   "kind": "illustrative",
+   "text": "The front panel of the heat pump is drawn off to show the inside.",
+   "basis": "Drawn for teaching.",
+   "steps": [
+    3
+   ]
+  },
+  {
+   "id": "compressor",
+   "kind": "estimated",
+   "text": "The compressor, a sealed pump, squeezes the refrigerant gas, which makes it hot.",
+   "basis": "General description of the vapour compression cycle.",
+   "steps": [
+    3
+   ]
+  },
+  {
+   "id": "reversing-valve",
+   "kind": "estimated",
+   "text": "The reversing valve above the compressor sets which way the refrigerant runs. When heating, it sends the hot gas to the air coil.",
+   "basis": "General description of heat pump reversing valves. Placement differs between makers.",
+   "steps": [
+    3
+   ]
+  },
+  {
+   "id": "refrigerant-trade",
+   "kind": "estimated",
+   "text": "Refrigerant work belongs to a licensed refrigeration technician.",
+   "basis": "Refrigerant handling is a licensed trade in Canada.",
+   "steps": [
+    3
+   ]
+  },
+  {
+   "id": "air-path",
+   "kind": "estimated",
+   "text": "House air comes down from a floor grille, passes the filter and the air coil, and the blower pushes it up the plenum, the box on top, and along the supply duct to a floor register.",
+   "basis": "General description of an upflow water-to-air heat pump with ducts. Duct layouts differ.",
+   "steps": [
+    4
+   ]
+  },
+  {
+   "id": "air-coil",
+   "kind": "estimated",
+   "text": "In the air coil, the hot refrigerant gives up its heat to the house air and turns back to a liquid.",
+   "basis": "General description of the vapour compression cycle in heating.",
+   "steps": [
+    4
+   ]
+  },
+  {
+   "id": "expansion-valve",
+   "kind": "estimated",
+   "text": "The liquid squeezes through the expansion valve, drops in pressure and turns cold, ready to take more heat from the loop.",
+   "basis": "General description of the vapour compression cycle.",
+   "steps": [
+    4
+   ]
+  },
+  {
+   "id": "cop-def",
+   "kind": "estimated",
+   "text": "COP is the heat out divided by the electricity in.",
+   "basis": "Definition of the coefficient of performance for heating.",
+   "steps": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "cautious-model",
+   "kind": "estimated",
+   "text": "This model is cautious. Real heat pumps often do a little better than its COP, and real loops, sized by a designer, often come out shorter than its loop lengths.",
+   "basis": "Rated closed-loop water-to-air heat pumps usually list a heating COP somewhat above 3 at loop water near 0 °C, and common sizing practice often needs less trench per kW than this model. The model takes a heat pump at half of the ideal COP and fixed per-metre values (see the limits), so it errs on the long side. A general statement, not pinned to a source.",
+   "steps": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "conductance",
+   "kind": "illustrative",
+   "text": "This model takes 4 watts for each metre of borehole, and 3 watts for each metre of trench, for each degree the loop water runs colder than the ground.",
+   "basis": "Assumed values chosen to show the trend. Real values depend on the soil or rock, its moisture, the grout and the pipe layout, and are set from site tests.",
+   "steps": [
+    5
+   ]
+  },
+  {
+   "id": "shorter-colder",
+   "kind": "illustrative",
+   "text": "In this model, a shorter loop must run colder to take the same heat from the ground. Then the heat pump works harder and the COP falls.",
+   "basis": "Follows from the model: the heat from the ground equals the conductance times the loop length times the temperature difference, and the COP falls as the refrigerant boils colder. Checked by the monotonic tests in model.test.mjs.",
+   "steps": [
+    5
+   ]
+  },
+  {
+   "id": "ground-cools",
+   "kind": "estimated",
+   "text": "Over many winters, a loop that is too short can cool the ground around it, so it runs colder each year.",
+   "basis": "General behaviour of undersized ground loops. The steady-state model does not show this.",
+   "steps": [
+    5
+   ]
+  },
+  {
+   "id": "problems-vertical",
+   "kind": "illustrative",
+   "text": "In this model, with Vertical bores and the load raised to 14 kW, the loop water comes back at -5.6 degrees, the COP falls to 2.86 and the electricity rises to 4.90 kW.",
+   "basis": "D = 14,000 / 720 = 19.444 K; x = (43 + 19.444) / (159.075 + 19.444) = 0.34979, COP 2.859; electricity 14 x 0.34979 = 4.897 kW; ground 14 x 0.65021 = 9.103 kW; water back 7 - 9103 / 720 = -5.64.",
+   "steps": [
+    6
+   ],
+   "when": "preset",
+   "variant": "vertical",
+   "checks": [
+    {
+     "field": "heatLoadKW",
+     "eq": 14
+    },
+    {
+     "field": "ewtC",
+     "eq": -5.6
+    },
+    {
+     "field": "cop",
+     "eq": 2.86
+    },
+    {
+     "field": "elecKW",
+     "eq": 4.9
+    }
+   ]
+  },
+  {
+   "id": "problems-horizontal",
+   "kind": "illustrative",
+   "text": "In this model, with the Horizontal loop and the load raised to 14 kW, the loop water comes back at -5.6 degrees, the COP falls to 2.86 and the electricity rises to 4.89 kW.",
+   "basis": "D = 14,000 / 1200 = 11.667 K; x = (48 + 11.667) / (159.075 + 11.667) = 0.34946, COP 2.862; electricity 14 x 0.34946 = 4.892 kW; ground 14 x 0.65054 = 9.108 kW; water back 2 - 9108 / 1200 = -5.59.",
+   "steps": [
+    6
+   ],
+   "when": "preset",
+   "variant": "horizontal",
+   "checks": [
+    {
+     "field": "heatLoadKW",
+     "eq": 14
+    },
+    {
+     "field": "ewtC",
+     "eq": -5.6
+    },
+    {
+     "field": "cop",
+     "eq": 2.86
+    },
+    {
+     "field": "elecKW",
+     "eq": 4.89
+    }
+   ]
+  },
+  {
+   "id": "full-capacity",
+   "kind": "illustrative",
+   "text": "In this model the heat pump is big enough to carry the whole load.",
+   "basis": "An assumption of the model: the heat pump delivers any load from 4 to 14 kW. A real heat pump has a set size, and on days when the house needs more, backup heat covers the rest at 1 kW of heat for each kW of electricity, so the real electricity would be higher than the model shows.",
+   "steps": [
+    6
+   ]
+  },
+  {
+   "id": "cold-days",
+   "kind": "estimated",
+   "text": "On the coldest days the house needs more heat.",
+   "basis": "General behaviour of house heat loss with outdoor temperature.",
+   "steps": [
+    6
+   ]
+  },
+  {
+   "id": "short-loop-signs",
+   "kind": "estimated",
+   "text": "A heat pump on a loop that is too short may stop on low loop temperature and leave the electric backup heat to carry the house, so electricity bills climb.",
+   "basis": "General behaviour of heat pumps with low-temperature protection and electric backup. In this model the stop comes when the water leaving the heat pump would fall below -9 degrees.",
+   "steps": [
+    6
+   ]
+  },
+  {
+   "id": "pump-noise",
+   "kind": "estimated",
+   "text": "Air in the loop or low loop pressure can make the pumps gurgle or whine.",
+   "basis": "General troubleshooting description for closed loops.",
+   "steps": [
+    6
+   ]
+  },
+  {
+   "id": "filter",
+   "kind": "estimated",
+   "text": "A dirty filter cuts the airflow, so rooms heat slowly. Changing the filter on schedule is homeowner work; the rest belongs to a qualified technician.",
+   "basis": "General maintenance guidance for forced-air systems.",
+   "steps": [
+    6
+   ]
+  },
+  {
+   "id": "design-limit",
+   "kind": "illustrative",
+   "text": "A designer keeps the loop water coming back at or above a limit, here -1.0 °C, so the heat pump runs well and the ground does not freeze hard around the pipe.",
+   "basis": "The -1 degree limit is an illustrative design choice for this lesson. Real limits depend on the antifreeze, the heat pump and the designer.",
+   "steps": [
+    7
+   ]
+  },
+  {
+   "id": "loop-cost",
+   "kind": "estimated",
+   "text": "Each extra metre of loop means more drilling or digging, and a horizontal trench also takes more yard, so the shortest loop that meets the limit is the goal.",
+   "basis": "General description of how loop length drives installation work. No prices are given.",
+   "steps": [
+    7
+   ]
+  },
+  {
+   "id": "dig-safety",
+   "kind": "estimated",
+   "text": "Before you dig anywhere in a yard with a loop, find out where the pipes run.",
+   "basis": "General safety guidance for buried pipes.",
+   "steps": [
+    7
+   ]
+  },
+  {
+   "id": "challenge",
+   "kind": "simulated",
+   "text": "In this model, at a 10 kW load, the answer is the shortest Loop length where the water coming back shows -1.0 °C or warmer and one step shorter on the Loop length slider shows it below -1.0 °C. That is 220 m with Vertical bores and 750 m with the Horizontal loop.",
+   "basis": "Computed with the model formulas. Vertical: 220 m gives D = 11.364, x = 0.31896, ground 6.810 kW, water back 7 - 6810 / 880 = -0.74, shown as -0.7; 210 m gives -1.08, shown as -1.1. Horizontal: 750 m gives D = 4.444, x = 0.32072, ground 6.793 kW, water back 2 - 6793 / 2250 = -1.02, shown as -1.0; 740 m gives -1.06, shown as -1.1.",
+   "steps": [
+    7
+   ],
+   "when": "success",
+   "checks": [
+    {
+     "field": "heatLoadKW",
+     "eq": 10
+    },
+    {
+     "field": "atShortest",
+     "eq": true
+    }
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "title": [
+    "gshp-basic"
+   ],
+   "narration": [
+    "gshp-basic",
+    "drawing",
+    "loop-versions"
+   ],
+   "variant.horizontal": [
+    "gshp-basic",
+    "drawing",
+    "loop-versions"
+   ],
+   "callout.0": [
+    "gshp-basic",
+    "loop-versions"
+   ],
+   "callout.1": [
+    "gshp-basic"
+   ]
+  },
+  {
+   "title": [
+    "frost-line"
+   ],
+   "narration": [
+    "frost-line",
+    "bore-depth",
+    "ground-vertical",
+    "grout",
+    "drill-permit"
+   ],
+   "variant.horizontal": [
+    "frost-line",
+    "ground-horizontal",
+    "horizontal-yard",
+    "drill-permit"
+   ],
+   "callout.0": [
+    "frost-line"
+   ],
+   "callout.1": [
+    "loop-versions"
+   ]
+  },
+  {
+   "title": [
+    "flow-centre"
+   ],
+   "narration": [
+    "headers-sleeves",
+    "flow-centre",
+    "preset-vertical",
+    "preset-below-limit",
+    "thermometer"
+   ],
+   "variant.horizontal": [
+    "headers-sleeves",
+    "flow-centre",
+    "preset-horizontal",
+    "preset-below-limit",
+    "thermometer"
+   ],
+   "callout.0": [
+    "flow-centre"
+   ],
+   "callout.1": [
+    "headers-sleeves"
+   ]
+  },
+  {
+   "title": [
+    "coax",
+    "refrigerant"
+   ],
+   "narration": [
+    "front-panel",
+    "coax",
+    "refrigerant",
+    "preset-vertical",
+    "compressor",
+    "reversing-valve",
+    "refrigerant-trade"
+   ],
+   "variant.horizontal": [
+    "front-panel",
+    "coax",
+    "refrigerant",
+    "preset-horizontal",
+    "compressor",
+    "reversing-valve",
+    "refrigerant-trade"
+   ],
+   "callout.0": [
+    "coax"
+   ],
+   "callout.1": [
+    "compressor"
+   ]
+  },
+  {
+   "title": [
+    "air-coil"
+   ],
+   "narration": [
+    "air-path",
+    "air-coil",
+    "expansion-valve",
+    "preset-vertical",
+    "cop-def",
+    "cautious-model"
+   ],
+   "variant.horizontal": [
+    "air-path",
+    "air-coil",
+    "expansion-valve",
+    "preset-horizontal",
+    "cop-def",
+    "cautious-model"
+   ],
+   "callout.0": [
+    "air-coil"
+   ],
+   "callout.1": [
+    "expansion-valve"
+   ]
+  },
+  {
+   "title": [
+    "shorter-colder"
+   ],
+   "narration": [
+    "conductance",
+    "preset-vertical",
+    "shorter-colder",
+    "cop-def",
+    "ground-cools"
+   ],
+   "variant.horizontal": [
+    "conductance",
+    "preset-horizontal",
+    "shorter-colder",
+    "cop-def",
+    "ground-cools"
+   ],
+   "callout.0": [
+    "loop-versions"
+   ],
+   "callout.1": [
+    "thermometer"
+   ]
+  },
+  {
+   "title": [
+    "cold-days",
+    "short-loop-signs",
+    "pump-noise",
+    "filter"
+   ],
+   "narration": [
+    "full-capacity",
+    "cold-days",
+    "problems-vertical",
+    "cop-def",
+    "short-loop-signs",
+    "pump-noise",
+    "filter"
+   ],
+   "variant.horizontal": [
+    "full-capacity",
+    "cold-days",
+    "problems-horizontal",
+    "cop-def",
+    "short-loop-signs",
+    "pump-noise",
+    "filter"
+   ],
+   "callout.0": [
+    "filter"
+   ],
+   "callout.1": [
+    "short-loop-signs"
+   ]
+  },
+  {
+   "title": [
+    "challenge",
+    "design-limit"
+   ],
+   "narration": [
+    "design-limit",
+    "loop-cost",
+    "challenge",
+    "dig-safety"
+   ],
+   "variant.horizontal": [
+    "design-limit",
+    "loop-cost",
+    "challenge",
+    "dig-safety"
+   ],
+   "callout.0": [
+    "loop-versions"
+   ],
+   "callout.1": [
+    "thermometer"
+   ],
+   "prompt": [
+    "challenge",
+    "design-limit"
+   ],
+   "success": [
+    "challenge",
+    "design-limit",
+    "cautious-model"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "vertical-preset",
+   "claim": "preset-vertical",
+   "step": 2,
+   "variant": "vertical",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 180
+   },
+   "basis": "D = 10000 / (4 x 180) = 13.889; Tc = 318.15, Tg' = 275.15; x = 56.889 / 172.964 = 0.32890; COP 3.040; Qg = 6.711 kW; EWT = 7 - 6711 / 720 = -2.321; flow 0.5 L/s = 30 L/min; drop 6.711 / 1.989 = 3.374; out -5.695; refrigerant -7.321.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -2.3
+    },
+    {
+     "field": "leaveC",
+     "eq": -5.7
+    },
+    {
+     "field": "evapC",
+     "eq": -7.3
+    },
+    {
+     "field": "flowLpm",
+     "eq": 30
+    },
+    {
+     "field": "cop",
+     "eq": 3.04
+    },
+    {
+     "field": "elecKW",
+     "eq": 3.29
+    },
+    {
+     "field": "groundKW",
+     "eq": 6.71
+    },
+    {
+     "field": "stopped",
+     "eq": false
+    }
+   ]
+  },
+  {
+   "id": "horizontal-preset",
+   "claim": "preset-horizontal",
+   "step": 2,
+   "variant": "horizontal",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 400
+   },
+   "basis": "D = 10000 / (3 x 400) = 8.333; Tg' = 270.15; x = 56.333 / 167.408 = 0.33651; COP 2.972; Qg = 6.635 kW; EWT = 2 - 6635 / 1200 = -3.529; drop 6.635 / 1.989 = 3.336; out -6.865; refrigerant -8.529.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -3.5
+    },
+    {
+     "field": "leaveC",
+     "eq": -6.9
+    },
+    {
+     "field": "evapC",
+     "eq": -8.5
+    },
+    {
+     "field": "flowLpm",
+     "eq": 30
+    },
+    {
+     "field": "cop",
+     "eq": 2.97
+    },
+    {
+     "field": "elecKW",
+     "eq": 3.37
+    },
+    {
+     "field": "groundKW",
+     "eq": 6.63
+    },
+    {
+     "field": "stopped",
+     "eq": false
+    }
+   ]
+  },
+  {
+   "id": "below-limit-vertical",
+   "claim": "preset-below-limit",
+   "step": 2,
+   "variant": "vertical",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 180
+   },
+   "basis": "At 10 kW and 180 m the water comes back at 7 - 6711 / 720 = -2.32, shown -2.3, below -1.0, so the limit is not met.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -2.3
+    },
+    {
+     "field": "meetsLimit",
+     "eq": false
+    }
+   ]
+  },
+  {
+   "id": "below-limit-horizontal",
+   "claim": "preset-below-limit",
+   "step": 2,
+   "variant": "horizontal",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 400
+   },
+   "basis": "At 10 kW and 400 m of trench the water comes back at 2 - 6635 / 1200 = -3.53, shown -3.5, below -1.0, so the limit is not met.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -3.5
+    },
+    {
+     "field": "meetsLimit",
+     "eq": false
+    }
+   ]
+  },
+  {
+   "id": "ground-vertical-preset",
+   "claim": "ground-vertical",
+   "step": 1,
+   "variant": "vertical",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 180
+   },
+   "basis": "The vertical ground is set at 7 degrees.",
+   "checks": [
+    {
+     "field": "groundC",
+     "eq": 7
+    }
+   ]
+  },
+  {
+   "id": "ground-horizontal-preset",
+   "claim": "ground-horizontal",
+   "step": 1,
+   "variant": "horizontal",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 400
+   },
+   "basis": "The trench ground is set at 2 degrees.",
+   "checks": [
+    {
+     "field": "groundC",
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "id": "problems-vertical-14",
+   "claim": "problems-vertical",
+   "step": 6,
+   "variant": "vertical",
+   "params": {
+    "heatLoadKW": 14,
+    "loopM": 180
+   },
+   "basis": "D = 14000 / 720 = 19.444; x = 62.444 / 178.519 = 0.34979; COP 2.859; electricity 4.897; Qg 9.103; EWT = 7 - 9103 / 720 = -5.643; flow 0.7 L/s; drop 9.103 / 2.785 = 3.269; out -8.91, not below -9, so it runs.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -5.6
+    },
+    {
+     "field": "cop",
+     "eq": 2.86
+    },
+    {
+     "field": "elecKW",
+     "eq": 4.9
+    },
+    {
+     "field": "stopped",
+     "eq": false
+    }
+   ]
+  },
+  {
+   "id": "problems-horizontal-14",
+   "claim": "problems-horizontal",
+   "step": 6,
+   "variant": "horizontal",
+   "params": {
+    "heatLoadKW": 14,
+    "loopM": 400
+   },
+   "basis": "D = 14000 / 1200 = 11.667; x = 59.667 / 170.742 = 0.34946; COP 2.862; electricity 4.892; Qg 9.108; EWT = 2 - 9108 / 1200 = -5.590; drop 9.108 / 2.785 = 3.271; out -8.86, so it runs.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -5.6
+    },
+    {
+     "field": "cop",
+     "eq": 2.86
+    },
+    {
+     "field": "elecKW",
+     "eq": 4.89
+    },
+    {
+     "field": "stopped",
+     "eq": false
+    }
+   ]
+  },
+  {
+   "id": "try-vertical-start",
+   "claim": "challenge",
+   "step": 7,
+   "variant": "vertical",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 180
+   },
+   "basis": "The step opens at 180 m: water back -2.3, below -1.0, so the limit is not met.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -2.3
+    },
+    {
+     "field": "atShortest",
+     "eq": false
+    },
+    {
+     "field": "meetsLimit",
+     "eq": false
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "id": "try-horizontal-start",
+   "claim": "challenge",
+   "step": 7,
+   "variant": "horizontal",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 400
+   },
+   "basis": "The step opens at 400 m: water back -3.5, below -1.0, so the limit is not met.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -3.5
+    },
+    {
+     "field": "atShortest",
+     "eq": false
+    },
+    {
+     "field": "meetsLimit",
+     "eq": false
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "id": "try-vertical-220",
+   "claim": "challenge",
+   "step": 7,
+   "variant": "vertical",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 220
+   },
+   "basis": "D = 10000 / 880 = 11.364; x = 54.364 / 170.439 = 0.31896; Qg = 6.810; EWT = 7 - 6810 / 880 = -0.739, shown -0.7, meets the limit; at 210 m it is -1.1, so 220 is the shortest.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -0.7
+    },
+    {
+     "field": "meetsLimit",
+     "eq": true
+    },
+    {
+     "field": "atShortest",
+     "eq": true
+    }
+   ],
+   "accepted": true
+  },
+  {
+   "id": "try-vertical-210",
+   "claim": "challenge",
+   "step": 7,
+   "variant": "vertical",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 210
+   },
+   "basis": "D = 10000 / 840 = 11.905; x = 54.905 / 170.980 = 0.32112; Qg = 6.789; EWT = 7 - 6789 / 840 = -1.082, shown -1.1, below the limit.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -1.1
+    },
+    {
+     "field": "meetsLimit",
+     "eq": false
+    },
+    {
+     "field": "atShortest",
+     "eq": false
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "id": "try-vertical-230",
+   "claim": "challenge",
+   "step": 7,
+   "variant": "vertical",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 230
+   },
+   "basis": "At 230 m the water comes back at -0.4, which meets the limit, but 220 m also meets it, so 230 is not the shortest.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -0.4
+    },
+    {
+     "field": "meetsLimit",
+     "eq": true
+    },
+    {
+     "field": "atShortest",
+     "eq": false
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "id": "try-horizontal-750",
+   "claim": "challenge",
+   "step": 7,
+   "variant": "horizontal",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 750
+   },
+   "basis": "D = 10000 / 2250 = 4.444; x = 52.444 / 163.519 = 0.32072; Qg = 6.793; EWT = 2 - 6793 / 2250 = -1.019, shown -1.0, meets the limit; at 740 m it is -1.1, so 750 is the shortest.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -1.0
+    },
+    {
+     "field": "meetsLimit",
+     "eq": true
+    },
+    {
+     "field": "atShortest",
+     "eq": true
+    }
+   ],
+   "accepted": true
+  },
+  {
+   "id": "try-horizontal-740",
+   "claim": "challenge",
+   "step": 7,
+   "variant": "horizontal",
+   "params": {
+    "heatLoadKW": 10,
+    "loopM": 740
+   },
+   "basis": "D = 10000 / 2220 = 4.505; x = 52.505 / 163.580 = 0.32098; Qg = 6.790; EWT = 2 - 6790 / 2220 = -1.059, shown -1.1, below the limit.",
+   "checks": [
+    {
+     "field": "ewtC",
+     "eq": -1.1
+    },
+    {
+     "field": "meetsLimit",
+     "eq": false
+    },
+    {
+     "field": "atShortest",
+     "eq": false
+    }
+   ],
+   "accepted": false
+  }
+ ]
+}

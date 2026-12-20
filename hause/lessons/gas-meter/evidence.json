@@ -1,0 +1,769 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common Canadian layout: a plastic service line, a steel riser, a regulator and a diaphragm meter on the outside wall, and black steel pipe inside. Utilities, gas fitters and houses differ. Some meters are inside, some houses use flexible stainless tubing, and some get a higher pressure with a second regulator.",
+    "The numbers come from an illustrative steady-state model. They do not size the gas piping in any real house; real sizing follows the code tables, the pipe material and fittings, and the appliance makers' minimum inlet pressures.",
+    "These values are assumptions made for the model: gas holds 10.4 kWh per cubic metre (about 37.4 MJ/m3); the regulator holds 1.75 kPa at the meter outlet; the inside diameters are 20.9 mm (3/4 inch) and 26.6 mm (1 inch); the friction constant 1310.0 is chosen so 15 m of 3/4 inch pipe carries 4.3 m3/h with a 0.125 kPa drop; all the input runs the whole length; fittings, height and gas temperature are left out; the drop limit is 0.125 kPa; the appliance inputs are furnace 26 kW, water heater 12 kW, range 19 kW and fireplace 9 kW.",
+    "The gas flows are in standard cubic metres, the volume the gas would have at sea-level air pressure. At Calgary's altitude the air pressure is lower, so the real volume through the meter is somewhat higher than the model shows.",
+    "The model leaves out the branch pipes and treats the whole run, to the farthest appliance, as the main run's size. The thinner gas at Calgary's altitude also changes the pipe drop somewhat; the model does not include that.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Gas piping and appliance work is for licensed gas fitters, with a permit, and the meter and regulator belong to the gas utility.",
+    "If you smell gas, leave at once without touching switches or phones, use no lighters and don't start a car, and call the gas utility's emergency line or 911 from outside."
+  ],
+  "claims": [
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The drawing is a section: the soil is cut through the service line, and the house is cut further back so the basement and the kitchen show. Hatched faces are cut faces. The yard, the street and the basement height are squeezed, and the pipes, valves, regulator and meter are drawn about twice their size. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. Shapes, sizes and positions are schematic and are not any maker's product. Gas is drawn in the house model's gas yellow (a deeper gold in the light theme) and nothing else in the lesson uses that colour. Flow ribbons run beside each pipe on the viewer's side and stop where the gas goes into a valve, regulator, meter or appliance. A short length of the main is drawn standing out of the soil cut so it reads as a pipe. The steel house pipe keeps its dark steel colour when it is in focus. The part of the house pipe inside the side wall is hidden by the wall. The furnace and water heater flues are drawn simply, and water pipes are left out."
+    },
+    {
+      "id": "path",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1,
+        4
+      ],
+      "text": "Natural gas comes to a house from a main under the street, through a buried service line and a riser to a regulator and a meter on the outside wall, then through the house pipe to each appliance.",
+      "basis": "General description of a common Canadian service; not pinned to a source text. Utilities and houses differ: some meters are inside, some services are steel, and some houses use flexible stainless tubing inside."
+    },
+    {
+      "id": "older-newer",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        4,
+        7
+      ],
+      "text": "In this lesson the older house (3/4 inch run) has a gas furnace and water heater, 38 kW in all, and an electric range. The newer house (1 inch run) also has a gas range, 57 kW in all. Both runs are 15 m long to the farthest appliance at the presets.",
+      "basis": "A story choice made so the two presets are realistic loads: 26 + 12 = 38 kW for the older house and 26 + 12 + 19 = 57 kW for the newer one."
+    },
+    {
+      "id": "service",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "The main carries gas at a few hundred kilopascals under the street, or often under the boulevard or a back lane. A fitting on top of the main feeds the service line, a plastic pipe buried about 60 centimetres deep, which turns up beside the house into a steel riser. The utility's shutoff valve is on the riser.",
+      "basis": "General description; not pinned to a source text. Distribution pressures, main locations, burial depths and valve positions vary by utility and age of the service."
+    },
+    {
+      "id": "locate",
+      "kind": "estimated",
+      "steps": [
+        1,
+        6
+      ],
+      "text": "Before anyone digs, buried lines must be located. The free one-call locate in Canada finds utility lines only; private buried lines, such as a gas line to a garage or a barbecue, need a private locator.",
+      "basis": "General safety practice; not pinned to a source text. Each province runs a one-call locate service for utility-owned lines."
+    },
+    {
+      "id": "regulator",
+      "kind": "estimated",
+      "steps": [
+        2,
+        3,
+        7
+      ],
+      "text": "The service regulator lowers the pressure to about 1.75 kilopascals for the house. A spring and a diaphragm inside balance against the house pressure. Its vent lets the diaphragm breathe, and it points down, with a screen, to keep out rain, snow and insects.",
+      "basis": "General description of a residential service regulator; not pinned to a source text. 1.75 kPa is about 7 inches of water column, a common house pressure; some houses get a higher pressure with a second regulator inside. Real regulators link the diaphragm to the valve in different ways; the drawing shows none in particular."
+    },
+    {
+      "id": "pressure-fraction",
+      "kind": "derived",
+      "steps": [
+        2
+      ],
+      "text": "1.75 kilopascals is under 2 percent of normal air pressure.",
+      "basis": "1.75 / 101.3 = 0.0173, about 1.7 percent."
+    },
+    {
+      "id": "ownership",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "The gas utility owns the regulator and the meter.",
+      "basis": "General arrangement in Canada; not pinned to a source text. The house pipe after the meter belongs to the owner."
+    },
+    {
+      "id": "meter-how",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "In a diaphragm meter, gas fills a chamber behind one flexible diaphragm while another chamber empties toward the outlet. The diaphragms swing back and forth and turn a crank, and the dials count each fill.",
+      "basis": "General description of a residential diaphragm meter; not pinned to a source text. The drawing simplifies the valves and linkage; real meters have more chambers and parts."
+    },
+    {
+      "id": "cutaway",
+      "kind": "illustrative",
+      "steps": [
+        3
+      ],
+      "text": "In this step the meter cover and the regulator body are drawn cut open, and the regulator's spring is drawn as the back half of each coil.",
+      "basis": "Chosen for clarity; a cut drawing only."
+    },
+    {
+      "id": "flow-three4",
+      "kind": "simulated",
+      "steps": [
+        3,
+        5
+      ],
+      "when": "preset",
+      "variant": "three4",
+      "checks": [
+        {
+          "field": "inputKW",
+          "eq": 38
+        },
+        {
+          "field": "flowM3h",
+          "eq": 3.65
+        },
+        {
+          "field": "meterLpm",
+          "eq": 61
+        }
+      ],
+      "text": "At the 3/4 inch preset (38 kW) the model gives a gas flow of 3.65 standard cubic metres an hour, about 61 litres a minute.",
+      "basis": "Flow = 38 / 10.4 = 3.654 m3/h, shown as 3.65. 3.654 x 1000 / 60 = 60.9 L/min, shown as 61. 10.4 kWh/m3 (about 37.4 MJ/m3) is an assumed heating value."
+    },
+    {
+      "id": "flow-one",
+      "kind": "simulated",
+      "steps": [
+        3,
+        5
+      ],
+      "when": "preset",
+      "variant": "one",
+      "checks": [
+        {
+          "field": "inputKW",
+          "eq": 57
+        },
+        {
+          "field": "flowM3h",
+          "eq": 5.48
+        },
+        {
+          "field": "meterLpm",
+          "eq": 91
+        }
+      ],
+      "text": "At the 1 inch preset (57 kW) the model gives a gas flow of 5.48 standard cubic metres an hour, about 91 litres a minute.",
+      "basis": "Flow = 57 / 10.4 = 5.481 m3/h, shown as 5.48. 5.481 x 1000 / 60 = 91.3 L/min, shown as 91."
+    },
+    {
+      "id": "inside",
+      "kind": "estimated",
+      "steps": [
+        4,
+        5,
+        7
+      ],
+      "text": "The outlet pipe enters the house through a sealed sleeve. Inside, a black steel pipe runs under the floor joists. The furnace and water heater branches each drop to a shutoff valve, then to a tee; the gas turns into the appliance, and dirt or scale drops into the capped drip leg below.",
+      "basis": "General description of common Canadian practice; not pinned to a source text. Codes set where shutoff valves and sediment traps are needed, and some appliances, such as many ranges, have no drip leg."
+    },
+    {
+      "id": "range-connector",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "The range branch comes up through the floor to its own shutoff valve and a flexible stainless connector, so the range can be pulled out.",
+      "basis": "General description; not pinned to a source text. Ranges commonly have no drip leg."
+    },
+    {
+      "id": "drop-physics",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "Gas loses pressure as it rubs along the pipe, more when more gas flows and when the run is longer. A pipe that is too small leaves the farthest appliance with too little gas, and it burns poorly.",
+      "basis": "Standard pipe-flow behaviour; not pinned to a source text. The model's drop grows with flow to the power 1.8 and in proportion to length, and falls with the inside diameter to the power 4.8."
+    },
+    {
+      "id": "drop-three4",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "three4",
+      "checks": [
+        {
+          "field": "runM",
+          "eq": 15
+        },
+        {
+          "field": "dropKPa",
+          "eq": 0.093
+        },
+        {
+          "field": "farKPa",
+          "eq": 1.657
+        }
+      ],
+      "text": "At the 3/4 inch preset (38 kW, 15 m) the model gives a drop of 0.093 kPa and leaves 1.657 kPa at the water heater.",
+      "basis": "Drop = 1310.0 x 15 x 3.654^1.8 / 20.9^4.8 = 1310.0 x 15 x 10.30 / 2,171,212 = 0.0932, shown as 0.093. 1.75 - 0.093 = 1.657."
+    },
+    {
+      "id": "drop-one",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "one",
+      "checks": [
+        {
+          "field": "runM",
+          "eq": 15
+        },
+        {
+          "field": "dropKPa",
+          "eq": 0.061
+        },
+        {
+          "field": "farKPa",
+          "eq": 1.689
+        }
+      ],
+      "text": "At the 1 inch preset (57 kW, 15 m) the model gives a drop of 0.061 kPa and leaves 1.689 kPa at the range.",
+      "basis": "Drop = 1310.0 x 15 x 5.481^1.8 / 26.6^4.8 = 1310.0 x 15 x 21.38 / 6,909,265 = 0.0608, shown as 0.061. 1.75 - 0.061 = 1.689."
+    },
+    {
+      "id": "inputs",
+      "kind": "illustrative",
+      "steps": [
+        5,
+        7
+      ],
+      "text": "The appliance inputs are illustrative: furnace 26 kW, water heater 12 kW, range 19 kW, fireplace 9 kW.",
+      "basis": "Typical round values for a Canadian house; real appliances are rated on their nameplates."
+    },
+    {
+      "id": "design-limit",
+      "kind": "illustrative",
+      "steps": [
+        5,
+        7
+      ],
+      "text": "The model uses a common design limit: the drop from the meter to the farthest appliance stays at or under 0.125 kPa, so at least 1.625 kPa is left there.",
+      "basis": "1.75 - 0.125 = 1.625. Real sizing follows the code tables and the appliance makers' minimum inlet pressures."
+    },
+    {
+      "id": "odorant",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Natural gas has no smell of its own, so an odorant that smells like rotten eggs is added.",
+      "basis": "General safety information; not pinned to a source text."
+    },
+    {
+      "id": "smell-action",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "If you smell gas, leave at once without touching switches or phones. Use no lighters and don't start a car. Call the gas utility's emergency line or 911 from outside.",
+      "basis": "Standard utility safety advice; not pinned to a source text."
+    },
+    {
+      "id": "winter",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Ice can block the regulator vent and snow off a roof can hit the meter. Brush snow away gently with a broom. If the vent or meter is iced over, call the gas utility, and never chip at it.",
+      "basis": "General utility winter advice; not pinned to a source text. A blocked vent can upset the house pressure; a broken meter set can leak."
+    },
+    {
+      "id": "licensed",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "Sizing or changing gas piping is work for a licensed gas fitter, with a permit.",
+      "basis": "Provincial gas safety rules require permits for gas work; not pinned to a source text."
+    },
+    {
+      "id": "story",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "The owner of the older house wants to add a gas range and a fireplace to its 15 m run of 3/4 inch pipe.",
+      "basis": "A story for the challenge. Adding 19 kW and 9 kW to 38 kW would be 66 kW."
+    },
+    {
+      "id": "threshold",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "At 15 m the model's 3/4 inch run carries at most 44 kW with 1.625 kPa left, so neither the range nor the fireplace fits. The 1 inch run carries 85 kW at 15 m, more than the slider reaches, and 72 kW at 20 m.",
+      "basis": "3/4 inch, 15 m: 44 kW gives 4.231 m3/h, drop 0.121, 1.629 kPa; 45 kW gives 4.327 m3/h, drop 0.126, 1.624 kPa. 1 inch, 20 m: 72 kW gives 6.923 m3/h, drop 0.123, 1.627 kPa; 73 kW gives drop 0.127, 1.623 kPa. These depend on the assumed friction constant."
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "checks": [
+        {
+          "field": "farOk",
+          "eq": true
+        },
+        {
+          "field": "oneMoreTooMuch",
+          "eq": true
+        }
+      ],
+      "text": "In this model the challenge is met when the farthest appliance keeps at least 1.625 kPa and one more kilowatt would leave it less, so the input is the most this run can carry.",
+      "basis": "Model rule: farOk is far pressure >= 1.625 kPa; oneMoreTooMuch is the far pressure at one more kilowatt < 1.625 kPa, both to 0.001 kPa."
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "path"
+      ],
+      "narration": [
+        "path",
+        "drawing",
+        "older-newer"
+      ],
+      "variant.one": [
+        "path",
+        "drawing",
+        "older-newer"
+      ],
+      "callout.0": [
+        "drawing",
+        "path"
+      ],
+      "callout.1": [
+        "drawing",
+        "path"
+      ]
+    },
+    {
+      "title": [
+        "service"
+      ],
+      "narration": [
+        "service",
+        "locate"
+      ],
+      "callout.0": [
+        "drawing",
+        "service"
+      ],
+      "callout.1": [
+        "drawing",
+        "service"
+      ]
+    },
+    {
+      "title": [
+        "regulator"
+      ],
+      "narration": [
+        "regulator",
+        "pressure-fraction",
+        "ownership"
+      ],
+      "callout.0": [
+        "drawing",
+        "regulator"
+      ],
+      "callout.1": [
+        "drawing",
+        "regulator"
+      ]
+    },
+    {
+      "title": [
+        "meter-how"
+      ],
+      "narration": [
+        "cutaway",
+        "meter-how",
+        "flow-three4",
+        "regulator"
+      ],
+      "variant.one": [
+        "cutaway",
+        "meter-how",
+        "flow-one",
+        "regulator"
+      ],
+      "callout.0": [
+        "drawing",
+        "meter-how"
+      ],
+      "callout.1": [
+        "drawing",
+        "regulator"
+      ]
+    },
+    {
+      "title": [
+        "inside",
+        "path"
+      ],
+      "narration": [
+        "inside",
+        "older-newer"
+      ],
+      "variant.one": [
+        "inside",
+        "range-connector"
+      ],
+      "callout.0": [
+        "drawing",
+        "inside"
+      ],
+      "callout.1": [
+        "drawing",
+        "inside"
+      ]
+    },
+    {
+      "title": [
+        "drop-physics"
+      ],
+      "narration": [
+        "drop-physics",
+        "inputs",
+        "flow-three4",
+        "drop-three4"
+      ],
+      "variant.one": [
+        "drop-physics",
+        "inputs",
+        "flow-one",
+        "drop-one"
+      ],
+      "callout.0": [
+        "drawing",
+        "inside"
+      ],
+      "callout.1": [
+        "drawing",
+        "inputs"
+      ]
+    },
+    {
+      "title": [
+        "odorant",
+        "winter",
+        "locate"
+      ],
+      "narration": [
+        "odorant",
+        "smell-action",
+        "winter",
+        "locate"
+      ],
+      "callout.0": [
+        "drawing",
+        "winter"
+      ],
+      "callout.1": [
+        "drawing",
+        "locate"
+      ]
+    },
+    {
+      "title": [
+        "design-limit",
+        "story",
+        "older-newer"
+      ],
+      "narration": [
+        "story",
+        "older-newer",
+        "inputs",
+        "design-limit",
+        "licensed"
+      ],
+      "variant.one": [
+        "older-newer",
+        "inputs",
+        "design-limit",
+        "threshold",
+        "licensed"
+      ],
+      "callout.0": [
+        "drawing",
+        "inside"
+      ],
+      "callout.1": [
+        "drawing",
+        "regulator"
+      ],
+      "prompt": [
+        "design-limit",
+        "threshold"
+      ],
+      "success": [
+        "challenge",
+        "design-limit"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "three4-preset-flow",
+      "claim": "flow-three4",
+      "step": 3,
+      "variant": "three4",
+      "params": {
+        "inputKW": 38,
+        "runM": 15
+      },
+      "basis": "38 / 10.4 = 3.654 m3/h; 60.9 L/min.",
+      "checks": [
+        {
+          "field": "flowM3h",
+          "eq": 3.65
+        },
+        {
+          "field": "meterLpm",
+          "eq": 61
+        }
+      ]
+    },
+    {
+      "id": "one-preset-flow",
+      "claim": "flow-one",
+      "step": 3,
+      "variant": "one",
+      "params": {
+        "inputKW": 57,
+        "runM": 15
+      },
+      "basis": "57 / 10.4 = 5.481 m3/h; 91.3 L/min.",
+      "checks": [
+        {
+          "field": "flowM3h",
+          "eq": 5.48
+        },
+        {
+          "field": "meterLpm",
+          "eq": 91
+        }
+      ]
+    },
+    {
+      "id": "three4-preset-drop",
+      "claim": "drop-three4",
+      "step": 5,
+      "variant": "three4",
+      "params": {
+        "inputKW": 38,
+        "runM": 15
+      },
+      "basis": "1310.0 x 15 x 10.30 / 2,171,212 = 0.0932 kPa; 1.75 - 0.093 = 1.657 kPa.",
+      "checks": [
+        {
+          "field": "dropKPa",
+          "eq": 0.093
+        },
+        {
+          "field": "farKPa",
+          "eq": 1.657
+        },
+        {
+          "field": "farOk",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "one-preset-drop",
+      "claim": "drop-one",
+      "step": 5,
+      "variant": "one",
+      "params": {
+        "inputKW": 57,
+        "runM": 15
+      },
+      "basis": "1310.0 x 15 x 21.38 / 6,909,265 = 0.0608 kPa; 1.75 - 0.061 = 1.689 kPa.",
+      "checks": [
+        {
+          "field": "dropKPa",
+          "eq": 0.061
+        },
+        {
+          "field": "farKPa",
+          "eq": 1.689
+        },
+        {
+          "field": "farOk",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "three4-44-accepted",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "three4",
+      "params": {
+        "inputKW": 44,
+        "runM": 15
+      },
+      "accepted": true,
+      "basis": "44 / 10.4 = 4.231 m3/h; drop 0.121 kPa; 1.629 kPa left. At 45 kW the far end would have 1.624 kPa.",
+      "checks": [
+        {
+          "field": "farKPa",
+          "eq": 1.629
+        },
+        {
+          "field": "farOk",
+          "eq": true
+        },
+        {
+          "field": "oneMoreTooMuch",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "three4-43-rejected",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "three4",
+      "params": {
+        "inputKW": 43,
+        "runM": 15
+      },
+      "accepted": false,
+      "basis": "43 kW leaves 1.634 kPa, and 44 kW would still leave 1.629 kPa, so 43 is not the most.",
+      "checks": [
+        {
+          "field": "farKPa",
+          "eq": 1.634
+        },
+        {
+          "field": "oneMoreTooMuch",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "three4-45-rejected",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "three4",
+      "params": {
+        "inputKW": 45,
+        "runM": 15
+      },
+      "accepted": false,
+      "basis": "45 / 10.4 = 4.327 m3/h; drop 0.126 kPa; 1.624 kPa is under 1.625.",
+      "checks": [
+        {
+          "field": "farKPa",
+          "eq": 1.624
+        },
+        {
+          "field": "farOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "three4-preset-rejected",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "three4",
+      "params": {
+        "inputKW": 38,
+        "runM": 15
+      },
+      "accepted": false,
+      "basis": "At the preset 1.657 kPa is left and more input still fits.",
+      "checks": [
+        {
+          "field": "farOk",
+          "eq": true
+        },
+        {
+          "field": "oneMoreTooMuch",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "one-72-at-20-accepted",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "one",
+      "params": {
+        "inputKW": 72,
+        "runM": 20
+      },
+      "accepted": true,
+      "basis": "72 / 10.4 = 6.923 m3/h; 1310.0 x 20 x 32.55 / 6,909,265 = 0.123 kPa; 1.627 kPa left; 73 kW would leave 1.623.",
+      "checks": [
+        {
+          "field": "dropKPa",
+          "eq": 0.123
+        },
+        {
+          "field": "farKPa",
+          "eq": 1.627
+        },
+        {
+          "field": "oneMoreTooMuch",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "one-80-at-15-rejected",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "one",
+      "params": {
+        "inputKW": 80,
+        "runM": 15
+      },
+      "accepted": false,
+      "basis": "At 15 m the 1 inch run still leaves 1.638 kPa at the slider's top, 80 kW, so more would fit.",
+      "checks": [
+        {
+          "field": "farKPa",
+          "eq": 1.638
+        },
+        {
+          "field": "oneMoreTooMuch",
+          "eq": false
+        }
+      ]
+    }
+  ]
+}

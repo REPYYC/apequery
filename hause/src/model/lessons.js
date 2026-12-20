@@ -191,6 +191,20 @@ export const LESSONS = [
     guides: ["damp-air"], hazards: ["mould"],
     words: "bathroom fan exhaust fan bath fan vent fan steam shower humidity mould mildew foggy mirror duct flex duct attic wall hood roof vent backdraft damper fan timer air changes make-up air door undercut attic frost condensation",
   },
+  {
+    id: "geothermal", name: "Inside a ground-source heat pump", kind: "Heating", steps: 8,
+    blurb: "Follow water down a ground loop, through the heat pump and back, see how refrigerant lifts the ground's warmth into the house, then find the shortest loop that keeps the water coming back above its limit.",
+    for: ["heating--geothermal"],
+    guides: ["go-electric", "high-bills"], hazards: [],
+    words: "geothermal ground source heat pump ground loop vertical bore horizontal loop trench antifreeze flow centre loop pump coaxial heat exchanger refrigerant compressor reversing valve expansion valve air coil blower cop coefficient of performance frost line loop length heat load",
+  },
+  {
+    id: "gas-meter", name: "Inside a gas meter and house gas piping", kind: "Gas", steps: 8,
+    blurb: "Follow natural gas from the street main through the regulator and meter to the furnace and water heater, then find how much gas a house pipe can carry before the far appliance runs short of pressure.",
+    for: ["gas--gas"],
+    guides: ["strange-smell", "emergency"], hazards: ["gas-leak"],
+    words: "natural gas gas meter regulator service line gas main riser shutoff valve house gas pipe black steel drip leg sediment trap gas pressure kpa pipe size gas range gas fireplace furnace water heater gas smell gas leak call before you dig locate meter ice snow",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
