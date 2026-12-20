@@ -114,6 +114,13 @@ export const LESSONS = [
     guides: ["ac-weak", "high-bills"], hazards: [],
     words: "central air conditioner ac cooling condenser outdoor unit compressor indoor coil evaporator refrigerant line set expansion valve drain pan condensate trap filter airflow blower ice frozen coil low refrigerant humidity",
   },
+  {
+    id: "frozen-pipe", name: "Inside a frozen pipe", kind: "Water supply", steps: 8,
+    blurb: "Follow a cold water pipe along the coldest edge of a basement, watch a winter draft freeze it shut, then see why the flood comes when the ice melts.",
+    for: ["water-supply--frozen"],
+    guides: ["before-winter", "going-away", "water-on-floor"], hazards: ["frozen-pipes"],
+    words: "frozen pipe freeze ice plug burst pipe split copper pex rim joist sill draft insulation hose bib outdoor tap water meter shutoff valve thaw flood leak cold snap chinook drip tap",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {

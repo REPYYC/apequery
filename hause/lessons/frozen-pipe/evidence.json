@@ -1,0 +1,695 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout of a cold water pipe in the rim joist bay of a basement, running to a frost-free hose bib. Houses, builders and makers differ. Many rim joists are sealed with spray foam or rigid foam instead of batts, pipes may run elsewhere, and many hose bibs are not frost-free. The drawing leaves out parts a real system has, such as the pipe's other branches, the hot water side and the meter's fittings. The frost-free hose bib here is drawn fitted too short: its valve seat sits in the cold pocket in front of the batts. A correctly fitted frost-free bib has its seat on the warm side of the insulation.",
+    "The numbers come from an illustrative steady-state model of one metre of pipe at the coldest spot. It does not predict when a pipe in any particular house will freeze. It treats the air at the pipe as steady, takes the whole pipe at one temperature, ignores the heat that flows along the pipe from warmer parts and from the joists, and does not model the pressure in the trapped water or whether the pipe bursts. Real pipes often freeze later than this, because water is drawn now and then and the wood around the pipe holds some warmth. It also leaves out supercooling, when still water cools a little below 0 C before ice starts, and it gives copper and PEX the same air film outside, although bright copper gives off a little less heat by radiation. Both bear on how much sooner PEX freezes here.",
+    "These values are assumptions made for the model: a basement at 20 C; air at the pipe = 20 - f x (20 - outdoors), with f = 0.35 + 0.55 x draft; a heat transfer coefficient of 8 + 17 x draft W/m2K; still water starting at 10 C; a 15.9 mm pipe, 14.4 mm inside for copper and 12.3 mm inside for PEX; PEX conducting 0.4 W/m K; a 12 hour night; and times longer than 72 h shown as over 72 h.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. This lesson suggests a licensed plumber for repairs to water pipes, valves and hose bibs; in some provinces, such as Alberta, a homeowner may get a permit for plumbing in their own house.",
+    "Never thaw a pipe with a flame. If a pipe bursts, shut off the main water valve first, and keep away from electrical outlets and panels near the water."
+  ],
+  "claims": [
+    {
+      "id": "c-overview",
+      "kind": "estimated",
+      "steps": [
+        0,
+        2,
+        7
+      ],
+      "text": "A cold water pipe often runs along the rim joist, the board around the edge of the floor framing, to a hose bib, the outdoor tap, on the outside wall. The rim joist bay at the top of a basement wall is often the coldest spot in a house and a common place for pipes to freeze.",
+      "basis": "General description of where water pipes run and freeze in houses with basements; not pinned to a source text. Layouts vary from house to house."
+    },
+    {
+      "id": "c-pex",
+      "kind": "estimated",
+      "steps": [
+        0,
+        3
+      ],
+      "text": "PEX is a plastic pipe used for water lines in many houses, in place of copper. The plastic itself lets heat through far more slowly than copper, but around a whole pipe the air outside matters more, so a PEX pipe loses heat only a little more slowly. PEX can stretch more than copper before it splits.",
+      "basis": "General description of cross-linked polyethylene water pipe; not pinned to a source text. In this model the PEX wall cuts the heat flow per metre by 7 % against copper at the preset (0.6874 against 0.7393 W/m K)."
+    },
+    {
+      "id": "c-drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        2
+      ],
+      "text": "The drawing is a section, like a builder's cut drawing. The pipe, valves, tap and bib are drawn about twice their real size or more, the gap under the sill is drawn wider than real, the joists are drawn closer together than the usual 400 mm, the basement is squeezed in height, and the water meter and main shutoff are drawn closer than real. In the first two steps the batts of insulation are drawn see-through so the pipe behind them shows. The joists are cut short, and cut back below the batts so the pipe shows through their holes. The pipe along the rim is drawn cut open so the water shows, and from the layers step on the batts are left out.",
+      "basis": "Chosen for clarity. Shapes, sizes and spacings are schematic and are not any maker's product. One drawing unit is about 0.2 m for the house; the pipe is drawn 48 mm across for a 15.9 mm pipe. Joists are drawn about 320 mm apart; 400 mm is usual. A coloured ribbon shows outdoor air (mint) or escaping water (light blue); the water in the pipe is blue, ice is white and trapped water under pressure is gold."
+    },
+    {
+      "id": "c-sill-gap",
+      "kind": "estimated",
+      "steps": [
+        1,
+        3,
+        7
+      ],
+      "text": "The sill plate is a wooden board on top of the foundation wall. A foam sill gasket is meant to seal the joint between them. Where it is missing or the concrete is uneven, outdoor air can leak in at the sill and across a pipe in the rim joist bay. Sealing the gap makes that draft smaller.",
+      "basis": "General description of sill plate and sill gasket air leakage; not pinned to a source text."
+    },
+    {
+      "id": "c-air-preset",
+      "kind": "simulated",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "text": "In this model, on a -30 °C night with a 40 % draft, the air at the pipe is -8.5 °C, while the basement is 20 °C.",
+      "basis": "Air at the pipe = 20 - f x (20 - outdoors), with f = 0.35 + 0.55 x draft. At a 40 % draft f = 0.57, so 20 - 0.57 x 50 = -8.5 C. The basement at 20 C is an assumption of the model.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "draftPct",
+          "eq": 40
+        },
+        {
+          "field": "airC",
+          "eq": -8.5
+        }
+      ]
+    },
+    {
+      "id": "c-batts",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "When a pipe is run along the rim joist and the batts are pushed in after it, the pipe ends up between the cold rim joist and the insulation. The insulation then keeps the basement's warmth away from the pipe instead of keeping the cold out.",
+      "basis": "General description of a common insulation mistake at the rim joist; not pinned to a source text."
+    },
+    {
+      "id": "c-parts",
+      "kind": "estimated",
+      "steps": [
+        0,
+        2,
+        6
+      ],
+      "text": "A water pipe can run through holes in the floor joists, past an inside shutoff valve, to a hose bib. A frost-free hose bib has a long body that passes through the wall, with its valve seat at the inner end, so no water stays in the part in the cold wall once it is shut, unless a hose is left on.",
+      "basis": "General description of a supply branch to a frost-free sillcock; not pinned to a source text."
+    },
+    {
+      "id": "c-freeze-process",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "Water sitting still in a pipe first cools to 0 °C. Then ice forms on the inside of the pipe wall and grows inward until it closes the pipe like a plug. Moving water seldom freezes, so pipes usually freeze at night, when no one uses water.",
+      "basis": "General description of how still water freezes in a pipe; not pinned to a source text."
+    },
+    {
+      "id": "c-freeze-copper",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "when": "preset",
+      "variant": "copper",
+      "text": "In this model, at -30 °C outdoors with a 40 % draft, the water cools to 0 °C in about 12 minutes, then takes about 2.4 more hours to freeze across, so an ice plug forms about 2.6 hours after the night starts, while the pipe loses 6.3 watts per metre.",
+      "basis": "h = 8 + 17 x 0.4 = 14.8 W/m2K over 0.04995 m2 per metre; the copper wall adds almost nothing, so UA = 0.7393 W/m K. Water 0.16286 kg per metre, starting at 10 C when the night starts. Cooling from 10 C: 0.16286 x 4186 / 0.7393 x ln(18.5 / 8.5) = 717 s, about 12 minutes. Freezing: 0.16286 x 334,000 / (0.7393 x 8.5) = 8,657 s = 2.4 h. Total 9,374 s = 2.6 h. Loss at 0 C: 0.7393 x 8.5 = 6.3 W/m.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "draftPct",
+          "eq": 40
+        },
+        {
+          "field": "minutesTo0C",
+          "eq": 12
+        },
+        {
+          "field": "hoursFreezing",
+          "eq": 2.4
+        },
+        {
+          "field": "hoursToPlug",
+          "eq": 2.6
+        },
+        {
+          "field": "lossW",
+          "eq": 6.3
+        }
+      ]
+    },
+    {
+      "id": "c-freeze-pex",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "when": "preset",
+      "variant": "pex",
+      "text": "In this model the water in the PEX pipe cools to 0 °C in about 9 minutes and is frozen across about 2.0 hours after the night starts, sooner than copper. The plastic wall slows the heat a little, but the opening inside is smaller, so there is about a quarter less water to freeze.",
+      "basis": "At -30 C and a 40 % draft. PEX wall resistance ln(15.9 / 12.3) / (2 pi x 0.4) = 0.1022 m K/W, so UA = 1 / (1.3527 + 0.1022) = 0.6874 W/m K, 7 % less than copper. Water 0.11882 kg per metre against 0.16286, 27 % less. Cooling 563 s, about 9 minutes; freezing 6,793 s (1.9 h); total from the start of the night 7,356 s = 2.0 h.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "draftPct",
+          "eq": 40
+        },
+        {
+          "field": "minutesTo0C",
+          "eq": 9
+        },
+        {
+          "field": "hoursFreezing",
+          "eq": 1.9
+        },
+        {
+          "field": "hoursToPlug",
+          "eq": 2
+        },
+        {
+          "field": "conductance",
+          "eq": 0.6874
+        },
+        {
+          "field": "waterKgPerM",
+          "eq": 0.11882
+        }
+      ]
+    },
+    {
+      "id": "c-expansion",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "Water grows about 9 % bigger when it turns to ice. Water trapped between an ice plug and closed taps, such as the laundry tap and the hose bib, has nowhere to go, and because water barely squeezes smaller, the pressure climbs very high as more of it freezes. The pipe usually gives way at a weak spot away from the ice. Copper can stretch only a little, so it bulges and then splits along its length, because the pipe wall is pulled hardest around its circumference. A tap past the ice, such as the laundry tap, opened a little lets some water out and eases the pressure.",
+      "basis": "General physics of freezing water: about 9 % volume growth and a bulk modulus near 2.2 GPa. General description of how trapped water bursts pipes away from the ice; not pinned to a source text."
+    },
+    {
+      "id": "c-pex-stretch",
+      "kind": "estimated",
+      "steps": [
+        4,
+        5
+      ],
+      "text": "PEX can stretch, so it often swells instead of splitting and survives a freeze or two. Its fittings can still crack, and a hard freeze can split PEX too.",
+      "basis": "General description of how PEX behaves when water in it freezes; not pinned to a source text. It depends on the pipe, the fittings and how hard and how often it freezes."
+    },
+    {
+      "id": "c-pressure-drawing",
+      "kind": "illustrative",
+      "steps": [
+        4,
+        5
+      ],
+      "text": "The split in copper and the swelling in PEX are drawn to show what can happen. The model does not work out the pressure or whether a pipe bursts; the split and the swelling are shown on the pressure and thaw steps whenever an ice plug forms before morning.",
+      "basis": "The pressure in the trapped water is not modelled. Where and whether a real pipe bursts depends on the pipe, its fittings and the freeze."
+    },
+    {
+      "id": "c-thaw",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "While a pipe is frozen, the ice plug holds the water back, so a split may not leak at first. When the pipe thaws, water from the street main pours out of the split at full pressure, which is why a burst often shows up the next day.",
+      "basis": "General description of thaw flooding from a burst pipe; not pinned to a source text."
+    },
+    {
+      "id": "c-burst-safety",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "If a pipe bursts, shut off the main water valve first, and keep away from electrical outlets and panels near the water. A swollen pipe or a cracked fitting should be checked by a licensed plumber.",
+      "basis": "General safety guidance for a burst water pipe; not pinned to a source text."
+    },
+    {
+      "id": "c-problems",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "A garden hose left on a frost-free hose bib keeps water in the bib's long body, in the cold wall, so it can freeze and split there, and the leak may show up only in spring. A sudden hard freeze right after a warm chinook, when windows are open or the heat is turned down, or a house left cold while you are away, can freeze pipes that never froze before. Keeping the heat at 15 °C or more, sealing and insulating the rim joist, and opening a tap such as the laundry tap a little in deep cold all help.",
+      "basis": "General description of common freeze problems and of general prevention; not pinned to a source text."
+    },
+    {
+      "id": "c-flame",
+      "kind": "estimated",
+      "steps": [
+        6,
+        7
+      ],
+      "text": "Never thaw a pipe with a flame. A flame can set the wood framing on fire.",
+      "basis": "General fire safety guidance; not pinned to a source text."
+    },
+    {
+      "id": "c-plumber",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "This lesson suggests leaving repairs to water pipes to a licensed plumber.",
+      "basis": "Advice from this lesson, not a rule. Who may do plumbing work is set by each province; in Alberta, for example, a homeowner may get a permit for plumbing in their own house. Not pinned to a source text."
+    },
+    {
+      "id": "c-challenge",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "The challenge asks, on a -30 °C night, for the most draft at the sill that lets the pipe last a 12 hour night without an ice plug, starting from still water at 10 °C.",
+      "basis": "The 12 hour night and the 10 C starting water are assumptions of the model. The draft moves in steps of 5 %."
+    },
+    {
+      "id": "c-success",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model, at -30 °C outdoors a draft of 15 % is the most this pipe can take and still last a 12 hour night without an ice plug. At 20 % an ice plug forms before morning.",
+      "basis": "Copper at 15 %: air at the pipe -1.625 C, UA 0.5270, 2,545 s + 63,521 s = 18.4 h, longer than 12 h. At 20 %: air -3 C, UA 0.5694, 1,756 s + 31,842 s = 9.3 h. PEX: 14.1 h at 15 % and 7.2 h at 20 %. mostDraftOk is true exactly when the pipe lasts the night and one more 5 % step of draft would not; the challenge also asks for -30 C outdoors.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "mostDraftOk",
+          "eq": true
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "c-overview"
+      ],
+      "narration": [
+        "c-overview",
+        "c-drawing",
+        "c-pex"
+      ],
+      "variant.pex": [
+        "c-overview",
+        "c-pex",
+        "c-drawing"
+      ],
+      "callout.0": [
+        "c-overview"
+      ],
+      "callout.1": [
+        "c-overview",
+        "c-parts"
+      ]
+    },
+    {
+      "title": [
+        "c-sill-gap"
+      ],
+      "narration": [
+        "c-sill-gap",
+        "c-air-preset"
+      ],
+      "callout.0": [
+        "c-sill-gap"
+      ],
+      "callout.1": [
+        "c-sill-gap"
+      ]
+    },
+    {
+      "title": [
+        "c-batts"
+      ],
+      "narration": [
+        "c-batts",
+        "c-parts",
+        "c-drawing"
+      ],
+      "callout.0": [
+        "c-overview"
+      ],
+      "callout.1": [
+        "c-parts"
+      ]
+    },
+    {
+      "title": [
+        "c-freeze-process"
+      ],
+      "narration": [
+        "c-freeze-process",
+        "c-freeze-copper"
+      ],
+      "variant.pex": [
+        "c-freeze-process",
+        "c-freeze-pex",
+        "c-pex"
+      ],
+      "callout.0": [
+        "c-freeze-process"
+      ],
+      "callout.1": [
+        "c-sill-gap"
+      ]
+    },
+    {
+      "title": [
+        "c-expansion"
+      ],
+      "narration": [
+        "c-expansion",
+        "c-pressure-drawing"
+      ],
+      "variant.pex": [
+        "c-expansion",
+        "c-pex-stretch",
+        "c-pressure-drawing"
+      ],
+      "callout.0": [
+        "c-expansion"
+      ],
+      "callout.1": [
+        "c-expansion",
+        "c-pex-stretch",
+        "c-pressure-drawing"
+      ]
+    },
+    {
+      "title": [
+        "c-thaw"
+      ],
+      "narration": [
+        "c-thaw",
+        "c-burst-safety",
+        "c-pressure-drawing"
+      ],
+      "variant.pex": [
+        "c-thaw",
+        "c-pex-stretch",
+        "c-pressure-drawing",
+        "c-burst-safety"
+      ],
+      "callout.0": [
+        "c-thaw"
+      ],
+      "callout.1": [
+        "c-burst-safety"
+      ]
+    },
+    {
+      "title": [
+        "c-problems"
+      ],
+      "narration": [
+        "c-problems",
+        "c-parts",
+        "c-flame",
+        "c-plumber"
+      ],
+      "callout.0": [
+        "c-problems"
+      ],
+      "callout.1": [
+        "c-problems",
+        "c-parts"
+      ]
+    },
+    {
+      "title": [
+        "c-challenge"
+      ],
+      "narration": [
+        "c-challenge",
+        "c-sill-gap",
+        "c-flame"
+      ],
+      "callout.0": [
+        "c-sill-gap"
+      ],
+      "callout.1": [
+        "c-overview"
+      ],
+      "prompt": [
+        "c-challenge"
+      ],
+      "success": [
+        "c-success"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "copper-preset",
+      "claim": "c-freeze-copper",
+      "step": 3,
+      "variant": "copper",
+      "params": {
+        "outdoorC": -30,
+        "draftPct": 40
+      },
+      "basis": "Hand calculation: air -8.5 C; UA 0.7393; cooling 717 s; freezing 8,657 s = 2.4 h; total 2.6 h; loss 6.3 W/m.",
+      "checks": [
+        {
+          "field": "airC",
+          "eq": -8.5
+        },
+        {
+          "field": "lossW",
+          "eq": 6.3
+        },
+        {
+          "field": "minutesTo0C",
+          "eq": 12
+        },
+        {
+          "field": "hoursFreezing",
+          "eq": 2.4
+        },
+        {
+          "field": "hoursToPlug",
+          "eq": 2.6
+        },
+        {
+          "field": "mostDraftOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "pex-preset",
+      "claim": "c-freeze-pex",
+      "step": 3,
+      "variant": "pex",
+      "params": {
+        "outdoorC": -30,
+        "draftPct": 40
+      },
+      "basis": "Hand calculation: air -8.5 C; UA 0.6874; cooling 563 s; freezing 6,793 s = 1.9 h; total 2.0 h; loss 0.6874 x 8.5 = 5.8 W/m.",
+      "checks": [
+        {
+          "field": "airC",
+          "eq": -8.5
+        },
+        {
+          "field": "lossW",
+          "eq": 5.8
+        },
+        {
+          "field": "minutesTo0C",
+          "eq": 9
+        },
+        {
+          "field": "hoursFreezing",
+          "eq": 1.9
+        },
+        {
+          "field": "hoursToPlug",
+          "eq": 2
+        },
+        {
+          "field": "mostDraftOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "air-preset",
+      "claim": "c-air-preset",
+      "step": 1,
+      "variant": "copper",
+      "params": {
+        "outdoorC": -30,
+        "draftPct": 40
+      },
+      "basis": "Hand calculation: f = 0.35 + 0.55 x 0.4 = 0.57; 20 - 0.57 x 50 = -8.5 C.",
+      "checks": [
+        {
+          "field": "airC",
+          "eq": -8.5
+        },
+        {
+          "field": "freezes",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "threshold-pass",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "copper",
+      "params": {
+        "outdoorC": -30,
+        "draftPct": 15
+      },
+      "accepted": true,
+      "basis": "Hand calculation: f = 0.4325, air -1.625 C, h 10.55, UA 0.5270; cooling 2,545 s, freezing 63,521 s; 18.4 h, longer than the 12 hour night. At 20 % it would be 9.3 h.",
+      "checks": [
+        {
+          "field": "hoursToPlug",
+          "eq": 18.4
+        },
+        {
+          "field": "lastsNight",
+          "eq": true
+        },
+        {
+          "field": "mostDraftOk",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "threshold-over",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "copper",
+      "params": {
+        "outdoorC": -30,
+        "draftPct": 20
+      },
+      "accepted": false,
+      "basis": "Hand calculation: f = 0.46, air -3.0 C, h 11.4, UA 0.5694; cooling 1,756 s, freezing 31,842 s; 9.3 h, shorter than 12 h.",
+      "checks": [
+        {
+          "field": "hoursToPlug",
+          "eq": 9.3
+        },
+        {
+          "field": "plugByMorning",
+          "eq": true
+        },
+        {
+          "field": "mostDraftOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "threshold-under",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "copper",
+      "params": {
+        "outdoorC": -30,
+        "draftPct": 10
+      },
+      "accepted": false,
+      "basis": "Hand calculation: air about -0.25 C; an ice plug would take about 126 h, shown as over 72 h. The pipe lasts the night, but 15 % also does, so 10 % is not the most.",
+      "checks": [
+        {
+          "field": "overCap",
+          "eq": true
+        },
+        {
+          "field": "lastsNight",
+          "eq": true
+        },
+        {
+          "field": "mostDraftOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "pex-pass",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "pex",
+      "params": {
+        "outdoorC": -30,
+        "draftPct": 15
+      },
+      "accepted": true,
+      "basis": "Hand calculation: UA 0.5001; cooling 1,957 s, freezing 48,839 s; 14.1 h, longer than 12 h.",
+      "checks": [
+        {
+          "field": "hoursToPlug",
+          "eq": 14.1
+        },
+        {
+          "field": "mostDraftOk",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "pex-over",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "pex",
+      "params": {
+        "outdoorC": -30,
+        "draftPct": 20
+      },
+      "accepted": false,
+      "basis": "Hand calculation: UA 0.5381; cooling 1,355 s, freezing 24,583 s; 7.2 h, shorter than 12 h.",
+      "checks": [
+        {
+          "field": "hoursToPlug",
+          "eq": 7.2
+        },
+        {
+          "field": "mostDraftOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "milder-night",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "copper",
+      "params": {
+        "outdoorC": -29,
+        "draftPct": 15
+      },
+      "accepted": false,
+      "basis": "Hand calculation at -29 C: air -1.2 C, 24.8 h. 15 % is also the most at -29 C, but the challenge asks for -30 C.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -29
+        },
+        {
+          "field": "hoursToPlug",
+          "eq": 24.8
+        },
+        {
+          "field": "mostDraftOk",
+          "eq": true
+        }
+      ]
+    }
+  ]
+}
