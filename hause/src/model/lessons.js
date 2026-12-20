@@ -72,6 +72,20 @@ export const LESSONS = [
     guides: ["diy-backwater"], hazards: ["sewer-backup"],
     words: "backwater valve sewer backup flap float seat building drain floor drain trap storm flood main drain",
   },
+  {
+    id: "hpwh", name: "Inside a heat pump water heater", kind: "Hot water", steps: 6,
+    blurb: "Take the top cover off, follow heat out of the room air and into the tank, then find out when the backup element has to take over.",
+    for: ["hot-water--hpwh"],
+    guides: ["no-hot-water", "go-electric"], hazards: [],
+    words: "heat pump water heater hybrid electric tank compressor evaporator fan condenser coil element cop condensate room air cool basement",
+  },
+  {
+    id: "gas-fireplace", name: "Inside a gas fireplace", kind: "Comfort", steps: 6,
+    blurb: "Cut through the wall, follow outdoor air in and exhaust out through one sealed pipe, then find out how much heat the fan adds and how hot the glass gets.",
+    for: ["luxury--fireplace"],
+    guides: [], hazards: ["carbon-monoxide"],
+    words: "gas fireplace direct vent firebox glass pilot igniter flame sensor burner logs fan blower coaxial vent hot glass screen",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {

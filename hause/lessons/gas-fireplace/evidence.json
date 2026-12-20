@@ -1,0 +1,341 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout of a direct-vent gas fireplace. Makers differ: some vent straight out the back or up through the roof, some keep a standing pilot lit and others light it with an electronic igniter each time, some use a flame rod and others a thermocouple or thermopile as the flame sensor, and many have no fan.",
+    "The numbers come from an illustrative steady-state model of the fireplace once it has warmed up. They do not predict the output of any real fireplace. The model leaves out warm-up, cool-down, the heat stored in the firebox and the room, and the cycling of a thermostat.",
+    "These values are assumptions made for the model: a largest gas input of 8.8 kW (about 30,000 BTU/h) and a flame range of 50 to 100 % of it; natural gas at 37.3 MJ/m3 and 0.68 kg/m3; a fixed 25 % of the heat in the gas leaving through the glass; 35 % picked up by room air with the fan stopped and 45 % at full fan speed, in a straight line between; 10 % carried off as water vapour in the exhaust; air drawn in at 2.5 times the least needed to burn the gas; a 0.5 m2 glass panel with an emissivity of 0.9 that loses 8 W/(m2 K) to still air; a 20 C room. In a real fireplace the fan also cools the firebox and glass a little, which the model leaves out, and the heat to the room is counted the same whether it is radiant or carried by air.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Gas fireplaces, their gas piping, venting and wiring are installed and serviced by licensed gas fitters.",
+    "The glass stays dangerously hot while the fireplace runs and for a long time after the flame goes out. Keep children and pets away, keep the safety screen in place, and never touch the glass."
+  ],
+  "claims": [
+    {
+      "id": "direct-vent",
+      "kind": "estimated",
+      "steps": [0],
+      "text": "A direct-vent gas fireplace burns natural gas inside a sealed steel box called the firebox, closed at the front by a glass panel sealed in place. One vent pipe through an outside wall brings in outdoor air for the flame and takes the exhaust out.",
+      "basis": "General description of a direct-vent gas fireplace; not pinned to a source text. Details vary by maker and installation. The glass is sealed in place while the fireplace runs; a technician can take it off for service."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [0, 1, 2, 3, 4, 5],
+      "text": "The cutaway shows one common layout of a direct-vent fireplace against an outside wall. The right side of the cabinet and of the firebox is removed, the lower grille is off, the vent pipes and the cap are cut open, and a slice of the wall is cut away where the vent passes through. Coloured ribbons show what moves: outdoor air in mint, exhaust in red fading to grey, room air in violet-blue warming to orange, and gas in yellow. Pale warm streaks in front of the glass stand for the heat it gives off.",
+      "basis": "Chosen for clarity. Part shapes, sizes and positions are schematic and are not any maker's product. The streaks are a symbol for radiant heat, which cannot be seen. The close-ups of the pilot and of the glass show only the fireplace, with the vent cut short just above the cabinet and without the wall or the flows through the vent; the pilot close-up also leaves out the safety screen. The pilot, igniter and flame sensor are drawn about one and a half times real size so they can be seen. Labels name the part each leader points at."
+    },
+    {
+      "id": "coaxial",
+      "kind": "estimated",
+      "steps": [1],
+      "text": "The vent is a pipe inside a pipe. Exhaust leaves through the inner pipe. Outdoor air comes in through the space between the two pipes, fills a sealed box around the firebox and enters the firebox low down, under the logs. On the way in, the hot inner pipe warms it a little.",
+      "basis": "General description of a co-axial direct vent; not pinned to a source text. Details vary by maker and installation. Where the outdoor air enters the firebox differs between makers. The drawing shows a cap on the outside wall that keeps the two streams apart where they meet the outdoors."
+    },
+    {
+      "id": "sealed",
+      "kind": "estimated",
+      "steps": [1],
+      "text": "This arrangement is called sealed combustion. The flame takes no air from the room, and while the glass and its seals are whole, the exhaust cannot get into the room. The fire never shares air with the room.",
+      "basis": "General description of sealed-combustion (direct-vent) appliances; not pinned to a source text. A cracked glass panel, a damaged gasket or a vent joint that has come apart breaks the seal, which is one reason a licensed gas fitter inspects the fireplace."
+    },
+    {
+      "id": "ignition",
+      "kind": "estimated",
+      "steps": [2],
+      "text": "Gas comes from the house supply through a shut-off valve to the gas valve under the firebox. To start, a spark igniter lights a small pilot flame, and the pilot lights the main burner. The burner flames play over ceramic logs, and the flame setting changes how much gas burns.",
+      "basis": "General description of a gas fireplace with a pilot; not pinned to a source text. Details vary by maker and installation. Some fireplaces keep a standing pilot lit all season and light it with a push-button spark; others light the pilot electronically each time. In the model the gas burned is in proportion to the flame setting: 8.8 kW x the setting."
+    },
+    {
+      "id": "flame-sensor",
+      "kind": "estimated",
+      "steps": [2],
+      "text": "A flame sensor sits in the pilot flame. Only while the sensor feels flame does the gas valve send gas to the main burner. If the flame goes out, the sensor stops proving it and the valve shuts off the gas.",
+      "basis": "General description of flame supervision on a gas appliance; not pinned to a source text. A thermocouple or thermopile makes a small voltage while it is heated; a flame rod passes a tiny current through the flame. Either way, no flame means the valve closes. How quickly it closes depends on the type."
+    },
+    {
+      "id": "heat-paths",
+      "kind": "estimated",
+      "steps": [3],
+      "text": "Heat leaves the fireplace three ways. The hot glass sends heat straight out to the room as radiant heat, like sunshine on skin. Room air warms around the outside of the sealed firebox and flows back out through the louvre above the glass, pushed by the fan when it runs. The rest goes up the vent with the exhaust.",
+      "basis": "General description of heat transfer from a direct-vent fireplace; not pinned to a source text. The glass also warms the room air that touches it; the model counts that with the glass. Details vary by maker and installation."
+    },
+    {
+      "id": "fan-drift",
+      "kind": "estimated",
+      "steps": [3],
+      "text": "With the fan stopped, room air still drifts slowly around the sealed firebox and out through the louvre by itself, because warm air rises.",
+      "basis": "General description of natural convection; not pinned to a source text. In the model this is why the room-air share drops from 45 % to 35 % with the fan stopped instead of to zero; both numbers are assumptions."
+    },
+    {
+      "id": "split-fanon",
+      "kind": "illustrative",
+      "steps": [3],
+      "when": "preset",
+      "variant": "fanOn",
+      "text": "At the Fan on preset the model burns 6.16 kilowatts of gas: 1.54 leave through the glass, 2.77 warm the room air and 1.85 go up the vent. That is 70 percent to the room.",
+      "basis": "8.8 kW x 0.70 = 6.16 kW. Glass 25 % = 1.54 kW; room air 45 % = 2.772 kW; vent 30 % = 1.848 kW. 25 + 45 = 70 %. The shares are assumptions.",
+      "checks": [
+        { "field": "inputKW", "eq": 6.16 },
+        { "field": "glassKW", "eq": 1.54 },
+        { "field": "convKW", "eq": 2.77 },
+        { "field": "ventKW", "eq": 1.85 },
+        { "field": "roomPct", "eq": 70 }
+      ]
+    },
+    {
+      "id": "split-fanoff",
+      "kind": "illustrative",
+      "steps": [3],
+      "when": "preset",
+      "variant": "fanOff",
+      "text": "At the Fan off preset the model burns 6.16 kilowatts of gas: 1.54 leave through the glass, 2.16 warm the room air and 2.46 go up the vent. That is 60 percent to the room.",
+      "basis": "8.8 kW x 0.70 = 6.16 kW. Glass 25 % = 1.54 kW; room air 35 % = 2.156 kW; vent 40 % = 2.464 kW. 25 + 35 = 60 %. The shares are assumptions.",
+      "checks": [
+        { "field": "inputKW", "eq": 6.16 },
+        { "field": "glassKW", "eq": 1.54 },
+        { "field": "convKW", "eq": 2.16 },
+        { "field": "ventKW", "eq": 2.46 },
+        { "field": "roomPct", "eq": 60 }
+      ]
+    },
+    {
+      "id": "glass-temp",
+      "kind": "illustrative",
+      "steps": [4],
+      "when": "preset",
+      "text": "In this model the glass reaches about 181 degrees Celsius at the preset flame of 70 percent, and 225 at the highest flame.",
+      "basis": "Preset: 6.16 kW x 25 % = 1.54 kW over 0.5 m2 = 3,080 W/m2. The glass temperature T balances 0.9 x 5.67e-8 x (T^4 - 293.15^4) + 8 x (T - 293.15) = 3,080, which gives 181 C: 180.5 C gives off 3,068 W/m2 and 181.5 C gives off 3,095. Highest flame: 8.8 x 0.25 / 0.5 = 4,400 W/m2, which gives 225 C. The glass share, area, emissivity and the 8 W/(m2 K) are assumptions; a real panel is hotter in the middle and near the top than at its edges.",
+      "checks": [
+        { "field": "flamePct", "eq": 70 },
+        { "field": "glassC", "eq": 181 }
+      ]
+    },
+    {
+      "id": "burn",
+      "kind": "estimated",
+      "steps": [4],
+      "text": "Touching glass that hot burns skin at once, and the glass stays hot for a long time after the flame goes out. The glass front gets very hot.",
+      "basis": "General statement; not pinned to a source text. Skin burns within about a second on contact with surfaces well above 70 C. The glass, the firebox and the logs hold their heat and cool slowly once the flame is off."
+    },
+    {
+      "id": "screen",
+      "kind": "estimated",
+      "steps": [4],
+      "text": "Many gas fireplaces have a fine mesh safety screen in front of the glass so that a hand cannot reach it. Keep the screen in place, keep children and pets away, and never touch the glass.",
+      "basis": "General safety guidance for glass-fronted gas fireplaces; not pinned to a source text. Newer fireplaces come with a barrier screen; older ones may not have one."
+    },
+    {
+      "id": "fan-stops",
+      "kind": "estimated",
+      "steps": [5],
+      "text": "On many fireplaces the flame keeps burning when the fan stops, for example in a power cut. Less of the heat then reaches the room, and more goes up the vent.",
+      "basis": "General description; not pinned to a source text. Fireplaces with a standing pilot and a valve powered by the pilot's own thermopile can run without house power. Others need power or a battery to light. In the model, stopping the fan moves 10 % of the heat in the gas from the room air to the vent."
+    },
+    {
+      "id": "tryit-fanoff",
+      "kind": "illustrative",
+      "steps": [5],
+      "when": "preset",
+      "variant": "fanOff",
+      "text": "At the Fan off preset the room gets 3.7 kilowatts, against 4.31 with the fan running.",
+      "basis": "Fan off: 6.16 kW x (25 + 35) % = 3.696 kW, shown as 3.7. Fan on at the same flame: 6.16 x 70 % = 4.312 kW, shown as 4.31. The shares are assumptions.",
+      "checks": [
+        { "field": "fanPct", "eq": 0 },
+        { "field": "roomKW", "eq": 3.7 },
+        { "field": "heatMatched", "eq": false }
+      ]
+    },
+    {
+      "id": "tryit-fanon",
+      "kind": "illustrative",
+      "steps": [5],
+      "when": "preset",
+      "variant": "fanOn",
+      "text": "At the Fan on preset the room gets 4.31 kilowatts. With Fan set to 0 at the same flame it gets only 3.7.",
+      "basis": "Fan on: 6.16 kW x 70 % = 4.312 kW, shown as 4.31. With the fan at 0: 6.16 x 60 % = 3.696 kW, shown as 3.7. The shares are assumptions.",
+      "checks": [
+        { "field": "fanPct", "eq": 100 },
+        { "field": "roomKW", "eq": 4.31 },
+        { "field": "heatMatched", "eq": false }
+      ]
+    },
+    {
+      "id": "target",
+      "kind": "illustrative",
+      "steps": [5],
+      "text": "The target of 4.31 kilowatts is the heat the model sends to the room at the Fan on preset: 70 percent flame with the fan at full speed.",
+      "basis": "8.8 kW x 0.70 x 0.70 = 4.312 kW. The target was chosen for the lesson; it rests on the assumed shares and the assumed 8.8 kW largest gas input."
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "steps": [5],
+      "when": "success",
+      "text": "In this model the fan is stopped and at least 4.31 kilowatts reach the room again. That takes a flame of 82 percent or more instead of 70, so more gas burns and the glass runs hotter, at 200 degrees Celsius or more.",
+      "basis": "Model rule: the challenge is met exactly when Fan is 0 and the heat to the room, as shown to two decimals, is at least 4.31 kW. With the fan stopped the room gets 60 % of the gas: 8.8 x 0.81 x 0.60 = 4.277 kW (4.28) at 81 % flame, and 8.8 x 0.82 x 0.60 = 4.330 kW (4.33) at 82 %. At 82 % the gas is 7.22 kW against 6.16 at 70 %, and the glass gives off 7.216 x 0.25 / 0.5 = 3,608 W/m2, which balances at 200 C.",
+      "checks": [
+        { "field": "fanPct", "eq": 0 },
+        { "field": "roomKW", "min": 4.31 },
+        { "field": "flamePct", "min": 82 },
+        { "field": "inputKW", "min": 7.22 },
+        { "field": "glassC", "min": 200 }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": ["direct-vent", "drawing"],
+      "narration": ["direct-vent", "drawing"],
+      "callout.0": ["direct-vent", "drawing"],
+      "callout.1": ["direct-vent", "drawing"]
+    },
+    {
+      "title": ["sealed"],
+      "narration": ["coaxial", "sealed"],
+      "callout.0": ["coaxial", "drawing"],
+      "callout.1": ["coaxial", "drawing"]
+    },
+    {
+      "title": ["ignition", "flame-sensor"],
+      "narration": ["ignition", "flame-sensor"],
+      "callout.0": ["flame-sensor", "drawing"],
+      "callout.1": ["ignition", "drawing"]
+    },
+    {
+      "title": ["heat-paths"],
+      "narration": ["heat-paths", "split-fanon"],
+      "variant.fanOff": ["heat-paths", "fan-drift", "split-fanoff"],
+      "callout.0": ["heat-paths", "drawing"],
+      "callout.1": ["heat-paths", "drawing"]
+    },
+    {
+      "title": ["burn"],
+      "narration": ["burn", "glass-temp", "screen"],
+      "callout.0": ["drawing"],
+      "callout.1": ["screen", "drawing"]
+    },
+    {
+      "title": ["fan-stops"],
+      "narration": ["fan-stops", "tryit-fanoff", "target"],
+      "variant.fanOn": ["fan-stops", "tryit-fanon", "target"],
+      "callout.0": ["drawing"],
+      "callout.1": ["fan-stops", "drawing"],
+      "prompt": ["target", "challenge"],
+      "success": ["challenge"]
+    }
+  ],
+  "cases": [
+    {
+      "id": "fan-on-preset",
+      "claim": "split-fanon",
+      "step": 3,
+      "variant": "fanOn",
+      "params": { "flamePct": 70, "fanPct": 100 },
+      "basis": "Gas 8.8 x 0.70 = 6.16 kW (0.59 m3/h at 37.3 MJ/m3). Glass 6.16 x 0.25 = 1.54; room air 6.16 x 0.45 = 2.772; to the room 4.312; vent 6.16 x 0.30 = 1.848 kW.",
+      "checks": [
+        { "field": "inputKW", "eq": 6.16 },
+        { "field": "glassKW", "eq": 1.54 },
+        { "field": "convKW", "eq": 2.77 },
+        { "field": "roomKW", "eq": 4.31 },
+        { "field": "ventKW", "eq": 1.85 },
+        { "field": "roomPct", "eq": 70 }
+      ]
+    },
+    {
+      "id": "fan-off-preset",
+      "claim": "split-fanoff",
+      "step": 3,
+      "variant": "fanOff",
+      "params": { "flamePct": 70, "fanPct": 0 },
+      "basis": "Gas 6.16 kW. Glass 1.54; room air 6.16 x 0.35 = 2.156; to the room 3.696; vent 6.16 x 0.40 = 2.464 kW.",
+      "checks": [
+        { "field": "inputKW", "eq": 6.16 },
+        { "field": "glassKW", "eq": 1.54 },
+        { "field": "convKW", "eq": 2.16 },
+        { "field": "roomKW", "eq": 3.7 },
+        { "field": "ventKW", "eq": 2.46 },
+        { "field": "roomPct", "eq": 60 }
+      ]
+    },
+    {
+      "id": "glass-preset",
+      "claim": "glass-temp",
+      "step": 4,
+      "variant": "fanOn",
+      "params": { "flamePct": 70, "fanPct": 100 },
+      "basis": "1.54 kW / 0.5 m2 = 3,080 W/m2. At 181 C (454.15 K): 0.9 x 5.67e-8 x (454.15^4 - 293.15^4) = 1,794 W/m2 by radiation, plus 8 x 161 = 1,288 W/m2 to the air, 3,082 W/m2 in all.",
+      "checks": [
+        { "field": "glassC", "eq": 181 }
+      ]
+    },
+    {
+      "id": "fan-off-start",
+      "claim": "tryit-fanoff",
+      "step": 5,
+      "variant": "fanOff",
+      "params": { "flamePct": 70, "fanPct": 0 },
+      "accepted": false,
+      "basis": "6.16 x 0.60 = 3.696 kW, shown as 3.7, under the 4.31 kW target.",
+      "checks": [
+        { "field": "roomKW", "eq": 3.7 },
+        { "field": "heatMatched", "eq": false }
+      ]
+    },
+    {
+      "id": "fan-on-start",
+      "claim": "tryit-fanon",
+      "step": 5,
+      "variant": "fanOn",
+      "params": { "flamePct": 70, "fanPct": 100 },
+      "accepted": false,
+      "basis": "4.31 kW reaches the room, but the fan is running, so the challenge is not met.",
+      "checks": [
+        { "field": "roomKW", "eq": 4.31 },
+        { "field": "fanStopped", "eq": false },
+        { "field": "heatMatched", "eq": false }
+      ]
+    },
+    {
+      "id": "flame-82",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "fanOff",
+      "params": { "flamePct": 82, "fanPct": 0 },
+      "accepted": true,
+      "basis": "8.8 x 0.82 = 7.216 kW of gas, shown as 7.22. x 0.60 = 4.3296 kW, shown as 4.33, at least 4.31. Glass 7.216 x 0.25 / 0.5 = 3,608 W/m2: 199.5 C gives off 3,606 and 200.5 C gives off 3,636, so 200 C.",
+      "checks": [
+        { "field": "inputKW", "eq": 7.22 },
+        { "field": "roomKW", "eq": 4.33 },
+        { "field": "glassC", "eq": 200 },
+        { "field": "heatMatched", "eq": true }
+      ]
+    },
+    {
+      "id": "flame-81",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "fanOff",
+      "params": { "flamePct": 81, "fanPct": 0 },
+      "accepted": false,
+      "basis": "8.8 x 0.81 = 7.128 kW. x 0.60 = 4.2768 kW, shown as 4.28, short of 4.31.",
+      "checks": [
+        { "field": "roomKW", "eq": 4.28 },
+        { "field": "heatMatched", "eq": false }
+      ]
+    },
+    {
+      "id": "fan-just-on",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "fanOn",
+      "params": { "flamePct": 100, "fanPct": 10 },
+      "accepted": false,
+      "basis": "8.8 kW x (25 + 36) % = 5.368 kW reaches the room, plenty, but the fan is still turning, so the challenge is not met.",
+      "checks": [
+        { "field": "roomKW", "eq": 5.37 },
+        { "field": "fanStopped", "eq": false },
+        { "field": "heatMatched", "eq": false }
+      ]
+    }
+  ]
+}
