@@ -205,6 +205,13 @@ export const LESSONS = [
     guides: ["strange-smell", "emergency"], hazards: ["gas-leak"],
     words: "natural gas gas meter regulator service line gas main riser shutoff valve house gas pipe black steel drip leg sediment trap gas pressure kpa pipe size gas range gas fireplace furnace water heater gas smell gas leak call before you dig locate meter ice snow",
   },
+  {
+    id: "leak-shutoff", name: "Inside a leak shutoff system", kind: "Water", steps: 8,
+    blurb: "Watch a washer hose burst, a floor sensor get wet and a motorised valve shut off the main, then find how far a sensor can sit from a leak and still keep the spill under 100 litres.",
+    for: ["luxury--smart-protect"],
+    guides: ["water-on-floor", "going-away"], hazards: ["leaks", "basement-flood"],
+    words: "leak sensor water sensor leak detector automatic shutoff valve motorised valve smart water valve hub flow sensor burst hose washer hose water main main shutoff meter flood basement flood water damage going away vacation sump pressure test",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {

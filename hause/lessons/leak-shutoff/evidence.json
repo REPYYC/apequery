@@ -1,0 +1,839 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout of a leak sensor system with an automatic shutoff valve in a Canadian basement. Makers and houses differ: some put the valve and the hub in one unit, some use a flow sensor to spot leaks without floor sensors, and the order of the main shutoff and the meter varies.",
+    "The numbers come from an illustrative steady-state model, not a measurement. It treats the leak as steady and the escaped water as an even circle on a flat floor. It does not predict the damage, the cost or the water lost in any real house.",
+    "These values are assumptions made for the model: the escaped water spreads 3 mm deep; the full leak flow keeps running until the valve is shut; the signal and the closing take 10 seconds; with sensors only, nobody is home and the main is closed by hand 2 hours after the alarm; the basement floor is 100 square metres. The leak size and the sensor distance are the controls.",
+    "In the drawing, pipes are drawn about three to four times real size, the meter, the valves, the hub and the sensors about two to four times, and distances across the floor at about half size. The animation is sped up. The wet circle is cut off where it meets the walls and the edge of the drawn floor, while the model counts the whole circle.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Installing a shutoff valve on the water main is plumbing work for a licensed plumber, and the water meter belongs to the water utility, so only the utility may work on it.",
+    "Everyone in the house should know where the main shutoff is and how to close it. If water reaches outlets, cords or appliances, keep out of the water and call for help."
+  ],
+  "claims": [
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The basement is drawn cut open like a section. Pipes, valves, the meter, the hub and the sensors are drawn bigger than real, and distances across the floor are drawn at about half size. The animation is sped up. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. Pipes are drawn about three to four times real size, and the meter, the valves, the hub and the sensors about two to four times, so they can be read; heights and the appliances are drawn at about real size; distances across the floor, the moving sensor and the wet circle are drawn at half scale so the whole floor fits. The valve body is always drawn cut in half so the ball and its bore show, and in step 2 the actuator's cover is left off. Water in the pipes is cold-water blue and moves only while water is leaking out; water that has escaped is a separate cyan; the radio and cable signal is gold. The hub's light is drawn green, turning red once it has the alarm. Each sensor puck is drawn white on a dark foot with a light on top, green while dry and red when wet, so it shows on the floor. The spreading water and the closing valve play out in a few seconds, much faster than the times in the model, and the last step replays the whole story on a loop. Shapes are schematic and are not any maker's product."
+    },
+    {
+      "id": "system",
+      "kind": "estimated",
+      "steps": [
+        0,
+        2,
+        5
+      ],
+      "text": "A leak shutoff system has small leak sensors on the floor where leaks start, a hub on the wall that listens to them, and a motorised valve on the water main. When a sensor gets wet, the hub tells the valve's motor to close the valve.",
+      "basis": "General description of whole-house leak detection with an automatic shutoff valve; not pinned to a source text. Many systems also add a flow sensor on the main, and some put the hub and the valve in one unit."
+    },
+    {
+      "id": "sensors-only",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "A system with sensors only and no automatic valve can raise the alarm and can send a message to a phone, but it cannot stop the water. Someone has to close the main shutoff by hand.",
+      "basis": "General description; not pinned to a source text. Battery sensors with a local alarm or a phone app are sold without any valve."
+    },
+    {
+      "id": "service-order",
+      "kind": "estimated",
+      "steps": [
+        1,
+        6
+      ],
+      "text": "The water main comes in from the street through the foundation wall. First comes the main shutoff, a valve closed by hand with its lever, then the water meter. The meter belongs to the water utility. Installing a valve on the main is plumbing work for a licensed plumber.",
+      "basis": "One common Canadian basement layout; not pinned to a source text. The main can also come up through the floor instead of the wall. Many houses also have a second valve on the house side of the meter, and the order, the valve type (ball or gate) and the meter's position vary. Water utilities own and service the meter."
+    },
+    {
+      "id": "know-shutoff",
+      "kind": "estimated",
+      "steps": [
+        1,
+        6
+      ],
+      "text": "Everyone in the house should know where the main shutoff is and how to close it. Without an automatic valve, it is the way to stop a leak.",
+      "basis": "General home safety advice; not pinned to a source text. It applies whether or not a leak shutoff system is fitted."
+    },
+    {
+      "id": "ball-valve",
+      "kind": "estimated",
+      "steps": [
+        2,
+        5
+      ],
+      "text": "A motorised ball valve has a small electric motor that turns a set of reduction gears (drawn as two), and they turn the stem of a ball valve a quarter turn. The ball has a hole through it, the bore. Lined up with the pipe, the bore lets water through; turned across the pipe, the ball stops the water.",
+      "basis": "General description of a motorised ball valve; not pinned to a source text. Real actuators slow the motor with a gearbox of several gears or a worm drive; drawn as two gears for clarity. Some use a spring or battery to finish closing if the power fails."
+    },
+    {
+      "id": "flow-sensor",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Many systems add an inline flow sensor beside the valve. It tells the hub how much water is moving.",
+      "basis": "General description; not pinned to a source text. Some hubs use the flow reading to spot water running for too long or a slow drip; some systems have no flow sensor."
+    },
+    {
+      "id": "sensor-how",
+      "kind": "estimated",
+      "steps": [
+        3,
+        4,
+        5
+      ],
+      "text": "A leak sensor is a small battery puck with metal contacts underneath. Water bridges the contacts, and the sensor sends a radio signal to the hub.",
+      "basis": "General description of a floor water sensor; not pinned to a source text. Some sensors use a sensing cable or a wired connection instead of radio."
+    },
+    {
+      "id": "sensor-places",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "Leak sensors sit where leaks usually start: beside the water heater and the sump, under sinks and near the washer.",
+      "basis": "Common placement advice; not pinned to a source text. The drawing places one sensor at each of these four spots."
+    },
+    {
+      "id": "distance-preset",
+      "kind": "simulated",
+      "steps": [
+        3,
+        4
+      ],
+      "when": "preset",
+      "text": "At the preset of both versions the leak is 20 litres a minute and the washer's sensor is 1 metre from where the hose bursts.",
+      "basis": "The presets set Leak size to 20 L/min and Sensor distance to 1.0 m in both variants.",
+      "checks": [
+        {
+          "field": "leakLpm",
+          "eq": 20
+        },
+        {
+          "field": "distanceM",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "hose-burst",
+      "kind": "estimated",
+      "steps": [
+        4,
+        7
+      ],
+      "text": "A washer hose can burst, and the water pressure in the house keeps pushing water out of it until the water is shut off.",
+      "basis": "General description; not pinned to a source text. Washer hoses are a common source of basement floods; the flow from a real burst depends on the water pressure and the size of the break."
+    },
+    {
+      "id": "spread-model",
+      "kind": "illustrative",
+      "steps": [
+        4,
+        5,
+        7
+      ],
+      "text": "In this model the escaped water spreads in an even layer 3 millimetres deep on a flat floor, so the wet area is a circle around the leak that keeps growing.",
+      "basis": "Assumption chosen for the model. Wet area = volume / 0.003 m; radius = square root of (area / pi). A real floor slopes toward a drain, and furniture, joints and absorbent material change where the water goes. The drawing cuts the circle off where it meets the walls and the edge of the drawn floor, but the model counts the whole circle."
+    },
+    {
+      "id": "wet-preset",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "text": "In this model, at the preset, a leak of 20 litres a minute reaches the sensor 1 metre away after 28 seconds.",
+      "basis": "Water to fill a 1 m circle 3 mm deep: pi x 0.003 x 1 x 1 = 0.009425 cubic metres = 9.42 L. At 20 L/min that takes 9.42 / 20 = 0.471 min = 28.3 s, shown as 28 s.",
+      "checks": [
+        {
+          "field": "wetS",
+          "eq": 28
+        }
+      ]
+    },
+    {
+      "id": "close-time",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "In this model the signal and the closing take 10 seconds after the sensor gets wet, and the full leak keeps flowing until the valve is shut. The valve can close only with a working sensor battery, a radio signal that reaches the hub, and power at the hub and the valve.",
+      "basis": "Assumed for the model. Real systems differ: some sensors report within a second or two, and many actuators take 5 to 30 seconds to turn a quarter turn. A dead sensor battery, a weak radio signal or a power cut without battery backup stops the valve from closing."
+    },
+    {
+      "id": "valve-preset",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "valve",
+      "text": "In this model, with the valve at the preset, 12.8 litres get out in all and 4.3 square metres of floor get wet.",
+      "basis": "Time running: 28.27 s until the sensor is wet + 10 s to shut = 38.27 s. Water out: 20 / 60 x 38.27 = 12.76 L, shown as 12.8 L. Wet area: 0.01276 cubic metres / 0.003 m = 4.25 square metres, shown as 4.3.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 12.8
+        },
+        {
+          "field": "areaM2",
+          "eq": 4.3
+        }
+      ]
+    },
+    {
+      "id": "by-hand",
+      "kind": "illustrative",
+      "steps": [
+        5,
+        7
+      ],
+      "text": "With sensors only, this model assumes nobody is home and the main is closed by hand 2 hours after the alarm.",
+      "basis": "Assumed for the model: 7200 s from the alarm to someone closing the main shutoff. It could be much sooner if someone is home, or much later during a holiday."
+    },
+    {
+      "id": "floor-area",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "In this model the basement floor is 100 square metres. When the water would cover more than that, the whole floor is wet.",
+      "basis": "Assumed floor area for a basement under a detached house. Beyond it the model stops the wet area at 100 square metres; the extra water would get deeper or run into a floor drain."
+    },
+    {
+      "id": "sensors-preset",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "sensors",
+      "text": "In this model, with sensors only at the preset, 2409 litres get out and the whole floor gets wet.",
+      "basis": "Time running: 28.27 s until the sensor is wet + 7200 s until the main is closed by hand = 7228.27 s. Water out: 20 / 60 x 7228.27 = 2409.4 L, shown as 2409 L. That would cover 2.409 / 0.003 = 803 square metres, more than the 100 square metre floor.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 2409
+        },
+        {
+          "field": "floorFull",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "hub-alarm",
+      "kind": "estimated",
+      "steps": [
+        0,
+        5
+      ],
+      "text": "The hub raises the alarm with a sound, and many hubs can send a message to a phone.",
+      "basis": "General description; not pinned to a source text. Phone messages need the hub to have power and an internet connection."
+    },
+    {
+      "id": "problems",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "A sensor with a flat battery stays silent, so most warn when the battery is low. A sensor where water never runs never gets wet. A valve that never moves can stick, so many systems turn it now and then. Some systems close the valve overnight and watch the pressure: if it keeps falling, there may be a hidden drip.",
+      "basis": "General description of common failure modes and features; not pinned to a source text. Which features a system has depends on the maker."
+    },
+    {
+      "id": "water-safety",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Water that reaches outlets, cords or appliances can give an electric shock, so keep out of it.",
+      "basis": "General electrical safety advice; not pinned to a source text. In the drawing the sump pump's cord and outlet sit low on the wall near the floor."
+    },
+    {
+      "id": "sensors-only-alarm",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Without an automatic valve, the alarm only helps if someone hears it or reads the message and closes the main shutoff by hand.",
+      "basis": "Follows from how a sensor-only system works; not pinned to a source text."
+    },
+    {
+      "id": "squared",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "In this model, before the sensor gets wet the water fills a circle out to it, so the water lost before the alarm grows with the distance squared: twice as far, four times as much.",
+      "basis": "Volume before the alarm = pi x 0.003 x distance squared, which does not depend on the leak size. Doubling the distance multiplies it by 2 x 2 = 4. The water that runs while the valve closes (leak size x 10 s) adds a fixed amount on top."
+    },
+    {
+      "id": "challenge-threshold",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "In this model, at a leak of 20 litres a minute, 3.2 metres is the farthest sensor distance that keeps the water out under 100 litres.",
+      "basis": "At 3.2 m: pi x 0.003 x 3.2 x 3.2 = 0.09651 cubic metres = 96.51 L, plus 20 / 60 x 10 = 3.33 L while the valve closes, = 99.84 L, shown as 99.8 L. At 3.3 m: 102.64 + 3.33 = 105.97 L, shown as 106 L. The distance moves in steps of 0.1 m. This threshold depends on the assumed 3 mm depth and 10 s closing time."
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model a sensor 3.2 m from a 20 L/min burst lets the valve shut with less than 100 litres out.",
+      "basis": "Model rule for the challenge: the valve is fitted, the leak is 20 L/min, the distance is at least 3.2 m and the water out is under 100 L (shown to 0.1 L, so at most 99.9). Only 3.2 m meets all four: 99.8 L.",
+      "checks": [
+        {
+          "field": "valveFitted",
+          "eq": true
+        },
+        {
+          "field": "leakLpm",
+          "eq": 20
+        },
+        {
+          "field": "distanceM",
+          "min": 3.2
+        },
+        {
+          "field": "releasedL",
+          "max": 99.9
+        }
+      ]
+    },
+    {
+      "id": "sensors-anywhere",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "preset",
+      "variant": "sensors",
+      "text": "In this model, with sensors only and a 20 litre a minute leak, more than 2400 litres get out wherever the sensor sits, so no spot keeps it under 100 litres.",
+      "basis": "The 2 hour wait alone lets out 20 / 60 x 7200 = 2400 L. Even at the nearest setting, 0.3 m, the sensor is wet after 2.5 s, shown as 3 s, for 2400.8 L, shown as 2401 L. At the preset, 1 m, it is 2409 L.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "min": 2400
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "system"
+      ],
+      "narration": [
+        "system",
+        "drawing"
+      ],
+      "variant.sensors": [
+        "sensors-only",
+        "drawing"
+      ],
+      "callout.0": [
+        "system",
+        "drawing"
+      ],
+      "callout.1": [
+        "system",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "service-order"
+      ],
+      "narration": [
+        "service-order",
+        "know-shutoff"
+      ],
+      "variant.sensors": [
+        "service-order",
+        "know-shutoff",
+        "sensors-only"
+      ],
+      "callout.0": [
+        "service-order",
+        "drawing"
+      ],
+      "callout.1": [
+        "service-order",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "ball-valve"
+      ],
+      "narration": [
+        "ball-valve",
+        "flow-sensor",
+        "drawing"
+      ],
+      "variant.sensors": [
+        "sensors-only",
+        "ball-valve"
+      ],
+      "callout.0": [
+        "ball-valve",
+        "drawing"
+      ],
+      "callout.1": [
+        "ball-valve",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "sensor-places"
+      ],
+      "narration": [
+        "sensor-how",
+        "sensor-places",
+        "distance-preset"
+      ],
+      "variant.sensors": [
+        "sensor-how",
+        "sensor-places",
+        "distance-preset",
+        "sensors-only"
+      ],
+      "callout.0": [
+        "sensor-places",
+        "drawing"
+      ],
+      "callout.1": [
+        "sensor-places",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "hose-burst",
+        "spread-model"
+      ],
+      "narration": [
+        "hose-burst",
+        "spread-model",
+        "wet-preset",
+        "distance-preset",
+        "drawing"
+      ],
+      "variant.sensors": [
+        "hose-burst",
+        "spread-model",
+        "wet-preset",
+        "distance-preset",
+        "sensors-only",
+        "drawing"
+      ],
+      "callout.0": [
+        "hose-burst",
+        "drawing"
+      ],
+      "callout.1": [
+        "sensor-how",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "sensor-how",
+        "hub-alarm"
+      ],
+      "narration": [
+        "sensor-how",
+        "system",
+        "ball-valve",
+        "close-time",
+        "valve-preset",
+        "spread-model"
+      ],
+      "variant.sensors": [
+        "sensor-how",
+        "hub-alarm",
+        "sensors-only",
+        "by-hand",
+        "sensors-preset",
+        "floor-area",
+        "spread-model"
+      ],
+      "callout.0": [
+        "system",
+        "drawing"
+      ],
+      "callout.1": [
+        "ball-valve",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "problems"
+      ],
+      "narration": [
+        "problems",
+        "know-shutoff"
+      ],
+      "variant.sensors": [
+        "problems",
+        "sensors-only-alarm",
+        "water-safety"
+      ],
+      "callout.0": [
+        "service-order",
+        "drawing"
+      ],
+      "callout.1": [
+        "problems",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "squared",
+        "challenge-threshold"
+      ],
+      "narration": [
+        "squared",
+        "spread-model",
+        "challenge-threshold"
+      ],
+      "variant.sensors": [
+        "sensors-only",
+        "by-hand",
+        "sensors-anywhere"
+      ],
+      "callout.0": [
+        "squared",
+        "drawing"
+      ],
+      "callout.1": [
+        "hose-burst",
+        "drawing"
+      ],
+      "prompt": [
+        "challenge-threshold",
+        "challenge"
+      ],
+      "success": [
+        "challenge",
+        "challenge-threshold"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "valve-preset-out",
+      "claim": "valve-preset",
+      "step": 5,
+      "variant": "valve",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 1.0
+      },
+      "basis": "28.27 s + 10 s = 38.27 s at 20 L/min = 12.76 L, shown as 12.8; 0.01276 / 0.003 = 4.25, shown as 4.3 square metres.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 12.8
+        },
+        {
+          "field": "areaM2",
+          "eq": 4.3
+        },
+        {
+          "field": "floorFull",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "sensors-preset-out",
+      "claim": "sensors-preset",
+      "step": 5,
+      "variant": "sensors",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 1.0
+      },
+      "basis": "28.27 s + 7200 s = 7228.27 s at 20 L/min = 2409.4 L, shown as 2409; 803 square metres would be wet, more than the 100 square metre floor.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 2409
+        },
+        {
+          "field": "floorFull",
+          "eq": true
+        },
+        {
+          "field": "areaM2",
+          "eq": 100
+        }
+      ]
+    },
+    {
+      "id": "wet-at-preset",
+      "claim": "wet-preset",
+      "step": 4,
+      "variant": "valve",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 1.0
+      },
+      "basis": "pi x 0.003 x 1 = 9.42 L; 9.42 / 20 x 60 = 28.3 s, shown as 28 s.",
+      "checks": [
+        {
+          "field": "wetS",
+          "eq": 28
+        }
+      ]
+    },
+    {
+      "id": "wet-at-preset-sensors",
+      "claim": "wet-preset",
+      "step": 4,
+      "variant": "sensors",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 1.0
+      },
+      "basis": "The time to wet the sensor does not depend on the valve: 28.3 s, shown as 28 s.",
+      "checks": [
+        {
+          "field": "wetS",
+          "eq": 28
+        },
+        {
+          "field": "valveFitted",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "distance-at-preset",
+      "claim": "distance-preset",
+      "step": 3,
+      "variant": "valve",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 1.0
+      },
+      "basis": "The preset sets 20 L/min and 1.0 m.",
+      "checks": [
+        {
+          "field": "leakLpm",
+          "eq": 20
+        },
+        {
+          "field": "distanceM",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "challenge-at-threshold",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "valve",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 3.2
+      },
+      "accepted": true,
+      "basis": "96.51 L to reach the sensor + 3.33 L while closing = 99.84 L, shown as 99.8 L, under 100.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 99.8
+        },
+        {
+          "field": "valveFitted",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "challenge-one-step-farther",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "valve",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 3.3
+      },
+      "accepted": false,
+      "basis": "pi x 0.003 x 3.3 x 3.3 = 102.64 L + 3.33 L = 105.97 L, shown as 106 L, over 100.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 106
+        }
+      ]
+    },
+    {
+      "id": "challenge-one-step-nearer",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "valve",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 3.1
+      },
+      "accepted": false,
+      "basis": "pi x 0.003 x 3.1 x 3.1 = 90.57 L + 3.33 L = 93.9 L: under 100, but not the farthest spot, which is 3.2 m.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 93.9
+        }
+      ]
+    },
+    {
+      "id": "challenge-leak-21",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "valve",
+      "params": {
+        "leakLpm": 21,
+        "distanceM": 3.2
+      },
+      "accepted": false,
+      "basis": "96.51 L + 21 / 60 x 10 = 3.5 L = 100.01 L, shown as 100 L: not under 100, and the leak is not 20 L/min.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 100
+        }
+      ]
+    },
+    {
+      "id": "challenge-leak-19",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "valve",
+      "params": {
+        "leakLpm": 19,
+        "distanceM": 3.2
+      },
+      "accepted": false,
+      "basis": "96.51 L + 19 / 60 x 10 = 3.17 L = 99.68 L, shown as 99.7 L: under 100, but the leak is not 20 L/min as asked.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 99.7
+        },
+        {
+          "field": "leakLpm",
+          "eq": 19
+        }
+      ]
+    },
+    {
+      "id": "challenge-preset-not-met",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "valve",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 1.0
+      },
+      "accepted": false,
+      "basis": "At the preset 1.0 m gives 12.8 L, but it is not the farthest spot.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 12.8
+        },
+        {
+          "field": "distanceM",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "challenge-sensors-only",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "sensors",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 3.2
+      },
+      "accepted": false,
+      "basis": "No valve: 96.51 L + 20 / 60 x 7200 = 2400 L = 2496.5 L, shown as 2497 L.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 2497
+        },
+        {
+          "field": "valveFitted",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "sensors-nearest",
+      "claim": "sensors-anywhere",
+      "step": 7,
+      "variant": "sensors",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 0.3
+      },
+      "accepted": false,
+      "basis": "pi x 0.003 x 0.09 = 0.85 L; 2.5 s + 7200 s at 20 L/min = 2400.8 L, shown as 2401 L, more than 2400.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "eq": 2401
+        }
+      ]
+    },
+    {
+      "id": "sensors-anywhere-preset",
+      "claim": "sensors-anywhere",
+      "step": 7,
+      "variant": "sensors",
+      "params": {
+        "leakLpm": 20,
+        "distanceM": 1.0
+      },
+      "accepted": false,
+      "basis": "At the preset 2409 L get out, more than 2400.",
+      "checks": [
+        {
+          "field": "releasedL",
+          "min": 2400
+        }
+      ]
+    }
+  ]
+}
