@@ -17,7 +17,7 @@ const STEPS = [
     tab: "Overview",
     title: "A tank of water with a gas burner underneath",
     narration:
-      "A tank water heater keeps about 190 litres of water hot and ready, day and night. Here a wedge is cut out of the front so you can see inside. A gas burner sits under the tank. Its exhaust rises through a pipe up the middle, called the flue. The water is drawn in layers, hot at the top and cold at the bottom.",
+      "This tank water heater keeps about 190 litres of water hot and ready, day and night. Here a wedge is cut out of the front so you can see inside. A gas burner sits under the tank. Its exhaust rises through a pipe up the middle, called the flue. The water is drawn in layers, hot at the top and cold at the bottom.",
     focus: null,
     reveal: ALL_PARTS,
     camera: { preset: "hero", zoom: 1.0 },
@@ -51,12 +51,12 @@ const STEPS = [
     tab: "Burner",
     title: "The burner heats the tank from below",
     narration:
-      "A thermostat low on the tank feels the water cool and opens the gas valve, and the small pilot flame lights the burner. Hot exhaust rises through the flue, where a twisted metal strip called a baffle slows it so more heat passes into the water. In this model 76 percent of the heat in the gas reaches the water. The exhaust still leaves at about 280 degrees Celsius, too hot for plastic pipe, so it goes up a metal vent. Room air joins it at the open cone on top, the draft hood.",
+      "A thermostat low on the tank feels the water cool and opens the gas valve, and the small pilot flame lights the burner. Hot exhaust rises through the flue, where a twisted metal strip called a baffle slows it so more heat passes into the water. In this model 76 percent of the heat in the gas reaches the water, and the exhaust still leaves at about 280 degrees Celsius. That is too hot for plastic pipe, so it goes up a metal vent. Room air joins it at the open cone on top, the draft hood.",
     narrationByVariant: {
-      idle: "In Standby the burner is off and only the small pilot flame burns. When the thermostat low on the tank feels the water cool, it opens the gas valve and the pilot lights the burner. Hot exhaust then rises through the flue, where a twisted metal strip called a baffle slows it so more heat passes into the water. In this model 76 percent of the heat in the gas reaches the water. With the burner lit, the exhaust leaves at about 280 degrees Celsius, too hot for plastic pipe, so it goes up a metal vent. Room air joins it at the open cone on top, the draft hood.",
+      idle: "In Standby the burner is off and only the pilot flame burns. When the thermostat low on the tank feels the water cool, it opens the gas valve and the pilot lights the burner. Hot exhaust then rises through the flue, where a twisted metal strip called a baffle slows it so more heat passes into the water. In this model 76 percent of the heat in the gas reaches the water. With the burner lit, this model's exhaust leaves at about 280 degrees Celsius, too hot for plastic pipe, so it goes up a metal vent. Room air joins it at the open cone on top, the draft hood.",
     },
     focus: ["burner", "gas_valve", "flue", "draft_hood", "flue_flow", "room_air"],
-    accents: { burner: "ember", gas_valve: "gold", flue: "orange", draft_hood: "orange", flue_flow: "ember", room_air: "gold" },
+    accents: { burner: "gold", gas_valve: "gold", flue: "orange", draft_hood: "orange", flue_flow: "gold", room_air: "gold" },
     reveal: ALL_PARTS,
     camera: { preset: "burner", zoom: 1.0 },
     callouts: [
@@ -89,7 +89,7 @@ const STEPS = [
     tab: "Safety",
     title: "Parts that protect the tank and the house",
     narration:
-      "The thermostat shuts the burner off when the water reaches its setting. The gas control also shuts off the gas if the pilot goes out or the water gets far too hot. If the pressure or temperature still climbed too high, the relief valve near the top would open and let water out. Its discharge pipe runs down the side and ends open, just above the floor. It must never be capped or plugged. The anode rod hangs inside the tank. Its metal reacts more easily than steel, so it corrodes first and the tank does not.",
+      "The thermostat shuts the burner off when the water reaches its setting. The gas control also shuts off the gas if the pilot goes out or the water gets far too hot. If the pressure or temperature still climbed too high, the relief valve near the top would open and let water out. Its discharge pipe runs down the side and ends open, just above the floor. It must never be capped or plugged. The anode rod hangs inside the tank. Its metal reacts more easily than steel, so it corrodes first and the tank does not while the rod lasts.",
     focus: ["relief_valve", "anode", "gas_valve"],
     accents: { relief_valve: "orange", anode: "teal", gas_valve: "gold" },
     reveal: ALL_PARTS,
@@ -107,7 +107,7 @@ const STEPS = [
     narration:
       "The tank is a store of hot water that the burner refills slowly. In this model about 133 litres can be drawn before the water at the outlet cools noticeably. When more hot water leaves each minute than the burner can reheat, that store runs down. Open Tune and raise the hot water draw. With the tank at 60 degrees Celsius, two showers at once take about 12 litres a minute. In a real house a lower thermostat setting does not make a shower last longer, because the same shower then takes more water from the cooler tank.",
     focus: ["water", "hot_outlet", "burner", "gas_valve"],
-    accents: { water: "ember", hot_outlet: "ember", burner: "ember", gas_valve: "gold" },
+    accents: { water: "ember", hot_outlet: "ember", burner: "gold", gas_valve: "gold" },
     reveal: ALL_PARTS,
     camera: { preset: "tryit", zoom: 1.0 },
     callouts: [

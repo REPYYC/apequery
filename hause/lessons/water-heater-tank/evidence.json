@@ -34,8 +34,8 @@
         4,
         5
       ],
-      "text": "The cutaway shows one common layout with a wedge cut from the front of the jacket, insulation and tank. The water is drawn as ten coloured layers behind the pipes, blue for cold and red-orange for hot, with a pale band where the two meet. The flue, the dip tube, the draft hood and the vent are also drawn cut open so the flow inside shows. Room air moving to the burner and into the draft hood is drawn tan, gas yellow and exhaust red.",
-      "basis": "Chosen for clarity. The pale band stands for the mixed water between the cold and hot layers. Part shapes, counts and proportions are schematic and are not any maker's product. Labels name the part each leader points at. The height of the cool layer is set by the model's balance between draw and burner and is a picture, not a timer. A real tank has no sharp colour bands."
+      "text": "The cutaway shows one common layout with a wedge cut from the front of the jacket, insulation and tank. The water is drawn as ten coloured layers behind the pipes, blue for cold and red-orange for hot, with a pale band where the two meet. The flue, the dip tube, the draft hood and the vent are also drawn cut open so the flow inside shows. Room air moving to the burner and into the draft hood is drawn tan and gas yellow. The exhaust is drawn violet, fading to pale grey up the vent, so that red-orange stands only for hot water.",
+      "basis": "Chosen for clarity. The pale band stands for the mixed water between the cold and hot layers. Part shapes, counts and proportions are schematic and are not any maker's product. Labels name the part each leader points at. The height of the cool layer is set by the model's balance between draw and burner and is a picture, not a timer. A real tank has no sharp colour bands. The drain valve is drawn low on the gas control side, well round the tank from the relief valve discharge pipe."
     },
     {
       "id": "burner-flue",
@@ -117,7 +117,7 @@
       "when": "preset",
       "variant": "shower",
       "text": "With the burner lit, the model's exhaust leaves the tank at about 280 C (degrees Celsius).",
-      "basis": "Worked from the model's own assumptions so that they agree: 76 % of the heat goes to the water and about 10 % leaves as uncondensed water vapour, which leaves 14 % as hot dry exhaust. 0.14 x 37,300 kJ per m3 of gas = 5,222 kJ. With 50 % excess air there are 18.224 kg of exhaust per m3 of gas, so the rise is 5,222 / (18.224 x 1.1) = 260.5 K above the 20 C room, which is 280.5 C before rounding (280.496, shown as 280). The excess air is an assumption.",
+      "basis": "Worked from the model's own assumptions so that they agree: 76 % of the heat goes to the water and about 10 % leaves as uncondensed water vapour, which leaves 14 % as hot dry exhaust. 0.14 x 37,300 kJ per m3 of gas = 5,222 kJ. With 50 % excess air there are 18.224 kg of exhaust per m3 of gas, so the rise is 5,222 / (18.224 x 1.1) = 260.5 K above the 20 C room, which is 280.5 C before rounding (280.496, shown as 280). The excess air is an assumption. At 100 % excess air the same balance gives about 217 C, so the 280 C figure belongs to this model and its assumption.",
       "checks": [
         {
           "field": "flueTempC",
@@ -231,7 +231,7 @@
       "steps": [
         4
       ],
-      "text": "An anode rod hangs inside the tank. It is a bar of a metal that is more reactive than steel, usually magnesium or aluminum, so it corrodes first and the steel tank does not.",
+      "text": "An anode rod hangs inside the tank. It is a bar of a metal that is more reactive than steel, usually magnesium or aluminum, so it corrodes first and the steel tank does not while the rod lasts.",
       "basis": "General description of sacrificial corrosion protection in glass-lined steel tanks; not pinned to a source text. The rod protects the tank because its metal gives up electrons more readily than steel, not because it is softer. The rod is used up over the years. The drawing shows it partly eaten away."
     },
     {
@@ -265,7 +265,7 @@
         5
       ],
       "text": "The Hot water draw control is the flow leaving the tank, and it stays where it is set when the thermostat is moved. In a real house the same shower takes more water from a cooler tank: about 7.6 litres a minute at the 49 C setting against 6.0 at 60 C. So a lower thermostat setting does not make a real shower last longer.",
-      "basis": "The hot share of a shower mixed to 40 C is (40 - 5) / (setting - 5). At 49 C that is 35 / 44 = 0.795, and 9.5 x 0.795 = 7.56 L/min from the tank. Recovery at 49 C is 8.892 / (4.186 x 44) x 60 = 2.897 L/min, so that shower would last 133 / (7.56 - 2.897) = 28.5 minutes, against 36.1 minutes for the 6.0 L/min shower at 60 C. With the draw held at 6 L/min the model shows 42.9 minutes at 49 C. That is right for a fixed draw, but it is not the same shower. Rests on the assumed 9.5 L/min, 40 C shower."
+      "basis": "The hot share of a shower mixed to 40 C is (40 - 5) / (setting - 5). At 49 C that is 35 / 44 = 0.795, and 9.5 x 0.795 = 7.56 L/min from the tank. Recovery at 49 C is 8.892 / (4.186 x 44) x 60 = 2.897 L/min, so that shower would last 133 / (7.557 - 2.897) = 28.5 minutes. The same shower at 60 C takes 9.5 x 35 / 55 = 6.045 L/min against a recovery of 2.317 L/min, so it lasts 133 / (6.045 - 2.317) = 35.7 minutes. Like for like, the cooler tank runs out sooner. The 36.1 minutes in the Shower running preset comes from the draw rounded to 6.0 L/min. With the draw held at 6 L/min the model shows 42.9 minutes at 49 C. That is right for a fixed draw, but it is not the same shower. Rests on the assumed 9.5 L/min, 40 C shower."
     },
     {
       "id": "run-short",
