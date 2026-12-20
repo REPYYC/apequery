@@ -64,7 +64,8 @@ export async function buildLesson(def) {
     mode: buildMode(process.argv, "studio"),
     themeDefault: "dark",
     variants: def.variants,
-    controls: def.controls,
+    // a space between a slider value and its unit (20 L/min, 21 °C), except for per cent
+    controls: def.controls && def.controls.map((c) => (c && c.unit && c.unit !== "%" && !/^\s/.test(c.unit) ? { ...c, unit: " " + c.unit } : c)),
     telemetry: def.telemetry,
     evidence: evidence.draft === true ? null : evidence,
     steps: def.steps,
