@@ -1,0 +1,1054 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common Canadian layout of house drains and venting: a main floor bathroom on one main stack that rises through the roof, a building drain under the basement floor and a floor drain with its own trap. Plumbers and local codes differ. Many houses have more stacks, branch vents, upper floors, a sump or a backwater valve, and the pipe sizes, fittings and makers' products vary.",
+    "The numbers come from an illustrative steady-state model of one moment while water falls down the stack. It does not predict the pressures, seal depths or air flows in any particular house, and real drains surge and settle in ways the model leaves out.",
+    "These values are assumptions made for the model: a trap seal 50 mm deep; 10 litres of air drawn down for each litre of water falling; the whole vent run treated as one opening the size of a 38 mm pipe (1.13 x 10^-3 m2) with a discharge coefficient of 0.6 and air at 1.2 kg/m3; frost or a blockage shrinking that opening in proportion to the Vent open setting; 9.81 Pa of suction for each mm of water pulled. For the air admittance valve: it opens at 50 Pa, its opening is 1.5 x 10^-3 m2 with the same coefficient, and the model treats the valve as if it joined the stack at the same point as the roof vent, although it is drawn on the sink's trap arm. The 50 Pa opening suction is at the high end: real valves are made to open at different suctions, many at somewhere between about 10 Pa and 50 Pa (a range recalled, not checked against a product standard). The 25 mm target is a choice made for this lesson, half the seal.",
+    "Trap seal left is the lowest the water on the sink side gets while the water falls. After the surge, the water that is left evens out in both sides of the bend. When the suction could pull more than the full seal, the model says the seal is broken, shows the suction as at least 490 Pa, the most a 50 mm seal can hold back, and shows room air pulled in through the trap while water falls. It does not track how much water a broken seal leaves behind.",
+    "The model only covers suction. It has no term for a push of air (positive pressure) in the stack, which an open roof vent lets out and an air admittance valve cannot. That is the main reason a house with a valve still needs a roof vent, even where this model would let the roof vent close.",
+    "The whole vent run is lumped into one small opening, so at the highest flows even a fully open vent in this simple model can lose the seal. With the roof vent alone, from about 1.4 L/s no vent setting keeps 25 mm, and at 2.0 L/s the seal breaks even with the vent fully open. With the valve fitted, the model keeps at least about 37 mm at every flow with the vent fully open. Real stacks are sized so normal use does not do this.",
+    "In the drawing the storeys are squeezed in height and the pipes and traps are drawn several times larger than life so the water seal can be seen. The floor drain is drawn dry in the problems step to show a sewer smell; the model does not track evaporation.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Work on drains, traps, vents and valves should be done by a licensed plumber, and changes usually need a permit and an inspection.",
+    "Sewer gas has gases in it that are harmful to breathe. If a sewer smell keeps coming back, call a licensed plumber, and never mix drain cleaners or use them with other chemicals."
+  ],
+  "claims": [
+    {
+      "id": "drain-system",
+      "kind": "estimated",
+      "steps": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "text": "The sinks, toilets and floor drains in a house empty into drain pipes that slope down to the building drain and out to the city sewer. A main stack runs from the building drain up through the roof and stays open to the outdoors.",
+      "basis": "General description of residential drain, waste and vent piping in Canada; not pinned to a source text."
+    },
+    {
+      "id": "traps",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "text": "Each fixture has a trap, a bend that holds a little water. Sinks have a P-trap under the basin, a toilet has a trap moulded into its bowl, and a floor drain has a trap under the floor.",
+      "basis": "General description of fixture traps; not pinned to a source text."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The drawing is a section: everything in front of the cut is removed, and the pipes, the trap, the fittings and the fixtures are cut down the middle so the water and air inside show. The storeys are squeezed in height and the pipes are drawn larger than life. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. Shapes, sizes and positions are schematic and are not any maker's product. The trap arm is drawn steeper than its real slope. Drain water is drawn in the drain blue, outdoor air in mint, room air in house-air blue (through the valve, or pulled in through a broken sink seal while water falls) and sewer gas in stale-air tan, rising only out of the dry floor drain, as in the house model legend. The house is drawn across its whole width, with a gable roof bearing on both outside walls. The air admittance valve is drawn on a riser from a tee set back from the trap toward the wall, well above the trap arm, as valves are usually fitted."
+    },
+    {
+      "id": "aav-what",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "text": "An air admittance valve is a small one-way valve on the drain. A light seal lifts when the drain pulls and lets room air in, then drops shut. It cannot let sewer gas or pressure out, so a house still needs a roof vent on its stack, and codes limit where these valves may be used.",
+      "basis": "General description of air admittance valves; not pinned to a source text. Rules on their use differ between provinces and towns."
+    },
+    {
+      "id": "sink-path",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "Water from a sink runs down the tailpiece into the P-trap, rises over the top of the bend and runs along the trap arm into the wall, where it joins the stack at a sanitary tee.",
+      "basis": "General description of a sink drain; not pinned to a source text."
+    },
+    {
+      "id": "arm-slope",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "A trap arm slopes down about 2 cm for every metre (a 2 % slope) so the water keeps moving. The drawing shows it steeper than that.",
+      "basis": "Typical slope for small drain pipes (about 1/4 inch per foot); not pinned to a source text. The drawing shows the slope steeper than real."
+    },
+    {
+      "id": "seal-depth",
+      "kind": "illustrative",
+      "steps": [
+        2
+      ],
+      "when": "preset",
+      "text": "In this model the trap holds a water seal 50 mm deep when no water is falling.",
+      "basis": "The 50 mm seal depth is an assumption for a common sink trap. With 0 L/s falling the suction is 0 Pa, so 50 - 0 = 50 mm is left.",
+      "checks": [
+        {
+          "field": "waterLs",
+          "eq": 0
+        },
+        {
+          "field": "suctionPa",
+          "eq": 0
+        },
+        {
+          "field": "sealMm",
+          "eq": 50
+        }
+      ]
+    },
+    {
+      "id": "sewer-gas",
+      "kind": "estimated",
+      "steps": [
+        0,
+        2,
+        6
+      ],
+      "text": "Sewer gas has gases in it that are harmful to breathe. The water in a trap blocks it from coming up into the room.",
+      "basis": "General health and plumbing statement; not pinned to a source text. The lesson gives no gas levels."
+    },
+    {
+      "id": "aav-shut",
+      "kind": "estimated",
+      "steps": [
+        1,
+        2
+      ],
+      "text": "With nothing pulling on the drain, an air admittance valve stays shut, and it never opens outward.",
+      "basis": "General description of how these valves work; not pinned to a source text."
+    },
+    {
+      "id": "sink-alone",
+      "kind": "illustrative",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "aav",
+      "text": "A sink draining on its own pulls very little air down the drain, so in this step the model counts no water falling down the stack: the suction is 0 Pa and the valve stays shut.",
+      "basis": "Modelling choice for this step: Water falling is set to 0 L/s. With no air demand the suction is 0 Pa, below the valve's 50 Pa opening, so the valve passes 0.0 L/s and the seal stays at 50 mm.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 0
+        },
+        {
+          "field": "valveOpen",
+          "eq": false
+        },
+        {
+          "field": "valveAirLs",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "sink-only",
+      "kind": "illustrative",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "roof",
+      "text": "This step counts only the sink draining, so the model has no water falling down the stack: the suction is 0 Pa and the seal stays at 50 mm.",
+      "basis": "Modelling choice for this step: Water falling is set to 0 L/s. With no air demand the suction is 0 Pa and the seal stays at 50 mm. The sink's own flow is drawn but not modelled.",
+      "checks": [
+        {
+          "field": "waterLs",
+          "eq": 0
+        },
+        {
+          "field": "suctionPa",
+          "eq": 0
+        },
+        {
+          "field": "sealMm",
+          "eq": 50
+        }
+      ]
+    },
+    {
+      "id": "stack-bottom",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "At the foot of the stack a long sweep turns the flow into the building drain under the basement floor, which slopes to the foundation wall and on to the city sewer. A cleanout near the foot of the stack gives a plumber a way into the pipe.",
+      "basis": "General description of a building drain; not pinned to a source text."
+    },
+    {
+      "id": "air-drag",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "text": "Falling water drags air down the stack with it, about 10 litres of air for each litre of water in this model, and the vent lets that air in from outdoors.",
+      "basis": "The 10 to 1 ratio is an assumption for a stack with water falling in it; real ratios depend on the pipe and the flow."
+    },
+    {
+      "id": "roof-preset",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "roof",
+      "text": "At 1 L/s of water with the vent fully open, the model draws 10 L/s of outdoor air in at the roof and the suction at the sink trap is 130 Pa.",
+      "basis": "Air 10 x 1 = 10 L/s = 0.010 m3/s. Speed 0.010 / (0.6 x 1.13 x 10^-3) = 14.7 m/s. Suction 0.5 x 1.2 x 14.7^2 = 130 Pa. The opening, coefficient and air ratio are assumptions.",
+      "checks": [
+        {
+          "field": "airDemandLs",
+          "eq": 10
+        },
+        {
+          "field": "ventAirLs",
+          "eq": 10
+        },
+        {
+          "field": "suctionPa",
+          "eq": 130
+        }
+      ]
+    },
+    {
+      "id": "aav-preset",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "aav",
+      "text": "With the valve fitted, at 1 L/s of water and the vent fully open, the model's valve opens once the suction passes 50 Pa. About 6.7 L/s then comes from the roof and 3.3 L/s from the valve, and the suction at the trap is 58 Pa.",
+      "basis": "The valve opens at 50 Pa (an assumption). The model finds the suction at which roof and valve together pass 10 L/s: at 58 Pa the roof passes 0.6 x 1.13 x 10^-3 x 9.8 m/s = 6.7 L/s, and the valve passes 0.6 x 1.5 x 10^-3 x 3.7 m/s = 3.3 L/s.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 58
+        },
+        {
+          "field": "ventAirLs",
+          "eq": 6.7
+        },
+        {
+          "field": "valveAirLs",
+          "eq": 3.3
+        },
+        {
+          "field": "valveOpen",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "blockage",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "In very cold weather frost can build up inside the top of a vent pipe, and leaves, nests or snow can block it too. A smaller opening needs more suction to pass the same air.",
+      "basis": "General statement about plumbing vents in cold climates; not pinned to a source text. Vent tops are often enlarged under the roof to slow frost closure."
+    },
+    {
+      "id": "roof-60",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "roof",
+      "text": "In this model, with the vent 60 per cent open and 1 L/s falling, the suction at the trap rises to 360 Pa and only 13.3 mm of seal is left.",
+      "basis": "Speed 0.010 / (0.6 x 1.13 x 10^-3 x 0.6) = 24.6 m/s; 0.5 x 1.2 x 24.6^2 = 360 Pa; 360 / 9.81 = 36.7 mm pulled; 50 - 36.7 = 13.3 mm.",
+      "checks": [
+        {
+          "field": "ventPct",
+          "eq": 60
+        },
+        {
+          "field": "suctionPa",
+          "eq": 360
+        },
+        {
+          "field": "sealMm",
+          "eq": 13.3
+        }
+      ]
+    },
+    {
+      "id": "aav-60",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "aav",
+      "text": "With the valve fitted and the vent 60 per cent open, the valve lets in more than half of the air, the suction only rises to 73 Pa and 42.6 mm of seal is left in this model.",
+      "basis": "The model balances roof and valve: at 73 Pa the roof passes 4.5 L/s and the valve 5.5 L/s. 73 / 9.81 = 7.4 mm pulled; 50 - 7.4 = 42.6 mm. At the fully open vent the suction is 58 Pa, so it rises to 73 Pa here.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 73
+        },
+        {
+          "field": "sealMm",
+          "eq": 42.6
+        },
+        {
+          "field": "valveAirLs",
+          "eq": 5.5
+        },
+        {
+          "field": "ventAirLs",
+          "eq": 4.5
+        }
+      ]
+    },
+    {
+      "id": "gurgle",
+      "kind": "estimated",
+      "steps": [
+        5,
+        6
+      ],
+      "text": "Gurgling at a sink, or a loud glug after a flush, often means the vent cannot let air in fast enough and the trap seal is being pulled.",
+      "basis": "General troubleshooting description; not pinned to a source text. Other causes are possible."
+    },
+    {
+      "id": "problems",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "A slow drain is usually hair, grease or soap built up in the trap or the pipe. A sewer smell can come from a floor drain whose trap has dried out, from a seal pulled out by a blocked vent, or from a failed air admittance valve.",
+      "basis": "General troubleshooting description; not pinned to a source text. Other causes are possible."
+    },
+    {
+      "id": "roof-30",
+      "kind": "illustrative",
+      "steps": [
+        6
+      ],
+      "when": "preset",
+      "variant": "roof",
+      "text": "In this model, with the vent 30 per cent open and 1 L/s falling, the suction could pull more than the whole 50 mm seal, so the seal breaks and, while water falls, room air is pulled down through the empty trap into the drain.",
+      "basis": "Roof alone would need 0.5 x 1.2 x (0.010 / (0.6 x 1.13 x 10^-3 x 0.3))^2 = 1,440 Pa, more than the 490 Pa a 50 mm seal holds back (50 x 9.81). The model pins the suction at 490 Pa: the roof passes 5.8 L/s and the other 4.2 L/s comes through the trap.",
+      "checks": [
+        {
+          "field": "broken",
+          "eq": true
+        },
+        {
+          "field": "sealMm",
+          "eq": 0
+        },
+        {
+          "field": "suctionPa",
+          "eq": 490
+        },
+        {
+          "field": "trapAirLs",
+          "eq": 4.2
+        }
+      ]
+    },
+    {
+      "id": "broken-after",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "When air breaks through a trap seal it carries water out with it, so once the water stops the trap may be left too low to block sewer gas, which can then come up into the room the way it rises from a dried-out floor drain.",
+      "basis": "General description of trap siphonage; not pinned to a source text. The model does not track how much water is left in the trap after a surge."
+    },
+    {
+      "id": "aav-30",
+      "kind": "illustrative",
+      "steps": [
+        6
+      ],
+      "when": "preset",
+      "variant": "aav",
+      "text": "With the valve fitted and the vent 30 per cent open, this model still keeps 40.7 mm of seal at the sink.",
+      "basis": "At 91 Pa the roof passes 2.5 L/s and the valve 7.5 L/s. 91 / 9.81 = 9.3 mm pulled; 50 - 9.3 = 40.7 mm.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 91
+        },
+        {
+          "field": "sealMm",
+          "eq": 40.7
+        },
+        {
+          "field": "broken",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "A sewer smell that keeps coming back needs a licensed plumber. Never mix drain cleaners.",
+      "basis": "General safety advice; not pinned to a source text. Mixed drain cleaners can react and give off harmful gas."
+    },
+    {
+      "id": "permit",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "Changes to drains and vents should be done by a licensed plumber and usually need a permit.",
+      "basis": "General statement about plumbing work in Canada; not pinned to a source text. Rules differ between provinces and towns, and some let owners take out a permit for work on their own home."
+    },
+    {
+      "id": "target",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "In this lesson a trap should keep at least half its seal while water falls, which is 25 mm in this model.",
+      "basis": "Half of the assumed 50 mm seal, a target chosen for this lesson.",
+      "checks": [
+        {
+          "field": "targetSealMm",
+          "eq": 25
+        }
+      ]
+    },
+    {
+      "id": "threshold",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "With the roof vent alone and 1.0 L/s falling, the model keeps 26.5 mm of seal at 75 per cent open and leaves 23.0 mm at 70 per cent open. With the valve fitted it keeps 37.4 mm even with the roof vent fully closed.",
+      "basis": "75 %: 0.5 x 1.2 x (0.010 / (0.6 x 1.13 x 10^-3 x 0.75))^2 = 230 Pa; 230 / 9.81 = 23.5 mm; 50 - 23.5 = 26.5 mm. 70 %: 264 Pa, 26.9 mm pulled, 23.0 mm left. Valve alone at 0 %: 0.5 x 1.2 x (0.010 / (0.6 x 1.5 x 10^-3))^2 = 74 Pa above its 50 Pa opening, 124 Pa in all, 12.6 mm pulled, 37.4 mm left."
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model, with 1.0 L/s of water falling, this is the most closed vent setting where the trap still keeps at least 25 mm of seal.",
+      "basis": "Model rule: mostClosedSafe is true when the seal is at least 25 mm and either the vent is at 0 % or one 5 % step more closed would leave less than 25 mm. The challenge also needs Water falling at exactly 1.0 L/s.",
+      "checks": [
+        {
+          "field": "waterLs",
+          "eq": 1
+        },
+        {
+          "field": "mostClosedSafe",
+          "eq": true
+        },
+        {
+          "field": "meetsTarget",
+          "eq": true
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "drain-system"
+      ],
+      "narration": [
+        "drain-system",
+        "traps",
+        "drawing"
+      ],
+      "variant.aav": [
+        "drain-system",
+        "traps",
+        "aav-what",
+        "drawing"
+      ],
+      "callout.0": [
+        "drawing",
+        "drain-system"
+      ],
+      "callout.1": [
+        "drawing",
+        "traps"
+      ]
+    },
+    {
+      "title": [
+        "sink-path"
+      ],
+      "narration": [
+        "sink-path",
+        "traps",
+        "arm-slope",
+        "drawing",
+        "sink-only"
+      ],
+      "variant.aav": [
+        "sink-path",
+        "arm-slope",
+        "drawing",
+        "aav-what",
+        "aav-shut",
+        "sink-alone"
+      ],
+      "callout.0": [
+        "drawing",
+        "traps"
+      ],
+      "callout.1": [
+        "drawing",
+        "sink-path"
+      ]
+    },
+    {
+      "title": [
+        "sewer-gas",
+        "traps"
+      ],
+      "narration": [
+        "seal-depth",
+        "sewer-gas",
+        "traps"
+      ],
+      "variant.aav": [
+        "seal-depth",
+        "sewer-gas",
+        "aav-shut",
+        "aav-what"
+      ],
+      "callout.0": [
+        "drawing",
+        "seal-depth"
+      ],
+      "callout.1": [
+        "drawing",
+        "traps"
+      ]
+    },
+    {
+      "title": [
+        "stack-bottom"
+      ],
+      "narration": [
+        "stack-bottom",
+        "traps"
+      ],
+      "variant.aav": [
+        "stack-bottom",
+        "traps"
+      ],
+      "callout.0": [
+        "drawing",
+        "stack-bottom"
+      ],
+      "callout.1": [
+        "drawing",
+        "stack-bottom"
+      ]
+    },
+    {
+      "title": [
+        "air-drag",
+        "drain-system"
+      ],
+      "narration": [
+        "drawing",
+        "air-drag",
+        "drain-system",
+        "roof-preset"
+      ],
+      "variant.aav": [
+        "drawing",
+        "air-drag",
+        "aav-what",
+        "aav-preset"
+      ],
+      "callout.0": [
+        "drawing",
+        "drain-system"
+      ],
+      "callout.1": [
+        "drawing",
+        "drain-system"
+      ]
+    },
+    {
+      "title": [
+        "blockage",
+        "roof-60"
+      ],
+      "narration": [
+        "blockage",
+        "roof-60",
+        "gurgle"
+      ],
+      "variant.aav": [
+        "blockage",
+        "aav-60",
+        "aav-what"
+      ],
+      "callout.0": [
+        "drawing",
+        "blockage"
+      ],
+      "callout.1": [
+        "drawing",
+        "roof-60"
+      ]
+    },
+    {
+      "title": [
+        "problems",
+        "safety"
+      ],
+      "narration": [
+        "gurgle",
+        "problems",
+        "roof-30",
+        "broken-after",
+        "safety"
+      ],
+      "variant.aav": [
+        "gurgle",
+        "problems",
+        "aav-30",
+        "safety"
+      ],
+      "callout.0": [
+        "drawing",
+        "problems"
+      ],
+      "callout.1": [
+        "drawing",
+        "traps"
+      ]
+    },
+    {
+      "title": [
+        "threshold",
+        "target"
+      ],
+      "narration": [
+        "target",
+        "threshold",
+        "permit"
+      ],
+      "variant.aav": [
+        "target",
+        "threshold",
+        "aav-what",
+        "permit"
+      ],
+      "callout.0": [
+        "drawing",
+        "drain-system"
+      ],
+      "callout.1": [
+        "drawing",
+        "traps"
+      ],
+      "prompt": [
+        "challenge",
+        "target",
+        "threshold"
+      ],
+      "success": [
+        "challenge",
+        "aav-what"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "roof-preset",
+      "claim": "roof-preset",
+      "step": 4,
+      "variant": "roof",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 100
+      },
+      "basis": "0.5 x 1.2 x (0.010 / (0.6 x 1.1341 x 10^-3))^2 = 129.6 Pa, shown as 130; 129.6 / 9.81 = 13.2 mm pulled, 36.8 mm left.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 130
+        },
+        {
+          "field": "sealMm",
+          "eq": 36.8
+        },
+        {
+          "field": "ventAirLs",
+          "eq": 10
+        }
+      ]
+    },
+    {
+      "id": "aav-preset",
+      "claim": "aav-preset",
+      "step": 4,
+      "variant": "aav",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 100
+      },
+      "basis": "Roof alone would need 130 Pa, above the 50 Pa opening, so the valve opens. Balance at 58 Pa: roof 6.7 L/s plus valve 3.3 L/s = 10 L/s; 58 / 9.81 = 5.9 mm pulled, 44.1 mm left.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 58
+        },
+        {
+          "field": "sealMm",
+          "eq": 44.1
+        },
+        {
+          "field": "valveAirLs",
+          "eq": 3.3
+        }
+      ]
+    },
+    {
+      "id": "roof-75-accepted",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "roof",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 75
+      },
+      "accepted": true,
+      "basis": "At 75 % the seal is 26.5 mm (at least 25); one step more closed, 70 %, leaves 23.0 mm.",
+      "checks": [
+        {
+          "field": "sealMm",
+          "eq": 26.5
+        },
+        {
+          "field": "mostClosedSafe",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "roof-70-rejected",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "roof",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 70
+      },
+      "accepted": false,
+      "basis": "At 70 % the suction is 264 Pa and only 23.0 mm is left, below the 25 mm target.",
+      "checks": [
+        {
+          "field": "sealMm",
+          "eq": 23
+        },
+        {
+          "field": "meetsTarget",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "roof-80-rejected",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "roof",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 80
+      },
+      "accepted": false,
+      "basis": "At 80 % the seal is 29.4 mm, but 75 % still keeps 26.5 mm, so 80 % is not the most closed safe setting.",
+      "checks": [
+        {
+          "field": "sealMm",
+          "eq": 29.4
+        },
+        {
+          "field": "meetsTarget",
+          "eq": true
+        },
+        {
+          "field": "mostClosedSafe",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "roof-water-changed-rejected",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "roof",
+      "params": {
+        "waterLs": 1.1,
+        "ventPct": 75
+      },
+      "accepted": false,
+      "basis": "The challenge asks for 1.0 L/s; at 1.1 L/s and 75 % the suction is 279 Pa and 21.6 mm is left.",
+      "checks": [
+        {
+          "field": "meetsTarget",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "aav-0-accepted",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "aav",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 0
+      },
+      "accepted": true,
+      "basis": "With the roof vent closed the valve passes all 10 L/s at 124 Pa, leaving 37.4 mm; 0 % is the most closed setting there is.",
+      "checks": [
+        {
+          "field": "sealMm",
+          "eq": 37.4
+        },
+        {
+          "field": "valveAirLs",
+          "eq": 10
+        },
+        {
+          "field": "mostClosedSafe",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "aav-5-rejected",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "aav",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 5
+      },
+      "accepted": false,
+      "basis": "At 5 % the seal is 38.1 mm, but 0 % still keeps 37.4 mm, so 5 % is not the most closed safe setting.",
+      "checks": [
+        {
+          "field": "sealMm",
+          "eq": 38.1
+        },
+        {
+          "field": "mostClosedSafe",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "roof-30-broken",
+      "claim": "roof-30",
+      "step": 6,
+      "variant": "roof",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 30
+      },
+      "basis": "Roof alone would need about 1,440 Pa, more than the 490 Pa a 50 mm seal holds back, so the seal breaks; the roof passes 5.8 L/s and 4.2 L/s comes through the trap.",
+      "checks": [
+        {
+          "field": "broken",
+          "eq": true
+        },
+        {
+          "field": "trapAirLs",
+          "eq": 4.2
+        }
+      ]
+    },
+    {
+      "id": "seal-at-rest",
+      "claim": "seal-depth",
+      "step": 2,
+      "variant": "roof",
+      "params": {
+        "waterLs": 0,
+        "ventPct": 100
+      },
+      "basis": "No water falling: no air is drawn, the suction is 0 Pa and the full 50 mm seal is left.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 0
+        },
+        {
+          "field": "sealMm",
+          "eq": 50
+        }
+      ]
+    },
+    {
+      "id": "roof-60-case",
+      "claim": "roof-60",
+      "step": 5,
+      "variant": "roof",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 60
+      },
+      "basis": "0.5 x 1.2 x (0.010 / (0.6 x 1.1341 x 10^-3 x 0.6))^2 = 360 Pa; 360 / 9.81 = 36.7 mm pulled; 13.3 mm left.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 360
+        },
+        {
+          "field": "sealMm",
+          "eq": 13.3
+        }
+      ]
+    },
+    {
+      "id": "aav-60-case",
+      "claim": "aav-60",
+      "step": 5,
+      "variant": "aav",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 60
+      },
+      "basis": "Balance at 73 Pa: roof 4.5 L/s plus valve 5.5 L/s = 10 L/s; 7.4 mm pulled, 42.6 mm left.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 73
+        },
+        {
+          "field": "sealMm",
+          "eq": 42.6
+        },
+        {
+          "field": "valveAirLs",
+          "eq": 5.5
+        }
+      ]
+    },
+    {
+      "id": "aav-30-case",
+      "claim": "aav-30",
+      "step": 6,
+      "variant": "aav",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 30
+      },
+      "basis": "Balance at 91 Pa: roof 2.5 L/s plus valve 7.5 L/s; 9.3 mm pulled, 40.7 mm left.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 91
+        },
+        {
+          "field": "sealMm",
+          "eq": 40.7
+        }
+      ]
+    },
+    {
+      "id": "target-case",
+      "claim": "target",
+      "step": 7,
+      "variant": "roof",
+      "params": {
+        "waterLs": 1,
+        "ventPct": 100
+      },
+      "accepted": false,
+      "basis": "The model reports the 25 mm target with every result; at the opening setting the seal is 36.8 mm but the vent can still close further, so the challenge is not met.",
+      "checks": [
+        {
+          "field": "targetSealMm",
+          "eq": 25
+        },
+        {
+          "field": "mostClosedSafe",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "sink-alone-case",
+      "claim": "sink-alone",
+      "step": 1,
+      "variant": "aav",
+      "params": {
+        "waterLs": 0,
+        "ventPct": 100
+      },
+      "basis": "Water falling 0 L/s: air demand 0, so the suction is 0 Pa; 0 is below the 50 Pa opening, so the valve stays shut with 0.0 L/s and the seal is 50.0 mm.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 0
+        },
+        {
+          "field": "valveOpen",
+          "eq": false
+        },
+        {
+          "field": "valveAirLs",
+          "eq": 0
+        },
+        {
+          "field": "sealMm",
+          "eq": 50
+        }
+      ]
+    },
+    {
+      "id": "sink-only-case",
+      "claim": "sink-only",
+      "step": 1,
+      "variant": "roof",
+      "params": {
+        "waterLs": 0,
+        "ventPct": 100
+      },
+      "basis": "Water falling 0 L/s: air demand 10 x 0 = 0 L/s, so no air has to pass the vent and the suction is 0 Pa; 0 / 9.81 = 0 mm pulled, so 50.0 mm of seal is left.",
+      "checks": [
+        {
+          "field": "waterLs",
+          "eq": 0
+        },
+        {
+          "field": "suctionPa",
+          "eq": 0
+        },
+        {
+          "field": "sealMm",
+          "eq": 50
+        }
+      ]
+    }
+  ]
+}

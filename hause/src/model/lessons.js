@@ -142,6 +142,13 @@ export const LESSONS = [
     guides: ["slow-drains", "moved-in"], hazards: ["sewer-backup"],
     words: "septic tank septic system drain field leach field weeping bed sludge scum effluent baffle effluent filter pump chamber float alarm pump out pumping riser lid biomat rural acreage no sewer",
   },
+  {
+    id: "drain-vent", name: "Inside a house drain and vent", kind: "Drains", steps: 8,
+    blurb: "Follow water from a sink through its trap and down the stack, see how the roof vent lets air in, then find how far a blocked vent can close before the trap seal runs low.",
+    for: ["drains--gravity"],
+    guides: ["slow-drains", "strange-smell"], hazards: [],
+    words: "drain vent plumbing vent stack roof vent p-trap trap seal sewer gas gurgle gurgling slow drain air admittance valve cheater vent floor drain cleanout building drain frost vent blocked vent siphon",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
