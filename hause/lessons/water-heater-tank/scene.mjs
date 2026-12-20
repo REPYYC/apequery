@@ -22,10 +22,11 @@ import { FLOW, clay, glow, plate, rod, sceneHandle, solid } from "../_shared/sce
  *     threaded fitting, the water lines through nipples in the top.
  *   - Canonical numbers used by the model: 190 L tank, 11.7 kW gas input, 76 % into the water, cold in at
  *     5 C, stored at 49 to 60 C, exhaust leaving the tank near 280 C.
- *   - Colours follow the house model: cold water blue, hot water red-orange, hot exhaust red, room air
- *     violet-blue, gas yellow.
+ *   - Colours follow the house model: cold water blue, hot water red-orange, hot exhaust red, gas yellow.
+ *     Room air drawn to the burner and into the draft hood is tan, the colour for indoor air on its way out
+ *     of the house, so it cannot be mistaken for cold water. The flame itself is blue, as a gas flame is.
  *
- * Coordinates: 1 unit is about 0.38 m. Y is up, the floor is at Y -1.95. The tank's centre line is the Y axis.
+ * Coordinates: 1 unit is about 0.43 m (the tank drawn here then holds about 190 L). Y is up, the floor is at Y -1.95. The tank's centre line is the Y axis.
  * The camera sits on the +Z side and the cut faces it. Cold comes in on the right (+X), hot leaves on the left (-X).
  * Angles around the tank are measured from +Z toward +X.
  */
@@ -44,7 +45,7 @@ const TWIST = 3.5;         // baffle twist, radians per unit of height
 
 const CAMERA_PRESETS = {
   hero: { position: [-3.4, 2.6, 9.6], target: [-0.05, 0, 0], zoom: 1.0 },
-  cold: { position: [1.8, 1.7, 9.8], target: [0.1, 0, 0], zoom: 1.0 },
+  cold: { position: [-2.8, 1.7, 9.8], target: [0.1, 0, 0], zoom: 1.0 },
   burner: { position: [-2.6, 1.9, 9.6], target: [-0.1, 0, 0], zoom: 1.0 },
   hot: { position: [-2.2, 2.9, 9.5], target: [-0.05, -0.1, 0], zoom: 1.0 },
   safety: { position: [2.4, 2.2, 9.6], target: [0.05, 0, 0], zoom: 1.0 },
@@ -104,7 +105,7 @@ export function mount(canvas, ctx = {}) {
     initialCamera: "hero",
     pixelRatioCap: 2,
   });
-  stage.root.add(baseMount({ y: FLOOR - 0.01, radius: 3.4 }));
+  stage.root.add(baseMount({ y: FLOOR - 0.01, radius: 2.5 })); // small enough to stay clear of the caption bar
 
   /* ---------------------------------------------------------------- jacket, insulation, legs */
   const jacket = new THREE.Group(); jacket.name = "part_jacket";
@@ -147,7 +148,8 @@ export function mount(canvas, ctx = {}) {
     water.add(slab);
     layers.push({ slab, mid: (k + 0.5) / N_LAYERS });
   }
-  stage.registerPart("water", water, { anchor: [0.23 * Math.sin(100 * DEG), 0.95, 0.23 * Math.cos(100 * DEG)], accent: "ember" });
+  // the dot sits on the cut face of the hot layers, far enough right that its label clears the relief valve
+  stage.registerPart("water", water, { anchor: [0.52 * Math.sin(100 * DEG), 0.8, 0.52 * Math.cos(100 * DEG)], accent: "ember" });
 
   /* ---------------------------------------------------------------- cold inlet and dip tube */
   const CX = 0.36; // cold side
@@ -155,8 +157,8 @@ export function mount(canvas, ctx = {}) {
   coldInlet.add(rod(0.052, 0.18, [CX, JACKET_TOP + 0.04, 0], "y", "clayDark"));                  // nipple in the top of the tank
   coldInlet.add(rod(0.04, 0.78, [CX, 2.01, 0], "y", "clayMid", { metalness: 0.3, roughness: 0.45 })); // supply pipe
   coldInlet.add(rod(0.058, 0.13, [CX, 2.02, 0], "y", "clayDark"));                               // shut-off valve body
-  coldInlet.add(plate(0.2, 0.028, 0.05, [CX + 0.07, 2.02, 0.075], "graphite"));                  // its lever handle
-  const coldDown = flowRibbon({ curves: [[[CX, 2.75, 0.07], [CX, 2.2, 0.07], [CX, 1.75, 0.07], [CX, 1.55, 0.05]]], radius: 0.028, color: FLOW.coldWater, speed: 0.7, particleCount: 8, opacity: 0.85 });
+  coldInlet.add(plate(0.2, 0.028, 0.05, [CX + 0.07, 2.02, 0.075], "clayDark"));                  // its lever handle
+  const coldDown = flowRibbon({ curves: [[[CX, 2.42, 0.035], [CX, 2.2, 0.035], [CX, 1.75, 0.035], [CX, 1.55, 0.035]]], radius: 0.028, color: FLOW.coldWater, speed: 0.7, particleCount: 8, opacity: 0.85 });
   coldInlet.add(coldDown.group);
   stage.registerPart("cold_inlet", coldInlet, { anchor: [CX, 2.25, 0.04], accent: "cobalt" });
 
@@ -175,25 +177,25 @@ export function mount(canvas, ctx = {}) {
     radius: 0.026, color: FLOW.coldWater, speed: 0.55, particleCount: 16, opacity: 0.85,
   });
   dipTube.add(coldTube.group, coldSpread.group);
-  stage.registerPart("dip_tube", dipTube, { anchor: [CX + 0.03, -0.35, 0.02], accent: "cobalt" });
+  stage.registerPart("dip_tube", dipTube, { anchor: [CX + 0.044, -0.35, 0.005], accent: "cobalt" });
 
   /* ---------------------------------------------------------------- hot outlet */
-  const HX = -0.4; // hot side
+  const HX = -0.4, HZ = -0.07; // hot side, set a little back so its fitting clears the cut edge of the top
   const hotOutlet = new THREE.Group(); hotOutlet.name = "part_hot_outlet";
-  hotOutlet.add(rod(0.052, 0.4, [HX, 1.43, 0], "y", "clayDark"));                                 // nipple, reaching just under the tank top
-  hotOutlet.add(rod(0.04, 0.78, [HX, 2.01, 0], "y", "clayMid", { metalness: 0.3, roughness: 0.45 }));
+  hotOutlet.add(rod(0.052, 0.4, [HX, 1.43, HZ], "y", "clayDark"));                                 // nipple, reaching just under the tank top
+  hotOutlet.add(rod(0.04, 0.78, [HX, 2.01, HZ], "y", "clayMid", { metalness: 0.3, roughness: 0.45 }));
   // the hottest water gathers under the top of the tank and leaves through the outlet
   const hotGather = flowRibbon({
     curves: [
-      [[0.22, 0.95, 0.14], [0.05, 1.08, 0.17], [-0.2, 1.15, 0.12], [HX + 0.03, 1.17, 0.05], [HX, 1.24, 0.03]],
-      [[-0.52, 0.85, 0.0], [-0.5, 1.02, 0.03], [HX - 0.04, 1.14, 0.04], [HX, 1.24, 0.03]],
-      [[-0.2, 0.8, 0.1], [-0.3, 0.98, 0.08], [HX + 0.02, 1.12, 0.05], [HX, 1.24, 0.03]],
+      [[0.22, 0.95, 0.14], [0.05, 1.08, 0.17], [-0.2, 1.15, 0.12], [HX + 0.03, 1.17, HZ + 0.05], [HX, 1.24, HZ + 0.03]],
+      [[-0.52, 0.85, 0.0], [-0.5, 1.02, 0.03], [HX - 0.04, 1.14, HZ + 0.04], [HX, 1.24, HZ + 0.03]],
+      [[-0.2, 0.8, 0.1], [-0.3, 0.98, 0.08], [HX + 0.02, 1.12, HZ + 0.05], [HX, 1.24, HZ + 0.03]],
     ],
     radius: 0.026, color: FLOW.hotWater, speed: 0.55, particleCount: 14, opacity: 0.9,
   });
-  const hotUp = flowRibbon({ curves: [[[HX, 1.62, 0.06], [HX, 1.9, 0.07], [HX, 2.3, 0.07], [HX, 2.75, 0.07]]], radius: 0.028, color: FLOW.hotWater, speed: 0.7, particleCount: 8, opacity: 0.9 });
+  const hotUp = flowRibbon({ curves: [[[HX, 1.62, HZ + 0.035], [HX, 1.9, HZ + 0.035], [HX, 2.2, HZ + 0.035], [HX, 2.42, HZ + 0.035]]], radius: 0.028, color: FLOW.hotWater, speed: 0.7, particleCount: 8, opacity: 0.9 });
   hotOutlet.add(hotGather.group, hotUp.group);
-  stage.registerPart("hot_outlet", hotOutlet, { anchor: [HX, 2.25, 0.04], accent: "ember" });
+  stage.registerPart("hot_outlet", hotOutlet, { anchor: [HX, 2.25, HZ + 0.04], accent: "ember" });
 
   /* ---------------------------------------------------------------- warmed water rising beside the flue */
   const riseGroup = new THREE.Group(); riseGroup.name = "part_convection";
@@ -221,7 +223,8 @@ export function mount(canvas, ctx = {}) {
   const baffle = new THREE.Mesh(strip, clay("graphite", { side: THREE.DoubleSide, metalness: 0.35, roughness: 0.5 }));
   baffle.castShadow = true;
   flue.add(baffle);
-  stage.registerPart("flue", flue, { anchor: [R_FLUE * Math.sin(66 * DEG), 0.1, R_FLUE * Math.cos(66 * DEG)], accent: "ember" });
+  // the dot sits on the left edge of the opened flue, high enough that a label to its left clears the gas pipe
+  stage.registerPart("flue", flue, { anchor: [R_FLUE * Math.sin(-66 * DEG), 0.75, R_FLUE * Math.cos(-66 * DEG)], accent: "ember" });
 
   /* ---------------------------------------------------------------- draft hood and metal vent */
   const hood = new THREE.Group(); hood.name = "part_draft_hood";
@@ -257,11 +260,19 @@ export function mount(canvas, ctx = {}) {
   burner.add(pilot);
   const GAS_IN = [[-1.1, 0.15, -1.0], [-1.1, 0.15, -0.2], [-1.1, 0.06, -0.03], [-1.1, -0.2, 0], [-1.1, -0.92, 0]];
   const gasFlow = flowRibbon({
-    curves: [[...GAS_IN.map(([x, y, z]) => [x, y, z + 0.055]), [-0.98, -0.92, 0.055], [-0.86, -1.0, 0.05], ...TUBE.slice(1).map(([x, y, z]) => [x, y, z + 0.045]), [0, BURN_Y - 0.04, 0.04]]],
+    // the gas line rides on the face of its pipe: on top of the run from the wall, on the front of the drop,
+    // straight across the tee into the control, then out of the control's bottom along the burner tube
+    curves: [[
+      ...GAS_IN.map(([x, y, z]) => (z < -0.1 ? [x, y + 0.03, z] : [x, y, z + 0.03])),
+      [-1.03, -0.92, 0.03], [-0.95, -0.92, 0.03], [-0.85, -1.0, 0.03],
+      ...TUBE.slice(1).map(([x, y, z]) => [x, y, z + 0.025]), [0, BURN_Y - 0.04, 0.04],
+    ]],
     radius: 0.014, color: FLOW.gas, speed: 0.6, particleCount: 14, opacity: 0.9,
   });
   burner.add(gasFlow.group);
-  stage.registerPart("burner", burner, { anchor: [-0.1, BURN_Y + 0.03, 0.17], accent: "ember" });
+  // The label's dot lands on the front left rim of the burner head. It is kept left of the centre line so the
+  // label drops to the lower left, below the gas pipework and the grommet.
+  stage.registerPart("burner", burner, { anchor: [-0.17, BURN_Y - 0.02, 0.1], accent: "ember" });
 
   /* ---------------------------------------------------------------- gas valve and thermostat, gas supply pipe */
   const gasValve = new THREE.Group(); gasValve.name = "part_gas_valve";
@@ -273,29 +284,31 @@ export function mount(canvas, ctx = {}) {
   dial.add(plate(0.022, 0.075, 0.012, [0, 0.03, 0.022], "graphite"));
   dial.position.set(-0.85, -0.8, 0.147);
   gasValve.add(dial);
-  gasValve.add(pipe({ points: GAS_IN, r: 0.035, tone: "graphite", flanges: false }));             // gas supply, from the wall behind
-  gasValve.add(rod(0.048, 0.11, [-1.1, -0.92, 0], "y", "graphite"));                              // tee
-  gasValve.add(rod(0.035, 0.16, [-1.03, -0.92, 0], "x", "graphite"));                             // into the control
-  gasValve.add(rod(0.035, 0.34, [-1.1, -1.14, 0], "y", "graphite"));                              // drip leg: a capped stub that catches dirt
-  gasValve.add(rod(0.047, 0.05, [-1.1, -1.32, 0], "y", "graphite"));
+  // The gas piping is drawn in a mid-dark tone, not black, so it still shows against the dark backdrop.
+  gasValve.add(pipe({ points: GAS_IN, r: 0.035, tone: "clayDark", flanges: false }));             // gas supply, from the wall behind
+  gasValve.add(rod(0.05, 0.09, [-1.1, 0.15, -0.99], "z", "clayDark"));                            // coupling where the drawing cuts the supply line off
+  gasValve.add(rod(0.048, 0.11, [-1.1, -0.92, 0], "y", "clayDark"));                              // tee
+  gasValve.add(rod(0.035, 0.16, [-1.03, -0.92, 0], "x", "clayDark"));                             // into the control
+  gasValve.add(rod(0.035, 0.34, [-1.1, -1.14, 0], "y", "clayDark"));                              // drip leg: a capped stub that catches dirt
+  gasValve.add(rod(0.047, 0.05, [-1.1, -1.32, 0], "y", "clayDark"));
   stage.registerPart("gas_valve", gasValve, { anchor: [-0.85, -0.95, 0.135], accent: "gold" });
 
   /* ---------------------------------------------------------------- anode rod */
   const anode = new THREE.Group(); anode.name = "part_anode";
   const AX = -0.22, AZ = 0.03;
-  anode.add(solid(new THREE.CylinderGeometry(0.052, 0.052, 0.045, 6), "graphite").translateX(AX).translateY(JACKET_TOP + 0.02).translateZ(AZ)); // hex head on top
+  anode.add(solid(new THREE.CylinderGeometry(0.052, 0.052, 0.045, 6), "clayDark").translateX(AX).translateY(JACKET_TOP + 0.02).translateZ(AZ)); // hex head on top
   anode.add(rod(0.009, 2.1, [AX, 0.47, AZ], "y", "graphite", { metalness: 0.5 }));               // steel core wire
   // the soft metal around the wire, eaten away unevenly and thinnest at the bottom
   const BITE = [0.036, 0.034, 0.036, 0.031, 0.033, 0.027, 0.029, 0.022, 0.024, 0.017];
   BITE.forEach((r, i) => anode.add(rod(r, 0.178, [AX, 1.4 - 0.09 - i * 0.18, AZ], "y", "clayMid", { roughness: 0.95 })));
-  stage.registerPart("anode", anode, { anchor: [AX, 0.2, AZ + 0.033], accent: "teal" });
+  stage.registerPart("anode", anode, { anchor: [AX, 0.8, AZ + 0.035], accent: "teal" }); // high enough that its label clears the gas pipe
 
   /* ---------------------------------------------------------------- relief valve and its discharge pipe */
   const relief = new THREE.Group(); relief.name = "part_relief_valve";
   relief.add(rod(0.06, 0.3, [0.71, 1.05, 0], "x", "clayDark", { metalness: 0.3 }));               // valve body, screwed into the tank
   relief.add(rod(0.02, 0.1, [0.51, 1.05, 0], "x", "clayLight", { metalness: 0.5 }));              // sensing probe in the hot water
-  relief.add(plate(0.2, 0.022, 0.045, [0.78, 1.14, 0], "graphite"));                              // test lever
-  relief.add(rod(0.014, 0.07, [0.72, 1.11, 0], "y", "graphite"));
+  relief.add(plate(0.2, 0.022, 0.045, [0.78, 1.14, 0], "clayMid"));                               // test lever
+  relief.add(rod(0.014, 0.07, [0.72, 1.11, 0], "y", "clayMid"));
   relief.add(rod(0.036, 2.8, [0.83, -0.33, 0], "y", "clayMid", { metalness: 0.3, roughness: 0.45 })); // discharge pipe: open at the bottom, just above the floor
   relief.rotation.y = 7 * DEG; // sits a little behind the right-hand edge of the cut
   stage.registerPart("relief_valve", relief, { anchor: [0.76, 1.05, 0.06], accent: "orange" });
@@ -303,8 +316,8 @@ export function mount(canvas, ctx = {}) {
   /* ---------------------------------------------------------------- drain valve */
   const drain = new THREE.Group(); drain.name = "part_drain_valve";
   drain.add(rod(0.042, 0.3, [0.71, -1.08, 0], "x", "clayDark", { metalness: 0.3 }));
-  drain.add(rod(0.055, 0.05, [0.875, -1.08, 0], "x", "graphite"));                                // hose thread
-  drain.add(rod(0.012, 0.07, [0.78, -1.03, 0], "y", "graphite"));
+  drain.add(rod(0.055, 0.05, [0.875, -1.08, 0], "x", "clayMid"));                                 // hose thread
+  drain.add(rod(0.012, 0.07, [0.78, -1.03, 0], "y", "clayMid"));
   drain.add(rod(0.055, 0.025, [0.78, -0.99, 0], "y", "clayLight"));                               // handle
   drain.rotation.y = -8 * DEG;
   stage.registerPart("drain_valve", drain, { anchor: [0.8, -1.08, 0.045], accent: "teal" });
@@ -314,8 +327,10 @@ export function mount(canvas, ctx = {}) {
   const helix = [];
   for (let y = -0.95; y <= 1.62; y += 0.1) { const a = TWIST * y; helix.push([0.05 * Math.sin(a), y, 0.05 * Math.cos(a)]); }
   const exhaust = flowRibbon({
-    curves: [[[0.0, -1.3, 0.04], [0.02, -1.12, 0.04], ...helix, [0, 1.78, 0.04], [0, 1.98, 0.04], [0, 2.3, 0.04], [0, 2.62, 0.04], [0, 2.95, 0.04]]],
-    radius: 0.032, color: FLOW.flueHot, speed: 0.8, particleCount: 26, opacity: 0.85,
+    curves: [[[0.0, -1.3, 0.04], [0.02, -1.12, 0.04], ...helix, [0, 1.78, 0.04], [0, 1.98, 0.04], [0, 2.2, 0.04], [0, 2.42, 0.04], [0, 2.6, 0.04]]],
+    // red in the flue, paling toward grey up the vent once room air has joined it at the draft hood,
+    // so it does not read as a second hot water pipe
+    radius: 0.032, color: FLOW.flueHot, colorStops: { start: FLOW.flueHot, mid: FLOW.flueHot, end: FLOW.flueCool, midAt: 0.78 }, speed: 0.8, particleCount: 26, opacity: 0.85,
   });
   flueFlow.add(exhaust.group);
   stage.registerPart("flue_flow", flueFlow, { anchor: [0, 2.5, 0.06], accent: "ember" });
@@ -327,17 +342,17 @@ export function mount(canvas, ctx = {}) {
       [[-1.0, -1.82, 0.75], [-0.6, -1.9, 0.5], [-0.2, -1.9, 0.2], [-0.07, -1.8, 0.08], [-0.08, -1.62, 0.1]],
       [[0.95, -1.82, 0.8], [0.6, -1.9, 0.5], [0.2, -1.9, 0.2], [0.07, -1.8, 0.08], [0.08, -1.62, 0.1]],
     ],
-    radius: 0.024, color: FLOW.returnAir, speed: 0.5, particleCount: 10, opacity: 0.55,
+    radius: 0.024, color: FLOW.staleAir, speed: 0.5, particleCount: 10, opacity: 0.8,
   });
   const hoodAir = flowRibbon({
     curves: [
       [[-0.75, 1.62, 0.45], [-0.45, 1.68, 0.3], [-0.22, 1.74, 0.16], [-0.1, 1.86, 0.08], [-0.05, 2.05, 0.05]],
       [[0.75, 1.62, 0.45], [0.45, 1.68, 0.3], [0.22, 1.74, 0.16], [0.1, 1.86, 0.08], [0.05, 2.05, 0.05]],
     ],
-    radius: 0.022, color: FLOW.returnAir, colorStops: { start: FLOW.returnAir, mid: FLOW.returnAir, end: FLOW.flueHot, midAt: 0.7 }, speed: 0.5, particleCount: 10, opacity: 0.55,
+    radius: 0.022, color: FLOW.staleAir, colorStops: { start: FLOW.staleAir, mid: FLOW.staleAir, end: FLOW.flueHot, midAt: 0.7 }, speed: 0.5, particleCount: 10, opacity: 0.8,
   });
   roomAir.add(burnerAir.group, hoodAir.group);
-  stage.registerPart("room_air", roomAir, { anchor: [-0.45, 1.68, 0.3], accent: "cobalt" });
+  stage.registerPart("room_air", roomAir, { anchor: [-0.45, 1.68, 0.3], accent: "gold" });
 
   const tmp = new THREE.Color(), top = new THREE.Color();
   let boundary = null;

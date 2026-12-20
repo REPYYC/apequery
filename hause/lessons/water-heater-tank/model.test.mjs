@@ -135,6 +135,59 @@ describe("water-heater-tank simulation model", () => {
     }
   });
 
+  it("a time past 16 hours is shown as a bound and never as a clipped number", () => {
+    assert.equal(SPEC.minutesCap, 960); // 960 minutes is 16 hours
+    // The formula, worked here without the model: usable litres / (draw - recovery).
+    const formula = (draw, set) => {
+      const recovery = ((11.7 * 0.76) / (4.186 * (set - 5))) * 60; // L/min
+      return draw > recovery ? (190 * 0.7) / (draw - recovery) : null;
+    };
+    const capped = [];
+    for (const name of Object.keys(VARIANTS)) {
+      for (let set = 49; set <= 60; set++) {
+        for (let draw = 0; draw <= 20; draw += 0.5) {
+          const s = simModel({ drawLpm: draw, setTempC: set }, name);
+          const raw = formula(draw, set);
+          if (draw === 0) {
+            assert.equal(s.lastsText, "no draw");
+            assert.equal(s.minutesCapped, false);
+          } else if (raw === null) {
+            assert.equal(s.keepsUp, true);
+            assert.equal(s.lastsText, "no limit");
+            assert.equal(s.minutesCapped, false);
+          } else if (Math.round(raw * 10) / 10 > 960) {
+            assert.equal(s.keepsUp, false);
+            assert.equal(s.minutesCapped, true);
+            assert.equal(s.minutesLeft, 960);
+            assert.equal(s.lastsText, "over 16 hours");
+            assert.equal(s.runsShort, false);
+            if (name === "shower") capped.push(`${set} C, ${draw} L/min`);
+          } else {
+            // an exact number: the readout prints the formula's value to one decimal
+            assert.equal(s.minutesCapped, false);
+            assert.ok(Math.abs(s.minutesLeft - raw) <= 0.05 + 1e-9, `${set} C, ${draw} L/min`);
+            assert.equal(s.lastsText, `${s.minutesLeft.toFixed(1)} min`);
+          }
+        }
+      }
+    }
+    // Only four slider states pass 16 hours, each one notch above the recovery rate:
+    //   49 C, 3.0 L/min: 133 / (3.0 - 2.89667) = 1,287 minutes
+    //   56 C, 2.5 L/min: 133 / (2.5 - 2.49909) = about 145,600 minutes
+    //   57 C, 2.5 L/min: 133 / (2.5 - 2.45103) = 2,716 minutes
+    //   58 C, 2.5 L/min: 133 / (2.5 - 2.40478) = 1,397 minutes
+    assert.deepEqual(capped, ["49 C, 3 L/min", "56 C, 2.5 L/min", "57 C, 2.5 L/min", "58 C, 2.5 L/min"]);
+    // the nearest states that are not capped keep their exact numbers
+    assert.equal(simModel({ drawLpm: 2.5, setTempC: 59 }, "shower").lastsText, "951.7 min"); // 133 / (2.5 - 2.36025)
+    assert.equal(simModel({ drawLpm: 3, setTempC: 50 }, "shower").lastsText, "793.1 min"); // 133 / (3.0 - 2.8323)
+    // the presets, and a whole number of minutes keeps its decimal
+    assert.equal(simModel({}, "shower").lastsText, "36.1 min");
+    assert.equal(simModel({}, "idle").lastsText, "no draw");
+    assert.equal(simModel({ drawLpm: 2, setTempC: 60 }, "shower").lastsText, "no limit");
+    assert.equal(simModel({ drawLpm: 11.5, setTempC: 53 }, "shower").lastsText, "15.0 min"); // 15.04, not under 15
+    assert.equal(simModel({ drawLpm: 11.5, setTempC: 53 }, "shower").runsShort, false);
+  });
+
   it("clamps bad input", () => {
     const s = simModel({ drawLpm: Number.NaN, setTempC: 9999 }, "nope");
     assert.equal(s.variant, BASE_VARIANT);

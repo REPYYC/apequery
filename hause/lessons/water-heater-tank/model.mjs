@@ -11,6 +11,7 @@
 //   recovery                8.892 / (4.186 x 55)               = 0.03862 kg/s = 2.317 L/min = 139 L/h
 //   usable stored water     190 L x 0.70                       = 133 L
 //   one shower, 6 L/min     133 / (6 - 2.317)                  = 36.1 minutes
+//   slow draw, 2.5 L/min   133 / (2.5 - 2.317)                = 728.1 minutes (anything past 960 reads over 16 hours)
 //   one shower's tank draw  9.5 L/min x (40 - 5) / (60 - 5)    = 6.0 L/min
 //   exhaust leaving tank    20 C + 0.14 x 37,300 / (18.224 x 1.1) = 20 + 260.5 = 280 C
 
@@ -38,7 +39,9 @@ export const SPEC = {
   latentShare: 0.1, // heat carried off as uncondensed water vapour: (37.3 - 33.6) / 37.3
   flueGasKgPerM3Gas: 18.224, // 0.68 kg methane per m3 x (1 + 17.2 kg air per kg x 1.5), that is 50 % excess air
   flueGasCp: 1.1, // kJ/(kg K)
-  minutesCap: 999, // shown instead of an endless number when the burner keeps up
+  // Longest time the model reports: 960 minutes is 16 hours. A draw only just above the recovery rate would
+  // take days to empty the tank, far longer than a steady draw lasts, so the readout says over 16 hours.
+  minutesCap: 960,
   challengeMinutes: 15,
 };
 
@@ -71,7 +74,17 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
   const usableL = SPEC.tankL * SPEC.usableShare;
   const netLpm = drawLpm - recoveryLpm;
   const keepsUp = netLpm <= 0;
-  const minutesLeft = keepsUp ? SPEC.minutesCap : Math.min(SPEC.minutesCap, round1(usableL / netLpm));
+  // usable litres / (draw - recovery), to one decimal. Past the cap the number is held at the cap and flagged,
+  // so the readout can print a bound and never a clipped number.
+  const minutesRaw = keepsUp ? SPEC.minutesCap : round1(usableL / netLpm);
+  const minutesCapped = !keepsUp && minutesRaw > SPEC.minutesCap;
+  const minutesLeft = Math.min(SPEC.minutesCap, minutesRaw);
+  // What the Hot water lasts readout prints.
+  const lastsText =
+    drawLpm === 0 ? "no draw"
+    : keepsUp ? "no limit"
+    : minutesCapped ? `over ${SPEC.minutesCap / 60} hours`
+    : `${minutesLeft.toFixed(1)} min`;
 
   // Steady state: any lasting draw cools the bottom of the tank and brings the burner on.
   const burnerOn = drawLpm > 0;
@@ -97,6 +110,8 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
     usableL: Math.round(usableL),
     keepsUp,
     minutesLeft,
+    minutesCapped,
+    lastsText,
     runsShort: minutesLeft < SPEC.challengeMinutes,
     burnerOn,
     showerDrawLpm,

@@ -22,8 +22,8 @@ const STEPS = [
     reveal: ALL_PARTS,
     camera: { preset: "hero", zoom: 1.0 },
     callouts: [
-      { target: "burner", label: "Gas burner", place: "left" },
-      { target: "flue", label: "Flue", place: "right" },
+      { target: "burner", label: "Gas burner" }, // no fixed side: the label sits low on the left, clear of the gas pipework
+      { target: "flue", label: "Flue", place: "left" },
     ],
     tryOut: null,
   },
@@ -32,7 +32,10 @@ const STEPS = [
     tab: "Cold in",
     title: "Cold water is delivered to the bottom",
     narration:
-      "When someone opens a hot tap, hot water leaves the top of the tank and cold water comes in to replace it. The cold water does not pour in at the top. A plastic pipe called the dip tube carries it down and lets it out near the bottom. That keeps it from mixing with the hot water waiting at the top. This model assumes the cold water arrives at 5 degrees Celsius, as it might in a Calgary winter.",
+      "When someone opens a hot tap, hot water leaves the top of the tank and cold water comes in to replace it. The cold water does not pour in at the top. A pipe called the dip tube, usually plastic, carries it down and lets it out near the bottom. That keeps it from mixing with the hot water waiting at the top. This model assumes the cold water arrives at 5 degrees Celsius, as it might in a Calgary winter.",
+    narrationByVariant: {
+      idle: "In Standby no hot tap is open, so the water in the picture is still. When someone opens a hot tap, hot water leaves the top of the tank and cold water comes in to replace it. The cold water does not pour in at the top. A pipe called the dip tube, usually plastic, carries it down and lets it out near the bottom. That keeps it from mixing with the hot water waiting at the top. This model assumes the cold water arrives at 5 degrees Celsius, as it might in a Calgary winter.",
+    },
     focus: ["cold_inlet", "dip_tube"],
     accents: { cold_inlet: "cobalt", dip_tube: "orange" },
     reveal: ALL_PARTS,
@@ -48,14 +51,17 @@ const STEPS = [
     tab: "Burner",
     title: "The burner heats the tank from below",
     narration:
-      "A thermostat low on the tank feels the water cool and opens the gas valve, and the burner lights. Hot exhaust rises through the flue, where a twisted metal strip called a baffle slows it so more heat passes into the water. In this model 76 percent of the heat in the gas reaches the water. The exhaust still leaves at about 280 degrees Celsius, too hot for plastic pipe, so it goes up a metal vent. Room air joins it at the open cone on top, the draft hood.",
+      "A thermostat low on the tank feels the water cool and opens the gas valve, and the small pilot flame lights the burner. Hot exhaust rises through the flue, where a twisted metal strip called a baffle slows it so more heat passes into the water. In this model 76 percent of the heat in the gas reaches the water. The exhaust still leaves at about 280 degrees Celsius, too hot for plastic pipe, so it goes up a metal vent. Room air joins it at the open cone on top, the draft hood.",
+    narrationByVariant: {
+      idle: "In Standby the burner is off and only the small pilot flame burns. When the thermostat low on the tank feels the water cool, it opens the gas valve and the pilot lights the burner. Hot exhaust then rises through the flue, where a twisted metal strip called a baffle slows it so more heat passes into the water. In this model 76 percent of the heat in the gas reaches the water. With the burner lit, the exhaust leaves at about 280 degrees Celsius, too hot for plastic pipe, so it goes up a metal vent. Room air joins it at the open cone on top, the draft hood.",
+    },
     focus: ["burner", "gas_valve", "flue", "draft_hood", "flue_flow", "room_air"],
-    accents: { burner: "ember", gas_valve: "gold", flue: "orange", draft_hood: "orange", flue_flow: "ember", room_air: "cobalt" },
+    accents: { burner: "ember", gas_valve: "gold", flue: "orange", draft_hood: "orange", flue_flow: "ember", room_air: "gold" },
     reveal: ALL_PARTS,
     camera: { preset: "burner", zoom: 1.0 },
     callouts: [
       { target: "gas_valve", label: "Thermostat and gas valve", place: "left" },
-      { target: "flue", label: "Flue and baffle", place: "right" },
+      { target: "flue", label: "Flue and baffle", place: "left" },
     ],
     tryOut: null,
   },
@@ -64,7 +70,10 @@ const STEPS = [
     tab: "Hot out",
     title: "Hot water rises and leaves from the top",
     narration:
-      "Warm water is lighter than cold water, so water heated at the bottom and along the flue rises. The hottest water collects under the top of the tank, right where the hot outlet is. Set to 60 degrees Celsius, the burner can heat about 139 litres an hour. That is its recovery rate. One shower takes about 6 litres a minute, more than the burner can replace, so the cold layer grows from the bottom up.",
+      "Warm water is lighter than cold water, so water heated at the bottom and along the flue rises. The hottest water collects under the top of the tank, right where the hot outlet is. Set to 60 degrees Celsius, the burner can heat about 139 litres an hour. That is its recovery rate. At that setting one shower takes about 6 litres a minute from the tank, more than the burner can replace, so the cold layer grows from the bottom up.",
+    narrationByVariant: {
+      idle: "Warm water is lighter than cold water, so water heated at the bottom and along the flue rises. The hottest water collects under the top of the tank, right where the hot outlet is. In Standby nothing is drawn, so the cold layer at the bottom stays thin. Set to 60 degrees Celsius, the burner can heat about 139 litres an hour. That is its recovery rate. At that setting one shower would take about 6 litres a minute from the tank, more than the burner can replace, and the cold layer would grow from the bottom up.",
+    },
     focus: ["hot_outlet", "convection", "water"],
     accents: { hot_outlet: "ember", convection: "ember", water: "ember" },
     reveal: ALL_PARTS,
@@ -80,7 +89,7 @@ const STEPS = [
     tab: "Safety",
     title: "Parts that protect the tank and the house",
     narration:
-      "The thermostat shuts the burner off when the water reaches its setting. If the water ever got too hot anyway, the relief valve near the top would open and let it out before pressure could build in the tank. Its discharge pipe runs down the side and ends open, just above the floor. It must never be capped or plugged. Inside the tank hangs the anode rod, a bar of softer metal that corrodes first so the steel tank does not.",
+      "The thermostat shuts the burner off when the water reaches its setting. The gas control also shuts off the gas if the pilot goes out or the water gets far too hot. If the pressure or temperature still climbed too high, the relief valve near the top would open and let water out. Its discharge pipe runs down the side and ends open, just above the floor. It must never be capped or plugged. The anode rod hangs inside the tank. Its metal reacts more easily than steel, so it corrodes first and the tank does not.",
     focus: ["relief_valve", "anode", "gas_valve"],
     accents: { relief_valve: "orange", anode: "teal", gas_valve: "gold" },
     reveal: ALL_PARTS,
@@ -96,7 +105,7 @@ const STEPS = [
     tab: "Try it",
     title: "Why the hot water runs out",
     narration:
-      "The tank is a store of hot water that the burner refills slowly. In this model about 133 litres can be drawn before the water at the outlet cools noticeably. When more hot water leaves each minute than the burner can reheat, that store runs down. Open Tune and raise the hot water draw. Two showers at once take about 12 litres a minute from the tank.",
+      "The tank is a store of hot water that the burner refills slowly. In this model about 133 litres can be drawn before the water at the outlet cools noticeably. When more hot water leaves each minute than the burner can reheat, that store runs down. Open Tune and raise the hot water draw. With the tank at 60 degrees Celsius, two showers at once take about 12 litres a minute. In a real house a lower thermostat setting does not make a shower last longer, because the same shower then takes more water from the cooler tank.",
     focus: ["water", "hot_outlet", "burner", "gas_valve"],
     accents: { water: "ember", hot_outlet: "ember", burner: "ember", gas_valve: "gold" },
     reveal: ALL_PARTS,
@@ -130,7 +139,7 @@ await buildLesson({
   ],
   telemetry: [
     { id: "recoveryLph", label: "Recovery", formatSrc: "(s) => `${s.recoveryLph} L/h`" },
-    { id: "minutesLeft", label: "Hot water lasts", formatSrc: "(s) => s.drawLpm === 0 ? `no draw` : s.keepsUp ? `no limit` : `${s.minutesLeft} min`" },
+    { id: "minutesLeft", label: "Hot water lasts", formatSrc: "(s) => s.lastsText" }, // no draw, no limit, a number of minutes, or over 16 hours
     { id: "showerDrawLpm", label: "One shower", formatSrc: "(s) => `${s.showerDrawLpm.toFixed(1)} L/min`" },
   ],
   steps: STEPS,
