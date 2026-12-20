@@ -38,6 +38,13 @@ export const LESSONS = [
     words: "heat pump air conditioner ac compressor refrigerant coil condenser evaporator expansion reversing valve outdoor unit backup heat cold cooling",
   },
   {
+    id: "boiler", name: "Inside a hot water boiler", kind: "Heating", steps: 6,
+    blurb: "Open the case, follow the water around the loop to the radiators and back, then find out why cooler return water makes a condensing boiler more efficient.",
+    for: ["heating--boiler", "heating--radiant"],
+    guides: ["diy-radiators", "no-heat", "before-winter"], hazards: ["carbon-monoxide"],
+    words: "boiler hydronic radiator in-floor radiant circulator pump expansion tank relief valve condensing return water supply loop",
+  },
+  {
     id: "tankless", name: "Inside a tankless water heater", kind: "Hot water", steps: 6,
     blurb: "Take the front cover off, watch the burner light when a tap opens, then find out why the water turns lukewarm when too many taps run at once.",
     for: ["hot-water--tankless"],

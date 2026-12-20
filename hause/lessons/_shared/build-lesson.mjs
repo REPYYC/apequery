@@ -49,8 +49,9 @@ export async function buildLesson(def) {
     target: ["es2022"],
     minify: true,
     nodePaths: [join(TOOLKIT, "node_modules")],
+    // scenes get the engine through _shared/engine.mjs, which keeps dark parts visible on the dark ground.
     // one copy of three.js: the scene must use the engine's, not the site's (hause/node_modules), or two get bundled
-    alias: { "lesson-engine": join(TOOLKIT, "src/studio/engine-a.ts"), three: join(TOOLKIT, "node_modules/three") },
+    alias: { "lesson-engine": join(SHARED, "engine.mjs"), "lesson-engine-raw": join(TOOLKIT, "src/studio/engine-a.ts"), three: join(TOOLKIT, "node_modules/three") },
     plugins: [retint],
   });
 
