@@ -1,391 +1,391 @@
 {
- "version": 2,
- "sources": [],
- "limits": [
-  "This is one common upflow layout. Makers arrange the burners, heat exchangers and vent differently, and furnaces are also built for downflow and horizontal installation.",
-  "The numbers come from a steady-state energy balance of an illustrative 23.4 kW (80,000 BTU/h) furnace with a fixed 96 % efficiency. It does not predict the performance of any particular furnace.",
-  "The 75 C limit set point, the exhaust temperature and the share of water vapour that condenses (75 %) are assumptions made for the model.",
-  "General statements about how furnaces work are not pinned to source texts in this trial build. Have a licensed heating technician review it before it is published.",
-  "Nothing here is a repair instruction. Gas appliances are serviced by licensed trades.",
-  "A furnace that keeps shutting off on its limit switch needs its filter checked. If a clean filter does not cure it, call a heating technician. Condensate is mildly acidic."
- ],
- "claims": [
-  {
-   "id": "separation",
-   "kind": "estimated",
-   "steps": [
-    0,
-    2
-   ],
-   "text": "A furnace passes heat from the flame to the house air through the metal of a heat exchanger. The flame and exhaust stay inside the tubes and the house air stays outside them.",
-   "basis": "General description of a gas forced-air furnace; not pinned to a source text in this trial build. Details vary by maker and installation. A cracked or corroded heat exchanger is the failure that lets the two mix, which the drawing does not show."
-  },
-  {
-   "id": "drawing",
-   "kind": "illustrative",
-   "steps": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "text": "The cutaway shows one common upflow layout with the near side panel and the burner door removed, three burner tubes, and one tube opened to show the flame. The gas line enters through the far side panel and the drain tube leaves through the open side.",
-   "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. Labels name the part each leader points at."
-  },
-  {
-   "id": "air-path",
-   "kind": "estimated",
-   "steps": [
-    0,
-    1
-   ],
-   "text": "House air enters through the filter, is pushed by the blower past the secondary and then the primary heat exchanger, and leaves at the top into the supply ducts.",
-   "basis": "General description of a gas forced-air furnace; not pinned to a source text in this trial build. Details vary by maker and installation. The drawing uses a bottom return; many furnaces take return air through a side panel."
-  },
-  {
-   "id": "readout",
-   "kind": "simulated",
-   "steps": [
-    1
-   ],
-   "when": "preset",
-   "variant": "high",
-   "text": "At the high stage the model delivers 22.5 kW and the air leaves at 48.2 C.",
-   "basis": "Model: 23.4 kW input x 0.96 = 22.464 kW. Air 0.66 m3/s x 1.2 kg/m3 = 0.792 kg/s. Rise = 22.464 / (0.792 x 1.006) = 28.2 K above 20 C return air.",
-   "checks": [
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common upflow layout. Makers arrange the burners, heat exchangers and vent differently, and furnaces are also built for downflow and horizontal installation.",
+    "The numbers come from a steady-state energy balance of an illustrative 23.4 kW (80,000 BTU/h) furnace with a fixed 96 % efficiency. It does not predict the performance of any particular furnace.",
+    "The 75 C limit set point, the exhaust temperature (about 36 C at the high stage) and the share of water vapour that condenses (65 %) are assumptions made for the model. They were chosen to agree with each other and with the 96 % efficiency.",
+    "General statements about how furnaces work are not pinned to source texts yet. Have a licensed heating technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Gas appliances are serviced by licensed trades.",
+    "A furnace that keeps shutting off on its limit switch needs its filter checked. If a clean filter does not cure it, call a heating technician. Condensate is mildly acidic."
+  ],
+  "claims": [
     {
-     "field": "heatKW",
-     "eq": 22.5
+      "id": "separation",
+      "kind": "estimated",
+      "steps": [
+        0,
+        2
+      ],
+      "text": "A furnace passes heat from the flame to the house air through the metal of a heat exchanger. The flame and exhaust stay inside the tubes and the house air stays outside them.",
+      "basis": "General description of a gas forced-air furnace; not pinned to a source text. Details vary by maker and installation. A cracked or corroded heat exchanger is the failure that lets the two mix, which the drawing does not show."
     },
     {
-     "field": "supplyTempC",
-     "eq": 48.2
-    }
-   ]
-  },
-  {
-   "id": "burners",
-   "kind": "estimated",
-   "steps": [
-    2
-   ],
-   "text": "A gas valve feeds a row of burners, each firing a blue flame into its own tube of the primary heat exchanger. In a two-pipe installation the combustion air comes from outdoors through its own pipe.",
-   "basis": "General description of a gas forced-air furnace; not pinned to a source text in this trial build. Details vary by maker and installation. Some condensing furnaces are installed with one pipe and take combustion air from the room."
-  },
-  {
-   "id": "mid-vs-condensing",
-   "kind": "estimated",
-   "steps": [
-    3
-   ],
-   "text": "A mid-efficiency furnace vents its exhaust hot after one heat exchanger. A condensing furnace adds a second, finned heat exchanger that cools the exhaust further.",
-   "basis": "General description of a gas forced-air furnace; not pinned to a source text in this trial build. Details vary by maker and installation."
-  },
-  {
-   "id": "dew-point",
-   "kind": "estimated",
-   "steps": [
-    3
-   ],
-   "text": "Water vapour in natural gas exhaust begins to condense when the exhaust is cooled below about 55 C.",
-   "basis": "Burning methane makes two molecules of water for each molecule of gas. With normal excess air about a seventh to a sixth of the exhaust by volume is water vapour, which saturates at roughly 51 to 56 C. Not pinned to a source text."
-  },
-  {
-   "id": "condensate",
-   "kind": "simulated",
-   "steps": [
-    3,
-    4
-   ],
-   "when": "preset",
-   "variant": "high",
-   "text": "Condensing much of the vapour gives up heat to the house air and leaves liquid water: 2.6 L/h in the model at the high stage.",
-   "basis": "Gas use 23.4 kW x 3.6 / 37.3 MJ/m3 = 2.26 m3/h. Methane chemistry gives about 1.53 kg of water per m3 of gas, so 3.46 kg/h of vapour. The model assumes 75 % of it condenses: 2.6 L/h. The 75 % share is an assumption.",
-   "checks": [
-    {
-     "field": "condensateLph",
-     "eq": 2.6
-    }
-   ]
-  },
-  {
-   "id": "inducer-vent",
-   "kind": "estimated",
-   "steps": [
-    4
-   ],
-   "text": "An inducer fan pulls the exhaust through both heat exchangers and pushes it outdoors. The exhaust is cool enough for plastic vent pipe, and the condensed water drains through a trap.",
-   "basis": "General description of a gas forced-air furnace; not pinned to a source text in this trial build. Details vary by maker and installation. The model's exhaust temperature, 43 C at the high stage, comes from a separate illustrative formula and is not an output of the energy balance. Vent materials are set by the maker's instructions and local code."
-  },
-  {
-   "id": "efficiency",
-   "kind": "illustrative",
-   "steps": [
-    4
-   ],
-   "text": "The model sends 96 percent of the heat in the gas to the house at every setting.",
-   "basis": "A fixed value chosen for the model, within the range condensing furnaces are rated at. A real furnace's efficiency changes with firing rate, return air temperature and installation.",
-   "checks": [
-    {
-     "field": "efficiencyPct",
-     "eq": 96
-    }
-   ]
-  },
-  {
-   "id": "less-air-hotter",
-   "kind": "derived",
-   "steps": [
-    5
-   ],
-   "text": "With the same heat going into less air, the air leaves hotter.",
-   "basis": "Temperature rise = heat / (air mass flow x specific heat). At full fire the model gives 28.2 K at 100 % airflow and 54.2 K at 52 %."
-  },
-  {
-   "id": "limit-rule",
-   "kind": "estimated",
-   "steps": [
-    5
-   ],
-   "text": "A limit switch senses the air temperature near the heat exchanger and shuts the burner off when it is too hot. A clogged filter is a common cause of low airflow.",
-   "basis": "General description of a gas forced-air furnace; not pinned to a source text in this trial build. Details vary by maker and installation. A real furnace then keeps the blower running, cools, and tries again, which this steady-state model does not show."
-  },
-  {
-   "id": "limit-setpoint",
-   "kind": "illustrative",
-   "steps": [
-    5
-   ],
-   "text": "The model opens the limit switch at 75 C leaving-air temperature. On the low stage it cannot open within the slider range unless the burner is raised.",
-   "basis": "A set point chosen for the model, inside the range real switches are made in. At 65 % firing and 40 % airflow the model gives 14.6016 / (0.792 x 0.4 x 1.006) = 45.8 K, so 65.8 C, below 75."
-  },
-  {
-   "id": "limit-open",
-   "kind": "simulated",
-   "steps": [
-    5
-   ],
-   "when": "success",
-   "text": "The challenge is met when the air would leave at 75 C (degrees Celsius) or more, which opens the limit switch and turns the burner off.",
-   "basis": "Model rule: limitOpen is true exactly when 20 C + temperature rise is at least 75 C. At full fire that first happens at 51 % airflow: 22.464 / (0.792 x 0.51 x 1.006) = 55.3 K, so 75.3 C. The 75 C set point is an assumption; while the limit is open the readout shows the temperature the air would reach, and the heat delivered is zero.",
-   "checks": [
-    {
-     "field": "limitOpen",
-     "eq": true
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "text": "The cutaway shows one common upflow layout with the near side panel and the burner door removed, three burner tubes, and one tube opened to show the flame. The gas line enters through the far side panel and the drain tube leaves through the open side.",
+      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. Labels name the part each leader points at."
     },
     {
-     "field": "supplyTempC",
-     "min": 75
-    }
-   ]
-  }
- ],
- "coverage": [
-  {
-   "title": [
-    "separation"
-   ],
-   "narration": [
-    "separation",
-    "drawing",
-    "air-path"
-   ],
-   "callout.0": [
-    "drawing"
-   ],
-   "callout.1": [
-    "drawing"
-   ]
-  },
-  {
-   "title": [
-    "air-path"
-   ],
-   "narration": [
-    "air-path",
-    "readout"
-   ],
-   "callout.0": [
-    "drawing"
-   ],
-   "callout.1": [
-    "drawing"
-   ]
-  },
-  {
-   "title": [
-    "burners",
-    "separation"
-   ],
-   "narration": [
-    "burners",
-    "separation"
-   ],
-   "callout.0": [
-    "drawing"
-   ],
-   "callout.1": [
-    "drawing"
-   ]
-  },
-  {
-   "title": [
-    "mid-vs-condensing"
-   ],
-   "narration": [
-    "mid-vs-condensing",
-    "dew-point",
-    "condensate"
-   ],
-   "callout.0": [
-    "drawing"
-   ]
-  },
-  {
-   "title": [
-    "inducer-vent"
-   ],
-   "narration": [
-    "inducer-vent",
-    "condensate",
-    "efficiency"
-   ],
-   "callout.0": [
-    "drawing"
-   ],
-   "callout.1": [
-    "drawing"
-   ]
-  },
-  {
-   "title": [
-    "limit-rule"
-   ],
-   "narration": [
-    "less-air-hotter",
-    "limit-rule"
-   ],
-   "callout.0": [
-    "drawing"
-   ],
-   "callout.1": [
-    "drawing"
-   ],
-   "prompt": [
-    "limit-open",
-    "limit-setpoint"
-   ],
-   "success": [
-    "limit-open"
-   ],
-   "variant.low": [
-    "less-air-hotter",
-    "limit-rule",
-    "limit-setpoint"
-   ]
-  }
- ],
- "cases": [
-  {
-   "id": "high-preset",
-   "claim": "readout",
-   "step": 1,
-   "variant": "high",
-   "params": {
-    "airflowPct": 100,
-    "firingPct": 100
-   },
-   "basis": "22.464 kW / (0.792 kg/s x 1.006 kJ/kgK) = 28.19 K; 20 + 28.2 = 48.2 C; 22.464 rounds to 22.5 kW.",
-   "checks": [
-    {
-     "field": "heatKW",
-     "eq": 22.5
+      "id": "air-path",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "House air enters through the filter, is pushed by the blower past the secondary and then the primary heat exchanger, and leaves at the top into the supply ducts.",
+      "basis": "General description of a gas forced-air furnace; not pinned to a source text. Details vary by maker and installation. The drawing uses a bottom return; many furnaces take return air through a side panel."
     },
     {
-     "field": "supplyTempC",
-     "eq": 48.2
-    }
-   ]
-  },
-  {
-   "id": "high-condensate",
-   "claim": "condensate",
-   "step": 3,
-   "variant": "high",
-   "params": {
-    "airflowPct": 100,
-    "firingPct": 100
-   },
-   "basis": "2.258 m3/h x 1.53 kg/m3 x 0.75 = 2.59 L/h, shown as 2.6.",
-   "checks": [
-    {
-     "field": "condensateLph",
-     "eq": 2.6
-    }
-   ]
-  },
-  {
-   "id": "low-efficiency",
-   "claim": "efficiency",
-   "step": 4,
-   "variant": "low",
-   "params": {
-    "airflowPct": 70,
-    "firingPct": 65
-   },
-   "basis": "The efficiency is a constant in the model, so the low stage also reports 96.",
-   "checks": [
-    {
-     "field": "efficiencyPct",
-     "eq": 96
-    }
-   ]
-  },
-  {
-   "id": "limit-trips",
-   "claim": "limit-open",
-   "step": 5,
-   "variant": "high",
-   "params": {
-    "airflowPct": 51,
-    "firingPct": 100
-   },
-   "accepted": true,
-   "basis": "22.464 / (0.792 x 0.51 x 1.006) = 55.28 K; 20 + 55.3 = 75.3 C, at or above 75.",
-   "checks": [
-    {
-     "field": "limitOpen",
-     "eq": true
+      "id": "readout",
+      "kind": "simulated",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "high",
+      "text": "At the high stage the model delivers 22.5 kW and the air leaves at 48.2 C.",
+      "basis": "Model: 23.4 kW input x 0.96 = 22.464 kW. Air 0.66 m3/s x 1.2 kg/m3 = 0.792 kg/s. Rise = 22.464 / (0.792 x 1.006) = 28.2 K above 20 C return air.",
+      "checks": [
+        {
+          "field": "heatKW",
+          "eq": 22.5
+        },
+        {
+          "field": "supplyTempC",
+          "eq": 48.2
+        }
+      ]
     },
     {
-     "field": "supplyTempC",
-     "eq": 75.3
-    }
-   ]
-  },
-  {
-   "id": "limit-holds",
-   "claim": "limit-open",
-   "step": 5,
-   "variant": "high",
-   "params": {
-    "airflowPct": 52,
-    "firingPct": 100
-   },
-   "accepted": false,
-   "basis": "22.464 / (0.792 x 0.52 x 1.006) = 54.22 K; 20 + 54.2 = 74.2 C, below 75.",
-   "checks": [
-    {
-     "field": "limitOpen",
-     "eq": false
+      "id": "burners",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "A gas valve feeds a row of burners, each firing a blue flame into its own tube of the primary heat exchanger. In a two-pipe installation the combustion air comes from outdoors through its own pipe.",
+      "basis": "General description of a gas forced-air furnace; not pinned to a source text. Details vary by maker and installation. Some condensing furnaces are installed with one pipe and take combustion air from the room."
     },
     {
-     "field": "supplyTempC",
-     "eq": 74.2
+      "id": "mid-vs-condensing",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "A mid-efficiency furnace vents its exhaust hot after one heat exchanger. A condensing furnace adds a second, finned heat exchanger that cools the exhaust further.",
+      "basis": "General description of a gas forced-air furnace; not pinned to a source text. Details vary by maker and installation."
+    },
+    {
+      "id": "dew-point",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "Water vapour in natural gas exhaust begins to condense when the exhaust is cooled below about 55 C.",
+      "basis": "Burning methane makes two molecules of water for each molecule of gas. With normal excess air about a seventh to a sixth of the exhaust by volume is water vapour, which saturates at roughly 53 to 56 C. Not pinned to a source text."
+    },
+    {
+      "id": "condensate",
+      "kind": "illustrative",
+      "steps": [
+        3,
+        4
+      ],
+      "when": "preset",
+      "variant": "high",
+      "text": "Condensing much of the vapour gives up heat to the house air and leaves liquid water: 2.2 L/h in the model at the high stage.",
+      "basis": "Gas use 23.4 kW x 3.6 / 37.3 MJ/m3 = 2.26 m3/h. Methane chemistry gives about 1.53 kg of water per m3 of gas, so 3.46 kg/h of vapour. The model assumes 65 % of it condenses: 2.2 L/h. The 65 % share is an assumption; it matches saturated exhaust leaving near 36 C.",
+      "checks": [
+        {
+          "field": "condensateLph",
+          "eq": 2.2
+        }
+      ]
+    },
+    {
+      "id": "inducer-vent",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "An inducer fan pulls the exhaust through both heat exchangers and pushes it outdoors. The exhaust is cool enough for plastic vent pipe, and the condensed water drains through a trap.",
+      "basis": "General description of a gas forced-air furnace; not pinned to a source text. Details vary by maker and installation. The model's exhaust temperature, 36 C at the high stage, comes from a separate illustrative formula and is not an output of the energy balance. Vent materials are set by the maker's instructions and local code."
+    },
+    {
+      "id": "efficiency",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "text": "The model sends 96 percent of the heat in the gas to the house at every setting.",
+      "basis": "A fixed value chosen for the model, within the range condensing furnaces are rated at. A real furnace's efficiency changes with firing rate, return air temperature and installation.",
+      "checks": [
+        {
+          "field": "efficiencyPct",
+          "eq": 96
+        }
+      ]
+    },
+    {
+      "id": "less-air-hotter",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "With the same heat going into less air, the air leaves hotter.",
+      "basis": "Temperature rise = heat / (air mass flow x specific heat). At full fire the model gives 28.2 K at 100 % airflow and 54.2 K at 52 %."
+    },
+    {
+      "id": "limit-rule",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "A limit switch senses the air temperature near the heat exchanger and shuts the burner off when it is too hot. A clogged filter is a common cause of low airflow.",
+      "basis": "General description of a gas forced-air furnace; not pinned to a source text. Details vary by maker and installation. A real furnace then keeps the blower running, cools, and tries again, which this steady-state model does not show."
+    },
+    {
+      "id": "limit-setpoint",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "The model opens the limit switch at 75 C leaving-air temperature. On the low stage it cannot open within the slider range unless the burner is raised.",
+      "basis": "A set point chosen for the model, inside the range real switches are made in. At 65 % firing and 40 % airflow the model gives 14.6016 / (0.792 x 0.4 x 1.006) = 45.8 K, so 65.8 C, below 75."
+    },
+    {
+      "id": "limit-open",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "success",
+      "text": "The challenge is met when the air would leave at 75 C (degrees Celsius) or more, which opens the limit switch and turns the burner off.",
+      "basis": "Model rule: limitOpen is true exactly when 20 C + temperature rise is at least 75 C. At full fire that first happens at 51 % airflow: 22.464 / (0.792 x 0.51 x 1.006) = 55.3 K, so 75.3 C. The 75 C set point is an assumption; while the limit is open the readout shows the temperature the air would reach, and the heat delivered is zero.",
+      "checks": [
+        {
+          "field": "limitOpen",
+          "eq": true
+        },
+        {
+          "field": "supplyTempC",
+          "min": 75
+        }
+      ]
     }
-   ]
-  }
- ]
+  ],
+  "coverage": [
+    {
+      "title": [
+        "separation"
+      ],
+      "narration": [
+        "separation",
+        "drawing",
+        "air-path"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "air-path"
+      ],
+      "narration": [
+        "air-path",
+        "readout"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "burners",
+        "separation"
+      ],
+      "narration": [
+        "burners",
+        "separation"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "mid-vs-condensing"
+      ],
+      "narration": [
+        "mid-vs-condensing",
+        "dew-point",
+        "condensate"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "inducer-vent"
+      ],
+      "narration": [
+        "inducer-vent",
+        "condensate",
+        "efficiency"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "limit-rule"
+      ],
+      "narration": [
+        "less-air-hotter",
+        "limit-rule"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ],
+      "prompt": [
+        "limit-open",
+        "limit-setpoint"
+      ],
+      "success": [
+        "limit-open"
+      ],
+      "variant.low": [
+        "less-air-hotter",
+        "limit-rule",
+        "limit-setpoint"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "high-preset",
+      "claim": "readout",
+      "step": 1,
+      "variant": "high",
+      "params": {
+        "airflowPct": 100,
+        "firingPct": 100
+      },
+      "basis": "22.464 kW / (0.792 kg/s x 1.006 kJ/kgK) = 28.19 K; 20 + 28.2 = 48.2 C; 22.464 rounds to 22.5 kW.",
+      "checks": [
+        {
+          "field": "heatKW",
+          "eq": 22.5
+        },
+        {
+          "field": "supplyTempC",
+          "eq": 48.2
+        }
+      ]
+    },
+    {
+      "id": "high-condensate",
+      "claim": "condensate",
+      "step": 3,
+      "variant": "high",
+      "params": {
+        "airflowPct": 100,
+        "firingPct": 100
+      },
+      "basis": "2.258 m3/h x 1.53 kg/m3 x 0.65 = 2.25 L/h, shown as 2.2.",
+      "checks": [
+        {
+          "field": "condensateLph",
+          "eq": 2.2
+        }
+      ]
+    },
+    {
+      "id": "low-efficiency",
+      "claim": "efficiency",
+      "step": 4,
+      "variant": "low",
+      "params": {
+        "airflowPct": 70,
+        "firingPct": 65
+      },
+      "basis": "The efficiency is a constant in the model, so the low stage also reports 96.",
+      "checks": [
+        {
+          "field": "efficiencyPct",
+          "eq": 96
+        }
+      ]
+    },
+    {
+      "id": "limit-trips",
+      "claim": "limit-open",
+      "step": 5,
+      "variant": "high",
+      "params": {
+        "airflowPct": 51,
+        "firingPct": 100
+      },
+      "accepted": true,
+      "basis": "22.464 / (0.792 x 0.51 x 1.006) = 55.28 K; 20 + 55.3 = 75.3 C, at or above 75.",
+      "checks": [
+        {
+          "field": "limitOpen",
+          "eq": true
+        },
+        {
+          "field": "supplyTempC",
+          "eq": 75.3
+        }
+      ]
+    },
+    {
+      "id": "limit-holds",
+      "claim": "limit-open",
+      "step": 5,
+      "variant": "high",
+      "params": {
+        "airflowPct": 52,
+        "firingPct": 100
+      },
+      "accepted": false,
+      "basis": "22.464 / (0.792 x 0.52 x 1.006) = 54.22 K; 20 + 54.2 = 74.2 C, below 75.",
+      "checks": [
+        {
+          "field": "limitOpen",
+          "eq": false
+        },
+        {
+          "field": "supplyTempC",
+          "eq": 74.2
+        }
+      ]
+    }
+  ]
 }

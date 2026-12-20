@@ -1,41 +1,13 @@
 #!/usr/bin/env node
-// Standalone HTML Studio builder for "furnace-he" (3D Physical CAD Studio).
+// Builds the "furnace-he" lesson page into hause/public/lessons/.
 //
-//   node build.mjs [--out <page.html>] [--mode interactive|studio]
+//   node build.mjs [--out <page.html>] [--no-voice]
 //
-import { createRequire } from "node:module";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { studioPage } from "../../skills/visualize/src/studio/director.mjs";
-import { buildMode } from "../../skills/visualize/scripts/lib/presentation.mjs";
+import { buildLesson } from "../_shared/build-lesson.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const manifest = new URL("../../skills/visualize/package.json", import.meta.url);
-const REPO_ROOT = dirname(fileURLToPath(manifest));
-const { buildSync } = createRequire(manifest)("esbuild");
-
-const outArg = process.argv.indexOf("--out");
-const out = outArg > 0 ? resolve(process.argv[outArg + 1]) : join(HERE, "dist", "furnace-he.html");
-
-// Automatically embed offline Kokoro narration when voice.json exists beside build.mjs
-const voicePath = join(HERE, "voice.json");
-const evidence = JSON.parse(readFileSync(join(HERE, "evidence.json"), "utf8"));
-const VOICE = !process.argv.includes("--no-voice") && existsSync(voicePath) ? JSON.parse(readFileSync(voicePath, "utf8")) : null;
-
-const modelSrc = readFileSync(join(HERE, "model.mjs"), "utf8");
-
-const bundleRes = buildSync({
-  entryPoints: [join(HERE, "scene.mjs")],
-  bundle: true,
-  write: false,
-  format: "iife",
-  platform: "browser",
-  target: ["es2022"],
-  minify: true,
-  nodePaths: [join(REPO_ROOT, "node_modules")],
-});
-const engineBundle = bundleRes.outputFiles[0].text;
 
 const ALL_PARTS = ["cabinet", "filter", "blower", "burners", "primary_hx", "secondary_hx", "inducer", "exhaust_vent", "air_intake", "condensate", "limit", "air_flow", "flue_flow"];
 
@@ -45,7 +17,7 @@ const STEPS = [
     tab: "Overview",
     title: "A flame on one side, house air on the other",
     narration:
-      "A furnace moves heat from a gas flame into the air of the house without letting the two mix. Here the near side panel and the burner door are removed. House air travels up through the cabinet. The flame and its exhaust stay inside sealed tubes.",
+      "A furnace moves heat from a gas flame into the air of the house without letting the two mix. Here the near side panel and the burner door are removed. House air travels up through the cabinet. The flame and its exhaust stay inside sealed tubes. One tube is drawn cut open so you can see inside.",
     focus: null,
     reveal: ALL_PARTS,
     camera: { preset: "hero", zoom: 1.0 },
@@ -62,7 +34,7 @@ const STEPS = [
     narration:
       "Cool air returns from the rooms and passes through the filter first. The blower wheel pushes it up past both heat exchangers and out the top into the supply ducts. The readout at the top shows how warm it leaves.",
     focus: ["blower", "filter", "air_flow"],
-    accents: { blower: "orange", filter: "teal", air_flow: "cobalt" },
+    accents: { blower: "orange", filter: "teal", air_flow: "orange" },
     reveal: ALL_PARTS,
     camera: { preset: "air", zoom: 1.0 },
     callouts: [
@@ -76,11 +48,11 @@ const STEPS = [
     tab: "Flame",
     title: "Gas burns inside sealed tubes",
     narration:
-      "The gas valve feeds a row of burners. Each one fires a blue flame into its own steel tube, the primary heat exchanger. The air for the flame comes from outdoors through its own pipe. House air flows around the outside of the hot tubes and picks up their heat.",
+      "The gas valve feeds a row of burners. Each one fires a blue flame into its own steel tube, the primary heat exchanger. In this furnace the air for the flame comes from outdoors through its own pipe. House air flows around the outside of the hot tubes and picks up their heat.",
     focus: ["burners", "primary_hx", "air_intake"],
-    accents: { burners: "ember", primary_hx: "ember", air_intake: "cobalt" },
+    accents: { burners: "ember", primary_hx: "orange", air_intake: "teal" },
     reveal: ALL_PARTS,
-    camera: { preset: "burner", zoom: 1.9 },
+    camera: { preset: "burner", zoom: 1.12 },
     callouts: [
       { target: "burners", label: "Burners", place: "left" },
       { target: "primary_hx", label: "Primary heat exchanger", place: "top" },
@@ -94,9 +66,9 @@ const STEPS = [
     narration:
       "A mid-efficiency furnace would send the exhaust up a chimney at this point, still hot. A condensing furnace passes it through a second, finned heat exchanger first. There the exhaust cools below about 55 degrees Celsius, much of the water vapour in it turns to liquid, and that gives up more heat to the house air.",
     focus: ["secondary_hx", "flue_flow"],
-    accents: { secondary_hx: "teal", flue_flow: "ember" },
+    accents: { secondary_hx: "orange", flue_flow: "ember" },
     reveal: ALL_PARTS,
-    camera: { preset: "secondary", zoom: 1.9 },
+    camera: { preset: "secondary", zoom: 1.2 },
     callouts: [{ target: "secondary_hx", label: "Secondary heat exchanger", place: "bottom" }],
     tryOut: null,
   },
@@ -107,7 +79,7 @@ const STEPS = [
     narration:
       "A small fan, the inducer, pulls the exhaust through both heat exchangers and pushes it outdoors. By now the exhaust is cool enough for plastic pipe, so there is no chimney. The water that condensed drains through a trap to a floor drain. In this model, 96 percent of the heat in the gas ends up in the house.",
     focus: ["inducer", "exhaust_vent", "condensate"],
-    accents: { inducer: "orange", exhaust_vent: "gold", condensate: "teal" },
+    accents: { inducer: "orange", exhaust_vent: "orange", condensate: "cobalt" },
     reveal: ALL_PARTS,
     camera: { preset: "vent", zoom: 1.0 },
     callouts: [
@@ -127,7 +99,7 @@ const STEPS = [
     },
     variant: "high",
     focus: ["limit", "filter", "air_flow"],
-    accents: { limit: "ember", filter: "teal", air_flow: "orange" },
+    accents: { limit: "orange", filter: "teal", air_flow: "orange" },
     reveal: ALL_PARTS,
     camera: { preset: "limit", zoom: 1.0 },
     callouts: [
@@ -142,14 +114,13 @@ const STEPS = [
   },
 ];
 
-const html = studioPage({
-  title: (evidence.draft === true ? "Draft · " : "") + "How a Condensing Furnace Works",
+await buildLesson({
+  here: HERE,
+  id: "furnace-he",
+  title: "How a Condensing Furnace Works",
   about: "High-efficiency gas furnace · side cutaway",
-  hint: "Drag to orbit · Scroll to zoom",
-  sceneId: "furnace-he",
-  engine: "A",
-  mode: buildMode(process.argv, "studio"),
-  themeDefault: "light",
+  description: "An interactive 3D lesson on how a high-efficiency condensing gas furnace heats a house, step by step.",
+  home: { href: "../model.html#heating--furnace-he", label: "Heating" },
   variants: [
     { name: "high", label: "High stage", defaults: { firingPct: 100, airflowPct: 100 } },
     { name: "low", label: "Low stage", defaults: { firingPct: 65, airflowPct: 70 } },
@@ -163,13 +134,5 @@ const html = studioPage({
     { id: "supplyTempC", label: "Air leaves at", formatSrc: "(s) => s.limitOpen ? `would be ${s.supplyTempC} °C · limit open` : `${s.supplyTempC} °C`" },
     { id: "condensateLph", label: "Condensate", formatSrc: "(s) => `${s.condensateLph} L/h`" },
   ],
-  evidence: evidence.draft === true ? null : evidence,
   steps: STEPS,
-  voice: VOICE,
-  modelSrc,
-  engineBundle,
 });
-
-mkdirSync(dirname(out), { recursive: true });
-writeFileSync(out, html);
-console.log(`Built ${out} (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB)`);

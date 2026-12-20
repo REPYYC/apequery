@@ -22,7 +22,7 @@ export const SPEC = {
   limitTempC: 75, // leaving-air temperature at which the limit switch opens
   gasMJperM3: 37.3, // higher heating value of natural gas
   waterKgPerM3Gas: 1.53, // CH4 + 2 O2 -> CO2 + 2 H2O: 36 g water per 16 g methane, 0.68 kg methane per m3
-  condensedShare: 0.75, // share of that water vapour that condenses in the secondary heat exchanger
+  condensedShare: 0.65, // share of that water vapour that condenses; consistent with exhaust near 36 C and 96 % efficiency
 };
 
 function clamp(v, lo, hi) {
@@ -68,7 +68,7 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
     burnerOn,
     // exhaust leaves cool enough for plastic pipe; a little warmer at high fire. A separate illustrative
     // formula, not an output of the energy balance.
-    exhaustTempC: burnerOn ? Math.round(35 + 0.08 * firingPct) : SPEC.returnTempC,
+    exhaustTempC: burnerOn ? Math.round(28 + 0.08 * firingPct) : SPEC.returnTempC,
     condensateLph,
     flameNorm: burnerOn ? Number((firingPct / 100).toFixed(2)) : 0,
     blowerNorm: Number((airflowPct / 100).toFixed(2)),

@@ -1,0 +1,9 @@
+# the lesson toolkit is cloned here, not committed (see README)
+.toolkit
+# per-lesson working files
+*/shots/
+*/dist/
+*/brief*.txt
+*/review.json
+*/.studio-timer.json
+*/voice.json

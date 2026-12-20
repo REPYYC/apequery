@@ -1,0 +1,57 @@
+/* HAUSE look for lesson pages. Loaded after the toolkit's own styles, so these tokens win.
+   Dark is the default, matching the house model: near-black ground, cream text, lime accent. */
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  --canvas: #0b0c0e;
+  --canvas-bg: radial-gradient(ellipse 88% 82% at 50% 45%, #1a1e22 0%, #0f1113 56%, #0b0c0e 100%);
+  --ink: #eef0ea;
+  --ink-2: #aab0a6;
+  --ink-3: #7b8178;
+  --hair: rgba(238, 240, 234, 0.12);
+  --hair-strong: rgba(238, 240, 234, 0.24);
+  --glass: rgba(17, 19, 22, 0.74);
+  --glass-strong: rgba(24, 27, 31, 0.9);
+  --glass-hover: rgba(238, 240, 234, 0.08);
+  --pill-active: #c6f24e;
+  --pill-active-ink: #0f1405;
+  --accent: #c6f24e;
+  --verified: #c6f24e;
+  --verified-bg: rgba(198, 242, 78, 0.12);
+  --verified-hair: rgba(198, 242, 78, 0.36);
+  --leader-stroke: rgba(238, 240, 234, 0.42);
+  --leader-halo: rgba(11, 12, 14, 0.9);
+}
+html[data-theme="light"],
+body[data-theme="light"] {
+  --canvas: #f1f3ec;
+  --canvas-bg: radial-gradient(ellipse 88% 82% at 50% 45%, #f8f9f4 0%, #f1f3ec 58%, #e5e8de 100%);
+  --ink: #111316;
+  --ink-2: #555b52;
+  --ink-3: #7b8178;
+  --hair: rgba(17, 19, 22, 0.12);
+  --hair-strong: rgba(17, 19, 22, 0.24);
+  --glass: rgba(246, 248, 241, 0.8);
+  --glass-strong: rgba(251, 252, 248, 0.92);
+  --glass-hover: rgba(17, 19, 22, 0.06);
+  --pill-active: #111316;
+  --pill-active-ink: #c6f24e;
+  --accent: #4f7d12;
+  --verified: #3f6a0c;
+  --verified-bg: rgba(79, 125, 18, 0.1);
+  --verified-hair: rgba(79, 125, 18, 0.34);
+  --leader-stroke: rgba(17, 19, 22, 0.4);
+  --leader-halo: rgba(241, 243, 236, 0.9);
+}
+/* link back to the matching part of the house model */
+.hz-home {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; pointer-events: auto;
+  margin-bottom: 6px; padding: 4px 10px 4px 8px; border-radius: 999px;
+  border: 1px solid var(--hair-strong); background: var(--glass); color: var(--ink-2);
+  font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.hz-home b { font-weight: 600; color: var(--accent); letter-spacing: 0.14em; }
+.hz-home:hover, .hz-home:focus-visible { color: var(--ink); border-color: var(--accent); }
+.hz-home:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html[data-embed] .hz-home { display: none; }
+@media (max-width: 760px) { .hz-home span { display: none; } }

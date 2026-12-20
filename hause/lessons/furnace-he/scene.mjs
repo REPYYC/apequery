@@ -1,15 +1,6 @@
 import * as THREE from "three";
-import {
-  addArchitecturalEdges,
-  baseMount,
-  boxPlate,
-  createClayMaterial,
-  createStudioStage,
-  cutawayCylinder,
-  finArray,
-  flowRibbon,
-  pipe,
-} from "../../skills/visualize/src/studio/engine-a.ts";
+import { baseMount, createStudioStage, cutawayCylinder, finArray, flowRibbon, pipe } from "lesson-engine";
+import { FLOW, clay, plate, rod, sceneHandle, solid } from "../_shared/scene-kit.mjs";
 
 /**
  * Upflow condensing gas furnace, drawn as a side cutaway (the near side panel and the burner door are removed).
@@ -23,7 +14,9 @@ import {
  *   - Combustion air arrives in its own plastic pipe from outdoors (two-pipe, sealed combustion).
  *   - The gas line enters through a side-panel knockout; the condensate tube leaves through the side, never a door.
  *   - Canonical numbers used by the model: 23.4 kW input, 96 % efficiency, about 28 C air temperature rise,
- *     exhaust in the low 40s C, about 2.6 L/h of condensate at high fire.
+ *     exhaust in the mid 30s C, about 2.2 L/h of condensate at high fire.
+ *   - Colours follow the house model: return air violet-blue, supply air orange, outdoor air mint,
+ *     hot exhaust red fading to pale grey once it has cooled, water blue.
  *
  * Coordinates: 1 unit is about 0.4 m. Y is up. The furnace front (burner compartment) is at -X, the back at +X.
  * The cabinet runs X -1..1, Z -0.66..0.66, Y -1.5..1.3; the camera sits on the +Z side.
@@ -32,33 +25,12 @@ import {
 const CAMERA_PRESETS = {
   hero: { position: [-3.6, 2.7, 9.6], target: [0.1, -0.25, 0], zoom: 1.0 },
   air: { position: [2.6, 1.6, 9.8], target: [0.25, -0.25, 0], zoom: 1.0 },
-  burner: { position: [-2.4, 2.6, 8.6], target: [0.05, 0.5, 0], zoom: 1.9 },
-  secondary: { position: [-1.0, 2.2, 9.2], target: [0.15, 0.12, 0], zoom: 1.9 },
+  burner: { position: [-2.4, 2.6, 8.6], target: [0.05, -0.25, 0], zoom: 1.12 },
+  secondary: { position: [-1.0, 2.2, 9.2], target: [0.15, -0.3, 0], zoom: 1.2 },
   vent: { position: [-5.2, 2.2, 7.6], target: [-0.45, -0.25, 0.1], zoom: 1.0 },
   limit: { position: [-2.6, 2.2, 9.4], target: [0.1, -0.25, 0], zoom: 1.0 },
 };
 
-const clay = (tone, o) => createClayMaterial(tone, o);
-function solid(geo, tone, o = {}, edge = 26) {
-  const m = new THREE.Mesh(geo, clay(tone, o));
-  m.castShadow = true; m.receiveShadow = true;
-  addArchitecturalEdges(m, edge);
-  return m;
-}
-function plate(w, h, d, at, tone = "clayLight", extra = {}) {
-  const g = boxPlate({ w, h, d, tone, bevel: 0.008, ...extra });
-  g.position.set(at[0], at[1], at[2]);
-  return g;
-}
-// a cylinder lying along X, Y or Z
-function rod(r, len, at, axis = "x", tone = "graphite", o = {}) {
-  const geo = new THREE.CylinderGeometry(r, r, len, 28);
-  if (axis === "x") geo.rotateZ(Math.PI / 2);
-  if (axis === "z") geo.rotateX(Math.PI / 2);
-  const m = solid(geo, tone, o);
-  m.position.set(at[0], at[1], at[2]);
-  return m;
-}
 // points along a half-circle U-bend in the XY plane, from (x, yTop) to (x, yBot), bulging toward dir (+1 or -1)
 function uBend(x, yTop, yBot, z, dir) {
   const r = (yTop - yBot) / 2, cy = (yTop + yBot) / 2, pts = [];
@@ -201,7 +173,7 @@ export function mount(canvas, ctx = {}) {
 
   const intake = new THREE.Group(); intake.name = "part_air_intake";
   intake.add(pipe({ points: [[-0.62, 2.15, -0.5], [-0.62, 1.7, -0.5], [-0.62, 1.33, -0.5]], r: 0.085, tone: "clayLight", flanges: false, roughness: 0.4, metalness: 0.02 }));
-  const intakeAir = flowRibbon({ curves: [[[-0.62, 2.55, -0.5], [-0.62, 1.7, -0.5], [-0.62, 1.3, -0.5], [-0.64, 1.12, -0.44], [-0.6, 1.02, -0.38]]], radius: 0.03, color: "cobalt", speed: 0.6, particleCount: 10, opacity: 0.6 });
+  const intakeAir = flowRibbon({ curves: [[[-0.62, 2.55, -0.5], [-0.62, 1.7, -0.5], [-0.62, 1.3, -0.5], [-0.64, 1.12, -0.44], [-0.6, 1.02, -0.38]]], radius: 0.03, color: FLOW.freshAir, speed: 0.6, particleCount: 10, opacity: 0.7 });
   intake.add(intakeAir.group);
   stage.registerPart("air_intake", intake, { anchor: [-0.62, 1.9, -0.41], accent: "cobalt" });
 
@@ -211,7 +183,7 @@ export function mount(canvas, ctx = {}) {
   condensate.add(pipe({ points: DRAIN, r: 0.03, tone: "clayLight", flanges: false, roughness: 0.4 }));
   condensate.add(plate(0.16, 0.2, 0.1, [-0.69, -0.52, 0.57], "clayMid"));    // trap
   condensate.add(rod(0.13, 0.03, [-0.78, -1.93, 1.02], "y", "clayMid"));    // floor drain
-  const drip = flowRibbon({ curves: [DRAIN.map(([x, y, z]) => [x, y, z + 0.05])], radius: 0.018, color: "teal", speed: 0.5, particleCount: 12, opacity: 0.85 });
+  const drip = flowRibbon({ curves: [DRAIN.map(([x, y, z]) => [x, y, z + 0.05])], radius: 0.018, color: FLOW.drain, speed: 0.5, particleCount: 12, opacity: 0.9 });
   condensate.add(drip.group);
   stage.registerPart("condensate", condensate, { anchor: [-0.69, -0.52, 0.64], accent: "teal" });
 
@@ -222,17 +194,17 @@ export function mount(canvas, ctx = {}) {
   limit.add(rod(0.022, 0.46, [-0.22, 1.15, 0.3], "x", "graphite", { metalness: 0.5 }));                    // probe in the airstream
   const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
   lamp.position.set(-0.6, 1.15, 0.3); lamp.visible = false; limit.add(lamp);
-  stage.registerPart("limit", limit, { anchor: [-0.52, 1.265, 0.3], accent: "ember" });
+  stage.registerPart("limit", limit, { anchor: [-0.505, 1.15, 0.42], accent: "orange" });
 
   /* ---------------------------------------------------------------- house air: cool in at the bottom, warm out the top */
   const AIR_Z = [-0.56, -0.19, 0.19, 0.56];
   const airCold = flowRibbon({
     curves: AIR_Z.map((z, i) => [[1.85, -1.74, z], [0.9, -1.74, z], [0.35 - i * 0.12, -1.62, z], [0.3 - i * 0.1, -1.3, z], [0.26, -0.8, z], [0.3, -0.25, z], [0.3, -0.02, z]]),
-    radius: 0.036, color: "cobalt", speed: 0.7, particleCount: 22, opacity: 0.5,
+    radius: 0.036, color: FLOW.returnAir, speed: 0.7, particleCount: 22, opacity: 0.55,
   });
   const airWarm = flowRibbon({
     curves: AIR_Z.map((z, i) => [[0.3, -0.06, z], [0.28 + i * 0.06, 0.25, z], [0.25 + i * 0.05, 0.85, z], [0.28, 1.35, z], [0.3, 1.8, z], [0.32, 2.35, z]]),
-    radius: 0.036, color: "ember", colorStops: { start: "cobalt", mid: "gold", end: "ember", midAt: 0.3 }, speed: 0.7, particleCount: 20, opacity: 0.5,
+    radius: 0.036, color: FLOW.supplyAir, colorStops: { start: FLOW.returnAir, mid: FLOW.supplyAir, end: FLOW.supplyAir, midAt: 0.35 }, speed: 0.7, particleCount: 20, opacity: 0.55,
   });
   const airFlowGroup = new THREE.Group(); airFlowGroup.add(airCold.group, airWarm.group);
   stage.registerPart("air_flow", airFlowGroup, { anchor: [0.3, 1.95, 0.56], accent: "orange" });
@@ -245,48 +217,32 @@ export function mount(canvas, ctx = {}) {
       [0.25, PASS_Y[1], z1], ...uBend(X_TURN_B, PASS_Y[1], PASS_Y[2], z1, -1), [0.3, PASS_Y[2], z1],
       [0.82, PASS_Y[2], z1], [0.9, 0.24, 0.46],
     ]],
-    radius: 0.03, color: "ember", colorStops: { start: "ember", mid: "ember", end: "orange", midAt: 0.7 }, speed: 0.9, particleCount: 18, opacity: 0.75,
+    radius: 0.03, color: FLOW.flueHot, speed: 0.9, particleCount: 18, opacity: 0.8,
   });
   const flueCool = flowRibbon({
     curves: [[
       [0.88, 0.2, 0.46], [0.7, 0.1, 0.5], [0.0, 0.1, 0.58], [-0.42, 0.1, 0.56],
       [-0.58, 0.12, 0.2], [-0.66, 0.14, -0.15], [-0.76, 0.26, -0.32], [-0.88, 0.5, -0.5], [-0.9, 1.3, -0.5], [-0.9, 2.15, -0.5], [-0.86, 2.6, -0.5],
     ]],
-    radius: 0.03, color: "gold", colorStops: { start: "orange", mid: "gold", end: "gold", midAt: 0.3 }, speed: 0.8, particleCount: 18, opacity: 0.7,
+    radius: 0.03, color: FLOW.flueCool, colorStops: { start: FLOW.flueHot, mid: FLOW.flueCool, end: FLOW.flueCool, midAt: 0.3 }, speed: 0.8, particleCount: 18, opacity: 0.75,
   });
   const flueGroup = new THREE.Group(); flueGroup.add(flueHot.group, flueCool.group);
   stage.registerPart("flue_flow", flueGroup, { anchor: [-0.86, 2.5, -0.5], accent: "ember" });
 
-  let t = 0;
-  return {
-    engineKind: "A",
-    getRegisteredIds() { return stage.getRegisteredIds(); },
-    getCameraPresets() { return stage.getCameraPresets(); },
-    setFocus(ids, accents) { stage.setFocus(ids ?? null, accents || undefined); },
-    setReveal(ids) { stage.setReveal(ids ?? null); },
-    setCamera(preset, zoom) { stage.goToCamera(preset || "hero", zoom); },
-    resetCamera() { stage.resetCamera(); },
-    setTheme(theme) { stage.setTheme(theme === "dark" ? "dark" : "light"); },
-    resize() { stage.resize(); },
-    getCalloutPos(id) { return stage.projectAnchor(id); },
-    update(dt, sim = {}) {
-      const d = Number.isFinite(dt) ? Math.max(0, Math.min(dt, 0.1)) : 0.016;
-      t += d;
-      const flame = Number(sim.flameNorm ?? 1), blow = Number(sim.blowerNorm ?? 1), wet = Number(sim.condensateLph ?? 2.6) > 0;
-      wheel.rotation.z -= d * (2.2 + 7.5 * blow);
-      flames.forEach((g) => {
-        const k = flame * (0.92 + 0.1 * Math.sin(t * 13 + g.userData.phase));
-        g.visible = flame > 0.02;
-        g.scale.set(0.45 + 0.75 * k, 0.8 + 0.25 * k, 0.8 + 0.25 * k);
-      });
-      lamp.visible = Boolean(sim.limitOpen);
-      [airCold, airWarm].forEach((r) => r.update(d, { speedScale: 0.35 + 1.0 * blow, opacityScale: 0.65 + 0.45 * blow }));
-      [flueHot, flueCool].forEach((r) => r.update(d, { speedScale: 0.4 + 0.9 * flame, opacityScale: flame > 0.02 ? 0.55 + 0.6 * flame : 0.04 }));
-      intakeAir.update(d, { speedScale: 0.4 + 0.8 * flame, opacityScale: flame > 0.02 ? 1 : 0.1 });
-      drip.update(d, { speedScale: 0.8, opacityScale: wet ? 1 : 0.04 });
-      stage.render(d);
-    },
-  };
+  return sceneHandle(stage, (d, sim, t) => {
+    const flame = Number(sim.flameNorm ?? 1), blow = Number(sim.blowerNorm ?? 1), wet = Number(sim.condensateLph ?? 2.2) > 0;
+    wheel.rotation.z -= d * (2.2 + 7.5 * blow);
+    flames.forEach((g) => {
+      const k = flame * (0.92 + 0.1 * Math.sin(t * 13 + g.userData.phase));
+      g.visible = flame > 0.02;
+      g.scale.set(0.45 + 0.75 * k, 0.8 + 0.25 * k, 0.8 + 0.25 * k);
+    });
+    lamp.visible = Boolean(sim.limitOpen);
+    [airCold, airWarm].forEach((r) => r.update(d, { speedScale: 0.35 + 1.0 * blow, opacityScale: 0.65 + 0.45 * blow }));
+    [flueHot, flueCool].forEach((r) => r.update(d, { speedScale: 0.4 + 0.9 * flame, opacityScale: flame > 0.02 ? 0.55 + 0.6 * flame : 0.04 }));
+    intakeAir.update(d, { speedScale: 0.4 + 0.8 * flame, opacityScale: flame > 0.02 ? 1 : 0.1 });
+    drip.update(d, { speedScale: 0.8, opacityScale: wet ? 1 : 0.04 });
+  });
 }
 
 globalThis.STUDIO_SCENE = { mount };

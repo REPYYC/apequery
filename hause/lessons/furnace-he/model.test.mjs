@@ -19,9 +19,9 @@ describe("furnace-he simulation model", () => {
     assert.equal(s.limitOpen, false);
     assert.equal(s.efficiencyPct, 96);
     assert.equal(s.ventLossPct, 4);
-    assert.equal(s.exhaustTempC, 43);
-    // gas 23.4 * 3.6 / 37.3 = 2.258 m3/h; water 2.258 * 1.53 = 3.455 kg/h; 75 % condensed = 2.59 L/h
-    assert.equal(s.condensateLph, 2.6);
+    assert.equal(s.exhaustTempC, 36);
+    // gas 23.4 * 3.6 / 37.3 = 2.258 m3/h; water 2.258 * 1.53 = 3.455 kg/h; 65 % condensed = 2.25 L/h
+    assert.equal(s.condensateLph, 2.2);
   });
 
   it("matches a hand calculation at the low-stage preset", () => {
