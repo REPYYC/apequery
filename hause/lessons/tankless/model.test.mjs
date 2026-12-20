@@ -133,6 +133,19 @@ describe("tankless simulation model", () => {
     }
   });
 
+  it("the readout shows 100 % only when the burner is short", () => {
+    // 18 / 60 x 4.186 x (49 - 5) = 55.256 kW, under 55.385: still holds 49 C at 99.77 % of full fire
+    const near = simModel({ flowLpm: 18, inletC: 5 }, "winter");
+    assert.equal(near.shortfall, false);
+    assert.equal(near.outletC, 49);
+    assert.equal(near.heatKW, 55.3);
+    assert.equal(near.firingPct, 99);
+    for (const flowLpm of FLOWS) for (const inletC of INLETS) {
+      const s = simModel({ flowLpm, inletC }, "winter");
+      assert.equal(s.firingPct === 100, s.shortfall, `100 % disagrees with shortfall at ${flowLpm}, ${inletC}`);
+    }
+  });
+
   it("clamps bad input and snaps to the slider grid", () => {
     const s = simModel({ flowLpm: Number.NaN, inletC: 9999 }, "nope");
     assert.equal(s.variant, BASE_VARIANT);

@@ -65,6 +65,8 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
   const maxFlowLpm = Math.floor(((maxHeatKW * 60) / (SPEC.waterCp * SPEC.waterKgPerL * riseC)) * 10) / 10;
 
   const fire = heatRawKW / maxHeatKW; // 0 when off, otherwise about 0.07 to 1
+  // the readout says 100 % only at full fire; a burner at 99.8 % that still holds the set point shows 99 %
+  const firingPct = shortfall ? 100 : Math.min(99, Math.round(fire * 100));
   let status = "Standby, no flow";
   if (flowLpm > 0 && !firing) status = "Flow too low to fire";
   else if (shortfall) status = "Full fire, below set point";
@@ -80,7 +82,7 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
     maxHeatKW: round1(maxHeatKW),
     heatKW: round1(heatRawKW),
     inputKW: round1(heatRawKW / SPEC.efficiency),
-    firingPct: Math.round(fire * 100),
+    firingPct,
     outletC,
     maxFlowLpm,
     firing,

@@ -5,7 +5,7 @@
     "This is one common layout: a wall-hung, gas-fired, condensing unit with the burner under the heat exchanger. Makers differ. Some fire the burner downward from the top, some have no secondary heat exchanger, and the cold, hot and gas connections are not always on the sides drawn here.",
     "The numbers come from an illustrative steady-state heat balance. It shows the settled result only: no start-up delay, no burst of cold water between uses, no overshoot. It does not predict the performance of any particular water heater.",
     "These values are assumptions made for the model: the largest gas input (58.3 kW), the smallest (3.5 kW), a fixed 95 % efficiency, the 49 C set point, the 2 L/min flow needed to fire, and the incoming water temperatures (4 C for winter, 15 C for summer). Water is taken as 1 kg per litre and 4.186 kJ/(kg K).",
-    "When more hot water is asked for than the burner can heat, the model lets the temperature drop. Many real units hold the flow back with a built-in valve instead, so the water stays hot but the taps run weaker.",
+    "When more hot water is asked for than the burner can heat, the model lets the temperature drop. Many real units hold the flow back with a built-in valve instead, so the water stays hot but the taps run weaker. The lesson text says so wherever it describes the limit.",
     "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
     "Nothing here is a repair instruction. Gas piping, venting and the burner are the work of a licensed gas fitter, and the water piping is the work of a licensed plumber.",
     "Water at 49 C can still scald, and it does so faster on a child's skin. If you smell gas, leave the house and call the gas utility from outside. Condensate is mildly acidic."
@@ -36,15 +36,15 @@
       "id": "min-flow",
       "kind": "illustrative",
       "steps": [1],
-      "text": "In the model the burner fires only when the flow is 2 litres a minute or more. Below that the water passes through unheated, so a thin trickle from a hot tap stays cold.",
+      "text": "In the model the burner fires only when the flow is 2 litres a minute or more. Below that the water passes through unheated, so a thin trickle from a hot tap stays cold. Dragging Flow under 2 in Tune turns the model's burner off.",
       "basis": "A threshold chosen for the model, inside the range real units are built with (roughly 1.5 to 3 litres a minute). At 1.5 L/min the model leaves the burner off and the water leaves at the incoming temperature. At 2 L/min with 4 C water it needs 2 / 60 x 4.186 x 45 = 6.3 kW and fires."
     },
     {
       "id": "ignition",
       "kind": "estimated",
       "steps": [2],
-      "text": "Once the control board sees enough flow, it starts the fan, opens the gas valve and lights the burner with a spark.",
-      "basis": "General description of a gas tankless water heater; not pinned to a source text. Details vary by maker and installation. Real units also check for a flame with a sensor and shut the gas off if none is found, which the lesson does not show."
+      "text": "Once the control board sees enough flow, it starts the fan. Then it makes a spark, opens the gas valve and checks that the burner has lit.",
+      "basis": "General description of a gas tankless water heater; not pinned to a source text. Details vary by maker and installation. Real units prove the flame with a sensor and shut the gas off if none is found. The exact order and timing of fan, spark and gas valve differ between makers."
     },
     {
       "id": "combustion-air",
@@ -85,7 +85,7 @@
       "id": "set-point",
       "kind": "illustrative",
       "steps": [4, 5],
-      "text": "The model uses a set point of 49 degrees Celsius and holds it exactly whenever the burner can supply the heat needed.",
+      "text": "The model uses a set point of 49 degrees Celsius and holds it exactly whenever the flow is at least 2 L/min and the burner can supply the heat needed.",
       "basis": "49 C is a common setting for household hot water, chosen for the model. Within the slider range the heat needed while firing never falls below the burner's lowest output (3.5 kW gas input x 0.95 = 3.3 kW; the least needed is 2 / 60 x 4.186 x 29 = 4.0 kW), so the model never has to switch the burner on and off to hold the temperature.",
       "checks": [
         { "field": "setPointC", "eq": 49 }
@@ -129,7 +129,7 @@
       "kind": "illustrative",
       "steps": [4],
       "text": "The readout shows the heat going into the water as a share of the most the burner can give. One 8 L/min draw runs the model's burner at 45 % of full fire with winter water and 34 % with summer water.",
-      "basis": "Most heat into the water: 58.3 kW gas input x 0.95 = 55.385 kW. Winter: 25.116 / 55.385 = 45.3 %, gas input 25.116 / 0.95 = 26.4 kW. Summer: 18.977 / 55.385 = 34.3 %, gas input 20.0 kW. The burner size and the efficiency are assumptions."
+      "basis": "Most heat into the water: 58.3 kW gas input x 0.95 = 55.385 kW. Winter: 25.116 / 55.385 = 45.3 %, gas input 25.116 / 0.95 = 26.4 kW. Summer: 18.977 / 55.385 = 34.3 %, gas input 20.0 kW. The burner size and the efficiency are assumptions. The share is rounded to a whole number and held at 99 % or less while the set point is still met, so the readout shows 100 % only at full fire."
     },
     {
       "id": "calgary-water",
@@ -159,15 +159,15 @@
       "id": "lukewarm",
       "kind": "estimated",
       "steps": [5],
-      "text": "When the open taps ask for more heat than the burner's top limit, the water leaves cooler than the set point. That is why the water can run lukewarm in winter when several taps are open at once.",
-      "basis": "General description of a gas tankless water heater; not pinned to a source text. Details vary by maker and installation. Many units instead hold the flow back with a built-in valve, so the water stays hot but the taps run weaker. Either way the house gets less hot water than it asked for. The model shows only the drop in temperature."
+      "text": "When the open taps ask for more heat than the burner's top limit, the house gets less hot water than it asked for. This model lets the water leave cooler than the set point. Many real units slow the flow with a built-in valve instead, so the water stays hot but the taps run weaker. That is why hot water can run short in winter when several taps are open at once.",
+      "basis": "General description of a gas tankless water heater; not pinned to a source text. Details vary by maker and installation. Units with a flow-limiting valve hold the outlet temperature and cut the flow; units without one let the temperature drop. Either way the house gets less hot water than it asked for. The model shows only the drop in temperature."
     },
     {
       "id": "shortfall",
       "kind": "simulated",
       "steps": [5],
       "when": "success",
-      "text": "In the model the challenge is met when the heat needed to bring the flow up to the set point of 49 degrees Celsius is more than the 55.4 kW the burner can give. The burner is then at full fire and the water leaves cooler than the set point. With winter water that first happens at 18 L/min. With summer water it first happens at 23.5 L/min, close to the top of the Flow slider's range of 25 L/min, or sooner if Incoming water is lowered.",
+      "text": "In the model the challenge is met when the heat needed to bring the flow up to the set point of 49 degrees Celsius is more than the 55.4 kW the burner can give. The model's burner is then at full fire and the water leaves cooler than the set point. With winter water that first happens at 18 L/min. With summer water it first happens at 23.5 L/min, close to the top of the Flow slider's range of 25 L/min, or sooner if Incoming water is lowered.",
       "basis": "Model rule: shortfall is true exactly when the burner is firing and flow / 60 x 4.186 x (49 - incoming temperature) is more than 55.385 kW. Winter: 17.5 L/min needs 54.9 kW and holds 49 C; 18 L/min needs 56.5 kW, so the water leaves at 4 + 55.385 / (18 / 60 x 4.186) = 48.1 C. Summer: 23 L/min needs 54.6 kW and holds; 23.5 L/min needs 55.7 kW and leaves at 48.8 C. This is arithmetic from the stated inputs; the inputs themselves (the 49 C set point, the 58.3 kW burner and the 95 % efficiency) are assumptions.",
       "checks": [
         { "field": "shortfall", "eq": true },
@@ -214,7 +214,7 @@
       "callout.1": ["drawing"],
       "prompt": ["shortfall", "set-point"],
       "success": ["shortfall"],
-      "variant.summer": ["calgary-water", "colder-more-heat", "burner-limit", "shortfall"]
+      "variant.summer": ["calgary-water", "colder-more-heat", "burner-limit", "lukewarm", "shortfall"]
     }
   ],
   "cases": [

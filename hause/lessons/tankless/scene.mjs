@@ -7,25 +7,27 @@ import { FLOW, clay, glow, plate, rod, sceneHandle, solid } from "../_shared/sce
  * (the front cover and the near side panel are removed, and the heat exchanger casing is open on the same two sides).
  *
  * VERIFIED_ARCHITECTURE (one common up-fired layout; makers differ in detail, see the Evidence limits):
- *   - Water path: cold water enters at the bottom right -> flow sensor -> up the right side -> two passes through
- *     the secondary heat exchanger at the top (out to the left, back to the right) -> a short drop -> three passes
- *     back and forth through the finned primary heat exchanger, top to bottom -> past the outlet temperature
- *     sensor -> hot water leaves at the bottom left. The water meets the cooler exhaust first.
+ *   - Water path: cold water enters at the bottom right -> flow sensor -> up the right side -> into the upper
+ *     right header of the secondary heat exchanger -> left through its upper bank of tubes (three rows deep) ->
+ *     down through the left header -> right through the lower bank -> out of the lower right header -> a short
+ *     drop -> three passes back and forth through the finned primary heat exchanger, top to bottom -> past the
+ *     outlet temperature sensor -> hot water leaves at the bottom left. The water meets the cooler exhaust first.
  *   - Gas path: gas line at the bottom centre -> gas valve -> manifold along the front of the burner.
  *   - Air path: outdoor air comes through the wall in its own plastic pipe, enters the top right of the sealed
  *     cabinet, is drawn down the right side and across the bottom to the fan, and the fan blows it up into the burner.
  *   - Exhaust path: flames rise from the burner -> up through the primary fins -> right, under the drip tray ->
- *     up into the secondary casing -> left, across the secondary tubes -> out the top left in plastic pipe
- *     and back through the wall.
+ *     up into the secondary casing, between the rows of tubes -> left, between the upper and lower banks ->
+ *     out the top left in plastic pipe and back through the wall.
  *   - Condensate: water that condenses in the secondary casing collects on its tray, leaves through a spout
- *     at the left end, and trickles down a thin tube in the left rear corner, through a trap, to a drain
- *     connection in the wall.
+ *     at the left end, and trickles down a thin tube just behind the hot pipe, through a trap, out through the
+ *     cabinet bottom and back to a drain connection in the wall.
  *   - Water, gas, drain and vent pipes pass through grommets in the cabinet and sleeves in the wall.
  *   - Canonical numbers used by the model: 58.3 kW largest gas input, 95 % efficiency, 49 C set point,
  *     2 L/min to fire, 4 C winter and 15 C summer incoming water.
- *   - Colours follow the house model: cold water blue turning red-orange through the heat exchanger, gas yellow,
- *     outdoor air mint, hot exhaust red fading to pale grey, condensate light blue. The condensate tube is kept
- *     thin, at the back, and on the hot (left) side, so its light blue is not mistaken for the cold water line.
+ *   - Colours follow the house model where they can: cold water blue turning red-orange through the heat
+ *     exchanger, gas yellow, outdoor air mint. Three are set here instead, so no two flows look alike: the exhaust
+ *     is violet from the flames to the vent (the house red would match the hot water), the flames are a pale
+ *     cyan-white (the usual blue would match the cold water), and the condensate is a pale grey-white.
  *
  * Coordinates: 1 unit is about 0.2 m. Y is up, X runs left to right as you face the unit, +Z comes out from the
  * wall toward the camera. The cabinet runs X -1.2..1.2, Y -1.3..1.8, Z -0.6..0.6. The wall is the slab behind it,
@@ -42,13 +44,17 @@ const CAMERA_PRESETS = {
 };
 
 const ZT = 0.29;                              // plane of the front row of water tubes
-const XR = 1.06, XD = 0.9, XH = -0.94;        // cold riser, drop between the heat exchangers, hot pipe
+const XR = 1.06, XH = -0.94;                  // cold riser, hot pipe
+const XLH = -0.86, XRH = 0.72;                // centres of the secondary's left header and right headers
 const PASS_Y = [0.94, 0.77, 0.6];             // the three passes of the primary heat exchanger
 const SEC_Y = [1.52, 1.3];                    // the two passes of the secondary heat exchanger
 const PIPE_Y = -1.65;                         // height at which the pipes below the unit turn into the wall
 const IN_WALL_Z = -1.0;                       // pipes turn and run up inside the wall here
 const UB = 0.085, UB2 = 0.11;                 // radius of the U-bends, primary and secondary
-const RIB_Z = 0.075;                          // water and gas ribbons ride just in front of their pipes
+const RIB = [-0.021, 0.017, 0.07];            // water and gas ribbons ride just in front of their pipes, toward the camera
+const SEC_Z = [ZT, 0.0, -0.3];                // the three rows of secondary tubes, front to back
+// colours set for this lesson only (see the note at the top)
+const EXHAUST_HOT = 0xa65cff, EXHAUST_COOL = 0xb79cf0, FLAME = 0x8fd8ff, FLAME_CORE = 0xf4fcff, CONDENSATE = 0xdfe9f2;
 
 const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 const arr = (pts) => pts.map((p) => [p.x, p.y, p.z]);
@@ -104,12 +110,12 @@ function clearPipe(pts, r) {
 }
 
 // the part of a dense path between two distances along it, shifted toward the camera, thinned for a ribbon
-function cut(pts, from, to, dz = 0) {
+function cut(pts, from, to, off = [0, 0, 0]) {
   const out = [];
   let s = 0;
   for (let i = 0; i < pts.length; i++) {
     if (i) s += pts[i].distanceTo(pts[i - 1]);
-    if (s >= from - 1e-6 && s <= to + 1e-6) out.push([pts[i].x, pts[i].y, pts[i].z + dz]);
+    if (s >= from - 1e-6 && s <= to + 1e-6) out.push([pts[i].x + off[0], pts[i].y + off[1], pts[i].z + off[2]]);
   }
   return out.filter((_, i) => i % 2 === 0 || i === out.length - 1);
 }
@@ -128,16 +134,19 @@ function along(pts, mark) {
 const mix = (a, b, k) => new THREE.Color(a).lerp(new THREE.Color(b), Math.max(0, Math.min(1, k))).getHex();
 
 /* ---- pipe runs, as corner lists. The same lists build the pipes and the ribbons that ride on them. */
-const COLD = [[XR, -0.45, IN_WALL_Z], [XR, PIPE_Y, IN_WALL_Z], [XR, PIPE_Y, ZT], [XR, 1.2, ZT]];
-const SEC = [[XR, 1.2, ZT], [XR, SEC_Y[0], ZT], [-0.83, SEC_Y[0], ZT, UB2], [-0.83, SEC_Y[1], ZT, UB2], [XD, SEC_Y[1], ZT], [XD, 1.12, ZT]];
+// cold pipe: up the right side and left into the face of the secondary's upper right header
+const COLD = [[XR, -0.45, IN_WALL_Z], [XR, PIPE_Y, IN_WALL_Z], [XR, PIPE_Y, ZT], [XR, SEC_Y[0], ZT, UB2], [XRH + 0.05, SEC_Y[0], ZT]];
+// the path the water follows through the secondary, used only for its ribbon (the tubes and headers are drawn separately)
+const SEC = [[XR, SEC_Y[0], ZT, UB2], [XLH, SEC_Y[0], ZT, 0.07], [XLH, SEC_Y[1], ZT, 0.07], [XRH, SEC_Y[1], ZT, 0.07]];
+// out of the bottom of the lower right header, down, and through the primary
 const PRI = [
-  [XD, 1.12, ZT], [XD, PASS_Y[0], ZT],
+  [XRH, 1.22, ZT], [XRH, PASS_Y[0], ZT],
   [-0.805, PASS_Y[0], ZT, UB], [-0.805, PASS_Y[1], ZT, UB],
   [0.805, PASS_Y[1], ZT, UB], [0.805, PASS_Y[2], ZT, UB],
   [-0.82, PASS_Y[2], ZT],
 ];
 const HOT = [[-0.82, PASS_Y[2], ZT], [XH, PASS_Y[2], ZT, 0.07], [XH, PIPE_Y, ZT], [XH, PIPE_Y, IN_WALL_Z], [XH, -0.45, IN_WALL_Z]];
-const WATER = [...COLD.slice(0, 3), ...SEC.slice(1, 5), ...PRI.slice(1, 6), ...HOT.slice(1)];
+const WATER = [...COLD.slice(0, 3), ...SEC, [XRH, PASS_Y[0], ZT, UB], ...PRI.slice(2, 6), ...HOT.slice(1)];
 
 const GX = 0.15, GZ = 0.28, MAN_Y = -0.33;   // gas line and manifold
 const GAS_IN = [[GX, -0.45, IN_WALL_Z], [GX, PIPE_Y, IN_WALL_Z], [GX, PIPE_Y, GZ], [GX, -1.04, GZ]];
@@ -147,7 +156,7 @@ const EX_X = -0.55, IN_X = 0.9, VENT_Y = 2.2, VENT_Z = -0.1;
 const ventCorners = (x, zEnd) => [[x, 1.8, VENT_Z], [x, VENT_Y, VENT_Z, 0.22], [x, VENT_Y, zEnd]];
 
 const FX = -0.5, FY = -0.82;                  // fan centre
-const DX = -1.1, DZ = -0.5;                   // condensate tube, down the left rear corner
+const DX = -0.88, DZ = -0.05;                 // condensate tube, down behind the hot pipe
 
 export function mount(canvas, ctx = {}) {
   const stage = createStudioStage(canvas, {
@@ -167,8 +176,8 @@ export function mount(canvas, ctx = {}) {
     wall.add(rod(0.2, 0.03, [x, y, -1.445], "z", "clayDark"));    // sleeve, outdoor side
   });
   [XR, GX, XH].forEach((x) => wall.add(rod(0.1, 0.03, [x, PIPE_Y, -0.615], "z", "clayDark"))); // pipe sleeves
-  wall.add(rod(0.07, 0.03, [DX, -1.6, -0.615], "z", "clayDark"));           // drain connection
-  wall.traverse((o) => { if (o.isMesh) o.receiveShadow = false; });           // keep the wall plain behind the unit
+  wall.add(rod(0.07, 0.03, [DX, -1.45, -0.615], "z", "clayDark"));          // drain connection
+  wall.traverse((o) => { if (o.isMesh) { o.receiveShadow = false; o.castShadow = false; } }); // keep the wall plain, and its shadow off the floor
   stage.registerPart("wall", wall, { anchor: [-1.7, 1.2, -0.62], accent: "cobalt" });
 
   /* ---------------------------------------------------------------- cabinet (front cover and near side removed) */
@@ -179,7 +188,7 @@ export function mount(canvas, ctx = {}) {
   cabinet.add(plate(2.44, 0.04, 1.2, [0, -1.3, 0]));                         // bottom
   // heat exchanger casing: back and far side only, so the inside shows
   cabinet.add(plate(1.63, 1.72, 0.03, [0, 0.81, -0.47], "clayMid"));
-  cabinet.add(plate(0.03, 1.72, 0.7, [0.8, 0.81, -0.11], "clayMid"));
+  cabinet.add(plate(0.03, 1.72, 0.68, [0.8, 0.81, -0.12], "clayMid"));
   cabinet.add(plate(1.63, 0.03, 0.7, [0, 1.68, -0.11], "clayMid"));          // casing top
   // grommets where the pipes pass through the bottom, and collars on the top
   [[XR, ZT], [GX, GZ], [XH, ZT]].forEach(([x, z]) => cabinet.add(rod(0.09, 0.06, [x, -1.3, z], "y", "clayDark")));
@@ -212,7 +221,7 @@ export function mount(canvas, ctx = {}) {
   controller.add(plate(0.22, 0.08, 0.03, [0.5, -1.02, -0.53], "graphite"));
   const lamp = glow(new THREE.SphereGeometry(0.035, 14, 10), 0x7df9c0);
   lamp.position.set(0.82, -0.64, -0.52); lamp.visible = false; controller.add(lamp);
-  stage.registerPart("controller", controller, { anchor: [0.62, -0.84, -0.53], accent: "teal" });
+  stage.registerPart("controller", controller, { anchor: [0.88, -0.72, -0.53], accent: "teal" }); // right edge of the board
 
   /* ---------------------------------------------------------------- gas valve and manifold */
   const gasValve = new THREE.Group(); gasValve.name = "part_gas_valve";
@@ -225,7 +234,7 @@ export function mount(canvas, ctx = {}) {
   gasValve.add(rod(0.05, 0.5, [GX, -0.56, GZ], "y", "clayDark"));            // up to the manifold
   gasValve.add(rod(0.045, 1.3, [0, MAN_Y, GZ], "x", "clayDark"));            // manifold
   [-0.55, -0.28, 0, 0.28, 0.55].forEach((x) => gasValve.add(rod(0.022, 0.1, [x, MAN_Y + 0.06, GZ], "y")));
-  stage.registerPart("gas_valve", gasValve, { anchor: [GX, -0.9, GZ + 0.16], accent: "gold" });
+  stage.registerPart("gas_valve", gasValve, { anchor: [GX + 0.26, -0.93, GZ + 0.04], accent: "gold" }); // end of the valve's coil
 
   /* ---------------------------------------------------------------- combustion fan */
   const fan = new THREE.Group(); fan.name = "part_fan";
@@ -250,7 +259,7 @@ export function mount(canvas, ctx = {}) {
   wheel.add(solid(new THREE.CylinderGeometry(0.09, 0.09, 0.3, 24).rotateX(Math.PI / 2), "clayDark"));
   wheel.position.set(FX, FY, 0.01);
   fan.add(wheel);
-  stage.registerPart("fan", fan, { anchor: [FX + 0.2, FY + 0.24, 0.19], accent: "orange" });
+  stage.registerPart("fan", fan, { anchor: [FX - 0.28, FY - 0.1, 0.19], accent: "orange" });   // left rim, so the label sits beside it
 
   /* ---------------------------------------------------------------- burner and flames */
   const burner = new THREE.Group(); burner.name = "part_burner";
@@ -260,31 +269,37 @@ export function mount(canvas, ctx = {}) {
   [0.1, -0.26].forEach((z, row) => {
     for (let i = 0; i < 7; i++) {
       const g = new THREE.Group();
-      const outer = glow(new THREE.ConeGeometry(0.055, 0.38, 16, 1, true), 0x2f6df0, 0.82);
-      const inner = glow(new THREE.ConeGeometry(0.028, 0.2, 12), 0xbfe0ff, 0.95);
+      const outer = glow(new THREE.ConeGeometry(0.055, 0.38, 16, 1, true), FLAME, 0.8);
+      const inner = glow(new THREE.ConeGeometry(0.028, 0.2, 12), FLAME_CORE, 0.95);
       outer.position.y = 0.19; inner.position.y = 0.1;
       g.add(outer, inner); g.position.set(-0.6 + i * 0.2, -0.012, z); g.userData.phase = i * 1.7 + row * 2.3;
       burner.add(g); flames.push(g);
     }
   });
-  stage.registerPart("burner", burner, { anchor: [-0.45, -0.1, 0.36], accent: "ember" });
+  stage.registerPart("burner", burner, { anchor: [-0.7, -0.13, 0.37], accent: "ember" });   // left end, so the label sits beside it
 
   /* ---------------------------------------------------------------- primary heat exchanger */
   const primary = new THREE.Group(); primary.name = "part_primary_hx";
-  const fins = finArray({ count: 41, spacing: 0.035, w: 0.01, h: 0.55, d: 0.68, axis: "x", tone: "clayMid" });
-  fins.position.set(0, 0.765, -0.11);
+  const fins = finArray({ count: 39, spacing: 0.035, w: 0.01, h: 0.55, d: 0.78, axis: "x", tone: "clayMid" });
+  fins.position.set(0, 0.765, -0.06);                                         // front edge at Z 0.33, so the tubes run through the fins
   primary.add(fins);
   primary.add(tube(route(PRI), 0.05, "clayLight", { metalness: 0.45, roughness: 0.4 }));
-  stage.registerPart("primary_hx", primary, { anchor: [0.3, PASS_Y[1], ZT + 0.05], accent: "ember" });
+  stage.registerPart("primary_hx", primary, { anchor: [0.83, (PASS_Y[1] + PASS_Y[2]) / 2, ZT + 0.03], accent: "ember" }); // outer edge of the right return bend, so the label sits beside it
 
   /* ---------------------------------------------------------------- secondary (condensing) heat exchanger */
   const secondary = new THREE.Group(); secondary.name = "part_secondary_hx";
-  secondary.add(tube(route(SEC), 0.05, "clayLight", { metalness: 0.45, roughness: 0.4 }));
-  SEC_Y.forEach((y) => [0.0, -0.3].forEach((z) => secondary.add(rod(0.045, 1.5, [-0.02, y, z], "x", "clayLight", { metalness: 0.45, roughness: 0.4 })))); // rows behind
+  const metal = { metalness: 0.45, roughness: 0.4 };
+  // two banks of straight tubes, three rows deep, each tube running from header to header
+  const tubeLen = (XRH - 0.05) - (XLH + 0.05);
+  SEC_Y.forEach((y) => SEC_Z.forEach((z) => secondary.add(rod(0.045, tubeLen, [(XRH + XLH) / 2, y, z], "x", "clayLight", metal))));
+  // left header: the water turns down here from the upper bank to the lower bank
+  secondary.add(plate(0.1, 0.35, 0.7, [XLH, (SEC_Y[0] + SEC_Y[1]) / 2, -0.01], "clayMid", metal));
+  // right headers: the upper one takes the cold pipe in, the lower one sends the water down to the primary
+  SEC_Y.forEach((y) => secondary.add(plate(0.1, 0.16, 0.7, [XRH, y, -0.01], "clayMid", metal)));
   const tray = plate(1.25, 0.03, 0.7, [-0.19, 1.185, -0.11], "clayDark");    // drip tray, sloped to the spout
   tray.rotation.z = 0.02;
   secondary.add(tray);
-  stage.registerPart("secondary_hx", secondary, { anchor: [-0.2, SEC_Y[0], ZT + 0.05], accent: "teal" });
+  stage.registerPart("secondary_hx", secondary, { anchor: [XLH, (SEC_Y[0] + SEC_Y[1]) / 2, 0.35], accent: "teal" }); // on the left header
 
   /* ---------------------------------------------------------------- hot water out, with its temperature sensor */
   const hotOut = new THREE.Group(); hotOut.name = "part_hot_out";
@@ -292,12 +307,13 @@ export function mount(canvas, ctx = {}) {
   hotOut.add(rod(0.075, 0.16, [XH, -1.48, ZT], "y", "clayDark"));            // shut-off valve
   hotOut.add(rod(0.02, 0.16, [XH, -1.48, ZT + 0.12], "z"));
   hotOut.add(plate(0.2, 0.035, 0.035, [XH, -1.48, ZT + 0.2], "graphite"));
-  stage.registerPart("hot_out", hotOut, { anchor: [XH, -0.3, ZT + 0.05], accent: "ember" });
+  stage.registerPart("hot_out", hotOut, { anchor: [XH, -0.9, ZT + 0.05], accent: "ember" });
 
   const tempSensor = new THREE.Group(); tempSensor.name = "part_temp_sensor";
   tempSensor.add(rod(0.08, 0.12, [XH, 0.15, ZT], "y", "clayDark"));          // clamp on the hot pipe
   tempSensor.add(plate(0.09, 0.09, 0.09, [XH + 0.11, 0.15, ZT], "graphite"));
-  tempSensor.add(tube(smooth([[XH + 0.15, 0.15, ZT], [-0.8, 0.05, 0.0], [-0.9, -0.15, -0.5], [-0.95, -1.0, -0.56], [-0.6, -1.2, -0.56], [0.1, -1.16, -0.56], [0.32, -1.02, -0.56]], 0.05), 0.013, "graphite"));
+  // its lead drops straight down just behind the hot pipe, then runs under the fan to the control board
+  tempSensor.add(tube(smooth([[XH + 0.15, 0.15, ZT], [-0.76, 0.1, 0.05], [-0.78, -0.05, -0.25], [-0.78, -0.6, -0.25], [-0.78, -1.15, -0.25], [-0.6, -1.24, -0.42], [0.1, -1.24, -0.56], [0.32, -1.04, -0.56]], 0.05), 0.013, "graphite"));
   stage.registerPart("temp_sensor", tempSensor, { anchor: [XH, 0.15, ZT + 0.08], accent: "orange" });
 
   /* ---------------------------------------------------------------- plastic vent pipes through the wall */
@@ -318,25 +334,25 @@ export function mount(canvas, ctx = {}) {
 
   /* ---------------------------------------------------------------- condensate spout, trap and drain */
   const condensate = new THREE.Group(); condensate.name = "part_condensate";
-  const DRAIN_A = smooth([[-0.8, 1.17, -0.3], [-0.95, 1.15, -0.32], [-1.06, 1.12, -0.42], [DX, 1.0, DZ], [DX, 0.5, DZ], [DX, -0.2, DZ], [DX, -0.92, DZ]], 0.05);
-  const DRAIN_B = route([[DX, -1.08, DZ], [DX, -1.6, DZ, 0.06], [DX, -1.6, -0.9]], 0.06, 0.04);
+  const DRAIN_A = smooth([[-0.8, 1.17, -0.3], [-0.86, 1.13, -0.25], [DX, 1.0, -0.12], [DX, 0.8, DZ], [DX, 0.2, DZ], [DX, -0.92, DZ]], 0.05);
+  const DRAIN_B = route([[DX, -1.08, DZ], [DX, -1.45, DZ, 0.06], [DX, -1.45, -0.9]], 0.06, 0.04);
   condensate.add(rod(0.05, 0.07, [-0.84, 1.17, -0.3], "x", "clayDark"));     // spout at the low end of the tray
-  condensate.add(tube(DRAIN_A, 0.03, "clayLight", { roughness: 0.4 }));
-  condensate.add(plate(0.14, 0.2, 0.13, [DX, -1.0, DZ], "clayMid"));         // trap
-  condensate.add(tube(DRAIN_B, 0.03, "clayLight", { roughness: 0.4 }));
+  condensate.add(tube(DRAIN_A, 0.03, "clayMid", { roughness: 0.4 }));
+  condensate.add(plate(0.14, 0.2, 0.13, [DX, -1.0, DZ], "clayDark"));        // trap
+  condensate.add(tube(DRAIN_B, 0.03, "clayMid", { roughness: 0.4 }));
   const dripPts = [...DRAIN_A, ...DRAIN_B].filter((_, i) => i % 2 === 0);
-  const drip = flowRibbon({ curves: [dripPts.map((p) => [p.x, p.y, p.z + 0.05])], radius: 0.012, color: FLOW.drain, speed: 0.14, particleCount: 8, opacity: 0.32 });
+  const drip = flowRibbon({ curves: [dripPts.map((p) => [p.x, p.y, p.z + 0.05])], radius: 0.014, color: CONDENSATE, speed: 0.14, particleCount: 8, opacity: 0.42 });
   condensate.add(drip.group);
   stage.registerPart("condensate", condensate, { anchor: [DX, -1.0, DZ + 0.07], accent: "teal" });
 
   /* ---------------------------------------------------------------- water: cold in, heated in the tubes, hot out */
   const waterPts = route(WATER, 0.09, 0.05);
   const total = pathLength(waterPts);
-  const sPass1 = along(waterPts, [0.72, PASS_Y[0], ZT]), sPassEnd = along(waterPts, [-0.72, PASS_Y[2], ZT]);
+  const sPass1 = along(waterPts, [0.55, PASS_Y[0], ZT]), sPassEnd = along(waterPts, [-0.72, PASS_Y[2], ZT]);
   const WSPEED = 1.5;                                                         // units per second at full flow
-  const coldPts = cut(waterPts, 0, sPass1 + 0.35, RIB_Z);
-  const heatPts = cut(waterPts, sPass1 - 1.15, sPassEnd + 0.75, RIB_Z);
-  const hotPts = cut(waterPts, sPassEnd - 0.85, total, RIB_Z);
+  const coldPts = cut(waterPts, 0, sPass1 + 0.35, RIB);
+  const heatPts = cut(waterPts, sPass1 - 1.15, sPassEnd + 0.75, RIB);
+  const hotPts = cut(waterPts, sPassEnd - 0.85, total, RIB);
   const lenOf = (pts) => pathLength(pts.map(V));
   const waterCold = flowRibbon({ curves: [coldPts], radius: 0.024, color: FLOW.coldWater, speed: WSPEED / lenOf(coldPts), particleCount: 26, opacity: 0.85 });
   const waterHeat = flowRibbon({ curves: [heatPts], radius: 0.024, color: FLOW.hotWater, colorStops: { start: FLOW.coldWater, mid: FLOW.coldWater, end: FLOW.hotWater, midAt: 0.44 }, speed: WSPEED / lenOf(heatPts), particleCount: 26, opacity: 0.85 });
@@ -345,18 +361,19 @@ export function mount(canvas, ctx = {}) {
   stage.registerPart("water_flow", waterGroup, { anchor: [-0.2, PASS_Y[1], ZT + 0.09], accent: "cobalt" });
 
   /* ---------------------------------------------------------------- gas: from the wall, through the valve, along the manifold */
-  const gasCurves = [-0.62, 0.62].map((end) => cut(route(gasPath(end), 0.09, 0.05), 0, 99, RIB_Z));
+  const gasCurves = [-0.62, 0.62].map((end) => cut(route(gasPath(end), 0.09, 0.05), 0, 99, RIB));
   const gasFlow = flowRibbon({ curves: gasCurves, radius: 0.022, color: FLOW.gas, speed: 1.0 / lenOf(gasCurves[0]), particleCount: 20, opacity: 0.85 });
   stage.registerPart("gas_flow", gasFlow.group, { anchor: [GX, -0.56, GZ + 0.09], accent: "gold" });
 
   /* ---------------------------------------------------------------- exhaust: hot off the flames, cooled by the time it leaves */
   const ventOut = route(ventCorners(EX_X, -2.5), 0.22, 0.08);
-  const flueCurves = [[0.35, 0.12], [-0.05, -0.1], [-0.45, -0.3]].map(([x0, z]) => arr([
-    ...smooth([[x0, 0.12, z], [x0, 0.55, z], [x0, 0.98, z], [x0 + 0.1, 1.1, z], [0.42, 1.115, z], [0.6, 1.17, z], [0.66, 1.3, z], [0.58, 1.41, z], [0.35, 1.43, z], [-0.25, 1.43, z], [-0.46, 1.5, z * 0.5 - 0.05], [EX_X, 1.66, VENT_Z], [EX_X, 1.8, VENT_Z]], 0.08),
+  // each strand keeps to a gap between the rows of secondary tubes (rows at Z 0.29, 0 and -0.3)
+  const flueCurves = [[0.35, 0.14], [-0.05, -0.15], [-0.45, -0.4]].map(([x0, z]) => arr([
+    ...smooth([[x0, 0.12, z], [x0, 0.55, z], [x0, 0.98, z], [x0 + 0.1, 1.1, z], [0.42, 1.12, z], [0.55, 1.17, z], [0.58, 1.28, z], [0.52, 1.41, z], [0.3, 1.43, z], [-0.3, 1.43, z], [-0.47, 1.5, z], [-0.53, 1.6, z], [EX_X, 1.67, (z + VENT_Z) / 2], [EX_X, 1.8, VENT_Z]], 0.08),
     ...ventOut.slice(1),
   ]));
-  const flue = flowRibbon({ curves: flueCurves, radius: 0.03, color: FLOW.flueCool, colorStops: { start: FLOW.flueHot, mid: FLOW.flueHot, end: FLOW.flueCool, midAt: 0.42 }, speed: 0.22, particleCount: 30, opacity: 0.8 });
-  stage.registerPart("flue_flow", flue.group, { anchor: [0.62, 1.2, 0.12], accent: "ember" });
+  const flue = flowRibbon({ curves: flueCurves, radius: 0.032, color: EXHAUST_COOL, colorStops: { start: EXHAUST_HOT, mid: EXHAUST_HOT, end: EXHAUST_COOL, midAt: 0.42 }, speed: 0.22, particleCount: 30, opacity: 0.85 });
+  stage.registerPart("flue_flow", flue.group, { anchor: [0.58, 1.25, 0.14], accent: "ember" });
 
   const speedOf = (k) => 0.25 + 1.5 * k;
   return sceneHandle(stage, (d, sim, t) => {
