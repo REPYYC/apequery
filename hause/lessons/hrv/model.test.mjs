@@ -131,6 +131,42 @@ describe("hrv simulation model", () => {
     assert.equal(simModel({ outdoorC: -1 }, "winter").condensing, true);
   });
 
+  it("on a summer day the stale air warms in the core and nothing condenses", () => {
+    // 25 C outside, 60 L/s: exhaust = 21 - 0.75 * (21 - 25) = 21 + 3 = 24 C, above the 5 C indoor dew point
+    for (const name of Object.keys(VARIANTS)) {
+      const s = simModel({ outdoorC: 25, airflowLs: 60 }, name);
+      assert.equal(s.exhaustTempC, 24);
+      assert.ok(s.exhaustTempC > s.indoorC);
+      assert.equal(s.condensing, false);
+      assert.equal(s.defrostOn, false);
+    }
+    // the drain is dry at every airflow whenever it is warmer outside than in
+    for (let f = SPEC.flowMinLs; f <= SPEC.flowMaxLs; f += SPEC.flowStepLs) {
+      for (let t = SPEC.indoorC + 1; t <= SPEC.outdoorMaxC; t++) assert.equal(simModel({ outdoorC: t, airflowLs: f }, "summer").condensing, false);
+    }
+  });
+
+  it("heat recovered is the rate while fresh air flows; defrost cuts the time average by the defrost share", () => {
+    const avg = (s) => s.heatRecoveredKW * (1 - s.defrostPct / 100);
+    const above = simModel({ outdoorC: -9 }, "winter");
+    const at = simModel({ outdoorC: -10 }, "winter");
+    // -9 C: 0.072 * 1.006 * 0.75 * 30 = 1.630 kW, no defrost, so the average is the same
+    assert.equal(above.heatRecoveredKW, 1.63);
+    assert.equal(avg(above), 1.63);
+    // -10 C: 0.072 * 1.006 * 0.75 * 31 = 1.684 kW while fresh air flows; averaged over 10 % defrost 1.684 * 0.9 = 1.516 kW
+    assert.equal(at.heatRecoveredKW, 1.68);
+    assert.ok(Math.abs(avg(at) - 1.516) < 0.006);
+    // so the rate rises across the set point while the time average dips, at every airflow
+    for (let f = SPEC.flowMinLs; f <= SPEC.flowMaxLs; f += SPEC.flowStepLs) {
+      const a = simModel({ outdoorC: -9, airflowLs: f }, "winter"), b = simModel({ outdoorC: -10, airflowLs: f }, "winter");
+      assert.ok(b.heatRecoveredKW > a.heatRecoveredKW, `rate at ${f}`);
+      assert.ok(avg(b) < avg(a), `average at ${f}`);
+    }
+    // above the indoor temperature the core takes heat out of the fresh air instead: the figure is negative
+    assert.ok(simModel({ outdoorC: 22 }, "summer").heatRecoveredKW < 0);
+    assert.equal(simModel({ outdoorC: 21 }, "summer").heatRecoveredKW, 0);
+  });
+
   it("clamps bad input", () => {
     const s = simModel({ outdoorC: Number.NaN, airflowLs: 9999 }, "nope");
     assert.equal(s.variant, BASE_VARIANT);

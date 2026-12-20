@@ -9,7 +9,7 @@ import { FLOW, clay, glow, plate, rod, sceneHandle, solid } from "../_shared/sce
  *   - The core is a square stack of thin plates standing on one corner, so it looks like a diamond from the front.
  *     The plates are stacked front to back. The gaps between them alternate: in one gap the air runs from the
  *     upper-left face to the lower-right face, in the next gap it runs from the upper-right face to the lower-left face.
- *     The two streams cross at right angles in separate gaps and never mix. Heat passes through the plates.
+ *     The two streams cross at right angles, each in its own gaps. Heat passes through the plates.
  *   - The diamond divides the cabinet into four chambers. The left side is the cold side (both ducts to outdoors),
  *     the right side is the warm side (both ducts to the house).
  *       upper left : outdoor air arrives (collar 2), passes the fresh air filter, enters the core
@@ -19,13 +19,17 @@ import { FLOW, clay, glow, plate, rod, sceneHandle, solid } from "../_shared/sce
  *   - Collars, left to right: 1 stale air to outdoors, 2 fresh air from outdoors, 3 stale air from the house,
  *     4 fresh air to the house. The two outdoor ducts are insulated.
  *   - Each fan sits after the core on its own stream and pulls air through it. Both fans move the same flow.
+ *     A fan is a blower wheel in a scroll housing. Air enters the wheel at the front and leaves through an outlet
+ *     throat on the outer side, which carries it up through the floor of the riser to the collar above.
  *   - Each filter sits ahead of the core on its own stream, so the fresh air filter is on the outdoor side.
  *   - Water that condenses out of the stale air runs off the lower-left face into a pan, then through a spout
  *     in the cabinet floor and a tube with a trap loop to a floor drain.
- *   - The defrost damper is a blade in the outdoor air inlet (collar 2). It closes part of the time in deep cold.
+ *   - The defrost damper is a round blade in the outdoor air inlet (collar 2), on a shaft that runs out through the
+ *     side of the duct to a small motor. Open, the blade stands on edge to the air, with its flat face toward the
+ *     viewer at an angle and the air passes on both sides of it. It closes part of the time in deep cold.
  *   - The front layer of the core is drawn opened, and cut back over the lower-left half, so the next layer shows.
  *   - Colours follow the house model: outdoor air mint, supply air orange (light blue when the core is cooling it),
- *     stale air tan, spent exhaust pale grey, drain water blue.
+ *     stale air tan, paler after the core has cooled it, drain water blue.
  *
  * Coordinates: 1 unit is about 0.22 m. Y is up. X runs from the cold side (-X) to the warm side (+X).
  * The open front faces +Z, where the camera sits. The cabinet runs X -1.8..1.8, Y -0.95..0.95, Z -0.6..0.6.
@@ -47,6 +51,7 @@ const H = D / Math.SQRT2;    // half side of the core
 const ZA = 0.45, ZB = 0.35;  // mid depth of the front layer (fresh air) and the layer behind it (stale air)
 const COLLAR_X = { exhaust: -1.52, outdoor: -0.7, stale: 0.7, supply: 1.52 };
 const TOP = 0.95, FLOOR = -1.6;
+const FAN_X = 1.36, FAN_Y = -0.5, FAN_R = 0.29;  // fan centres (mirrored left and right) and scroll radius
 
 // core-local (lx, ly) to world (x, y)
 const c2w = (lx, ly, z) => [(lx + ly) / Math.SQRT2, (-lx + ly) / Math.SQRT2, z];
@@ -69,21 +74,34 @@ function holedPanel(w, d, t, y, holes, tone) {
   return m;
 }
 
-// a centrifugal fan: scroll housing open at the top, wheel, motor, and a foot down to the cabinet floor
-function makeFan(cx, cy, spin) {
+// a centrifugal fan: scroll housing, wheel, motor, a foot down to the cabinet floor, and an outlet throat that
+// leaves the scroll on the outer side and rises to the riser floor at y = 0. k is +1 for the fan on the warm
+// side and -1 for its mirror image on the cold side. The front of the housing and of the throat is cut away.
+function makeFan(k) {
   const g = new THREE.Group();
-  const scroll = cutawayCylinder({ axis: "z", x0: -0.3, length: 0.5, rOuter: 0.3, rInner: 0.275, openDeg: 80, startDeg: 40, tone: "clayMid", segments: 64 });
-  scroll.position.set(cx, cy, 0);
+  const cx = k * FAN_X, cy = FAN_Y, Z0 = -0.3, DEPTH = 0.5, WALL = 0.022;
+  // scroll wall: a band round the wheel, left open over the quarter where the throat leaves it
+  const a0 = k > 0 ? Math.PI * 0.47 : Math.PI, a1 = k > 0 ? Math.PI * 2 : Math.PI * 2.53;
+  const band = new THREE.Shape();
+  band.absarc(0, 0, FAN_R, a0, a1, false);
+  band.absarc(0, 0, FAN_R - WALL, a1, a0, true);
+  band.closePath();
+  const scroll = solid(new THREE.ExtrudeGeometry(band, { depth: DEPTH, bevelEnabled: false, curveSegments: 48 }), "clayMid");
+  scroll.position.set(cx, cy, Z0);
   g.add(scroll);
-  g.add(rod(0.3, 0.02, [cx, cy, -0.3], "z", "clayMid"));                          // back plate of the housing
-  g.add(plate(0.34, 0.15, 0.4, [cx, cy - 0.365, -0.05], "clayDark"));              // foot
+  g.add(rod(FAN_R, 0.02, [cx, cy, Z0], "z", "clayMid"));                                  // back plate of the housing
+  const xo = cx + k * (FAN_R - WALL / 2), xi = cx + k * 0.027;                            // outer and inner walls of the throat
+  g.add(plate(WALL, 0.02 - cy, DEPTH, [xo, (cy + 0.02) / 2, Z0 + DEPTH / 2], "clayMid"));
+  g.add(plate(WALL, 0.03 - cy - FAN_R, DEPTH, [xi, (cy + FAN_R - 0.01 + 0.02) / 2, Z0 + DEPTH / 2], "clayMid"));
+  g.add(plate(Math.abs(xo - xi), 0.02 - cy, 0.02, [(xo + xi) / 2, (cy + 0.02) / 2, Z0 - 0.012], "clayMid")); // back of the throat
+  g.add(plate(0.34, 0.15, 0.4, [cx, cy - FAN_R - 0.075, -0.05], "clayDark"));             // foot
   const wheel = new THREE.Group();
   const N = 30, blades = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.008, 0.4), clay("clayLight", { roughness: 0.6, metalness: 0.2 }), N);
   const dummy = new THREE.Object3D();
   for (let i = 0; i < N; i++) {
     const a = (i / N) * Math.PI * 2;
     dummy.position.set(Math.cos(a) * 0.2, Math.sin(a) * 0.2, 0);
-    dummy.rotation.set(0, 0, a + spin * 0.55);
+    dummy.rotation.set(0, 0, a - k * 0.55);
     dummy.updateMatrix(); blades.setMatrixAt(i, dummy.matrix);
   }
   blades.castShadow = true; wheel.add(blades);
@@ -92,17 +110,19 @@ function makeFan(cx, cy, spin) {
   wheel.position.set(cx, cy, -0.05);
   g.add(wheel);
   g.add(rod(0.085, 0.3, [cx, cy, -0.05], "z", "graphite", { roughness: 0.5, metalness: 0.3 })); // motor in the hub
-  return { group: g, wheel };
+  return { group: g, wheel, throatX: (xo + xi) / 2 };
 }
 
-// a pleated panel filter lying along one upper face of the core; built in core-local axes
+// a pleated panel filter lying flat against one upper face of the core and covering it; built in core-local axes
 function makeFilter(along, centre, length) {
   const g = new THREE.Group();
   const isY = along === "y";
-  const pleats = finArray({ count: Math.round(length / 0.05), spacing: 0.05, w: isY ? 0.06 : 0.014, h: isY ? 0.014 : 0.06, d: 0.92, axis: along, tone: "clayLight" });
-  pleats.position.set(centre[0], centre[1], -0.03);
+  const pleats = finArray({ count: Math.round(length / 0.05), spacing: 0.05, w: isY ? 0.06 : 0.014, h: isY ? 0.014 : 0.06, d: 0.96, axis: along, tone: "clayLight" });
+  pleats.position.set(centre[0], centre[1], -0.01);
   g.add(pleats);
-  const end = (k) => plate(isY ? 0.08 : 0.03, isY ? 0.03 : 0.08, 0.96, [centre[0] + (isY ? 0 : k * length / 2), centre[1] + (isY ? k * length / 2 : 0), -0.03], "clayDark");
+  // the sheet of filter material the pleats are folded from, so nothing behind the pad shows between them
+  g.add(plate(isY ? 0.03 : length, isY ? length : 0.03, 0.96, [centre[0], centre[1], -0.01], "clayLight"));
+  const end = (k) => plate(isY ? 0.08 : 0.03, isY ? 0.03 : 0.08, 1.0, [centre[0] + (isY ? 0 : k * length / 2), centre[1] + (isY ? k * length / 2 : 0), -0.01], "clayDark");
   g.add(end(-1), end(1));
   // frame rail at the back; the front rail is left off so the pleats show
   g.add(plate(isY ? 0.08 : length, isY ? length : 0.08, 0.03, [centre[0], centre[1], -0.5], "clayDark"));
@@ -150,8 +170,14 @@ export function mount(canvas, ctx = {}) {
   cabinet.add(holedPanel(3.64, 1.24, 0.04, 0.93, Object.values(COLLAR_X).map((x) => [x, 0, 0.228]), "clayLight"));  // top, one hole per collar
   cabinet.add(holedPanel(3.64, 1.24, 0.04, -0.97, [[-0.5, 0.3, 0.04]], "clayLight"));                                // floor, with the drain hole
   [-1, 1].forEach((k) => {
-    cabinet.add(plate(0.03, 1.21, 1.2, [k * 1.25, 0.335, 0], "clayMid"));      // riser wall: keeps the fan outlet apart from the upper chamber
-    cabinet.add(plate(0.35, 0.03, 1.2, [k * 1.075, 0, 0], "clayMid"));         // shelf from the core's side corner to the riser wall
+    cabinet.add(plate(0.03, 0.94, 1.2, [k * 1.25, 0.47, 0], "clayMid"));       // riser wall: keeps the fan outlet apart from the upper chamber
+    // shelf from the core's side corner to the cabinet wall. It is the floor of the upper chamber and of the
+    // riser, with a rectangular hole where the fan's outlet throat comes up through it.
+    const xi = FAN_X + 0.016, xo = FAN_X + FAN_R;
+    cabinet.add(plate(xi - 0.9, 0.03, 1.2, [k * (0.9 + xi) / 2, 0, 0], "clayMid"));
+    cabinet.add(plate(1.78 - xi, 0.03, 0.4, [k * (xi + 1.78) / 2, 0, 0.4], "clayMid"));
+    cabinet.add(plate(1.78 - xi, 0.03, 0.29, [k * (xi + 1.78) / 2, 0, -0.455], "clayMid"));
+    cabinet.add(plate(1.78 - xo, 0.03, 0.51, [k * (xo + 1.78) / 2, 0, -0.055], "clayMid"));
     cabinet.add(plate(0.08, 0.06, 1.0, [0, k * 0.915, -0.05], "clayDark"));    // seals at the core's top and bottom corners
     cabinet.add(plate(0.07, 0.07, 1.16, [k * 1.3, -1.005, -0.1], "clayDark")); // wall brackets under the cabinet
     cabinet.add(plate(0.07, 0.45, 0.05, [k * 1.3, -1.2, -0.655], "clayDark"));
@@ -196,20 +222,19 @@ export function mount(canvas, ctx = {}) {
 
   /* ---------------------------------------------------------------- filters, one ahead of the core on each stream */
   const freshFilter = new THREE.Group(); freshFilter.name = "part_fresh_filter";
-  freshFilter.add(makeFilter("y", [-H - 0.1, -0.05], 1.04));
-  stage.registerPart("fresh_filter", freshFilter, { anchor: [...c2w(-H - 0.1, -0.3, 0.46)], accent: "teal" });
+  freshFilter.add(makeFilter("y", [-H - 0.05, -0.03], 1.12));
+  stage.registerPart("fresh_filter", freshFilter, { anchor: [...c2w(-H - 0.08, -0.3, 0.46)], accent: "orange" });
   const staleFilter = new THREE.Group(); staleFilter.name = "part_stale_filter";
-  staleFilter.add(makeFilter("x", [0.05, H + 0.1], 1.04));
-  stage.registerPart("stale_filter", staleFilter, { anchor: [...c2w(0.3, H + 0.1, 0.46)], accent: "teal" });
+  staleFilter.add(makeFilter("x", [0.03, H + 0.05], 1.12));
+  stage.registerPart("stale_filter", staleFilter, { anchor: [...c2w(0.3, H + 0.08, 0.46)], accent: "orange" });
 
   /* ---------------------------------------------------------------- fans, one after the core on each stream */
-  const FAN_Y = -0.5;
-  const supplyFan = makeFan(1.46, FAN_Y, 1);
+  const supplyFan = makeFan(1);
   supplyFan.group.name = "part_supply_fan";
-  stage.registerPart("supply_fan", supplyFan.group, { anchor: [1.46 + 0.21, FAN_Y + 0.21, 0.2], accent: "orange" });
-  const exhaustFan = makeFan(-1.46, FAN_Y, -1);
+  stage.registerPart("supply_fan", supplyFan.group, { anchor: [FAN_X + 0.15, FAN_Y - 0.16, 0.16], accent: "orange" });
+  const exhaustFan = makeFan(-1);
   exhaustFan.group.name = "part_exhaust_fan";
-  stage.registerPart("exhaust_fan", exhaustFan.group, { anchor: [-1.46 - 0.21, FAN_Y + 0.21, 0.2], accent: "orange" });
+  stage.registerPart("exhaust_fan", exhaustFan.group, { anchor: [-FAN_X - 0.15, FAN_Y - 0.16, 0.16], accent: "orange" });
 
   /* ---------------------------------------------------------------- four collars and a short length of each duct */
   const ductAnchor = (x) => [x + 0.2, 1.78, 0.13];
@@ -222,14 +247,19 @@ export function mount(canvas, ctx = {}) {
 
   /* ---------------------------------------------------------------- defrost damper in the outdoor air inlet */
   const damper = new THREE.Group(); damper.name = "part_damper";
-  const DAMPER_Y = 1.36;
+  const DAMPER_Y = 1.62;
+  // The shaft runs from the middle of the duct out through its back-left side, so the open blade is seen at
+  // an angle from the front: clearly a disc, and clearly on edge to the air.
+  const pivot = new THREE.Group();
+  pivot.position.set(COLLAR_X.outdoor, DAMPER_Y, 0);
+  pivot.rotation.y = -(55 * Math.PI) / 180; // pivot-local -x points to the back left
   const blade = solid(new THREE.CylinderGeometry(0.205, 0.205, 0.02, 40), "clayLight", { metalness: 0.3 });
-  blade.position.set(COLLAR_X.outdoor, DAMPER_Y, 0);
-  blade.rotation.z = Math.PI / 2; // open: edge on to the air
-  damper.add(blade);
-  damper.add(rod(0.016, 0.54, [COLLAR_X.outdoor, DAMPER_Y, -0.06], "z", "graphite", { metalness: 0.5 })); // pivot shaft, out through the back of the duct
-  damper.add(plate(0.18, 0.24, 0.12, [COLLAR_X.outdoor, DAMPER_Y, -0.39], "clayDark"));                  // actuator, on the back of the duct
-  stage.registerPart("damper", damper, { anchor: [COLLAR_X.outdoor, DAMPER_Y + 0.16, 0.02], accent: "cobalt" });
+  blade.rotation.x = Math.PI / 2; // open: on edge to the air
+  pivot.add(blade);
+  pivot.add(rod(0.016, 0.62, [-0.1, 0, 0], "x", "graphite", { metalness: 0.5 })); // pivot shaft, out through the side of the duct
+  pivot.add(plate(0.16, 0.26, 0.2, [-0.41, 0, 0], "clayDark"));                   // damper motor, on the outside of the duct
+  damper.add(pivot);
+  stage.registerPart("damper", damper, { anchor: [COLLAR_X.outdoor - 0.02, DAMPER_Y + 0.12, 0.04], accent: "cobalt" });
 
   /* ---------------------------------------------------------------- drain pan, spout, trap loop and floor drain */
   const drain = new THREE.Group(); drain.name = "part_drain";
@@ -253,27 +283,31 @@ export function mount(canvas, ctx = {}) {
   const XB = [-0.303, 0.217];  // core-local x of the two stale air ribbons
   const DX = [-0.08, 0.08];
   const up = (x, j) => [[x + DX[j], 0.65, 0.02], [x + DX[j], 1.4, 0.02], [x + DX[j], 2.4, 0.02]];
-  // down a duct, through the collar and the hole in the top panel, then clear of the panel before turning
-  const down = (x, j) => [[x + DX[j], 2.4, 0.02], [x + DX[j], 1.6, 0.02], [x + DX[j], 1.1, 0.04], [x + DX[j] * 0.8, 0.9, 0.08]];
+  // down a duct, through the collar and the hole in the top panel, then clear of the panel before turning.
+  // zs gives each ribbon's depth in the duct.
+  const down = (x, j, zs = [0.02, 0.02]) => [[x + DX[j], 2.4, zs[j]], [x + DX[j], 1.6, zs[j]], [x + DX[j], 1.25, zs[j] * 0.6 + 0.02], [x + DX[j], 1.08, 0.04], [x + DX[j] * 0.8, 0.9, 0.08]];
+  // from the core's outlet face into the front of the fan wheel, round inside it, then up the throat into the riser
+  const throughFan = (k, j, fan) => [
+    [k * 1.0, -0.45 + j * 0.1, 0.4], [k * (FAN_X - 0.14), FAN_Y, 0.36], [k * FAN_X, FAN_Y, 0.13],
+    [k * (FAN_X + 0.11), FAN_Y - 0.1, 0], [k * (FAN_X + 0.2), FAN_Y + 0.05, -0.02],
+    [fan.throatX + DX[j] * 0.5, -0.14, -0.02], [fan.throatX + DX[j] * 0.7, 0.2, 0],
+  ];
   const ribbon = (curves, color, colorStops, n, radius = 0.034, opacity = 0.6) => flowRibbon({ curves, radius, color, colorStops, speed: 0.6, particleCount: n, opacity });
 
-  const freshIn = ribbon(YA.map((y, j) => [...down(COLLAR_X.outdoor, j), c2w(-H - 0.2, y - 0.08 * j, 0.36), c2w(-H + 0.12, y, ZA)]), FLOW.freshAir, undefined, 12);
+  // in the outdoor air duct one ribbon passes each side of the open damper blade
+  const freshIn = ribbon(YA.map((y, j) => [...down(COLLAR_X.outdoor, j, [-0.02, 0.06]), c2w(-H - 0.2, y - 0.08 * j, 0.36), c2w(-H + 0.12, y, ZA)]), FLOW.freshAir, undefined, 12);
   const freshCore = ribbon(YA.map((y) => [c2w(-H - 0.14, y, ZA), c2w(-0.3, y, ZA), c2w(0.3, y, ZA), c2w(H + 0.14, y, ZA)]), FLOW.freshAir, { start: FLOW.freshAir, mid: FLOW.freshAir, end: FLOW.supplyAir, midAt: 0.34 }, 10, 0.024);
-  const freshOut = ribbon(YA.map((y, j) => [
-    c2w(H - 0.1, y, ZA), c2w(H + 0.2, y, 0.44), [1.05, -0.45 + j * 0.1, 0.4], [1.34, FAN_Y, 0.34], [1.46, FAN_Y, 0.12],
-    [1.5, FAN_Y + 0.2, 0], [1.52 + DX[j], 0.05, 0], ...up(COLLAR_X.supply, j),
-  ]), FLOW.supplyAir, undefined, 16);
+  const freshOut = ribbon(YA.map((y, j) => [c2w(H - 0.1, y, ZA), c2w(H + 0.2, y, 0.44), ...throughFan(1, j, supplyFan), ...up(COLLAR_X.supply, j)]), FLOW.supplyAir, undefined, 16);
   const freshFlow = new THREE.Group(); freshFlow.name = "part_fresh_flow";
   freshFlow.add(freshIn.group, freshCore.group, freshOut.group);
   stage.registerPart("fresh_flow", freshFlow, { anchor: [COLLAR_X.supply, 2.1, 0.02], accent: "orange" });
 
-  /* ---------------------------------------------------------------- stale air: tan in, pale grey out */
+  /* ---------------------------------------------------------------- stale air: tan in, a paler tan out */
+  // the stale air once the core has taken its heat: the stale air colour, shifted a third of the way to the cooled exhaust colour
+  const STALE_COOLED = new THREE.Color(FLOW.staleAir).lerp(new THREE.Color(FLOW.flueCool), 0.35).getHex();
   const staleIn = ribbon(XB.map((x, j) => [...down(COLLAR_X.stale, j), c2w(x + 0.08 * (1 - j), H + 0.2, 0.3), c2w(x, H - 0.12, ZB)]), FLOW.staleAir, undefined, 16, 0.05, 0.85);
-  const staleCore = ribbon(XB.map((x) => [c2w(x, H + 0.14, ZB), c2w(x, 0.3, ZB), c2w(x, -0.3, ZB), c2w(x, -H - 0.14, ZB)]), FLOW.staleAir, { start: FLOW.staleAir, mid: FLOW.staleAir, end: FLOW.flueCool, midAt: 0.36 }, 12, 0.03, 0.85);
-  const staleOut = ribbon(XB.map((x, j) => [
-    c2w(x, -H + 0.1, ZB), c2w(x, -H - 0.2, 0.37), [-1.05, -0.42 - j * 0.1, 0.4], [-1.34, FAN_Y, 0.34], [-1.46, FAN_Y, 0.12],
-    [-1.5, FAN_Y + 0.2, 0], [-1.52 + DX[j], 0.05, 0], ...up(COLLAR_X.exhaust, j),
-  ]), FLOW.flueCool, undefined, 20, 0.05, 0.85);
+  const staleCore = ribbon(XB.map((x) => [c2w(x, H + 0.14, ZB), c2w(x, 0.3, ZB), c2w(x, -0.3, ZB), c2w(x, -H - 0.14, ZB)]), FLOW.staleAir, { start: FLOW.staleAir, mid: FLOW.staleAir, end: STALE_COOLED, midAt: 0.4 }, 12, 0.03, 0.85);
+  const staleOut = ribbon(XB.map((x, j) => [c2w(x, -H + 0.1, ZB), c2w(x, -H - 0.2, 0.37), ...throughFan(-1, j, exhaustFan), ...up(COLLAR_X.exhaust, j)]), STALE_COOLED, undefined, 20, 0.05, 0.85);
   const staleFlow = new THREE.Group(); staleFlow.name = "part_stale_flow";
   staleFlow.add(staleIn.group, staleCore.group, staleOut.group);
   stage.registerPart("stale_flow", staleFlow, { anchor: [COLLAR_X.exhaust, 2.1, 0.02], accent: "gold" });
@@ -283,7 +317,7 @@ export function mount(canvas, ctx = {}) {
   let cycle = 0;       // seconds into the current defrost cycle
   let wasDefrost = false;
   let ice = 0;         // 0..1 frost on the cold corner
-  const CYCLE_S = 16;
+  const CYCLE_S = 20;  // one defrost cycle as drawn, sped up
 
   return sceneHandle(stage, (d, sim) => {
     const fan = Number(sim.fanNorm ?? 0.6);
@@ -291,28 +325,29 @@ export function mount(canvas, ctx = {}) {
     const cooling = Boolean(sim.cooling);
     const wet = sim.condensing === undefined ? true : Boolean(sim.condensing);
 
-    // Defrost cycle (shown sped up): frost builds on the cold corner, the damper closes for a share of the
-    // cycle and the frost melts, then the damper opens again.
+    // Defrost cycle (shown sped up): frost builds on the cold corner, the damper closes and the frost melts,
+    // then the damper opens again. The damper stays shut for the model's own share of each cycle:
+    // 10 % at -10 C is 2 s in 20 s, 25 % at -35 C is 5 s in 20 s.
     if (defrostOn && !wasDefrost) { cycle = 0; ice = 0.85; }
     wasDefrost = defrostOn;
     let wantShut = 0;
     if (defrostOn) {
       cycle = (cycle + d) % CYCLE_S;
-      const shutFor = Math.max(2.6, (Number(sim.defrostPct ?? 10) / 100) * CYCLE_S);
+      const shutFor = (Math.max(0, Math.min(100, Number(sim.defrostPct ?? 10))) / 100) * CYCLE_S;
       wantShut = cycle > 1.2 && cycle < 1.2 + shutFor ? 1 : 0;
-      ice = wantShut ? Math.max(0, ice - d / shutFor) : Math.min(1, ice + d / 6);
+      ice = wantShut ? Math.max(0, ice - d / Math.max(0.5, shutFor)) : Math.min(1, ice + d / 6);
     } else {
       ice = Math.max(0, ice - d / 1.2);
     }
     shut += (wantShut - shut) * Math.min(1, d * 4);
-    blade.rotation.z = (Math.PI / 2) * (1 - shut);
+    blade.rotation.x = (Math.PI / 2) * (1 - shut);
     frost.visible = ice > 0.02;
     frost.material.opacity = 0.9 * ice;
     frost.scale.setScalar(0.55 + 0.45 * ice);
 
     const flow = 0.4 + 0.9 * fan;
-    supplyFan.wheel.rotation.z -= d * (2 + 9 * fan) * (1 - 0.9 * shut);
-    exhaustFan.wheel.rotation.z += d * (2 + 9 * fan);
+    supplyFan.wheel.rotation.z += d * (2 + 9 * fan) * (1 - 0.9 * shut); // each wheel turns toward its outlet throat
+    exhaustFan.wheel.rotation.z -= d * (2 + 9 * fan);
 
     const freshLook = { speedScale: flow * (1 - 0.85 * shut), opacityScale: (0.7 + 0.4 * fan) * (1 - 0.94 * shut) };
     const supplyHex = cooling ? FLOW.coolAir : FLOW.supplyAir;
@@ -320,7 +355,10 @@ export function mount(canvas, ctx = {}) {
     freshCore.update(d, { ...freshLook, colorHex: supplyHex });
     freshOut.update(d, { ...freshLook, colorHex: supplyHex });
     const staleLook = { speedScale: flow, opacityScale: 0.7 + 0.4 * fan };
-    [staleIn, staleCore, staleOut].forEach((r) => r.update(d, staleLook));
+    const staleOutHex = cooling ? FLOW.staleAir : STALE_COOLED; // on a hot day the core warms the stale air instead
+    staleIn.update(d, staleLook);
+    staleCore.update(d, { ...staleLook, colorHex: staleOutHex });
+    staleOut.update(d, { ...staleLook, colorHex: staleOutHex });
     drip.update(d, { speedScale: 0.8, opacityScale: wet ? 1 : 0.03 });
   });
 }

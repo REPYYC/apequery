@@ -32,7 +32,7 @@
         5
       ],
       "text": "The drawing shows one common layout from the front with the cover removed: a diamond-shaped core, a filter ahead of the core and a fan after it on each air stream, four collars on top, a drain pan and tube, and a defrost damper in the outdoor air inlet. The front layer of the core is opened and cut back over half its face so the layer behind it shows.",
-      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. Labels name the part each leader points at. Collars from left to right: stale air to outside, fresh air from outside, stale air from the house, fresh air to the house. Colours follow the house model: outdoor air mint, supply air orange (light blue when the core is cooling it), stale air tan, exhaust pale grey, drain water blue. The piece of wall and the floor drain are there for context."
+      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. Labels name the part each leader points at. Collars from left to right: stale air to outside, fresh air from outside, stale air from the house, fresh air to the house. Each fan is drawn as a blower wheel in a scroll housing with the front cut away, and an outlet throat that rises through the floor of the riser under its collar. The damper is drawn as a single round blade that closes the outdoor air inlet. It is drawn without the second opening that lets indoor air back through the core, which a unit that defrosts this way normally has. One drain spout is shown; real units often have two. Colours follow the house model: outdoor air mint, supply air orange (light blue when the core is cooling it), stale air tan, drawn paler once the core has cooled it, drain water blue. The piece of wall and the floor drain are there for context."
     },
     {
       "id": "stale-path",
@@ -58,8 +58,8 @@
       "steps": [
         2
       ],
-      "text": "The model moves the same airflow in each direction, as a balanced unit is set up to do.",
-      "basis": "One Airflow control sets both streams. At the presets that is 60 L/s each way: 0.060 m3/s x 1.2 kg/m3 = 0.072 kg/s. The 1.2 kg/m3 air density is an assumption applied to both streams. A real installation is balanced by a technician and is rarely exact."
+      "text": "Outside defrost cycles, the model moves the same airflow in each direction, as a balanced unit is set up to do.",
+      "basis": "One Airflow control sets both streams. At the presets that is 60 L/s each way: 0.060 m3/s x 1.2 kg/m3 = 0.072 kg/s. The two flows are equal only outside defrost: during defrost the model cuts the fresh air side alone, so at -10 C the fresh air averages 54 L/s against 60 L/s of stale air. The 1.2 kg/m3 air density is an assumption applied to both streams; colder air is denser, so equal litres per second is not exactly equal mass. A real installation is balanced by a technician and is rarely exact."
     },
     {
       "id": "supply-readout",
@@ -77,7 +77,7 @@
         0,
         3
       ],
-      "text": "The core is a stack of thin plates. The two air streams pass through alternate gaps at right angles, so they cross without mixing. Heat passes through the plates from the warmer stream to the cooler one.",
+      "text": "The core is a stack of thin plates. The two air streams pass through alternate gaps at right angles, so they cross while each stays in its own gaps. Heat passes through the plates from the warmer stream to the cooler one.",
       "basis": "General description of residential heat recovery ventilation; not pinned to a source text. Details vary by maker and installation. This is a cross-flow plate core; counter-flow cores are also made. A real core and its seals let a little air leak from one stream to the other, which the drawing does not show."
     },
     {
@@ -88,8 +88,8 @@
       ],
       "when": "preset",
       "variant": "winter",
-      "text": "At the winter preset the outdoor air arrives at minus 5 degrees Celsius (-5 C) and leaves the core at 14.5 C. The core recovers 75 percent of the heat the outgoing air would have carried away, 1.41 kW.",
-      "basis": "Model at -5 C and 60 L/s with 75 percent effectiveness and 21 C indoors: -5 + 0.75 x (21 - -5) = -5 + 19.5 = 14.5 C. Heat recovered = 0.072 kg/s x 1.006 kJ/(kg K) x 19.5 K = 1.41 kW. The effectiveness and the indoor temperature are assumptions.",
+      "text": "At the winter preset the outdoor air arrives at minus 5 degrees Celsius (-5 C) and leaves the core at 14.5 C. The core recovers 1.41 kW. That is 75 percent of the 1.88 kW the outgoing air would carry away if there were no core.",
+      "basis": "Model at -5 C and 60 L/s with 75 percent effectiveness and 21 C indoors: -5 + 0.75 x (21 - -5) = -5 + 19.5 = 14.5 C. Heat recovered = 0.072 kg/s x 1.006 kJ/(kg K) x 19.5 K = 1.41 kW. Heat carried away with no core = 0.072 x 1.006 x 26 K = 1.88 kW, and 1.41 / 1.88 = 0.75. The effectiveness and the indoor temperature are assumptions.",
       "checks": [
         {
           "field": "outdoorC",
@@ -106,6 +106,10 @@
         {
           "field": "heatRecoveredKW",
           "eq": 1.41
+        },
+        {
+          "field": "ventLoadKW",
+          "eq": 1.88
         }
       ]
     },
@@ -144,7 +148,7 @@
       "steps": [
         4
       ],
-      "text": "When the stale air is cooled below its dew point in the core, some of its water vapour turns to liquid. The water collects in a pan under the core and leaves through a drain tube.",
+      "text": "In cold weather the stale air is cooled below its dew point in the core, and some of its water vapour turns to liquid. The water collects in a pan under the core and leaves through a drain tube.",
       "basis": "General description of residential heat recovery ventilation; not pinned to a source text. Details vary by maker and installation. The model does not work out how much water forms."
     },
     {
@@ -156,7 +160,7 @@
       "when": "preset",
       "variant": "winter",
       "text": "At the winter preset the model has water condensing in the core.",
-      "basis": "Model: the stale air leaves the core at 21 - 0.75 x (21 - -5) = 1.5 C. That is below the 5 C dew point assumed for the indoor air (21 C at about 35 percent relative humidity), so the drain is shown running. The heat given off by the condensing water is left out of the balance.",
+      "basis": "Model: the stale air leaves the core at 21 - 0.75 x (21 - -5) = 1.5 C. That is below the 5 C dew point assumed for the indoor air (21 C at about 35 percent relative humidity), so the drain is shown running. The test uses the average temperature of the air, so it starts a little late: the plates reach the dew point before the air as a whole does. The heat given off by the condensing water is left out of the balance.",
       "checks": [
         {
           "field": "condensing",
@@ -165,6 +169,31 @@
         {
           "field": "exhaustTempC",
           "eq": 1.5
+        }
+      ]
+    },
+    {
+      "id": "summer-dry",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "summer",
+      "text": "At the summer preset the model has the stale air warming in the core, from 21 degrees Celsius (21 C) to 24 C. No water condenses and the drain is shown dry.",
+      "basis": "Model at 25 C and 60 L/s: the stale air leaves the core at 21 - 0.75 x (21 - 25) = 21 + 3 = 24 C. That is above the 5 C dew point assumed for the indoor air, so nothing condenses from it. Moisture in the outdoor air is not modelled, so the model cannot show water forming on the fresh air side on a humid day.",
+      "checks": [
+        {
+          "field": "condensing",
+          "eq": false
+        },
+        {
+          "field": "exhaustTempC",
+          "eq": 24
+        },
+        {
+          "field": "outdoorC",
+          "eq": 25
         }
       ]
     },
@@ -193,8 +222,8 @@
       "steps": [
         5
       ],
-      "text": "At a set airflow, the colder it is outside, the more heat the core recovers.",
-      "basis": "Heat recovered = mass flow x 1.006 kJ/(kg K) x effectiveness x (21 C - outdoor temperature). At 60 L/s the model gives 1.41 kW at -5 C, 1.68 kW at -10 C and 2.23 kW at -20 C. The effectiveness is an assumed value that depends on airflow only."
+      "text": "When it is colder outside than indoors, and at a set airflow, the colder it gets outside, the more heat the core recovers while fresh air is flowing.",
+      "basis": "Heat recovered while fresh air is flowing = mass flow x 1.006 kJ/(kg K) x effectiveness x (21 C - outdoor temperature). At 60 L/s the model gives 1.41 kW at -5 C, 1.68 kW at -10 C and 2.23 kW at -20 C. This is the rate between defrost cycles, and it is what the Heat recovered readout shows. Defrost cuts the time average by the defrost share: at 60 L/s the average is 1.630 kW at -9 C with no defrost, and 1.684 x 0.90 = 1.516 kW at -10 C with 10 percent defrost. Above 21 C outdoors the heat goes the other way and the readout shows kW of cooling. The effectiveness is an assumed value that depends on airflow only."
     },
     {
       "id": "defrost-rule",
@@ -203,7 +232,7 @@
         5
       ],
       "text": "The model starts defrost cycles when it is minus 10 degrees Celsius (-10 C) or colder outside. Defrost takes 10 percent of the time at -10 C and 0.6 of a point more for each degree colder, and the average fresh air flow falls by the same share. The rule is the same from the winter preset and the summer preset.",
-      "basis": "A set point and a schedule chosen for the model, inside the range real controllers use. At -10 C and 60 L/s: 60 x (1 - 0.10) = 54 L/s on average. At -20 C: 16 percent, so 50.4 L/s. The set point agrees with the rest of the model: at -10 C the stale air is calculated to leave the core at 21 - 0.75 x 31 = -2.25 C, and it is below freezing at every airflow (-1.0 C at 100 L/s). The animation shows the damper closing for about that share of a short cycle, sped up."
+      "basis": "An assumed set point and an assumed schedule, chosen for the model and not taken from any controller. Makers set their own, and it differs from unit to unit. At -10 C and 60 L/s: 60 x (1 - 0.10) = 54 L/s on average. At -20 C: 16 percent, so 50.4 L/s. The set point agrees with the rest of the model: at -10 C the stale air is calculated to leave the core at 21 - 0.75 x 31 = -2.25 C, and it is below freezing at every airflow (-1.0 C at 100 L/s). The animation shuts the damper for the same share of a 20 second cycle (2 seconds at 10 percent), which is far shorter than a real cycle."
     },
     {
       "id": "defrost-normal",
@@ -321,6 +350,12 @@
       ],
       "callout.1": [
         "drawing"
+      ],
+      "variant.summer": [
+        "condensate",
+        "summer-dry",
+        "frost-defrost",
+        "erv"
       ]
     },
     {
@@ -360,7 +395,7 @@
         "outdoorC": -5,
         "airflowLs": 60
       },
-      "basis": "-5 + 0.75 x 26 = 14.5 C. 0.072 kg/s x 1.006 x 19.5 K = 1.412 kW, shown as 1.41.",
+      "basis": "-5 + 0.75 x 26 = 14.5 C. 0.072 kg/s x 1.006 x 19.5 K = 1.412 kW, shown as 1.41. With no core: 0.072 x 1.006 x 26 K = 1.883 kW, shown as 1.88.",
       "checks": [
         {
           "field": "supplyTempC",
@@ -373,6 +408,10 @@
         {
           "field": "recoveredPct",
           "eq": 75
+        },
+        {
+          "field": "ventLoadKW",
+          "eq": 1.88
         }
       ]
     },
@@ -419,6 +458,27 @@
         {
           "field": "condensing",
           "eq": true
+        }
+      ]
+    },
+    {
+      "id": "summer-dry",
+      "claim": "summer-dry",
+      "step": 4,
+      "variant": "summer",
+      "params": {
+        "outdoorC": 25,
+        "airflowLs": 60
+      },
+      "basis": "Stale air leaves at 21 - 0.75 x (21 - 25) = 24 C, warmer than it came in and above the assumed 5 C dew point, so nothing condenses.",
+      "checks": [
+        {
+          "field": "exhaustTempC",
+          "eq": 24
+        },
+        {
+          "field": "condensing",
+          "eq": false
         }
       ]
     },
@@ -540,7 +600,7 @@
         "airflowLs": 60
       },
       "accepted": true,
-      "basis": "10 + 0.6 x 10 = 16 percent of the time, so 60 x 0.84 = 50.4 L/s on average. Supply air -20 + 0.75 x 41 = 10.75 C, shown as 10.8. Heat 0.072 x 1.006 x 30.75 = 2.23 kW.",
+      "basis": "10 + 0.6 x 10 = 16 percent of the time, so 60 x 0.84 = 50.4 L/s on average. Supply air -20 + 0.75 x 41 = 10.75 C, shown as 10.8. Heat 0.072 x 1.006 x 30.75 = 2.23 kW. That is the rate while fresh air is flowing; averaged over the 16 percent defrost share it is 2.227 x 0.84 = 1.87 kW.",
       "checks": [
         {
           "field": "defrostOn",
