@@ -31,7 +31,9 @@ export function mountLessons({ ui, engine }) {
     if (state.mode === "hazard") { const h = ui.hazards[state.hazard]; return h ? LESSONS.filter((l) => (l.hazards || []).includes(h.id)) : []; }
     return [];
   };
-  const card = (l) => `<button type="button" class="mdl-lsn" data-lesson="${esc(l.id)}"><span class="mdl-lsn__ico">${icon(CUBE)}</span><span class="mdl-lsn__txt"><em>3D lesson · ${l.steps} steps</em><strong>${esc(l.name)}</strong><small>${esc(l.blurb)}</small></span><i aria-hidden="true">Open</i></button>`;
+  // a rendered picture of the lesson's opening view; the cube icon shows through if it is missing
+  const pic = (l) => `<img src="media/lessons/${esc(l.id)}.webp" alt="" width="720" height="450" loading="lazy" decoding="async" onerror="this.remove()">`;
+  const card = (l) => `<button type="button" class="mdl-lsn" data-lesson="${esc(l.id)}"><span class="mdl-lsn__ico">${icon(CUBE)}${pic(l)}</span><span class="mdl-lsn__txt"><em>3D lesson · ${l.steps} steps</em><strong>${esc(l.name)}</strong><small>${esc(l.blurb)}</small></span><i aria-hidden="true">Open</i></button>`;
 
   /* ---------------------------------------------------------------- the layer a lesson opens in */
   const lv = document.createElement("div");
@@ -107,7 +109,7 @@ export function mountLessons({ ui, engine }) {
   /* ---------------------------------------------------------------- and in a section of their own below the model */
   const grid = $("mdlLessons");
   if (grid) {
-    grid.innerHTML = LESSONS.map((l) => `<li><button type="button" class="is-lesson" data-lesson="${esc(l.id)}">${icon(CUBE)}<strong>${esc(l.name)}</strong><span>${esc(l.blurb)}</span><em>${esc(l.kind)} · ${l.steps} steps →</em></button></li>`).join("");
+    grid.innerHTML = LESSONS.map((l) => `<li><button type="button" class="is-lesson" data-lesson="${esc(l.id)}"><span class="mdl-lsn__shot">${icon(CUBE)}${pic(l)}</span><strong>${esc(l.name)}</strong><span>${esc(l.blurb)}</span><em>${esc(l.kind)} · ${l.steps} steps →</em></button></li>`).join("");
     grid.addEventListener("click", (e) => { const b = e.target.closest("[data-lesson]"); if (b) openFresh(b.dataset.lesson); });
     const n = $("mdlLessonCount"); if (n) n.textContent = String(LESSONS.length);
   }

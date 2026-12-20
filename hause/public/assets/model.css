@@ -598,10 +598,11 @@
 
 /* ---------------------------------------------------------------- 3D lessons: the card in a system's panel, the launcher strip and the full-screen layer */
 .mdl-lsns { display: grid; gap: 8px; margin-top: 12px; }
-.mdl-lsn { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 12px 14px 12px 12px; border-radius: 14px; border: 1px solid rgba(var(--accent-rgb), 0.45); background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.03) 60%), rgba(var(--bg-rgb), 0.6); color: var(--cream); text-align: left; cursor: pointer; transition: border-color 0.2s var(--ease), transform 0.2s var(--ease); }
+.mdl-lsn { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 12px 14px 12px 12px; border-radius: 14px; border: 1px solid rgba(var(--accent-rgb), 0.45); background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.03) 60%), rgba(var(--bg-rgb), 0.6); color: var(--cream); text-align: left; cursor: pointer; transition: border-color 0.2s var(--ease), transform 0.2s var(--ease); }
 .mdl-lsn:hover { border-color: var(--ember); transform: translateY(-1px); }
 .mdl-lsn:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
-.mdl-lsn__ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--ember); color: var(--on-accent); }
+.mdl-lsn__ico { position: relative; display: grid; place-items: center; width: 84px; height: 62px; border-radius: 10px; overflow: hidden; background: var(--ember); color: var(--on-accent); }
+.mdl-lsn__ico img, .mdl-lsn__shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mdl-lsn__ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .mdl-lsn__txt { display: grid; gap: 2px; min-width: 0; }
 .mdl-lsn__txt em { font: 500 10.5px/1.3 var(--mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember); }
@@ -627,7 +628,7 @@
 .mdl-lv__frame { min-height: 0; }
 .mdl-lv__frame iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--night); }
 html.mdl-lv-open { overflow: hidden; }
-@media (max-width: 560px) { .mdl-lsn { grid-template-columns: 38px minmax(0, 1fr); } .mdl-lsn > i { display: none; } .mdl-lsn__ico { width: 38px; height: 38px; } .mdl-lv__bar kbd { display: none; } .mdl-lv__back span { display: none; } .mdl-lv__back { padding: 8px; } }
+@media (max-width: 560px) { .mdl-lsn { grid-template-columns: 72px minmax(0, 1fr); } .mdl-lsn > i { display: none; } .mdl-lsn__ico { width: 72px; height: 54px; } .mdl-lv__bar kbd { display: none; } .mdl-lv__back span { display: none; } .mdl-lv__back { padding: 8px; } }
 @media (prefers-reduced-motion: reduce) { .mdl-lv, .mdl-lsn { transition: none; } }
 .mdl-lsn-chip { position: absolute; left: 16px; top: 108px; z-index: 6; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), 0.6); background: rgba(var(--bg-rgb), 0.82); color: var(--cream); font-size: 13px; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.5); animation: mdl-lsn-pulse 2.6s var(--ease) 3; }
 .mdl-lsn-chip svg { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: var(--ember); color: var(--on-accent); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -639,3 +640,6 @@ html.mdl-lv-open { overflow: hidden; }
 .mdl-lsns--in { margin: 14px 0 4px; }
 .mdl__guides--lsn button.is-lesson { border-color: rgba(var(--accent-rgb), 0.28); background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.09), rgba(var(--ink-rgb), 0.6) 55%); }
 .mdl__guides--lsn button.is-lesson svg { width: 26px; height: 26px; }
+.mdl__guides--lsn button.is-lesson { padding: 10px 10px 18px; }
+.mdl__guides--lsn button.is-lesson > strong, .mdl__guides--lsn button.is-lesson > span:not(.mdl-lsn__shot), .mdl__guides--lsn button.is-lesson > em { padding-inline: 10px; }
+.mdl-lsn__shot { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #0f1114; border: 1px solid var(--line); }
