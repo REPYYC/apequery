@@ -31,8 +31,17 @@
         4,
         5
       ],
-      "text": "The drawing shows one common layout from the front with the cover removed: a diamond-shaped core, a filter ahead of the core and a fan after it on each air stream, four collars on top, a drain pan and tube, and a defrost damper in the outdoor air inlet. The front layer of the core is opened and cut back over half its face so the layer behind it shows.",
-      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. Labels name the part each leader points at. Collars from left to right: stale air to outside, fresh air from outside, stale air from the house, fresh air to the house. Each fan is drawn as a blower wheel in a scroll housing with the front cut away, and an outlet throat that rises through the floor of the riser under its collar. The damper is drawn as a single round blade that closes the outdoor air inlet. It is drawn without the second opening that lets indoor air back through the core, which a unit that defrosts this way normally has. One drain spout is shown; real units often have two. Colours follow the house model: outdoor air mint, supply air orange (light blue when the core is cooling it), stale air tan, drawn paler once the core has cooled it, drain water blue. The piece of wall and the floor drain are there for context."
+      "text": "The drawing shows one common layout from the front with the cover removed: a diamond-shaped core, a filter ahead of the core and a fan after it on each air stream, four collars on top, a drain pan and tube, and a defrost damper inside the cabinet at the outdoor air port. The front layer of the core is opened and cut back over half its face so the layer behind it shows.",
+      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. Labels name the part each leader points at. Collars from left to right: stale air to outside, fresh air from outside, stale air from the house, fresh air to the house. Each fan is drawn as a blower wheel in a scroll housing with the front cut away, and an outlet throat that rises through the floor of the riser under its collar. The damper is drawn as a single round blade in a short sleeve under the outdoor air collar, inside the cabinet above the fresh air filter, with its motor fixed to the back panel. It closes the outdoor air port. It is drawn without the second opening that lets indoor air back through the core, which a unit that defrosts this way normally has. One drain spout is shown; real units often have two. The colours of the two air streams are described in the claim colours; drain water is blue. Only the two ducts to outdoors are drawn insulated, because they carry outdoor air through the warm house. The cabinet hangs on two wall brackets. The piece of wall and the floor drain are there for context."
+    },
+    {
+      "id": "colours",
+      "kind": "illustrative",
+      "steps": [
+        0
+      ],
+      "text": "In this drawing, fresh outdoor air is green and stale indoor air is tan. Each stream keeps its own colour family through the core. When the core warms the fresh air it shifts to yellow-green, and when the core cools the stale air it fades to violet-grey.",
+      "basis": "A drawing choice, not a measurement. The fresh air is mint where it comes in from outdoors. In this model's winter case (outdoor air colder than the 21 C indoors) the core warms it, and it is drawn shifting to a warm yellow-green on its way to the house. The stale air is tan where it leaves the rooms; in the same case the core cools it, and it is drawn fading to a cool violet-grey on its way outdoors. When the outdoor air is warmer than indoors (the summer preset), the core cools the fresh air and warms the stale air, so the drawing keeps the fresh air mint and the stale air tan all the way through. These two colour families are chosen for this lesson so the streams cannot be mixed up; the house model uses orange for warmed supply air, which is not used here."
     },
     {
       "id": "stale-path",
@@ -250,7 +259,7 @@
         5
       ],
       "when": "success",
-      "text": "The challenge is met when the outdoor temperature is minus 10 degrees Celsius (-10 C) or colder. The model then runs defrost cycles at least 10 percent of the time, so less fresh air reaches the house on average.",
+      "text": "In this model, the challenge is met when the outdoor temperature is minus 10 degrees Celsius (-10 C) or colder. The model then runs defrost cycles at least 10 percent of the time, so less fresh air reaches the house on average.",
       "basis": "Model rule: defrostOn is true exactly when the outdoor temperature is -10 C or lower, at any airflow and from either preset. At -10 C and 60 L/s the average fresh air flow is 60 x 0.9 = 54 L/s; at -9 C it is the full 60 L/s. The -10 C set point and the 10 percent share are assumptions (see the claim defrost-rule); only the arithmetic that follows from them is simulated.",
       "checks": [
         {
@@ -276,13 +285,20 @@
       "narration": [
         "why-ventilate",
         "drawing",
-        "crossflow"
+        "crossflow",
+        "colours"
       ],
       "callout.0": [
         "drawing"
       ],
       "callout.1": [
         "drawing"
+      ],
+      "variant.summer": [
+        "why-ventilate",
+        "drawing",
+        "crossflow",
+        "colours"
       ]
     },
     {

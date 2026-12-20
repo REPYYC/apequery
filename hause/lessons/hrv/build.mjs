@@ -11,21 +11,26 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 
 const ALL_PARTS = ["cabinet", "core", "fresh_filter", "stale_filter", "supply_fan", "exhaust_fan", "duct_exhaust", "duct_outdoor", "duct_stale", "duct_supply", "damper", "drain", "fresh_flow", "stale_flow"];
 
+const OVERVIEW_TEXT =
+  "A newer house is built airtight to save heat, so it cannot count on leaks for fresh air. A heat recovery ventilator, or HRV, does that job on purpose. It sends stale indoor air out and brings outdoor air in, and it passes most of the heat from one to the other on the way. Here the front cover is off. The diamond in the middle is the heat exchange core.";
+
 const CORE_TEXT =
   "The core is a stack of thin plates. Fresh air runs through every second gap, and stale air runs through the gaps in between, at right angles. The front layer is cut back here so you can see the one behind it. The two streams stay in their own gaps, but heat passes through the plates from the warmer stream to the cooler one.";
 
 const WATER_TEXT =
   "In cold weather the stale air cools in the core, and some of its water vapour turns to liquid. The water runs into a pan and out through a drain tube.";
 const FROST_TEXT =
-  "In deep cold the water can freeze inside the core instead. The unit then shuts a damper on the outdoor air for a few minutes at a time, and warm indoor air melts the frost. A close relative, the energy recovery ventilator or ERV, also passes some moisture between the two streams.";
+  "In deep cold weather, the water can freeze inside the core. The unit then shuts a damper on the outdoor air for a few minutes at a time, and warm indoor air melts the frost. A close relative, the energy recovery ventilator or ERV, also passes some moisture between the two streams.";
 
 const STEPS = [
   {
     step: 0,
     tab: "Overview",
     title: "Fresh air in, stale air out, most of the heat kept",
-    narration:
-      "A newer house is built airtight to save heat, so it cannot count on leaks for fresh air. A heat recovery ventilator, or HRV, does that job on purpose. It sends stale indoor air out and brings outdoor air in, and it passes most of the heat from one to the other on the way. Here the front cover is off. The diamond in the middle is the heat exchange core.",
+    narration: OVERVIEW_TEXT + " In this drawing, fresh outdoor air is green and stale indoor air is tan, fading to violet-grey as the core cools it.",
+    narrationByVariant: {
+      summer: OVERVIEW_TEXT + " In this drawing, fresh outdoor air is green and stale indoor air is tan.",
+    },
     focus: null,
     reveal: ALL_PARTS,
     camera: { preset: "hero", zoom: 1.0 },
@@ -56,7 +61,7 @@ const STEPS = [
     tab: "Fresh air",
     title: "Fresh outdoor air comes in through a hood and a filter",
     narration:
-      "A second hood on the outside wall lets outdoor air in. It arrives at a collar on the cold side and passes a filter before the core, so dust and insects stay out of the plates. The supply fan sits after the core and pushes the air on to the bedrooms and living areas. Both fans move the same amount of air. The readout at the top shows how warm the fresh air is when it enters the house.",
+      "A second hood on the outside wall lets outdoor air in. It arrives at a collar on the cold side and passes a filter before the core, so dust and insects stay out of the plates. The supply fan sits after the core and pushes the air on to the bedrooms and living areas. Outside defrost, both fans move the same amount of air. The readout at the top shows how warm the fresh air is when it enters the house.",
     focus: ["duct_outdoor", "fresh_filter", "supply_fan", "duct_supply", "fresh_flow"],
     accents: { duct_outdoor: "orange", fresh_filter: "orange", supply_fan: "orange", duct_supply: "orange", fresh_flow: "teal" },
     reveal: ALL_PARTS,
@@ -88,7 +93,7 @@ const STEPS = [
     title: "Water drains away, and deep cold brings on defrost",
     narration: WATER_TEXT + " " + FROST_TEXT,
     narrationByVariant: {
-      summer: WATER_TEXT + " On a summer day like this one the stale air warms up in the core instead, so no water forms and the drain stays dry. " + FROST_TEXT,
+      summer: WATER_TEXT + " At the Summer setting the stale air warms up in the core instead, so no water forms and the drain stays dry. " + FROST_TEXT,
     },
     focus: ["drain", "damper", "core"],
     accents: { drain: "orange", damper: "orange", core: "orange" },
@@ -117,7 +122,7 @@ const STEPS = [
     tryOut: {
       prompt: "Lower Outdoor in Tune until the unit starts to defrost.",
       checkSrc: "(sim) => sim.defrostOn === true",
-      successText: "At minus 10 degrees Celsius or colder the unit defrosts part of the time, so less fresh air reaches the house on average.",
+      successText: "In this model, at minus 10 degrees Celsius or colder the unit defrosts part of the time, so less fresh air reaches the house on average.",
     },
   },
 ];
