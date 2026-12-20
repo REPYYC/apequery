@@ -1,0 +1,775 @@
+{
+ "version": 2,
+ "sources": [],
+ "limits": [
+  "This is one common layout: a ceiling exhaust fan in a top-floor bathroom of a detached house in a cold Canadian climate, ducted through the attic to a hood on the gable wall. Houses, fans and makers differ: housings, wheels and dampers vary, many ducts end at a roof cap instead of a wall hood, and some fans are switched by a humidity control. The drawing leaves out the light in the fan and most of the wiring, and draws the duct much shorter than a real run.",
+  "The numbers come from an illustrative steady-state model. Each fan curve is a straight line, the duct pushes back with the square of the airflow, and the room air is taken as well mixed. It does not predict how any real fan or duct performs. It leaves out moisture that soaks into towels and walls and comes back out later, the shower still running while the fan clears the air, wind and stack pressure on the hood, air leaking in other ways than under the door, and ducts that are crushed, kinked or sagging.",
+  "These values are assumptions made for the model: the basic fan moves 35 L/s with no duct and stops moving air at 100 Pa; the stronger fan 40 L/s and 200 Pa; the duct needs 0.00762 Pa for each metre and each (L/s) squared; each elbow counts as 3 m of straight duct and the hood with its damper as 2 m; the bathroom holds 12 m3 of air; just after the shower the air holds 21.8 g of vapour in each m3 and the hall air 7.3 g; the steam counts as cleared at 11 g in each m3; and the 12 minute target in the challenge.",
+  "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+  "Nothing here is a repair instruction. Wiring a bathroom fan belongs to a licensed electrician; work in the attic, on the duct and on the wall hood belongs to a qualified contractor.",
+  "Attics are cramped and can be very hot or very cold; stay off attic floors and out of the insulation unless you are trained and protected."
+ ],
+ "claims": [
+  {
+   "id": "c-setting",
+   "kind": "illustrative",
+   "steps": [
+    0
+   ],
+   "text": "This lesson shows one common layout: a bathroom on the top floor of a house with an exhaust fan in the ceiling beside the shower, and an attic above it. The duct runs through the attic, over the insulation, to a hood on the outside wall.",
+   "basis": "Chosen as a typical detached house in a cold Canadian climate; not any particular house or maker's product."
+  },
+  {
+   "id": "c-drawing",
+   "kind": "illustrative",
+   "steps": [
+    0
+   ],
+   "text": "The drawing is a section, like a builder's cut drawing, cut through the middle of the fan, the duct and the hood. A real duct is often several metres long; here it is drawn much shorter.",
+   "basis": "Chosen for clarity. The drawn duct runs about 1 m from the fan to the wall, with two bends; the model uses an equivalent length of 12 m at the presets. Shapes and sizes are schematic."
+  },
+  {
+   "id": "c-variants",
+   "kind": "illustrative",
+   "steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "text": "The two versions differ only in the fan. The stronger fan moves more air with no duct, and its curve is flatter, so it loses less airflow for each extra pascal of duct pressure. Both use the same duct and hood.",
+   "basis": "Assumed fan curves (FANS in model.mjs): basic fan 35 L/s with no duct, no flow at 100 Pa; stronger fan 40 L/s with no duct, no flow at 200 Pa. Both are straight lines, so the stronger fan's curve is flatter. They are not any maker's product. Per pascal the basic fan loses 35 / 100 = 0.35 L/s and the stronger fan 40 / 200 = 0.20 L/s. Per metre of duct the stronger fan can lose as much airflow or more, because it moves more air against a higher pressure; the lesson does not claim otherwise."
+  },
+  {
+   "id": "c-shower-vapour",
+   "kind": "estimated",
+   "steps": [
+    1
+   ],
+   "text": "A hot shower puts water vapour into the air. Where that moist air touches a cooler surface such as the mirror, the vapour turns back into tiny drops of fog.",
+   "basis": "General description of evaporation from hot water and condensation on surfaces below the dew point of the air; not pinned to a source text."
+  },
+  {
+   "id": "c-room-moisture",
+   "kind": "illustrative",
+   "steps": [
+    1
+   ],
+   "text": "In this model the bathroom holds 12 m³ of air, and just after the shower each cubic metre holds 21.8 g of vapour, as much as air at about 24 °C can hold.",
+   "basis": "Assumptions of the model (SPEC.roomM3 and SPEC.steamGm3): 12 m3 is for example 2.5 m by 2 m with a 2.4 m ceiling; 21.8 g/m3 is close to the saturation vapour density at 24 C (about 21.8 g/m3)."
+  },
+  {
+   "id": "c-fan-pulls",
+   "kind": "estimated",
+   "steps": [
+    1
+   ],
+   "text": "The fan pulls moist air from the room, over the shower glass and across the ceiling to its grille, and pushes it through the duct.",
+   "basis": "General description of how a ceiling exhaust fan moves room air; not pinned to a source text."
+  },
+  {
+   "id": "c-colours",
+   "kind": "illustrative",
+   "steps": [
+    1,
+    4
+   ],
+   "text": "In the drawing moist air from the bathroom is shown in orange and make-up air from the hall in violet-blue.",
+   "basis": "Colours chosen to stay apart: moist air on its way out is an orange tan (deeper than the house legend's stale-air tan, so it shows on the shower tile), house air coming back is violet-blue as in the house legend."
+  },
+  {
+   "id": "c-layers",
+   "kind": "illustrative",
+   "steps": [
+    2
+   ],
+   "text": "In this step the grille and the insulation round the fan are taken away to show the housing and what is inside it.",
+   "basis": "Chosen for clarity; the rest of the insulation stays in place."
+  },
+  {
+   "id": "c-housing",
+   "kind": "estimated",
+   "steps": [
+    2
+   ],
+   "text": "A bathroom fan housing is screwed to the framing, here the side of a roof truss, and sealed to the ceiling's air barrier so air cannot leak round it, which in winter also stops warm, moist house air leaking into the attic.",
+   "basis": "General description of a common ceiling fan installation in a house with a plastic air barrier under the ceiling drywall; in a cold climate the main reason to seal it is that warm, moist house air pushed up into a cold attic can frost there. Not pinned to a source text. Fans differ in how they are mounted."
+  },
+  {
+   "id": "c-blower",
+   "kind": "estimated",
+   "steps": [
+    2,
+    5
+   ],
+   "text": "Inside the housing a motor spins a blower wheel, which flings air round a curved scroll and out through the round collar where the duct is clamped on.",
+   "basis": "General description of a centrifugal blower in a bathroom exhaust fan; not pinned to a source text. Some fans use other kinds of wheels."
+  },
+  {
+   "id": "c-damper",
+   "kind": "estimated",
+   "steps": [
+    2
+   ],
+   "text": "A light flap in the collar, the backdraft damper, swings open while the fan runs and falls shut when it stops.",
+   "basis": "General description of a gravity backdraft damper; not pinned to a source text."
+  },
+  {
+   "id": "c-electrician",
+   "kind": "estimated",
+   "steps": [
+    2
+   ],
+   "text": "Wiring the fan is a job for a licensed electrician.",
+   "basis": "Conservative safety advice. Who may do electrical work on a house differs by province, and some provinces let homeowners take out a permit for their own home; this lesson recommends a licensed electrician. General statement, not pinned to a source text."
+  },
+  {
+   "id": "c-duct",
+   "kind": "estimated",
+   "steps": [
+    3
+   ],
+   "text": "The duct is a flexible tube, 100 mm across inside, wrapped in insulation and an outer jacket. It is clamped onto the collar, rises above the attic insulation and hangs from a strap.",
+   "basis": "General description of an insulated flexible exhaust duct for a bathroom fan; 100 mm is a common size. Not pinned to a source text."
+  },
+  {
+   "id": "c-duct-insulation",
+   "kind": "estimated",
+   "steps": [
+    3,
+    5
+   ],
+   "text": "In winter the attic is cold, and the insulation round the duct helps keep the moist air inside from cooling until water drips out of it. The duct's long run slopes gently down toward the outside wall, so water that forms there runs outdoors.",
+   "basis": "General description of why an exhaust duct through a cold attic is insulated and sloped toward the outlet; insulation reduces condensation but does not always stop it. The short riser by the fan drains back toward the fan. Not pinned to a source text."
+  },
+  {
+   "id": "c-hood",
+   "kind": "estimated",
+   "steps": [
+    0,
+    4,
+    7
+   ],
+   "text": "At the outside wall the duct is clamped onto the metal tail of a wall hood. The air pushes the hood's flap open and leaves downward, away from the wall.",
+   "basis": "General description of a wall hood with a gravity flap; not pinned to a source text. Many ducts end at a roof cap instead."
+  },
+  {
+   "id": "c-end-outdoors",
+   "kind": "estimated",
+   "steps": [
+    4
+   ],
+   "text": "A bathroom exhaust duct must end outdoors, never into the attic, or behind a vented soffit where the moist air is drawn back into the attic.",
+   "basis": "General statement of common practice for exhaust ducts; not pinned to a source text. Moist air dumped behind a vented soffit is drawn back in through the attic's intake vents. Some purpose-made soffit exhaust fittings exist; this lesson does not cover them."
+  },
+  {
+   "id": "c-makeup",
+   "kind": "estimated",
+   "steps": [
+    4
+   ],
+   "text": "Air that leaves the room has to be replaced, so make-up air from the hall comes in through the gap under the door.",
+   "basis": "General description; the model takes all make-up air as coming from the hall under the door. Not pinned to a source text."
+  },
+  {
+   "id": "c-resistance",
+   "kind": "estimated",
+   "steps": [
+    5,
+    7
+   ],
+   "text": "The fan has to push the air through the duct, and a longer duct pushes back harder, so the fan moves less air.",
+   "basis": "General description of duct resistance and fan curves; not pinned to a source text. In the model the duct pressure is k x Leq x Q^2 and the fan curve is a straight line."
+  },
+  {
+   "id": "c-equivalent",
+   "kind": "illustrative",
+   "steps": [
+    5,
+    7
+   ],
+   "text": "In this model each elbow counts as about 3 m of straight duct and the hood about 2 m; real fittings vary. Equivalent duct is the length of straight duct that the real duct, its elbows and its hood act like.",
+   "basis": "Assumptions of the model (SPEC.elbowM, SPEC.hoodM), chosen for this lesson. Published equivalent lengths differ widely with the duct type, the fitting and the damper, so these are not general values. At the presets the duct and hood act like 12 m of straight duct, for example about 4 m of duct, the two elbows drawn and the hood: 4 + 2 x 3 + 2 = 12 m."
+  },
+  {
+   "id": "c-fan-rate",
+   "kind": "estimated",
+   "steps": [
+    5,
+    7
+   ],
+   "text": "Real bathroom fans are often required to move at least about 25 L/s, so the basic fan in this lesson, at 21.0 L/s with 12 m of equivalent duct, is on the weak side, and real fans often need to move more than the airflow at the challenge's answer.",
+   "basis": "General guidance on bathroom exhaust rates; the exact requirement differs by place and is not pinned to a source text. The 21.0 L/s is the model value at the preset (see c-preset-basic). At the challenge answers the model moves 23.0 L/s (basic fan, 8.5 m) and 22.9 L/s (stronger fan, 21.5 m), both below about 25 L/s."
+  },
+  {
+   "id": "c-preset-basic",
+   "kind": "simulated",
+   "steps": [
+    5
+   ],
+   "text": "In this model the duct and hood act like 12 m of straight duct, and the basic fan moves 21.0 L/s. That moves as much air as the room holds 6.3 times an hour and clears the steam in 13.1 min.",
+   "basis": "A = 0.00762 x 12 = 0.09144; B = 100 / 35 = 2.85714; Q = (-B + sqrt(B^2 + 4 x A x 100)) / (2A) = (6.68874 - 2.85714) / 0.18288 = 20.951 L/s, shown 21.0. Air changes = 20.951 x 3.6 / 12 = 6.29, shown 6.3. Time constant = 12 / 0.020951 / 60 = 9.546 min; clearing time = 9.546 x ln(14.5 / 3.7) = 9.546 x 1.36582 = 13.038 min, rounded up to 13.1.",
+   "when": "preset",
+   "variant": "basic",
+   "checks": [
+    {
+     "field": "ductM",
+     "eq": 12
+    },
+    {
+     "field": "airflowLps",
+     "eq": 21
+    },
+    {
+     "field": "ach",
+     "eq": 6.3
+    },
+    {
+     "field": "clearMin",
+     "eq": 13.1
+    }
+   ]
+  },
+  {
+   "id": "c-preset-strong",
+   "kind": "simulated",
+   "steps": [
+    5,
+    7
+   ],
+   "text": "In this model the duct and hood act like 12 m of straight duct, and the stronger fan moves 26.8 L/s. That moves as much air as the room holds 8.0 times an hour and clears the steam in 10.2 min.",
+   "basis": "B = 200 / 40 = 5; B^2 + 4 x 0.09144 x 200 = 98.152; sqrt = 9.90717; Q = (9.90717 - 5) / 0.18288 = 26.833 L/s, shown 26.8. Air changes = 26.833 x 3.6 / 12 = 8.05, shown 8.0. Time constant = 12 / 0.026833 / 60 = 7.454 min; clearing time = 7.454 x 1.36582 = 10.180 min, rounded up to 10.2.",
+   "when": "preset",
+   "variant": "strong",
+   "checks": [
+    {
+     "field": "ductM",
+     "eq": 12
+    },
+    {
+     "field": "airflowLps",
+     "eq": 26.8
+    },
+    {
+     "field": "ach",
+     "eq": 8
+    },
+    {
+     "field": "clearMin",
+     "eq": 10.2
+    }
+   ]
+  },
+  {
+   "id": "c-clearing",
+   "kind": "illustrative",
+   "steps": [
+    1,
+    5,
+    6
+   ],
+   "text": "In this model the steam counts as cleared once the bathroom air is back down to 11 g of vapour in each cubic metre, about 60 % humidity at 21 °C, even though some extra moisture is still there: about a quarter of the extra vapour the shower added. Make-up air from the hall holds 7.3 g in each cubic metre, and the room air is taken as well mixed.",
+   "basis": "Assumptions of the model (SPEC.targetGm3, SPEC.hallGm3): 11 g/m3 is 60 % of the 18.3 g/m3 air can hold at 21 C; 7.3 g/m3 is 40 % at 21 C. At the target the extra vapour left is (11 - 7.3) / (21.8 - 7.3) = 25.5 % of the extra the shower added. With a well mixed room, the extra vapour above the hall level falls off as exp(-t / tau), tau = room volume / airflow. The readout rounds the clearing time up to the next 0.1 min and shows 'down to 60 %' once the fan has run at least that long."
+  },
+  {
+   "id": "c-loose-duct",
+   "kind": "estimated",
+   "steps": [
+    6
+   ],
+   "text": "When the duct comes off its collar, the fan blows moist air into the cold attic. The vapour freezes as frost under the roof and can later melt and drip like rain.",
+   "basis": "General description of a common attic moisture problem in cold climates; not pinned to a source text."
+  },
+  {
+   "id": "c-short-basic",
+   "kind": "simulated",
+   "steps": [
+    6
+   ],
+   "text": "In this model, with the basic fan and the duct attached at 12 m of equivalent duct, a fan run of 2 minutes leaves 81 % of the steam in the air.",
+   "basis": "Time constant 9.546 min at the preset duct. Share of the extra vapour left = exp(-2 / 9.546) = exp(-0.2095) = 0.811, shown 81 %."
+  },
+  {
+   "id": "c-short-strong",
+   "kind": "simulated",
+   "steps": [
+    6
+   ],
+   "text": "In this model, with the stronger fan and the duct attached at 12 m of equivalent duct, a fan run of 2 minutes leaves 76 % of the steam in the air.",
+   "basis": "Time constant 7.454 min at the preset duct. Share left = exp(-2 / 7.454) = exp(-0.2683) = 0.765, shown 76 %."
+  },
+  {
+   "id": "c-mould",
+   "kind": "estimated",
+   "steps": [
+    6
+   ],
+   "text": "Moisture left behind after showers can let mould grow on bathroom walls and ceilings.",
+   "basis": "General statement; not pinned to a source text."
+  },
+  {
+   "id": "c-attic-safety",
+   "kind": "estimated",
+   "steps": [
+    6
+   ],
+   "text": "Attics are cramped and very hot or cold, and insulation irritates skin and lungs, so attic work belongs to a qualified contractor.",
+   "basis": "General safety statement; not pinned to a source text."
+  },
+  {
+   "id": "c-challenge",
+   "kind": "illustrative",
+   "steps": [
+    7
+   ],
+   "text": "The challenge asks for the longest equivalent duct, in steps of 0.5 m, that still clears the steam within 12 minutes. The 12 minute target is chosen for this lesson, and the model compares the clearing time as the readout shows it.",
+   "basis": "Chosen as the threshold for the challenge (SPEC.targetMin). longestOk is true when the clearing time shown is 12.0 min or less at the chosen length and more than 12.0 min with 0.5 m more duct."
+  },
+  {
+   "id": "c-success",
+   "kind": "simulated",
+   "steps": [
+    7
+   ],
+   "text": "In this model this is the longest equivalent duct that clears the steam within 12 minutes. With 0.5 m more, the airflow drops enough that clearing takes longer than 12 minutes.",
+   "basis": "Basic fan: 8.5 m gives Q = 23.004 L/s, tau = 8.694 min, clearing 11.875 min, shown 11.9; 9.0 m gives Q = 22.667 L/s, clearing 12.051 min, shown 12.1. Stronger fan: 21.5 m gives Q = 22.867 L/s, clearing 11.946 min, shown 12.0; 22.0 m gives Q = 22.709 L/s, clearing 12.029 min, shown 12.1.",
+   "when": "success",
+   "checks": [
+    {
+     "field": "clearMin",
+     "max": 12
+    },
+    {
+     "field": "longestOk",
+     "eq": true
+    }
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "title": [
+    "c-setting"
+   ],
+   "narration": [
+    "c-setting",
+    "c-drawing"
+   ],
+   "variant.strong": [
+    "c-setting",
+    "c-variants",
+    "c-drawing"
+   ],
+   "callout.0": [
+    "c-setting"
+   ],
+   "callout.1": [
+    "c-hood"
+   ]
+  },
+  {
+   "title": [
+    "c-shower-vapour"
+   ],
+   "narration": [
+    "c-shower-vapour",
+    "c-room-moisture",
+    "c-fan-pulls",
+    "c-colours",
+    "c-clearing"
+   ],
+   "variant.strong": [
+    "c-shower-vapour",
+    "c-room-moisture",
+    "c-fan-pulls",
+    "c-colours",
+    "c-variants",
+    "c-clearing"
+   ],
+   "callout.0": [
+    "c-shower-vapour"
+   ],
+   "callout.1": [
+    "c-fan-pulls"
+   ]
+  },
+  {
+   "title": [
+    "c-housing",
+    "c-layers"
+   ],
+   "narration": [
+    "c-layers",
+    "c-housing",
+    "c-blower",
+    "c-damper",
+    "c-electrician"
+   ],
+   "variant.strong": [
+    "c-layers",
+    "c-housing",
+    "c-blower",
+    "c-damper",
+    "c-electrician",
+    "c-variants"
+   ],
+   "callout.0": [
+    "c-blower"
+   ],
+   "callout.1": [
+    "c-damper"
+   ]
+  },
+  {
+   "title": [
+    "c-duct",
+    "c-duct-insulation"
+   ],
+   "narration": [
+    "c-duct",
+    "c-duct-insulation"
+   ],
+   "variant.strong": [
+    "c-duct",
+    "c-duct-insulation",
+    "c-variants"
+   ],
+   "callout.0": [
+    "c-duct"
+   ],
+   "callout.1": [
+    "c-duct"
+   ]
+  },
+  {
+   "title": [
+    "c-hood",
+    "c-makeup"
+   ],
+   "narration": [
+    "c-hood",
+    "c-end-outdoors",
+    "c-makeup",
+    "c-colours"
+   ],
+   "variant.strong": [
+    "c-hood",
+    "c-end-outdoors",
+    "c-makeup",
+    "c-colours",
+    "c-variants"
+   ],
+   "callout.0": [
+    "c-hood"
+   ],
+   "callout.1": [
+    "c-makeup"
+   ]
+  },
+  {
+   "title": [
+    "c-resistance"
+   ],
+   "narration": [
+    "c-resistance",
+    "c-equivalent",
+    "c-preset-basic",
+    "c-clearing",
+    "c-fan-rate"
+   ],
+   "variant.strong": [
+    "c-resistance",
+    "c-equivalent",
+    "c-preset-strong",
+    "c-clearing",
+    "c-variants",
+    "c-fan-rate"
+   ],
+   "callout.0": [
+    "c-equivalent",
+    "c-duct-insulation"
+   ],
+   "callout.1": [
+    "c-blower"
+   ]
+  },
+  {
+   "title": [
+    "c-loose-duct"
+   ],
+   "narration": [
+    "c-loose-duct",
+    "c-short-basic",
+    "c-clearing",
+    "c-mould",
+    "c-attic-safety"
+   ],
+   "variant.strong": [
+    "c-loose-duct",
+    "c-short-strong",
+    "c-clearing",
+    "c-mould",
+    "c-attic-safety"
+   ],
+   "callout.0": [
+    "c-loose-duct"
+   ],
+   "callout.1": [
+    "c-mould"
+   ]
+  },
+  {
+   "title": [
+    "c-challenge",
+    "c-resistance"
+   ],
+   "narration": [
+    "c-equivalent",
+    "c-challenge"
+   ],
+   "variant.strong": [
+    "c-equivalent",
+    "c-challenge",
+    "c-variants",
+    "c-resistance",
+    "c-preset-strong"
+   ],
+   "callout.0": [
+    "c-equivalent"
+   ],
+   "callout.1": [
+    "c-hood"
+   ],
+   "prompt": [
+    "c-challenge"
+   ],
+   "success": [
+    "c-success",
+    "c-fan-rate"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "basic-preset",
+   "claim": "c-preset-basic",
+   "step": 5,
+   "variant": "basic",
+   "params": {
+    "ductM": 12,
+    "runMin": 20
+   },
+   "basis": "Q = 20.951 L/s; air changes 6.29; clearing 13.038 min rounded up to 13.1; left after 20 min exp(-20 / 9.546) = 12.3 %.",
+   "checks": [
+    {
+     "field": "airflowLps",
+     "eq": 21
+    },
+    {
+     "field": "ach",
+     "eq": 6.3
+    },
+    {
+     "field": "clearMin",
+     "eq": 13.1
+    },
+    {
+     "field": "leftPct",
+     "eq": 12
+    },
+    {
+     "field": "cleared",
+     "eq": true
+    }
+   ]
+  },
+  {
+   "id": "strong-preset",
+   "claim": "c-preset-strong",
+   "step": 5,
+   "variant": "strong",
+   "params": {
+    "ductM": 12,
+    "runMin": 20
+   },
+   "basis": "Q = 26.833 L/s; air changes 8.05; clearing 10.180 min rounded up to 10.2; left after 20 min exp(-20 / 7.454) = 6.8 %.",
+   "checks": [
+    {
+     "field": "airflowLps",
+     "eq": 26.8
+    },
+    {
+     "field": "ach",
+     "eq": 8
+    },
+    {
+     "field": "clearMin",
+     "eq": 10.2
+    },
+    {
+     "field": "leftPct",
+     "eq": 7
+    }
+   ]
+  },
+  {
+   "id": "basic-short",
+   "claim": "c-short-basic",
+   "step": 6,
+   "variant": "basic",
+   "params": {
+    "ductM": 12,
+    "runMin": 2
+   },
+   "basis": "exp(-2 / 9.546) = 0.811.",
+   "checks": [
+    {
+     "field": "leftPct",
+     "eq": 81
+    },
+    {
+     "field": "cleared",
+     "eq": false
+    }
+   ]
+  },
+  {
+   "id": "strong-short",
+   "claim": "c-short-strong",
+   "step": 6,
+   "variant": "strong",
+   "params": {
+    "ductM": 12,
+    "runMin": 2
+   },
+   "basis": "exp(-2 / 7.454) = 0.765.",
+   "checks": [
+    {
+     "field": "leftPct",
+     "eq": 76
+    },
+    {
+     "field": "cleared",
+     "eq": false
+    }
+   ]
+  },
+  {
+   "id": "basic-longest",
+   "claim": "c-success",
+   "step": 7,
+   "variant": "basic",
+   "params": {
+    "ductM": 8.5,
+    "runMin": 20
+   },
+   "accepted": true,
+   "basis": "A = 0.00762 x 8.5 = 0.06477; Q = (-2.85714 + sqrt(8.16327 + 25.908)) / 0.12954 = (5.83706 - 2.85714) / 0.12954 = 23.004 L/s; tau = 12 / 0.023004 / 60 = 8.694 min; clearing 11.875 min, shown 11.9. At 9.0 m clearing is 12.051 min, shown 12.1, over 12.",
+   "checks": [
+    {
+     "field": "airflowLps",
+     "eq": 23
+    },
+    {
+     "field": "clearMin",
+     "eq": 11.9
+    },
+    {
+     "field": "longestOk",
+     "eq": true
+    }
+   ]
+  },
+  {
+   "id": "basic-too-long",
+   "claim": "c-success",
+   "step": 7,
+   "variant": "basic",
+   "params": {
+    "ductM": 9,
+    "runMin": 20
+   },
+   "accepted": false,
+   "basis": "A = 0.06858; Q = (-2.85714 + sqrt(8.16327 + 27.432)) / 0.13716 = (5.96617 - 2.85714) / 0.13716 = 22.667 L/s; tau = 8.823 min; clearing 12.051 min, shown 12.1: too slow.",
+   "checks": [
+    {
+     "field": "clearMin",
+     "eq": 12.1
+    },
+    {
+     "field": "longestOk",
+     "eq": false
+    }
+   ]
+  },
+  {
+   "id": "basic-shorter",
+   "claim": "c-success",
+   "step": 7,
+   "variant": "basic",
+   "params": {
+    "ductM": 8,
+    "runMin": 20
+   },
+   "accepted": false,
+   "basis": "8.0 m clears in 11.7 min, but 8.5 m also clears within 12 min, so 8.0 m is not the longest.",
+   "checks": [
+    {
+     "field": "clearMin",
+     "eq": 11.7
+    },
+    {
+     "field": "longestOk",
+     "eq": false
+    }
+   ]
+  },
+  {
+   "id": "strong-longest",
+   "claim": "c-success",
+   "step": 7,
+   "variant": "strong",
+   "params": {
+    "ductM": 21.5,
+    "runMin": 20
+   },
+   "accepted": true,
+   "basis": "A = 0.00762 x 21.5 = 0.16383; Q = (-5 + sqrt(25 + 131.064)) / 0.32766 = (12.49256 - 5) / 0.32766 = 22.867 L/s; tau = 8.746 min; clearing 11.946 min, shown 12.0. At 22.0 m clearing is 12.029 min, shown 12.1.",
+   "checks": [
+    {
+     "field": "clearMin",
+     "eq": 12
+    },
+    {
+     "field": "longestOk",
+     "eq": true
+    }
+   ]
+  },
+  {
+   "id": "strong-too-long",
+   "claim": "c-success",
+   "step": 7,
+   "variant": "strong",
+   "params": {
+    "ductM": 22,
+    "runMin": 20
+   },
+   "accepted": false,
+   "basis": "A = 0.16764; Q = (-5 + sqrt(25 + 134.112)) / 0.33528 = (12.61396 - 5) / 0.33528 = 22.709 L/s; tau = 8.807 min; clearing 12.029 min, shown 12.1: too slow.",
+   "checks": [
+    {
+     "field": "clearMin",
+     "eq": 12.1
+    },
+    {
+     "field": "longestOk",
+     "eq": false
+    }
+   ]
+  }
+ ]
+}

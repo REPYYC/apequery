@@ -184,6 +184,13 @@ export const LESSONS = [
     guides: ["older-home", "high-bills"], hazards: ["mould"],
     words: "wall insulation outside wall exterior wall batts fibreglass studs thermal bridge sheathing house wrap building paper rainscreen siding vapour barrier poly air barrier drywall outlet air leak dew point condensation rot exterior foam rigid insulation 2x4 2x6 rsi r-value retrofit",
   },
+  {
+    id: "bath-fan", name: "Inside a bathroom fan", kind: "Ventilation", steps: 8,
+    blurb: "Follow steam from the shower into the fan, through the attic duct and out the wall hood, then find how long a duct can get before the fan stops clearing the steam in time.",
+    for: ["ventilation--exhaust"],
+    guides: ["damp-air"], hazards: ["mould"],
+    words: "bathroom fan exhaust fan bath fan vent fan steam shower humidity mould mildew foggy mirror duct flex duct attic wall hood roof vent backdraft damper fan timer air changes make-up air door undercut attic frost condensation",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
