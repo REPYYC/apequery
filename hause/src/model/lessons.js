@@ -16,6 +16,20 @@ export const LESSONS = [
     guides: ["no-heat", "cold-room", "before-winter", "diy-filter"], hazards: ["carbon-monoxide"],
     words: "furnace burner heat exchanger filter blower inducer condensate limit switch flame gas",
   },
+  {
+    id: "water-heater-tank", name: "Inside a tank water heater", kind: "Hot water", steps: 6,
+    blurb: "Cut the tank open, watch cold water go in at the bottom and hot leave at the top, then find out why the second shower runs cold.",
+    for: ["hot-water--tank-gas", "hot-water--tank-pv"],
+    guides: ["no-hot-water", "diy-tank-flush"], hazards: ["scalds"],
+    words: "water heater tank dip tube flue burner anode relief valve thermostat recovery shower runs out cold",
+  },
+  {
+    id: "hrv", name: "Inside a heat recovery ventilator", kind: "Ventilation", steps: 6,
+    blurb: "Take the cover off, follow stale air out and fresh air in through the core, then find out what the unit does when it gets very cold outside.",
+    for: ["ventilation--hrv", "ventilation--erv"],
+    guides: ["damp-air", "diy-hrv"], hazards: ["mould"],
+    words: "hrv erv heat recovery ventilator core fresh air stale air defrost filter fan condensation humidity",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {

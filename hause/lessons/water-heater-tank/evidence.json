@@ -1,0 +1,333 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout: a gas storage water heater with a pilot flame, a draft hood and a metal vent. Makers differ, and other kinds are built with a fan-assisted or sealed vent, an electronic igniter, or electric elements in place of a burner.",
+    "The numbers come from a steady-state energy balance of an illustrative 190 L tank with an 11.7 kW (40,000 BTU/h) burner. It does not predict the performance of any particular water heater. It leaves out the heat a tank loses while standing by, the burner cycling on and off under a small draw, and the delay before the burner lights.",
+    "These values are assumptions made for the model: 76 % of the heat in the gas reaching the water, cold water arriving at 5 C, 70 % of the tank being usable before the outlet cools noticeably, one shower being 9.5 L/min mixed to 40 C, and 50 % excess air in the exhaust. The exhaust temperature of about 280 C follows from them and was checked to agree with the 76 % figure.",
+    "The Hot water draw control is the flow leaving the tank, and it does not change when the thermostat is moved. In a real house a cooler tank is mixed with less cold water at the tap, so the same shower takes more from the tank. The One shower readout shows that amount.",
+    "The cool layer in the drawing is a picture of the balance between the draw and the burner. It is not a timer and does not rise as time passes.",
+    "Water at 60 C can scald skin within seconds. Water stored much cooler than that can let Legionella bacteria grow in a tank. A thermostat setting is a balance between those two risks, and many homes store water hot and use a mixing valve to deliver it cooler at the taps. The right setting for a home is a question for a licensed plumber or the local health authority.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Work on the gas line, gas valve, burner and vent belongs to a licensed gas fitter. Work on the water piping, relief valve and tank belongs to a licensed plumber.",
+    "A relief valve discharge pipe that drips or runs means something is wrong, and it must stay open. A smell of gas, or soot or scorch marks near the draft hood, means leave the area and call the gas utility or a licensed gas fitter."
+  ],
+  "claims": [
+    {
+      "id": "store",
+      "kind": "estimated",
+      "steps": [0, 5],
+      "text": "A storage water heater keeps a tank of water hot all the time so it is ready when a tap opens, and its burner reheats the tank far more slowly than a busy household can empty it. The tank in this lesson holds about 190 litres (50 US gallons).",
+      "basis": "General description of a gas storage water heater; not pinned to a source text. The 190 litre size is one common size for a detached house and was chosen for the model."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [0, 1, 2, 3, 4, 5],
+      "text": "The cutaway shows one common layout with a wedge cut from the front of the jacket, insulation and tank. The water is drawn as ten coloured layers behind the pipes, blue for cold and red-orange for hot. The flue, the dip tube, the draft hood and the vent are also drawn cut open so the flow inside shows.",
+      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. Labels name the part each leader points at. The height of the cool layer is set by the model's balance between draw and burner and is a picture, not a timer. A real tank has no sharp colour bands."
+    },
+    {
+      "id": "burner-flue",
+      "kind": "estimated",
+      "steps": [0, 2],
+      "text": "A gas burner sits under the tank and heats its bottom. The exhaust rises through a flue, a pipe that runs up the centre of the tank, and gives up heat to the water through the flue wall. A twisted metal strip in the flue, called a baffle, slows the exhaust so more heat passes into the water.",
+      "basis": "General description of a gas storage water heater with a centre flue; not pinned to a source text. Details vary by maker."
+    },
+    {
+      "id": "layers",
+      "kind": "estimated",
+      "steps": [0, 1, 3],
+      "text": "Warm water is less dense than cold water, so heated water rises and the water in a tank settles in layers with the hottest at the top, where the hot outlet is, and the coldest at the bottom.",
+      "basis": "Buoyancy: water at 60 C is about 1.7 percent less dense than water at 5 C. General description; not pinned to a source text. Fast draws and long recirculation loops stir the layers more than the drawing shows."
+    },
+    {
+      "id": "dip-tube",
+      "kind": "estimated",
+      "steps": [1],
+      "text": "When a hot tap opens, hot water leaves from the top of the tank and cold water replaces it. The cold connection is at the top, and a dip tube, usually plastic, carries the cold water down inside the tank and releases it near the bottom so that it does not mix with the hot water at the top.",
+      "basis": "General description of a storage water heater; not pinned to a source text. Some tanks have a side or bottom cold connection and no dip tube. A broken dip tube lets cold water short-circuit to the outlet, which the drawing does not show."
+    },
+    {
+      "id": "cold-temp",
+      "kind": "illustrative",
+      "steps": [1, 3],
+      "text": "The model assumes cold water arrives at 5 C (degrees Celsius), a value chosen to stand for a Calgary winter.",
+      "basis": "An assumption. Water in buried mains in a cold climate falls to a few degrees above freezing in late winter and is several degrees warmer in summer. A warmer inlet would raise the recovery rate.",
+      "checks": [{ "field": "coldInC", "eq": 5 }]
+    },
+    {
+      "id": "thermostat-valve",
+      "kind": "estimated",
+      "steps": [2, 4],
+      "text": "A thermostat low on the tank, with a probe in the water, opens the gas valve when the water cools and shuts the burner off when the water reaches the setting.",
+      "basis": "General description of a gas storage water heater control; not pinned to a source text. Details vary by maker. The model lights the burner whenever water is being drawn and does not show it cycling."
+    },
+    {
+      "id": "efficiency",
+      "kind": "illustrative",
+      "steps": [2],
+      "text": "The model sends 76 percent of the heat in the gas into the water whenever the burner is lit.",
+      "basis": "A fixed value chosen for the model, typical of a gas storage water heater with a draft hood. 11.7 kW x 0.76 = 8.892 kW into the water. A real heater's figure changes with water temperature and the state of the tank.",
+      "checks": [{ "field": "efficiencyPct", "eq": 76 }]
+    },
+    {
+      "id": "exhaust-temp",
+      "kind": "illustrative",
+      "steps": [2],
+      "when": "preset",
+      "variant": "shower",
+      "text": "With the burner lit, the model's exhaust leaves the tank at about 280 C (degrees Celsius).",
+      "basis": "Worked from the model's own assumptions so that they agree: 76 % of the heat goes to the water and about 10 % leaves as uncondensed water vapour, which leaves 14 % as hot dry exhaust. 0.14 x 37,300 kJ per m3 of gas = 5,222 kJ. With 50 % excess air there are 18.224 kg of exhaust per m3 of gas, so the rise is 5,222 / (18.224 x 1.1) = 260.5 K above the 20 C room, which is 280 C. The excess air is an assumption.",
+      "checks": [{ "field": "flueTempC", "eq": 280 }]
+    },
+    {
+      "id": "metal-vent",
+      "kind": "estimated",
+      "steps": [2],
+      "text": "Exhaust this hot is far too hot for plastic pipe, so this kind of heater is vented through metal. A draft hood, an open cone above the flue, lets room air join the exhaust on its way up the vent. Room air also reaches the burner from below.",
+      "basis": "General description of an atmospheric-vent gas water heater; not pinned to a source text. Plastic vent pipe is used only on appliances whose exhaust has been cooled far more. Vent materials are set by the maker's instructions and the gas code."
+    },
+    {
+      "id": "recovery",
+      "kind": "illustrative",
+      "steps": [3],
+      "when": "preset",
+      "text": "With the thermostat at 60 C (degrees Celsius), the model's burner can heat about 139 litres an hour. That figure is called the recovery rate.",
+      "basis": "Heat into the water 11.7 kW x 0.76 = 8.892 kW. Rise 60 - 5 = 55 K. Flow = 8.892 / (4.186 kJ/kgK x 55 K) = 0.03862 kg/s = 2.317 L/min = 139 L/h. Rests on the assumed 76 percent and the assumed 5 C inlet.",
+      "checks": [{ "field": "recoveryLph", "eq": 139 }]
+    },
+    {
+      "id": "shower-draw",
+      "kind": "illustrative",
+      "steps": [3, 5],
+      "when": "preset",
+      "text": "At the 60 C setting one shower takes about 6 litres a minute from the tank, and two showers at once take about 12.",
+      "basis": "An assumed shower of 9.5 L/min at the shower head, mixed to 40 C. The hot share is (40 - 5) / (60 - 5) = 0.636, so 9.5 x 0.636 = 6.0 L/min comes from the tank and the rest is cold. Two showers: 2 x 6 = 12 L/min. Low-flow shower heads use less.",
+      "checks": [{ "field": "showerDrawLpm", "eq": 6 }]
+    },
+    {
+      "id": "shower-outruns",
+      "kind": "illustrative",
+      "steps": [3],
+      "when": "preset",
+      "variant": "shower",
+      "text": "A 6 L/min draw is more than the burner can replace, so the stored hot water is used up and the cold layer grows from the bottom. In the Shower running preset the model gives 36.1 minutes.",
+      "basis": "Recovery is 139 L/h, which is 2.317 L/min. Net draw 6 - 2.317 = 3.683 L/min. Usable store 133 L / 3.683 = 36.1 minutes.",
+      "checks": [{ "field": "keepsUp", "eq": false }, { "field": "minutesLeft", "eq": 36.1 }]
+    },
+    {
+      "id": "standby",
+      "kind": "illustrative",
+      "steps": [0],
+      "when": "preset",
+      "variant": "idle",
+      "text": "In the Standby preset no hot water is drawn, so the model shows the burner off with only the pilot lit, and the water flows stop.",
+      "basis": "Model rule: the burner is lit whenever the draw is above zero. A real heater also fires now and then in standby to make up for heat lost through the jacket and up the flue, which the model leaves out.",
+      "checks": [{ "field": "burnerOn", "eq": false }, { "field": "keepsUp", "eq": true }]
+    },
+    {
+      "id": "relief",
+      "kind": "estimated",
+      "steps": [4],
+      "text": "A temperature and pressure relief valve near the top of the tank opens if the water gets too hot or the pressure too high, and lets water out before pressure can build. Its discharge pipe runs down the side and ends open, just above the floor. It must never be capped or plugged.",
+      "basis": "General description of the relief valve fitted to storage water heaters; not pinned to a source text. The exact height of the pipe end above the floor or drain is set by the plumbing code."
+    },
+    {
+      "id": "anode",
+      "kind": "estimated",
+      "steps": [4],
+      "text": "An anode rod hangs inside the tank. It is a bar of a softer, more reactive metal, usually magnesium or aluminum, that corrodes first so that the steel tank does not.",
+      "basis": "General description of sacrificial corrosion protection in glass-lined steel tanks; not pinned to a source text. The rod is used up over the years. The drawing shows it partly eaten away."
+    },
+    {
+      "id": "usable",
+      "kind": "illustrative",
+      "steps": [5],
+      "text": "The model lets about 133 litres be drawn before the water at the outlet cools noticeably.",
+      "basis": "An assumed 70 percent of the 190 litre tank: 190 x 0.7 = 133 litres. Past that point the cold layer is close to the outlet and the water leaving is mixed and cooler.",
+      "checks": [{ "field": "usableL", "eq": 133 }]
+    },
+    {
+      "id": "runs-down",
+      "kind": "derived",
+      "steps": [5],
+      "text": "The tank is a store of hot water that the burner refills slowly. The store only runs down when more hot water leaves each minute than the burner can reheat. Then the time it lasts is the usable litres divided by the draw minus the recovery rate.",
+      "basis": "Volume balance on the hot layer: each minute the draw removes hot water and the burner makes the recovery amount of new hot water, so the net loss is draw minus recovery. At 2.0 L/min and the 60 C setting the burner keeps up (2.0 is below 2.317). At 2.5 L/min it does not."
+    },
+    {
+      "id": "run-short",
+      "kind": "simulated",
+      "steps": [5],
+      "when": "success",
+      "text": "The challenge is met when the model's hot water would last less than 15 minutes at the chosen draw. In every such state the burner is lit and cannot keep up.",
+      "basis": "Model rule: runsShort is true exactly when minutes left, rounded to one decimal, is below 15. At the 60 C setting that first happens at 11.5 L/min: 133 / (11.5 - 2.317) = 14.5 minutes. At 11.0 L/min it is 133 / 8.683 = 15.3 minutes. The 70 percent usable share and the 76 percent efficiency behind these numbers are assumptions.",
+      "checks": [
+        { "field": "runsShort", "eq": true },
+        { "field": "minutesLeft", "max": 14.9 },
+        { "field": "burnerOn", "eq": true },
+        { "field": "keepsUp", "eq": false }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": ["store", "burner-flue"],
+      "narration": ["store", "drawing", "burner-flue", "layers"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["dip-tube"],
+      "narration": ["dip-tube", "layers", "cold-temp"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["burner-flue"],
+      "narration": ["thermostat-valve", "burner-flue", "efficiency", "exhaust-temp", "metal-vent"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["layers"],
+      "narration": ["layers", "recovery", "shower-draw", "shower-outruns"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["relief", "anode"],
+      "narration": ["thermostat-valve", "relief", "anode"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"]
+    },
+    {
+      "title": ["runs-down"],
+      "narration": ["store", "usable", "runs-down", "shower-draw"],
+      "callout.0": ["drawing"],
+      "callout.1": ["drawing"],
+      "prompt": ["run-short"],
+      "success": ["run-short"]
+    }
+  ],
+  "cases": [
+    {
+      "id": "cold-inlet",
+      "claim": "cold-temp",
+      "step": 1,
+      "variant": "shower",
+      "params": { "drawLpm": 6, "setTempC": 60 },
+      "basis": "The inlet temperature is a constant in the model, 5 C.",
+      "checks": [{ "field": "coldInC", "eq": 5 }]
+    },
+    {
+      "id": "heat-to-water",
+      "claim": "efficiency",
+      "step": 2,
+      "variant": "shower",
+      "params": { "drawLpm": 6, "setTempC": 60 },
+      "basis": "11.7 kW x 0.76 = 8.892 kW, shown as 8.9 kW.",
+      "checks": [{ "field": "efficiencyPct", "eq": 76 }, { "field": "heatKW", "eq": 8.9 }]
+    },
+    {
+      "id": "exhaust-shower",
+      "claim": "exhaust-temp",
+      "step": 2,
+      "variant": "shower",
+      "params": { "drawLpm": 6, "setTempC": 60 },
+      "basis": "1 - 0.76 - 0.10 = 0.14. 0.14 x 37,300 = 5,222 kJ per m3 of gas. 18.224 kg x 1.1 kJ/kgK = 20.05 kJ/K. 5,222 / 20.05 = 260.5 K. 20 + 260.5 = 280.5, shown as 280 C.",
+      "checks": [{ "field": "flueTempC", "eq": 280 }]
+    },
+    {
+      "id": "shower-preset-recovery",
+      "claim": "recovery",
+      "step": 3,
+      "variant": "shower",
+      "params": { "drawLpm": 6, "setTempC": 60 },
+      "basis": "8.892 kW / (4.186 x 55) = 0.038622 kg/s. x 3,600 = 139.04 L/h.",
+      "checks": [{ "field": "recoveryLph", "eq": 139 }]
+    },
+    {
+      "id": "shower-preset-minutes",
+      "claim": "shower-outruns",
+      "step": 3,
+      "variant": "shower",
+      "params": { "drawLpm": 6, "setTempC": 60 },
+      "basis": "190 x 0.7 = 133 L. 6 - 2.3173 = 3.6827 L/min. 133 / 3.6827 = 36.11 minutes.",
+      "checks": [{ "field": "keepsUp", "eq": false }, { "field": "minutesLeft", "eq": 36.1 }]
+    },
+    {
+      "id": "shower-preset-draw",
+      "claim": "shower-draw",
+      "step": 3,
+      "variant": "shower",
+      "params": { "drawLpm": 6, "setTempC": 60 },
+      "basis": "9.5 x (40 - 5) / (60 - 5) = 9.5 x 35 / 55 = 6.05, shown as 6.0 L/min.",
+      "checks": [{ "field": "showerDrawLpm", "eq": 6 }]
+    },
+    {
+      "id": "standby-preset",
+      "claim": "standby",
+      "step": 0,
+      "variant": "idle",
+      "params": { "drawLpm": 0, "setTempC": 60 },
+      "basis": "Draw is 0 L/min, so the burner is off, no heat goes into the water, and nothing is being used up. The burner could still reheat 139 L/h once lit.",
+      "checks": [
+        { "field": "burnerOn", "eq": false },
+        { "field": "keepsUp", "eq": true },
+        { "field": "heatKW", "eq": 0 },
+        { "field": "recoveryLph", "eq": 139 }
+      ]
+    },
+    {
+      "id": "usable-store",
+      "claim": "usable",
+      "step": 5,
+      "variant": "shower",
+      "params": { "drawLpm": 6, "setTempC": 60 },
+      "accepted": false,
+      "basis": "190 x 0.7 = 133 litres. At 6 L/min it lasts 36.1 minutes, which is not under 15.",
+      "checks": [{ "field": "usableL", "eq": 133 }, { "field": "minutesLeft", "eq": 36.1 }]
+    },
+    {
+      "id": "short-at-11-5",
+      "claim": "run-short",
+      "step": 5,
+      "variant": "shower",
+      "params": { "drawLpm": 11.5, "setTempC": 60 },
+      "accepted": true,
+      "basis": "133 / (11.5 - 2.3173) = 133 / 9.1827 = 14.48 minutes, under 15.",
+      "checks": [{ "field": "runsShort", "eq": true }, { "field": "minutesLeft", "eq": 14.5 }]
+    },
+    {
+      "id": "not-short-at-11",
+      "claim": "run-short",
+      "step": 5,
+      "variant": "shower",
+      "params": { "drawLpm": 11, "setTempC": 60 },
+      "accepted": false,
+      "basis": "133 / (11.0 - 2.3173) = 133 / 8.6827 = 15.32 minutes, not under 15.",
+      "checks": [{ "field": "runsShort", "eq": false }, { "field": "minutesLeft", "eq": 15.3 }]
+    },
+    {
+      "id": "standby-short-at-49",
+      "claim": "run-short",
+      "step": 5,
+      "variant": "idle",
+      "params": { "drawLpm": 12, "setTempC": 49 },
+      "accepted": true,
+      "basis": "At 49 C the rise is 44 K: 8.892 / (4.186 x 44) = 0.048278 kg/s = 2.8967 L/min. 133 / (12 - 2.8967) = 14.61 minutes, under 15.",
+      "checks": [{ "field": "runsShort", "eq": true }, { "field": "minutesLeft", "eq": 14.6 }]
+    },
+    {
+      "id": "standby-not-short-at-49",
+      "claim": "run-short",
+      "step": 5,
+      "variant": "idle",
+      "params": { "drawLpm": 11.5, "setTempC": 49 },
+      "accepted": false,
+      "basis": "133 / (11.5 - 2.8967) = 133 / 8.6033 = 15.46 minutes, not under 15.",
+      "checks": [{ "field": "runsShort", "eq": false }, { "field": "minutesLeft", "eq": 15.5 }]
+    }
+  ]
+}
