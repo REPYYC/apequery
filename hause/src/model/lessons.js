@@ -86,6 +86,20 @@ export const LESSONS = [
     guides: [], hazards: ["carbon-monoxide"],
     words: "gas fireplace direct vent firebox glass pilot igniter flame sensor burner logs fan blower coaxial vent hot glass screen",
   },
+  {
+    id: "well-pump", name: "Inside a well pump and pressure tank", kind: "Water", steps: 6,
+    blurb: "Cut through the yard and the basement wall, follow water up from the well, then find out why a tank that loses its air makes the pump start over and over.",
+    for: ["water-supply--well"],
+    guides: ["water-journey"], hazards: ["frozen-pipes"],
+    words: "well pump private well pressure tank bladder air charge pressure switch cut in cut out short cycling waterlogged pitless adapter frost line acreage",
+  },
+  {
+    id: "radon-fan", name: "Inside a radon fan system", kind: "Air quality", steps: 6,
+    blurb: "Cut through the basement floor, watch winter pull soil gas in through the cracks, then see how a small fan under suction turns the flow around.",
+    for: ["radon--mitigated", "radon--unmitigated"],
+    guides: [], hazards: ["radon"],
+    words: "radon fan mitigation sub slab depressurization suction pit pipe manometer gauge stack effect soil gas cracks basement lung cancer test",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {

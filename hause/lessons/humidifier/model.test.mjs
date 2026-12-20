@@ -1,8 +1,14 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { BASE_VARIANT, SPEC, VARIANTS, dewPointC, humidityRatio, satVapourKPa, simModel } from "./model.mjs";
 
-const challenge = (sim) => sim.windowWet === true;
+// the glass is wet (water or frost)
+const wetGlass = (sim) => sim.windowWet === true;
+// the challenge check, read from build.mjs so the test runs exactly what the page runs:
+// the glass is wet while the setting is still the variant's preset (the prompt says to keep it)
+const CHECK_SRC = /checkSrc:\s*"([^"]+)"/.exec(readFileSync(new URL("./build.mjs", import.meta.url), "utf8"))[1];
+const challenge = new Function("return (" + CHECK_SRC + ")")();
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 
 describe("humidifier simulation model", () => {
@@ -166,7 +172,7 @@ describe("humidifier simulation model", () => {
     assert.equal(firstWet(0), Infinity); // at 0 C and above the glass stays dry up to the top setting
   });
 
-  it("the challenge threshold on the cold snap is 22 %, one slider step above 21 %", () => {
+  it("the window threshold on the cold snap is 22 %, one slider step above 21 %", () => {
     // glass on a -25 C day: 21 - 0.5 x 46 = -2.0 C
     // 21 %: pv = 0.52120 kPa; ln(0.52120 / 0.61094) = -0.15889; Td = 243.04 x -0.15889 / 17.78389 = -2.17 C
     //       shown as -2.2 C, colder than the glass, so dry
@@ -176,24 +182,27 @@ describe("humidifier simulation model", () => {
     const wet = simModel({ setRhPct: 22 }, "cold");
     assert.equal(dry.glassTempC, -2);
     assert.equal(dry.dewPointC, -2.2);
-    assert.equal(challenge(dry), false);
+    assert.equal(wetGlass(dry), false);
     assert.equal(wet.dewPointC, -1.5);
-    assert.equal(challenge(wet), true);
+    assert.equal(wetGlass(wet), true);
+    // raising the setting wets the glass, but the challenge asks to keep the setting, so it does not pass
+    assert.equal(challenge(wet), false);
     assert.equal(wet.windowFrost, true);
     assert.equal(wet.addLpd, 7.1); // 4,320 x (0.0033700 - 0.00034815) - 6 = 7.05
     assert.equal(wet.status, "Humidifying, windows wet");
   });
 
-  it("the challenge threshold on the mild day is 44 %, one slider step above 43 %", () => {
+  it("the window threshold on the mild day is 44 %, one slider step above 43 %", () => {
     // glass on a -5 C day: 21 - 0.5 x 26 = 8.0 C
     // 43 %: pv = 1.06721 kPa; Td = 243.04 x 0.55780 / 17.06720 = 7.94 C, shown as 7.9, so dry
     // 44 %: pv = 1.09203 kPa; Td = 243.04 x 0.58079 / 17.04421 = 8.28 C, shown as 8.3, so wet
     const dry = simModel({ setRhPct: 43 }, "mild");
     const wet = simModel({ setRhPct: 44 }, "mild");
     assert.equal(dry.dewPointC, 7.9);
-    assert.equal(challenge(dry), false);
+    assert.equal(wetGlass(dry), false);
     assert.equal(wet.dewPointC, 8.3);
-    assert.equal(challenge(wet), true);
+    assert.equal(wetGlass(wet), true);
+    assert.equal(challenge(wet), false); // the setting was raised, not kept
     assert.equal(wet.windowFrost, false);
   });
 
@@ -270,12 +279,49 @@ describe("humidifier simulation model", () => {
     assert.equal(simModel({ outdoorC: -24.6, setRhPct: 21.4 }, "cold").setRhPct, 21);
   });
 
-  it("the challenge accepts exactly the states where the glass is colder than the dew point", () => {
+  it("the glass is wet in exactly the states where it is colder than the dew point", () => {
     for (let out = SPEC.outdoorMinC; out <= SPEC.outdoorMaxC; out++) {
       for (let set = SPEC.setMinPct; set <= SPEC.setMaxPct; set++) {
         const s = simModel({ outdoorC: out, setRhPct: set }, "cold");
-        assert.equal(challenge(s), s.glassTempC < s.dewPointC, `${out} C, ${set} %`);
+        assert.equal(wetGlass(s), s.glassTempC < s.dewPointC, `${out} C, ${set} %`);
       }
     }
+  });
+
+  it("the challenge accepts exactly the wet states reached with the variant's own setting kept", () => {
+    for (const name of Object.keys(VARIANTS)) {
+      for (let out = SPEC.outdoorMinC; out <= SPEC.outdoorMaxC; out++) {
+        for (let set = SPEC.setMinPct; set <= SPEC.setMaxPct; set++) {
+          const s = simModel({ outdoorC: out, setRhPct: set }, name);
+          const want = s.glassTempC < s.dewPointC && set === VARIANTS[name].setRhPct;
+          assert.equal(challenge(s, { outdoorC: out, setRhPct: set }, name), want, `${name} ${out} C, ${set} %`);
+        }
+      }
+    }
+  });
+
+  it("raising the setting instead of lowering Outdoor does not pass the challenge", () => {
+    // mild day, -5 C, setting raised to 50 %: dew point 10.2 C is above the 8.0 C glass, so the glass is wet
+    const s = simModel({ outdoorC: -5, setRhPct: 50 }, "mild");
+    assert.equal(s.glassTempC, 8);
+    assert.equal(s.dewPointC, 10.2);
+    assert.equal(wetGlass(s), true);
+    assert.equal(challenge(s), false);
+    // the same wet glass reached the way the prompt says, by lowering Outdoor with the setting kept, passes
+    assert.equal(challenge(simModel({ outdoorC: -12, setRhPct: 35 }, "mild")), true);
+    assert.equal(challenge(simModel({ outdoorC: -27, setRhPct: 20 }, "cold")), true);
+  });
+
+  it("setAtPreset is true only at each variant's own preset setting", () => {
+    for (const name of Object.keys(VARIANTS)) {
+      for (let set = SPEC.setMinPct; set <= SPEC.setMaxPct; set++) {
+        assert.equal(simModel({ setRhPct: set }, name).setAtPreset, set === VARIANTS[name].setRhPct, `${name} ${set} %`);
+      }
+      assert.equal(simModel({}, name).setAtPreset, true, name);
+    }
+    // the slider rounds to whole percent before the comparison: 34.6 % on the mild day counts as 35 %
+    assert.equal(simModel({ setRhPct: 34.6 }, "mild").setAtPreset, true);
+    assert.equal(simModel({ setRhPct: 35.6 }, "mild").setAtPreset, false);
+    assert.equal(simModel({ setRhPct: 35 }, "cold").setAtPreset, false);
   });
 });

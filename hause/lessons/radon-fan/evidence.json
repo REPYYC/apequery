@@ -1,0 +1,713 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common Canadian layout of a sub-slab depressurization system: one suction point, an inline fan in the basement and a pipe that leaves through the rim joist. Installers differ. Some use several suction points, put the fan outdoors or in the attic, or run the pipe up to the roof line.",
+    "The numbers come from an illustrative steady-state pressure balance at the basement floor. They do not predict the radon level or the pressures in any particular house. Real radon levels change from day to day and from house to house, and only a long-term test shows them.",
+    "These values are assumptions made for the model: the basement floor sits 4.0 m below the neutral level of the house; the house is kept at 21 C; the soil gas away from the house is at outdoor pressure; 5 % of the suction at the gauge reaches the far edge of the slab; 0.3 m3/h of soil gas enters for each pascal of net pull; the soil gas holds 36,000 Bq/m3; the house is ventilated at 180 m3/h; 20 Bq/m3 is present with no soil gas coming in. Wind, a furnace, exhaust fans and soil moisture also change the pull on a real floor, and the model leaves them out.",
+    "Canada's guideline of 200 Bq/m3 is shown only as a reference line. The model's radon numbers are illustrative and are not a health assessment.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Radon systems should be designed and installed by a certified radon professional, and the fan's wiring is electrical work for a licensed electrician where the code requires one.",
+    "Never switch off or unplug a radon fan, and never block its outlet. If the two levels in the U-tube gauge are even, the fan has stopped: call the installer, and test again after it is fixed."
+  ],
+  "claims": [
+    {
+      "id": "radon-basics",
+      "kind": "estimated",
+      "steps": [
+        0
+      ],
+      "text": "Radon is a radioactive gas that comes out of the soil under a house. It has no colour and no smell, so it cannot be seen or smelled.",
+      "basis": "General description of radon in Canadian homes; not pinned to a source text. Radon forms as uranium in soil and rock decays."
+    },
+    {
+      "id": "health",
+      "kind": "estimated",
+      "steps": [
+        0
+      ],
+      "text": "Breathing radon for many years raises the risk of lung cancer.",
+      "basis": "General public health statement; not pinned to a source text. The lesson gives no risk figures."
+    },
+    {
+      "id": "system",
+      "kind": "estimated",
+      "steps": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "text": "A sub-slab depressurization system has a hole cored through the basement floor with a small pit dug in the gravel below it, a sealed pipe that rises from the hole to an inline fan that runs all the time, and an outlet to outdoors. In Canada the pipe often leaves through the rim joist on the side of the house; some installers run it up to the roof line instead.",
+      "basis": "General description of the common Canadian installation; not pinned to a source text. Details vary by installer and house."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "text": "The drawing is a section: everything in front of the cut is removed, and the pipe and the fan housing are cut down the middle so the gas inside shows. The fan's impeller and motor are drawn whole. Layer thicknesses are exaggerated. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. Shapes, sizes and positions are schematic and are not any maker's product. Soil gas is drawn in the house model's radon colour; basement air on its way out is drawn in the stale-air colour."
+    },
+    {
+      "id": "stack-effect",
+      "kind": "estimated",
+      "steps": [
+        1,
+        5
+      ],
+      "text": "In winter warm air inside rises and leaks out near the top of the house, and air is drawn in low down to take its place. This is the stack effect. It leaves the air at the basement floor at a slightly lower pressure than the soil gas under it, and the colder it is outdoors the stronger that pull.",
+      "basis": "Standard building physics; not pinned to a source text. The pull grows with the difference in air density between inside and outside, so with the temperature difference."
+    },
+    {
+      "id": "entry-points",
+      "kind": "estimated",
+      "steps": [
+        1,
+        5
+      ],
+      "text": "Soil gas enters a basement through the joint where the floor meets the wall, through cracks, and through openings such as a sump pit.",
+      "basis": "General description of radon entry routes; not pinned to a source text. Floor drains and pipe holes are other common routes."
+    },
+    {
+      "id": "units",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "A pascal is a tiny pressure, about a hundred-thousandth of normal air pressure. Radon in indoor air is measured in becquerels per cubic metre (Bq/m3).",
+      "basis": "Unit definitions. One pascal is about a hundred-thousandth of normal air pressure. One becquerel is one radioactive decay per second."
+    },
+    {
+      "id": "stack-number",
+      "kind": "illustrative",
+      "steps": [
+        1,
+        2
+      ],
+      "when": "preset",
+      "text": "In this model the stack pull at the basement floor is 6.6 Pa (pascals) at -15 C (minus 15 degrees Celsius) outdoors.",
+      "basis": "Stack pull = (101,325 x 9.81 / 287.05) x 4.0 m x (1 / 258.15 - 1 / 294.15) = 3,462.8 x 4.0 x 0.00047409 = 6.57 Pa, shown as 6.6. The 4.0 m height of the floor below the neutral level and the 21 C indoor temperature are assumptions.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -15
+        },
+        {
+          "field": "stackPa",
+          "eq": 6.6
+        }
+      ]
+    },
+    {
+      "id": "radon-off",
+      "kind": "illustrative",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "off",
+      "text": "At the Fan off preset (-15 C outdoors) the model gives 416 becquerels per cubic metre (Bq/m3), which is over Canada's guideline of 200 Bq/m3.",
+      "basis": "Net pull 6.6 Pa x 0.3 m3/h per Pa = 1.98 m3/h of soil gas. Each m3/h adds 36,000 / 180 = 200 Bq/m3, so 20 + 200 x 1.98 = 416. The entry rate, the radon in the soil gas, the ventilation and the background are assumptions.",
+      "checks": [
+        {
+          "field": "radonBq",
+          "eq": 416
+        },
+        {
+          "field": "guidelineBq",
+          "eq": 200
+        }
+      ]
+    },
+    {
+      "id": "guideline",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "Canada's guideline for radon in indoor air is 200 Bq/m3.",
+      "basis": "The federal guideline as generally stated; not pinned to a source text here. Used only as a reference line."
+    },
+    {
+      "id": "fan-wins",
+      "kind": "estimated",
+      "steps": [
+        1,
+        2
+      ],
+      "text": "When the fan pulls harder than the house, the space under the floor is at a lower pressure than the basement, so soil gas goes to the pipe instead of into the room, and a little basement air is drawn down through the gaps.",
+      "basis": "General description of sub-slab depressurization; not pinned to a source text. Gas moves from higher to lower pressure."
+    },
+    {
+      "id": "suction-pit",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "The installer cores a hole through the floor, digs a small pit in the gravel below it, stands a sealed pipe in the hole and seals the gap around it. The gravel lets the fan's suction spread under the floor.",
+      "basis": "General description of a suction point; not pinned to a source text. How far the suction spreads depends on the fill under the slab."
+    },
+    {
+      "id": "sealing",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Sealing the cracks that can be reached and the sump lid keeps the fan from pulling basement air down through them.",
+      "basis": "General description of sealing done with a sub-slab system; not pinned to a source text. Sealing alone does not lower radon much; it helps the fan hold suction."
+    },
+    {
+      "id": "fan-preset",
+      "kind": "illustrative",
+      "steps": [
+        2
+      ],
+      "when": "preset",
+      "variant": "on",
+      "text": "At the Fan on preset the model holds 10 Pa of suction at the far edge of the floor, more than the 6.6 Pa stack pull at -15 C, so no soil gas comes in.",
+      "basis": "The suction is a slider value; the model compares it with the stack pull: 10 > 6.6, so the net pull into the room is 0. The 10 Pa preset is an assumption for a working system.",
+      "checks": [
+        {
+          "field": "suctionPa",
+          "eq": 10
+        },
+        {
+          "field": "stackPa",
+          "eq": 6.6
+        },
+        {
+          "field": "entering",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "off-preset",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "when": "preset",
+      "variant": "off",
+      "text": "At the Fan off preset nothing pulls on the pipe: the gauge reads 0 mm, its two levels are even, and soil gas comes into the basement in the model.",
+      "basis": "Suction 0 Pa, so the gauge reads 0 / 0.05 = 0 Pa and 0 mm, and the 6.6 Pa stack pull is not opposed.",
+      "checks": [
+        {
+          "field": "fanOn",
+          "eq": false
+        },
+        {
+          "field": "gaugeMm",
+          "eq": 0
+        },
+        {
+          "field": "entering",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "fan-outlet",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "The inline fan sits in the pipe on rubber couplings and is meant to run day and night. It sends the soil gas up the pipe and out through the rim joist, the wooden board on top of the foundation wall. Outdoors the gas mixes into the air and thins out. The outlet is placed above the snow, away from windows, doors and air intakes.",
+      "basis": "General description of a side-wall discharge; not pinned to a source text. Exact clearances are set by the installation standard and local rules."
+    },
+    {
+      "id": "gauge-how",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "A U-tube gauge (manometer) is a U-shaped tube of coloured liquid joined to the pipe on one side and open to the room on the other. When the fan pulls, the liquid rises on the pipe side, and the difference between the two levels shows the suction. Even levels mean the fan has stopped. The gauge does not measure radon.",
+      "basis": "How a liquid manometer works: the liquid moves toward the lower pressure until the weight of the raised column balances the difference. Not pinned to a source text."
+    },
+    {
+      "id": "gauge-preset",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "on",
+      "text": "At the Fan on preset the model's gauge shows about 20 mm (millimetres) of water, which is 200 Pa (pascals) of suction in the pipe.",
+      "basis": "The model assumes 5 % of the suction at the gauge reaches the far edge of the slab: 10 / 0.05 = 200 Pa. For water, 998 x 9.81 / 1000 = 9.79 Pa per mm, so 200 / 9.79 = 20.4 mm, shown as 20. The 5 % share is an assumption.",
+      "checks": [
+        {
+          "field": "gaugePa",
+          "eq": 200
+        },
+        {
+          "field": "gaugeMm",
+          "eq": 20
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "kind": "estimated",
+      "steps": [
+        4,
+        5
+      ],
+      "text": "The gauge does not measure radon. Only a long-term test, at least three months in the heating season, shows the radon level in a house, including after a system is installed.",
+      "basis": "Common Canadian testing advice; not pinned to a source text. Levels swing from day to day, so short tests can mislead."
+    },
+    {
+      "id": "professional",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "A certified radon professional designs and sizes the system with room to spare for cold weather.",
+      "basis": "General description of practice; not pinned to a source text. Certification and design rules are set by the national program and the installation standard."
+    },
+    {
+      "id": "fall-behind",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "In this model soil gas comes into the basement whenever the stack pull is larger than the fan's suction, and the stack pull grows as it gets colder outdoors, so a fan with little suction to spare falls behind on cold days.",
+      "basis": "Model rule: entering = stack pull > suction. Stack pull = 13,851.2 x (1 / T outdoor - 1 / 294.15), which rises as the outdoor temperature falls: 3.6 Pa at 0 C, 6.6 Pa at -15 C, 9.9 Pa at -30 C, 12.3 Pa at -40 C."
+    },
+    {
+      "id": "off-all-temps",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "With the fan off, the model lets soil gas in at every outdoor temperature on the slider, because the stack pull stays above zero from -40 C to 20 C.",
+      "basis": "At 20 C outdoors: 13,851.2 x (1 / 293.15 - 1 / 294.15) = 0.16 Pa, shown as 0.2, which is above the 0 Pa of a stopped fan. Colder is larger."
+    },
+    {
+      "id": "threshold",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "At 10 Pa of suction the model first lets soil gas in at -31 C. At -15 C it lets soil gas in when the suction is 6.5 Pa or less.",
+      "basis": "At -31 C: 13,851.2 x (1 / 242.15 - 1 / 294.15) = 10.11 Pa, shown as 10.1, above 10. At -30 C it is 9.9, below 10. At -15 C the pull is 6.6 Pa: 6.5 Pa of suction is less, 7.0 Pa is more. These depend on the assumed 4.0 m height and the 10 Pa preset."
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "success",
+      "text": "In this model the challenge is met when the fan runs (suction above 0 Pa) and the house pulls harder on the floor than the fan pulls under it, so soil gas comes into the basement although the fan is running.",
+      "basis": "Model rule: fanOn is suction > 0; entering is stack pull > suction, both to 0.1 Pa. At 10 Pa and -31 C the stack pull is 10.1 Pa, so both hold.",
+      "checks": [
+        {
+          "field": "fanOn",
+          "eq": true
+        },
+        {
+          "field": "entering",
+          "eq": true
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "system",
+        "radon-basics"
+      ],
+      "narration": [
+        "radon-basics",
+        "health",
+        "system",
+        "drawing"
+      ],
+      "variant.off": [
+        "radon-basics",
+        "health",
+        "system",
+        "drawing",
+        "off-preset"
+      ],
+      "callout.0": [
+        "drawing",
+        "system"
+      ],
+      "callout.1": [
+        "drawing",
+        "system"
+      ]
+    },
+    {
+      "title": [
+        "stack-effect",
+        "entry-points"
+      ],
+      "narration": [
+        "stack-effect",
+        "entry-points",
+        "stack-number",
+        "units",
+        "radon-off",
+        "guideline"
+      ],
+      "variant.on": [
+        "stack-effect",
+        "entry-points",
+        "fan-wins"
+      ],
+      "callout.0": [
+        "drawing",
+        "entry-points"
+      ],
+      "callout.1": [
+        "drawing",
+        "stack-effect"
+      ]
+    },
+    {
+      "title": [
+        "fan-wins"
+      ],
+      "narration": [
+        "suction-pit",
+        "fan-wins",
+        "sealing",
+        "fan-preset"
+      ],
+      "variant.off": [
+        "suction-pit",
+        "fan-wins",
+        "sealing",
+        "off-preset"
+      ],
+      "callout.0": [
+        "drawing",
+        "suction-pit"
+      ],
+      "callout.1": [
+        "drawing",
+        "sealing"
+      ]
+    },
+    {
+      "title": [
+        "fan-outlet",
+        "system"
+      ],
+      "narration": [
+        "fan-outlet",
+        "system"
+      ],
+      "variant.off": [
+        "fan-outlet",
+        "off-preset"
+      ],
+      "callout.0": [
+        "drawing",
+        "fan-outlet"
+      ],
+      "callout.1": [
+        "drawing",
+        "fan-outlet"
+      ]
+    },
+    {
+      "title": [
+        "gauge-how"
+      ],
+      "narration": [
+        "gauge-how",
+        "gauge-preset",
+        "testing"
+      ],
+      "variant.off": [
+        "gauge-how",
+        "off-preset",
+        "testing"
+      ],
+      "callout.0": [
+        "drawing",
+        "gauge-how"
+      ],
+      "callout.1": [
+        "drawing",
+        "system"
+      ]
+    },
+    {
+      "title": [
+        "fall-behind",
+        "stack-effect"
+      ],
+      "narration": [
+        "stack-effect",
+        "fall-behind",
+        "professional",
+        "testing"
+      ],
+      "variant.off": [
+        "off-all-temps",
+        "off-preset",
+        "fall-behind",
+        "professional"
+      ],
+      "callout.0": [
+        "drawing",
+        "entry-points"
+      ],
+      "callout.1": [
+        "drawing"
+      ],
+      "prompt": [
+        "challenge",
+        "threshold"
+      ],
+      "success": [
+        "challenge"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "on-preset",
+      "claim": "fan-preset",
+      "step": 2,
+      "variant": "on",
+      "params": {
+        "suctionPa": 10,
+        "outdoorC": -15
+      },
+      "basis": "3,462.8 x 4.0 x (1 / 258.15 - 1 / 294.15) = 6.57, shown as 6.6 Pa; 10 > 6.6 so nothing enters and the level is the 20 Bq/m3 background.",
+      "checks": [
+        {
+          "field": "stackPa",
+          "eq": 6.6
+        },
+        {
+          "field": "entering",
+          "eq": false
+        },
+        {
+          "field": "radonBq",
+          "eq": 20
+        }
+      ]
+    },
+    {
+      "id": "off-preset-radon",
+      "claim": "radon-off",
+      "step": 1,
+      "variant": "off",
+      "params": {
+        "suctionPa": 0,
+        "outdoorC": -15
+      },
+      "basis": "Net pull 6.6 Pa; 0.3 x 6.6 = 1.98 m3/h; 20 + 200 x 1.98 = 416 Bq/m3.",
+      "checks": [
+        {
+          "field": "netPa",
+          "eq": 6.6
+        },
+        {
+          "field": "entryM3h",
+          "eq": 1.98
+        },
+        {
+          "field": "radonBq",
+          "eq": 416
+        }
+      ]
+    },
+    {
+      "id": "off-preset-stack",
+      "claim": "stack-number",
+      "step": 1,
+      "variant": "off",
+      "params": {
+        "suctionPa": 0,
+        "outdoorC": -15
+      },
+      "basis": "13,851.2 x 0.00047409 = 6.57 Pa, shown as 6.6.",
+      "checks": [
+        {
+          "field": "stackPa",
+          "eq": 6.6
+        }
+      ]
+    },
+    {
+      "id": "off-preset-gauge",
+      "claim": "off-preset",
+      "step": 4,
+      "variant": "off",
+      "params": {
+        "suctionPa": 0,
+        "outdoorC": -15
+      },
+      "basis": "0 Pa of suction: 0 / 0.05 = 0 Pa at the gauge, 0 mm; 6.6 > 0 so soil gas enters.",
+      "checks": [
+        {
+          "field": "gaugeMm",
+          "eq": 0
+        },
+        {
+          "field": "entering",
+          "eq": true
+        },
+        {
+          "field": "fanOn",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "on-preset-gauge",
+      "claim": "gauge-preset",
+      "step": 4,
+      "variant": "on",
+      "params": {
+        "suctionPa": 10,
+        "outdoorC": -15
+      },
+      "basis": "10 / 0.05 = 200 Pa; 200 / 9.79 = 20.4 mm, shown as 20.",
+      "checks": [
+        {
+          "field": "gaugePa",
+          "eq": 200
+        },
+        {
+          "field": "gaugeMm",
+          "eq": 20
+        }
+      ]
+    },
+    {
+      "id": "cold-night-enters",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "on",
+      "params": {
+        "suctionPa": 10,
+        "outdoorC": -31
+      },
+      "accepted": true,
+      "basis": "13,851.2 x (1 / 242.15 - 1 / 294.15) = 13,851.2 x 0.00073004 = 10.11 Pa, shown as 10.1, above 10 Pa of suction: 0.1 Pa net, 0.03 m3/h, 20 + 200 x 0.03 = 26 Bq/m3.",
+      "checks": [
+        {
+          "field": "stackPa",
+          "eq": 10.1
+        },
+        {
+          "field": "entering",
+          "eq": true
+        },
+        {
+          "field": "radonBq",
+          "eq": 26
+        }
+      ]
+    },
+    {
+      "id": "one-degree-warmer-holds",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "on",
+      "params": {
+        "suctionPa": 10,
+        "outdoorC": -30
+      },
+      "accepted": false,
+      "basis": "13,851.2 x (1 / 243.15 - 1 / 294.15) = 13,851.2 x 0.00071306 = 9.88 Pa, shown as 9.9, below 10 Pa of suction.",
+      "checks": [
+        {
+          "field": "stackPa",
+          "eq": 9.9
+        },
+        {
+          "field": "entering",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "weak-fan-enters",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "on",
+      "params": {
+        "suctionPa": 6.5,
+        "outdoorC": -15
+      },
+      "accepted": true,
+      "basis": "Stack pull 6.6 Pa is above 6.5 Pa of suction: 0.1 Pa net, 20 + 200 x 0.03 = 26 Bq/m3.",
+      "checks": [
+        {
+          "field": "entering",
+          "eq": true
+        },
+        {
+          "field": "radonBq",
+          "eq": 26
+        }
+      ]
+    },
+    {
+      "id": "half-pascal-more-holds",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "on",
+      "params": {
+        "suctionPa": 7,
+        "outdoorC": -15
+      },
+      "accepted": false,
+      "basis": "7.0 Pa of suction is above the 6.6 Pa stack pull, so nothing enters.",
+      "checks": [
+        {
+          "field": "entering",
+          "eq": false
+        },
+        {
+          "field": "radonBq",
+          "eq": 20
+        }
+      ]
+    },
+    {
+      "id": "fan-off-not-accepted",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "off",
+      "params": {
+        "suctionPa": 0,
+        "outdoorC": -15
+      },
+      "accepted": false,
+      "basis": "Soil gas enters, but the fan is not running (0 Pa), so the challenge is not met.",
+      "checks": [
+        {
+          "field": "fanOn",
+          "eq": false
+        },
+        {
+          "field": "entering",
+          "eq": true
+        }
+      ]
+    }
+  ]
+}

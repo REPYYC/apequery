@@ -4,7 +4,8 @@
   "limits": [
     "This is one common layout: a bypass humidifier with a water panel, mounted on the return duct and fed warm air from the supply plenum. Makers differ. Some bypass humidifiers hang on the supply plenum instead, and fan-powered and steam humidifiers work differently.",
     "The numbers come from an illustrative steady-state model of one house on a winter day while the furnace is heating. It does not predict any particular house or humidifier. It leaves out the furnace cycling on and off, water soaked up and given back by walls and furniture, and the curtains and drafts that change how cold a window gets.",
-    "These values are assumptions made for the model: indoor air at 21 C; outdoor air at 70 % relative humidity; a 500 m3 house with 0.3 outdoor air changes an hour; 6 L of water a day from the people living there; standard sea-level air pressure and an air density of 1.2 kg/m3; the coldest part of the inside glass halfway between the indoor and outdoor temperatures; 70 L/s of supply air at 48 C through the bypass duct; 10 L/h of water onto the pad while the valve is open, of which 2 L/h evaporate.",
+    "These values are assumptions made for the model: indoor air at 21 C; outdoor air at 70 % relative humidity; a 500 m3 house with 0.3 outdoor air changes an hour; 6 L of water a day from the people living there; standard sea-level air pressure and an air density of 1.2 kg/m3; the coldest part of the inside glass halfway between the indoor and outdoor temperatures; 70 L/s of supply air at 48 C through the bypass duct, counted at room-air density (0.084 kg/s; at 48 C the air is thinner, about 1.10 kg/m3, so that much air fills about 76 L/s); 10 L/h of water onto the pad while the valve is open, of which 2 L/h evaporate.",
+    "The window check compares the glass with the dew point of the indoor air. Below 0 C frost can start a little sooner than the dew point suggests, because ice forms at the frost point, which is a few tenths of a degree warmer. The model leaves that out.",
     "At Calgary's altitude the air pressure is lower than at sea level. That changes the litres per day a little, but not the dew point of air at a given temperature and relative humidity, so the window check is the same.",
     "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
     "Nothing here is a repair instruction. Gas piping and furnace work belong to licensed gas fitters. The humidifier's water line, drain and low-voltage wiring are installed and serviced by licensed heating technicians and plumbers.",
@@ -14,200 +15,392 @@
     {
       "id": "dry-winter-air",
       "kind": "estimated",
-      "steps": [0, 1],
+      "steps": [
+        0,
+        1
+      ],
       "text": "Heated air in winter is dry. Cold air can hold very little water vapour, so when outdoor air leaks into a house and is warmed, its relative humidity falls. Relative humidity is how much water vapour the air holds, as a share of the most it could hold at that temperature. Breathing, cooking and bathing add some water back.",
       "basis": "General description; not pinned to a source text. The most vapour air can hold rises steeply with temperature. By the Magnus formula the saturation vapour pressure is 0.081 kPa at -25 C, 0.422 kPa at -5 C and 2.482 kPa at 21 C, so air warmed from -5 C to 21 C can hold about 5.9 times as much water as before."
     },
     {
       "id": "humidifier-kinds",
       "kind": "estimated",
-      "steps": [0, 3],
-      "text": "A furnace humidifier puts water vapour back into the air the furnace sends to the rooms. A bypass humidifier, a common kind, is a shallow box on a duct with a wet pad inside, called a water panel. Warm air from the supply side crosses through a round bypass duct, passes through the wet pad and picks up water vapour. Fan-powered and steam humidifiers also exist.",
+      "steps": [
+        0,
+        3
+      ],
+      "text": "A furnace humidifier puts water vapour back into the air the furnace sends to the rooms. A bypass humidifier, a common kind, is a shallow box on a duct with a wet pad inside, called a water panel. Warm air from the supply plenum on top of the furnace crosses through a round bypass duct, passes through the wet pad and picks up water vapour. Fan-powered and steam humidifiers also exist.",
       "basis": "General description of furnace humidifiers; not pinned to a source text. Details vary by maker and installation. A fan-powered humidifier uses its own small fan to push air through the pad instead of a bypass duct. A steam humidifier boils water with an electric heater and sends the steam into the duct."
     },
     {
       "id": "drawing",
       "kind": "illustrative",
-      "steps": [0, 1, 2, 3, 4, 5],
-      "text": "The cutaway shows one common layout with the humidifier cover off, the front of the supply plenum and parts of the return duct removed, and the bypass duct cut open along its front. The furnace is drawn as a plain box at the lower left. A basement wall with a double-pane window stands behind. Coloured ribbons show the air and water flows, and labels name the part each leader points at.",
-      "basis": "Chosen for clarity. Part shapes and proportions are schematic and are not any maker's product. The furnace is drawn cut short so the humidifier stays large, and the window is drawn beside the ductwork, although in a house it is usually in another part of the basement or another room. Supply air is orange, return air violet-blue, feed water blue and drain water light blue, as in the house model."
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "text": "The cutaway shows one common layout with the humidifier cover and the furnace doors off, the front of the supply plenum, the supply trunk and parts of the return duct removed, and the bypass duct cut open along its front. The furnace stands at the lower left with its blower and burner box showing, and the supply plenum sits on top of it. A basement wall with a double-pane window stands behind. Coloured ribbons show the air and water flows: orange shows warm supply air, violet shows air coming back from the rooms, and blue shows water. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. Part shapes and proportions are schematic and are not any maker's product. The furnace and its plenum are drawn short so the humidifier stays large, the heat exchanger is shown as a few plain sections, and the window is drawn beside the ductwork, although in a house it is usually in another part of the basement or another room. Supply air is orange and feed water blue, as in the house model, and drain water light blue. Return air is drawn violet in this lesson instead of the house model's violet-blue, so it cannot be mistaken for water. Air that has crossed the wet pad changes from orange to violet as it joins the return air, and air leaving the blower changes from violet to orange as the heat exchanger warms it."
     },
     {
       "id": "air-mild",
       "kind": "illustrative",
-      "steps": [1],
+      "steps": [
+        1
+      ],
       "when": "preset",
       "variant": "mild",
-      "text": "At the Mild winter day preset it is minus 5 C (-5 C) outside. Warmed to 21 C, that outdoor air would read about 12 percent relative humidity. With only the household's water, the model's house would sit near 21 percent. The setting is 35 percent, so the humidifier adds about 9.4 litres of water a day.",
+      "text": "At the Mild winter day preset it is minus 5 C (-5 C) outside. In the model, warmed to 21 C, that outdoor air would read about 12 percent relative humidity. With only the household's water, the model's house would sit near 21 percent. The setting is 35 percent, so the humidifier adds about 9.4 litres of water a day.",
       "basis": "Outdoor: pv = 0.70 x 0.42191 = 0.29534 kPa; 0.29534 / 2.48189 = 11.9 % once warmed to 21 C. Dry air through the house: 500 m3 x 0.3 /h x 1.2 kg/m3 x 24 h = 4,320 kg/day. Humidity ratio outdoors 0.622 x 0.29534 / (101.325 - 0.29534) = 0.0018183. With the household's 6 L/day: 0.0018183 + 6 / 4,320 = 0.0032072, which is a vapour pressure of 0.51978 kPa, 20.9 % at 21 C. At the 35 % setting: pv = 0.86866 kPa, ratio 0.0053785. Water carried out: 4,320 x (0.0053785 - 0.0018183) = 15.38 L/day; less the household's 6 is 9.38, shown as 9.4 L/day. The outdoor humidity, the house size, its air change rate and the household's water are assumptions.",
       "checks": [
-        { "field": "outdoorC", "eq": -5 },
-        { "field": "outdoorAirWarmedRhPct", "eq": 11.9 },
-        { "field": "naturalRhPct", "eq": 20.9 },
-        { "field": "setRhPct", "eq": 35 },
-        { "field": "addLpd", "eq": 9.4 }
+        {
+          "field": "outdoorC",
+          "eq": -5
+        },
+        {
+          "field": "outdoorAirWarmedRhPct",
+          "eq": 11.9
+        },
+        {
+          "field": "naturalRhPct",
+          "eq": 20.9
+        },
+        {
+          "field": "setRhPct",
+          "eq": 35
+        },
+        {
+          "field": "addLpd",
+          "eq": 9.4
+        }
       ]
     },
     {
       "id": "air-cold",
       "kind": "illustrative",
-      "steps": [1],
+      "steps": [
+        1
+      ],
       "when": "preset",
       "variant": "cold",
-      "text": "At the Cold snap preset it is minus 25 C (-25 C) outside. Warmed to 21 C, that outdoor air would read about 2 percent relative humidity. With only the household's water, the model's house would sit near 11 percent. The setting is 20 percent, so the humidifier adds about 5.7 litres of water a day.",
+      "text": "At the Cold snap preset it is minus 25 C (-25 C) outside. In the model, warmed to 21 C, that outdoor air would read about 2 percent relative humidity. With only the household's water, the model's house would sit near 11 percent. The setting is 20 percent, so the humidifier adds about 5.7 litres of water a day.",
       "basis": "Outdoor: pv = 0.70 x 0.080976 = 0.056683 kPa; 0.056683 / 2.48189 = 2.3 % once warmed to 21 C. Humidity ratio outdoors 0.622 x 0.056683 / 101.2683 = 0.00034815. With the household's 6 L/day: 0.00034815 + 0.0013889 = 0.0017370, a vapour pressure of 0.28218 kPa, 11.4 % at 21 C. At the 20 % setting: pv = 0.49638 kPa, ratio 0.0030621. Water carried out: 4,320 x (0.0030621 - 0.00034815) = 11.72 L/day; less 6 is 5.72, shown as 5.7 L/day. The outdoor humidity, the house size, its air change rate and the household's water are assumptions.",
       "checks": [
-        { "field": "outdoorC", "eq": -25 },
-        { "field": "outdoorAirWarmedRhPct", "eq": 2.3 },
-        { "field": "naturalRhPct", "eq": 11.4 },
-        { "field": "setRhPct", "eq": 20 },
-        { "field": "addLpd", "eq": 5.7 }
+        {
+          "field": "outdoorC",
+          "eq": -25
+        },
+        {
+          "field": "outdoorAirWarmedRhPct",
+          "eq": 2.3
+        },
+        {
+          "field": "naturalRhPct",
+          "eq": 11.4
+        },
+        {
+          "field": "setRhPct",
+          "eq": 20
+        },
+        {
+          "field": "addLpd",
+          "eq": 5.7
+        }
       ]
     },
     {
       "id": "humidistat-valve",
       "kind": "estimated",
-      "steps": [1, 2],
+      "steps": [
+        1,
+        2
+      ],
       "text": "The humidistat on the return duct reads the air coming back from the rooms and compares it with its setting. When that air is drier than the setting, the humidistat calls for water. It is wired through the furnace, so the call only gets through while the furnace is heating. An electric valve, called a solenoid valve, then opens. Water runs up a thin tube to a tray above the pad. The tray spreads it out, and it trickles down through the pad.",
       "basis": "General description of a bypass humidifier and its controls; not pinned to a source text. Details vary by maker and installation. Some humidistats are mounted in the living space, some controls also read the outdoor temperature and lower the setting by themselves, and some furnaces power the valve whenever the blower runs. The model treats the whole house as one steady humidity."
     },
     {
       "id": "valve-rates",
       "kind": "illustrative",
-      "steps": [2, 3, 4],
+      "steps": [
+        2,
+        3,
+        4
+      ],
       "when": "preset",
       "text": "While the valve is open, the model puts 10 litres of water an hour onto the pad. About 2 litres an hour evaporate into the air, so 8 of every 10 litres run on down the pad to the drain.",
       "basis": "Assumed rates, chosen to be typical of a bypass humidifier and not any maker's product. 10 - 2 = 8 L/h to the drain. In a real humidifier a small hole in the feed line sets the flow, and the share that evaporates depends on the air temperature, its humidity and the state of the pad.",
       "checks": [
-        { "field": "feedLph", "eq": 10 },
-        { "field": "evapLph", "eq": 2 },
-        { "field": "drainLph", "eq": 8 }
+        {
+          "field": "feedLph",
+          "eq": 10
+        },
+        {
+          "field": "evapLph",
+          "eq": 2
+        },
+        {
+          "field": "drainLph",
+          "eq": 8
+        }
       ]
     },
     {
       "id": "bypass-flow",
       "kind": "estimated",
-      "steps": [3],
+      "steps": [
+        3
+      ],
       "text": "The furnace blower keeps the supply side above room pressure and the return side below it. The bypass duct joins the two, so some warm air takes the shortcut through the wet pad. The damp air then goes through the furnace and out to the rooms. The damper in the bypass duct is open for winter and closed for summer.",
       "basis": "General description of a bypass humidifier; not pinned to a source text. Details vary by maker and installation. Closing the damper in summer stops air from short-circuiting through the dry pad while the furnace blower runs for cooling."
     },
     {
       "id": "pad-cooling",
       "kind": "illustrative",
-      "steps": [3],
+      "steps": [
+        3
+      ],
       "when": "preset",
       "text": "Evaporating water takes heat. In the model, 2 litres an hour evaporating into 70 litres a second of supply air cools that air from 48 C going into the pad to about 32 C coming out.",
-      "basis": "0.070 m3/s x 1.2 kg/m3 = 0.084 kg/s of air. (2 / 3,600) kg/s x 2,450 kJ/kg = 1.36 kW taken to evaporate the water. 1.36 / (0.084 x 1.006) = 16.1 K cooler, so 48 - 16.1 = 31.9 C. The 48 C supply temperature, the 70 L/s bypass flow and the 2 L/h are assumptions. Air at 48 C cooled all the way to saturation by evaporation would end near 19 to 23 C, so the model asks the pad for about 60 percent of the most that is possible.",
+      "basis": "0.070 m3/s x 1.2 kg/m3 = 0.084 kg/s of air (the 70 L/s is counted at room-air density; at 48 C the same air fills about 76 L/s). (2 / 3,600) kg/s x 2,450 kJ/kg = 1.36 kW taken to evaporate the water. 1.36 / (0.084 x 1.006) = 16.1 K cooler, so 48 - 16.1 = 31.9 C. The 48 C supply temperature, the 70 L/s bypass flow and the 2 L/h are assumptions. Air at 48 C cooled all the way to saturation by evaporation would end near 19 to 23 C, so the model asks the pad for about 60 percent of the most that is possible.",
       "checks": [
-        { "field": "padCoolingC", "eq": 16.1 },
-        { "field": "padAirOutC", "eq": 31.9 }
+        {
+          "field": "padCoolingC",
+          "eq": 16.1
+        },
+        {
+          "field": "padAirOutC",
+          "eq": 31.9
+        }
       ]
     },
     {
       "id": "minerals",
       "kind": "estimated",
-      "steps": [4],
+      "steps": [
+        4
+      ],
       "text": "Only part of the water evaporates. The rest runs down the pad, into a pan, and out through a hose to the floor drain. That is on purpose. Tap water carries dissolved minerals, and they stay behind when water evaporates. The water running down the pad carries much of them away. Some still build up on the pad as a hard crust, so the pad is a part that gets replaced.",
       "basis": "General description of a flow-through bypass humidifier; not pinned to a source text. Details vary by maker and installation. Hard water makes the crust build faster. Some older humidifiers keep a pool of water and use it again instead of draining it."
     },
     {
       "id": "glass-dew",
       "kind": "estimated",
-      "steps": [5],
-      "text": "Window glass is the coldest surface in a room. Air has a dew point, the temperature at which it can no longer hold all its water vapour. Air leaves water on any surface colder than its dew point, and frost if that surface is below freezing. The colder it is outside, the colder the glass, so the humidity setting has to come down as the weather gets colder.",
-      "basis": "General building science; not pinned to a source text. The bottom edge of the glass and the frame are usually the coldest parts, and curtains or blinds make the glass colder still. The dew point of air at 21 C depends only on its relative humidity: about 5 C at 35 % and about -3 C at 20 %, by the Magnus formula."
+      "steps": [
+        5
+      ],
+      "text": "Window glass is usually the coldest surface in a room. Air has a dew point, the temperature at which it can no longer hold all its water vapour. Air leaves water on any surface colder than its dew point, and frost if that surface is below freezing. The colder it is outside, the colder the glass, so the humidity setting has to come down as the weather gets colder.",
+      "basis": "General building science; not pinned to a source text. The bottom edge of the glass and the frame are usually the coldest parts, and curtains or blinds make the glass colder still. The dew point of air at 21 C depends only on its relative humidity: about 5 C at 35 % and about -3 C at 20 %, by the Magnus formula. Window frames, metal hardware and spots where the wall insulation is broken can be colder than the glass. Below 0 C frost starts at the frost point over ice, a few tenths of a degree warmer than the dew point; the model compares with the dew point only (see the limits)."
     },
     {
       "id": "glass-mild",
       "kind": "illustrative",
-      "steps": [5],
+      "steps": [
+        5
+      ],
       "when": "preset",
       "variant": "mild",
       "text": "At the Mild winter day preset it is minus 5 C (-5 C) outside and the setting is 35 percent. In the model the coldest part of the glass is at 8 C and the dew point of the indoor air is 5 C, so the glass is dry.",
       "basis": "Glass: 21 - 0.5 x (21 - (-5)) = 21 - 13 = 8.0 C. Dew point at 35 %: pv = 0.35 x 2.48189 = 0.86866 kPa; ln(0.86866 / 0.61094) = 0.35195; 243.04 x 0.35195 / (17.625 - 0.35195) = 4.95 C, shown as 5.0. 8.0 is not colder than 5.0, so dry. Putting the coldest part of the inside glass halfway between indoors and outdoors is a simplification for an ordinary double-pane window. The centre of the glass is warmer, and better windows are warmer still.",
       "checks": [
-        { "field": "outdoorC", "eq": -5 },
-        { "field": "setRhPct", "eq": 35 },
-        { "field": "glassTempC", "eq": 8 },
-        { "field": "dewPointC", "eq": 5 },
-        { "field": "windowWet", "eq": false }
+        {
+          "field": "outdoorC",
+          "eq": -5
+        },
+        {
+          "field": "setRhPct",
+          "eq": 35
+        },
+        {
+          "field": "glassTempC",
+          "eq": 8
+        },
+        {
+          "field": "dewPointC",
+          "eq": 5
+        },
+        {
+          "field": "windowWet",
+          "eq": false
+        }
       ]
     },
     {
       "id": "glass-cold",
       "kind": "illustrative",
-      "steps": [5],
+      "steps": [
+        5
+      ],
       "when": "preset",
       "variant": "cold",
       "text": "At the Cold snap preset it is minus 25 C (-25 C) outside and the setting is 20 percent. In the model the coldest part of the glass is at minus 2 C (-2 C) and the dew point of the indoor air is about minus 3 C (-2.8 C), so the glass is dry.",
       "basis": "Glass: 21 - 0.5 x (21 - (-25)) = 21 - 23 = -2.0 C. Dew point at 20 %: pv = 0.2 x 2.48189 = 0.49638 kPa; ln(0.49638 / 0.61094) = -0.20767; 243.04 x -0.20767 / (17.625 + 0.20767) = -2.83 C, shown as -2.8. -2.0 is warmer than -2.8, so dry. The halfway rule for the glass is the same simplification as on the mild day.",
       "checks": [
-        { "field": "outdoorC", "eq": -25 },
-        { "field": "setRhPct", "eq": 20 },
-        { "field": "glassTempC", "eq": -2 },
-        { "field": "dewPointC", "eq": -2.8 },
-        { "field": "windowWet", "eq": false }
+        {
+          "field": "outdoorC",
+          "eq": -25
+        },
+        {
+          "field": "setRhPct",
+          "eq": 20
+        },
+        {
+          "field": "glassTempC",
+          "eq": -2
+        },
+        {
+          "field": "dewPointC",
+          "eq": -2.8
+        },
+        {
+          "field": "windowWet",
+          "eq": false
+        }
       ]
     },
     {
       "id": "threshold",
       "kind": "illustrative",
-      "steps": [5],
+      "steps": [
+        5
+      ],
       "text": "In this model, with the setting held at 35 percent, water first forms on the glass at minus 12 C (-12 C) outdoors. With the setting held at 20 percent, frost first forms at minus 27 C (-27 C).",
       "basis": "The glass is at 21 - 0.5 x (21 - outdoor). At 35 % the dew point is 5.0 C: -11 C gives glass at 5.0 C, not colder, and -12 C gives 4.5 C, colder. At 20 % the dew point is -2.8 C: -26 C gives -2.5 C and -27 C gives -3.0 C, below freezing, so frost. These outdoor temperatures follow from the assumed glass rule; a real window may get wet sooner or later."
     },
     {
       "id": "challenge",
       "kind": "simulated",
-      "steps": [5],
+      "steps": [
+        5
+      ],
       "when": "success",
-      "text": "In this model the coldest part of the glass is now colder than the dew point of the indoor air, so water or frost forms on the window.",
-      "basis": "Model rule: windowWet is true exactly when the glass temperature, shown to one decimal, is below the dew point of the indoor air, shown to one decimal. When the glass is also below 0 C the model shows frost instead of water.",
+      "text": "In this model, with the setting kept where it was, the coldest part of the glass is now colder than the dew point of the indoor air, so water or frost forms on the window.",
+      "basis": "Model rule: windowWet is true exactly when the glass temperature, shown to one decimal, is below the dew point of the indoor air, shown to one decimal. When the glass is also below 0 C the model shows frost instead of water. setAtPreset is true while the Humidity setting is still the variant's preset (35 % on the mild day, 20 % in the cold snap), as the prompt asks, so wetting the glass by raising the setting does not count.",
       "checks": [
-        { "field": "windowWet", "eq": true }
+        {
+          "field": "windowWet",
+          "eq": true
+        },
+        {
+          "field": "setAtPreset",
+          "eq": true
+        }
       ]
     }
   ],
   "coverage": [
     {
-      "title": ["humidifier-kinds"],
-      "narration": ["dry-winter-air", "humidifier-kinds", "drawing"],
-      "callout.0": ["drawing"],
-      "callout.1": ["drawing"]
+      "title": [
+        "humidifier-kinds"
+      ],
+      "narration": [
+        "dry-winter-air",
+        "humidifier-kinds",
+        "drawing"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
     },
     {
-      "title": ["dry-winter-air"],
-      "narration": ["dry-winter-air", "humidistat-valve", "air-mild"],
-      "variant.cold": ["dry-winter-air", "humidistat-valve", "air-cold"],
-      "callout.0": ["drawing"],
-      "callout.1": ["drawing"]
+      "title": [
+        "dry-winter-air"
+      ],
+      "narration": [
+        "dry-winter-air",
+        "humidistat-valve",
+        "air-mild"
+      ],
+      "variant.cold": [
+        "dry-winter-air",
+        "humidistat-valve",
+        "air-cold"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
     },
     {
-      "title": ["humidistat-valve"],
-      "narration": ["humidistat-valve", "valve-rates"],
-      "callout.0": ["drawing"],
-      "callout.1": ["drawing"]
+      "title": [
+        "humidistat-valve"
+      ],
+      "narration": [
+        "humidistat-valve",
+        "valve-rates"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
     },
     {
-      "title": ["humidifier-kinds", "bypass-flow"],
-      "narration": ["bypass-flow", "valve-rates", "pad-cooling"],
-      "callout.0": ["drawing"],
-      "callout.1": ["drawing"]
+      "title": [
+        "humidifier-kinds",
+        "bypass-flow"
+      ],
+      "narration": [
+        "bypass-flow",
+        "valve-rates",
+        "pad-cooling"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
     },
     {
-      "title": ["minerals"],
-      "narration": ["minerals", "valve-rates"],
-      "callout.0": ["drawing"],
-      "callout.1": ["drawing"]
+      "title": [
+        "minerals"
+      ],
+      "narration": [
+        "minerals",
+        "valve-rates"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
     },
     {
-      "title": ["glass-dew"],
-      "narration": ["glass-dew", "glass-mild"],
-      "variant.cold": ["glass-dew", "glass-cold"],
-      "callout.0": ["drawing"],
-      "callout.1": ["drawing"],
-      "prompt": ["challenge", "threshold"],
-      "success": ["challenge"]
+      "title": [
+        "glass-dew"
+      ],
+      "narration": [
+        "glass-dew",
+        "glass-mild"
+      ],
+      "variant.cold": [
+        "glass-dew",
+        "glass-cold"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ],
+      "prompt": [
+        "challenge",
+        "threshold"
+      ],
+      "success": [
+        "challenge"
+      ]
     }
   ],
   "cases": [
@@ -216,13 +409,28 @@
       "claim": "air-mild",
       "step": 1,
       "variant": "mild",
-      "params": { "outdoorC": -5, "setRhPct": 35 },
+      "params": {
+        "outdoorC": -5,
+        "setRhPct": 35
+      },
       "basis": "es(-5) = 0.61094 x exp(-88.125 / 238.04) = 0.42191 kPa. 0.7 x 0.42191 / 2.48189 = 11.9 %. W out = 0.622 x 0.29534 / 101.0297 = 0.0018183; plus 6 / 4,320 = 0.0032072, which is 0.51978 kPa, 20.9 %. W at 35 % = 0.622 x 0.86866 / 100.4563 = 0.0053785. 4,320 x 0.0035602 - 6 = 9.38 L/day.",
       "checks": [
-        { "field": "outdoorAirWarmedRhPct", "eq": 11.9 },
-        { "field": "naturalRhPct", "eq": 20.9 },
-        { "field": "addLpd", "eq": 9.4 },
-        { "field": "humidifierOn", "eq": true }
+        {
+          "field": "outdoorAirWarmedRhPct",
+          "eq": 11.9
+        },
+        {
+          "field": "naturalRhPct",
+          "eq": 20.9
+        },
+        {
+          "field": "addLpd",
+          "eq": 9.4
+        },
+        {
+          "field": "humidifierOn",
+          "eq": true
+        }
       ]
     },
     {
@@ -230,13 +438,28 @@
       "claim": "air-cold",
       "step": 1,
       "variant": "cold",
-      "params": { "outdoorC": -25, "setRhPct": 20 },
+      "params": {
+        "outdoorC": -25,
+        "setRhPct": 20
+      },
       "basis": "es(-25) = 0.61094 x exp(-440.625 / 218.04) = 0.080976 kPa. 0.7 x 0.080976 / 2.48189 = 2.3 %. W out = 0.00034815; plus 0.0013889 = 0.0017370, which is 0.28218 kPa, 11.4 %. W at 20 % = 0.622 x 0.49638 / 100.8286 = 0.0030621. 4,320 x 0.0027140 - 6 = 5.72 L/day.",
       "checks": [
-        { "field": "outdoorAirWarmedRhPct", "eq": 2.3 },
-        { "field": "naturalRhPct", "eq": 11.4 },
-        { "field": "addLpd", "eq": 5.7 },
-        { "field": "humidifierOn", "eq": true }
+        {
+          "field": "outdoorAirWarmedRhPct",
+          "eq": 2.3
+        },
+        {
+          "field": "naturalRhPct",
+          "eq": 11.4
+        },
+        {
+          "field": "addLpd",
+          "eq": 5.7
+        },
+        {
+          "field": "humidifierOn",
+          "eq": true
+        }
       ]
     },
     {
@@ -244,14 +467,32 @@
       "claim": "valve-rates",
       "step": 2,
       "variant": "mild",
-      "params": { "outdoorC": -5, "setRhPct": 35 },
+      "params": {
+        "outdoorC": -5,
+        "setRhPct": 35
+      },
       "basis": "The humidistat is calling (9.4 L/day needed), so the valve is open: 10 L/h on, 2 L/h evaporated, 10 - 2 = 8 L/h drained. 9.4 / 2 = 4.7 hours open a day, and 4.7 x 8 = 37.6 L/day to the drain.",
       "checks": [
-        { "field": "feedLph", "eq": 10 },
-        { "field": "evapLph", "eq": 2 },
-        { "field": "drainLph", "eq": 8 },
-        { "field": "runHoursPerDay", "eq": 4.7 },
-        { "field": "drainLpd", "eq": 37.6 }
+        {
+          "field": "feedLph",
+          "eq": 10
+        },
+        {
+          "field": "evapLph",
+          "eq": 2
+        },
+        {
+          "field": "drainLph",
+          "eq": 8
+        },
+        {
+          "field": "runHoursPerDay",
+          "eq": 4.7
+        },
+        {
+          "field": "drainLpd",
+          "eq": 37.6
+        }
       ]
     },
     {
@@ -259,11 +500,20 @@
       "claim": "pad-cooling",
       "step": 3,
       "variant": "cold",
-      "params": { "outdoorC": -25, "setRhPct": 20 },
+      "params": {
+        "outdoorC": -25,
+        "setRhPct": 20
+      },
       "basis": "0.070 x 1.2 = 0.084 kg/s. 2 / 3,600 x 2,450 = 1.361 kW. 1.361 / (0.084 x 1.006) = 16.1 K. 48 - 16.1 = 31.9 C.",
       "checks": [
-        { "field": "padCoolingC", "eq": 16.1 },
-        { "field": "padAirOutC", "eq": 31.9 }
+        {
+          "field": "padCoolingC",
+          "eq": 16.1
+        },
+        {
+          "field": "padAirOutC",
+          "eq": 31.9
+        }
       ]
     },
     {
@@ -271,13 +521,25 @@
       "claim": "glass-mild",
       "step": 5,
       "variant": "mild",
-      "params": { "outdoorC": -5, "setRhPct": 35 },
+      "params": {
+        "outdoorC": -5,
+        "setRhPct": 35
+      },
       "accepted": false,
       "basis": "Glass 21 - 0.5 x 26 = 8.0 C. Dew point 243.04 x 0.35195 / 17.27305 = 4.95 C, shown as 5.0. 8.0 is warmer, so the window is dry and the challenge is not met.",
       "checks": [
-        { "field": "glassTempC", "eq": 8 },
-        { "field": "dewPointC", "eq": 5 },
-        { "field": "windowWet", "eq": false }
+        {
+          "field": "glassTempC",
+          "eq": 8
+        },
+        {
+          "field": "dewPointC",
+          "eq": 5
+        },
+        {
+          "field": "windowWet",
+          "eq": false
+        }
       ]
     },
     {
@@ -285,13 +547,25 @@
       "claim": "glass-cold",
       "step": 5,
       "variant": "cold",
-      "params": { "outdoorC": -25, "setRhPct": 20 },
+      "params": {
+        "outdoorC": -25,
+        "setRhPct": 20
+      },
       "accepted": false,
       "basis": "Glass 21 - 0.5 x 46 = -2.0 C. Dew point 243.04 x -0.20767 / 17.83267 = -2.83 C, shown as -2.8. -2.0 is warmer, so the window is dry and the challenge is not met.",
       "checks": [
-        { "field": "glassTempC", "eq": -2 },
-        { "field": "dewPointC", "eq": -2.8 },
-        { "field": "windowWet", "eq": false }
+        {
+          "field": "glassTempC",
+          "eq": -2
+        },
+        {
+          "field": "dewPointC",
+          "eq": -2.8
+        },
+        {
+          "field": "windowWet",
+          "eq": false
+        }
       ]
     },
     {
@@ -299,13 +573,25 @@
       "claim": "challenge",
       "step": 5,
       "variant": "mild",
-      "params": { "outdoorC": -11, "setRhPct": 35 },
+      "params": {
+        "outdoorC": -11,
+        "setRhPct": 35
+      },
       "accepted": false,
       "basis": "Glass 21 - 0.5 x 32 = 5.0 C. Dew point 5.0 C. The glass is not colder than the dew point, so it stays dry.",
       "checks": [
-        { "field": "glassTempC", "eq": 5 },
-        { "field": "dewPointC", "eq": 5 },
-        { "field": "windowWet", "eq": false }
+        {
+          "field": "glassTempC",
+          "eq": 5
+        },
+        {
+          "field": "dewPointC",
+          "eq": 5
+        },
+        {
+          "field": "windowWet",
+          "eq": false
+        }
       ]
     },
     {
@@ -313,14 +599,33 @@
       "claim": "challenge",
       "step": 5,
       "variant": "mild",
-      "params": { "outdoorC": -12, "setRhPct": 35 },
+      "params": {
+        "outdoorC": -12,
+        "setRhPct": 35
+      },
       "accepted": true,
       "basis": "Glass 21 - 0.5 x 33 = 4.5 C, colder than the 5.0 C dew point, so water forms. The glass is above 0 C, so it is water, not frost.",
       "checks": [
-        { "field": "glassTempC", "eq": 4.5 },
-        { "field": "dewPointC", "eq": 5 },
-        { "field": "windowWet", "eq": true },
-        { "field": "windowFrost", "eq": false }
+        {
+          "field": "glassTempC",
+          "eq": 4.5
+        },
+        {
+          "field": "dewPointC",
+          "eq": 5
+        },
+        {
+          "field": "windowWet",
+          "eq": true
+        },
+        {
+          "field": "windowFrost",
+          "eq": false
+        },
+        {
+          "field": "setAtPreset",
+          "eq": true
+        }
       ]
     },
     {
@@ -328,13 +633,25 @@
       "claim": "challenge",
       "step": 5,
       "variant": "cold",
-      "params": { "outdoorC": -26, "setRhPct": 20 },
+      "params": {
+        "outdoorC": -26,
+        "setRhPct": 20
+      },
       "accepted": false,
       "basis": "Glass 21 - 0.5 x 47 = -2.5 C, warmer than the -2.8 C dew point, so dry.",
       "checks": [
-        { "field": "glassTempC", "eq": -2.5 },
-        { "field": "dewPointC", "eq": -2.8 },
-        { "field": "windowWet", "eq": false }
+        {
+          "field": "glassTempC",
+          "eq": -2.5
+        },
+        {
+          "field": "dewPointC",
+          "eq": -2.8
+        },
+        {
+          "field": "windowWet",
+          "eq": false
+        }
       ]
     },
     {
@@ -342,14 +659,33 @@
       "claim": "challenge",
       "step": 5,
       "variant": "cold",
-      "params": { "outdoorC": -27, "setRhPct": 20 },
+      "params": {
+        "outdoorC": -27,
+        "setRhPct": 20
+      },
       "accepted": true,
       "basis": "Glass 21 - 0.5 x 48 = -3.0 C, colder than the -2.8 C dew point and below 0 C, so frost forms.",
       "checks": [
-        { "field": "glassTempC", "eq": -3 },
-        { "field": "dewPointC", "eq": -2.8 },
-        { "field": "windowWet", "eq": true },
-        { "field": "windowFrost", "eq": true }
+        {
+          "field": "glassTempC",
+          "eq": -3
+        },
+        {
+          "field": "dewPointC",
+          "eq": -2.8
+        },
+        {
+          "field": "windowWet",
+          "eq": true
+        },
+        {
+          "field": "windowFrost",
+          "eq": true
+        },
+        {
+          "field": "setAtPreset",
+          "eq": true
+        }
       ]
     },
     {
@@ -357,13 +693,89 @@
       "claim": "challenge",
       "step": 5,
       "variant": "mild",
-      "params": { "outdoorC": -12, "setRhPct": 20 },
+      "params": {
+        "outdoorC": -12,
+        "setRhPct": 20
+      },
       "accepted": false,
       "basis": "At -12 C the glass is 4.5 C. At a 20 % setting the dew point is -2.8 C, far below the glass, so the window stays dry. Lowering the setting is what keeps the glass dry in colder weather.",
       "checks": [
-        { "field": "glassTempC", "eq": 4.5 },
-        { "field": "dewPointC", "eq": -2.8 },
-        { "field": "windowWet", "eq": false }
+        {
+          "field": "glassTempC",
+          "eq": 4.5
+        },
+        {
+          "field": "dewPointC",
+          "eq": -2.8
+        },
+        {
+          "field": "windowWet",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "mild-raised-setting",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "mild",
+      "params": {
+        "outdoorC": -5,
+        "setRhPct": 50
+      },
+      "accepted": false,
+      "basis": "Setting raised to 50 % instead of keeping 35 %: pv = 0.5 x 2.48189 = 1.24095 kPa; ln(1.24095 / 0.61094) = 0.70862; dew point 243.04 x 0.70862 / (17.625 - 0.70862) = 10.18 C, shown as 10.2. The glass at 8.0 C is colder, so the window is wet, but the setting was not kept, so the challenge is not met.",
+      "checks": [
+        {
+          "field": "glassTempC",
+          "eq": 8
+        },
+        {
+          "field": "dewPointC",
+          "eq": 10.2
+        },
+        {
+          "field": "windowWet",
+          "eq": true
+        },
+        {
+          "field": "setAtPreset",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "cold-raised-setting",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "cold",
+      "params": {
+        "outdoorC": -25,
+        "setRhPct": 22
+      },
+      "accepted": false,
+      "basis": "Setting raised to 22 % instead of keeping 20 %: pv = 0.22 x 2.48189 = 0.54602 kPa; ln(0.54602 / 0.61094) = -0.11237; dew point 243.04 x -0.11237 / 17.73737 = -1.54 C, shown as -1.5. The glass at -2.0 C is colder, so frost forms, but the setting was not kept, so the challenge is not met.",
+      "checks": [
+        {
+          "field": "glassTempC",
+          "eq": -2
+        },
+        {
+          "field": "dewPointC",
+          "eq": -1.5
+        },
+        {
+          "field": "windowWet",
+          "eq": true
+        },
+        {
+          "field": "windowFrost",
+          "eq": true
+        },
+        {
+          "field": "setAtPreset",
+          "eq": false
+        }
       ]
     }
   ]

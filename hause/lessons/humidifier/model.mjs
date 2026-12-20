@@ -17,7 +17,8 @@
 // 5. Coldest part of the inside glass, near the bottom edge of a double-pane window:
 //      Tglass = indoor - 0.5 x (indoor - outdoor)        (halfway between indoors and outdoors)
 //    Water forms on the glass when Tglass is colder than the dew point of the indoor air. Below 0 C it
-//    forms as frost.
+//    forms as frost. (Below 0 C frost can start a little sooner, at the frost point over ice, which is a few
+//    tenths of a degree warmer than the dew point. The model leaves that out; the Evidence limits say so.)
 // 6. Water carried out of the house by ventilation, per day:
 //      dry air = 500 m3 x 0.3 per hour x 1.2 kg/m3 = 180 kg/h = 4,320 kg/day
 //      loss = 4,320 x (W indoor - W outdoor)        (1 kg of water is 1 L)
@@ -26,7 +27,9 @@
 //    and the valve stays closed.
 // 7. While the valve is open (furnace heating and humidistat calling), fixed illustrative rates:
 //      10 L/h of water onto the pad, 2 L/h evaporates, 8 L/h runs to the drain.
-//      70 L/s of supply air at 48 C crosses the pad: 0.070 m3/s x 1.2 kg/m3 = 0.084 kg/s.
+//      70 L/s of supply air at 48 C crosses the pad, counted at room-air density:
+//      0.070 m3/s x 1.2 kg/m3 = 0.084 kg/s. (Hot air is thinner, about 1.10 kg/m3 at 48 C, so the same
+//      0.084 kg/s fills about 76 L/s once it is at 48 C.)
 //      It picks up 2 kg/h / (0.084 kg/s x 3,600 s/h) = 0.0066 kg of water per kg of air.
 //      Evaporation takes heat: (2 / 3,600) kg/s x 2,450 kJ/kg = 1.36 kW, so the air leaves the pad
 //      1.36 / (0.084 x 1.006) = 16.1 K cooler, at 31.9 C.
@@ -58,7 +61,7 @@ export const SPEC = {
   householdLpd: 6, // water the people and their activities add, L/day
   glassFraction: 0.5, // share of the indoor-to-outdoor difference lost by the coldest part of the inside glass
   supplyAirC: 48, // warm air in the supply plenum while the furnace heats
-  bypassLs: 70, // air through the bypass duct and the pad
+  bypassLs: 70, // air through the bypass duct and the pad, L/s counted at room-air density (0.084 kg/s)
   feedLph: 10, // water onto the pad while the valve is open
   evapLph: 2, // share of it that evaporates
   latentKJperKg: 2450, // heat needed to evaporate water
@@ -143,6 +146,8 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
     variant: name,
     outdoorC,
     setRhPct,
+    // true while the humidity setting is still this variant's preset (the challenge asks to keep it)
+    setAtPreset: setRhPct === preset.setRhPct,
     indoorC: SPEC.indoorC,
     outdoorGPerKg: round2(wOut * 1000),
     indoorGPerKg: round2(wIndoor * 1000),

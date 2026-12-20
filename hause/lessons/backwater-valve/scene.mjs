@@ -12,24 +12,27 @@ import { FLOW, plate, rod, sceneHandle, solid } from "../_shared/scene-kit.mjs";
  *     ends are glued into a hub (socket) at each end of the body.
  *   - Inside the body a flap (gate) is hinged at the bottom of the inlet, the house end. On a normal day it lies
  *     flat in a shallow recess in the bottom of the body and waste flows over it.
- *   - Floats on both sides of the flap rise with sewer water coming back from the outlet end. They swing the flap
- *     up against a rubber seal around the inlet, the seat. Sewer pressure then holds it shut.
+ *   - Floats on both sides of the flap rise with sewer water coming back from the outlet end. They hang under the
+ *     flap while it lies flat, so once it swings up they sit on its sewer side, in the sewer water. They swing the
+ *     flap up against a rubber seal around the inlet, the seat. Sewer pressure then holds it shut.
  *   - A clear cover closes the top of the body. An access box rises from the body to a lid set flush in the floor,
  *     so the valve can be looked at and cleaned from above.
  *   - The floor drain is the lowest opening in the house. Its trap holds a little water to block sewer gas. Its
  *     branch pipe joins the building drain through a wye fitting upstream of the valve, so the valve protects it.
- *   - The glass tube at the right end is a gauge added for this drawing. A real pipe has none. It shows how high
- *     the water in the city sewer stands, compared with the basement floor.
- *   - Not drawn: the 2 % slope of the pipe, the rest of the 12 m of pipe behind the valve, and the soil in front
- *     of and around the parts (it is left out so the parts show).
+ *   - Both pipe ends are cut off flush with the cut faces of the ground block. The sewer level shows as the water
+ *     standing in the cut-open pipe and valve body, and as the Sewer level readout.
+ *   - Not drawn: the 2 % slope of the pipe, the rest of the 12 m of pipe behind the valve, the pipe on to the
+ *     street, and the soil in front of and around the parts (it is left out so the parts show).
  *   - Canonical numbers used by the model: pipe bottom at -0.50 m, flap shut at -0.45 m, floor drain rim at 0 m,
  *     94.2 L of pipe behind the valve.
- *   - Colours: house waste grey-green (the house model's waste colour), sewer water coming back a deeper blue,
- *     clean water in the floor drain trap light blue.
+ *   - Colours: the house's own used water tan, sewer water coming back a deeper blue-grey, clean water in the
+ *     floor drain trap light blue. Water is never tinted with the focus accent. The tan and blue-grey are set
+ *     here, not taken from FLOW, so the two waters cannot be confused with each other or with the lime accent.
  *
  * Coordinates: 1 unit is 0.2 m. Y is up and the top of the floor is at Y 0.6. X runs from the house (-X) to the
- * city sewer (+X). Everything is cut along the plane Z 0 and the half behind it (-Z) is kept, except the flap and
- * its floats, which are left whole. The camera sits on the +Z side.
+ * city sewer (+X). Everything is cut along the plane Z 0 and the half behind it (-Z) is kept, except the flap
+ * and the seat ring, which are left whole. The near float is cut away with the front half; the far float is drawn. The camera sits
+ * on the +Z side.
  */
 
 const DEG = Math.PI / 180;
@@ -41,28 +44,29 @@ const PIPE_Y = yOf(-0.45);      // centre line of the building drain
 const R_IN = 0.25, R_OUT = 0.29;
 const INVERT = PIPE_Y - R_IN;   // bottom of the inside of the pipe
 const BED_TOP = PIPE_Y - R_OUT, BED_BOT = -2.3;
-const XL = -4.9, XR = 3.6, X_STUB = 4.55; // ends of the ground block, and of the pipe stub past it
+const XL = -4.9, XR = 3.6;      // ends of the ground block; both pipe ends are cut off flush with them
 const ZB = -1.3, ZW = -0.62;    // back of the block, and the face of the soil behind the parts
 const VB0 = -0.4, VB1 = 2.0;    // valve body, end to end
-const BODY_BOT = -2.02, BODY_TOP = -0.92;
+const BODY_BOT = -2.1, BODY_TOP = -0.92;
 const BX0 = -0.2, BX1 = 1.8;    // access box, outside
 const FD_X = -3.7;              // floor drain centre
 const BR_IN = 0.17, BR_OUT = 0.2; // floor drain branch pipe
 const HX = -0.2, HY = -1.93;    // flap hinge
-const GX = 4.1, GZ = -0.12;     // level gauge
-const GAUGE_TOP = 2.25;
+const DISC_R = 0.29, DISC_C = 0.28; // flap radius, and its centre's distance from the hinge (shut, it centres on the pipe)
+const SEAT_X = VB0 + 0.145, SEAT_R = 0.32, SEAT_T = 0.04; // rubber seat ring: centre, ring radius, tube radius
 const SEC_PER_MIN = 0.5;        // the backing-up animation plays one minute of the model in half a second
 
-const SEWER_WATER = 0x2f6fd0;   // sewer water coming back: a deeper blue than clean water, not the waste green
-const WASTE = FLOW.waste;
+// Local water colours (see the header): never the accent, and clearly apart from each other.
+const SEWER_WATER = 0x4f74a6;   // sewer water coming back: a deeper blue-grey
+const WASTE = 0xb08a55;         // the house's own used water: tan
 
 const CAMERA_PRESETS = {
   hero: { position: [-2.6, 3.0, 10], target: [-0.15, -0.45, 0], zoom: 0.75 },
   normal: { position: [-1.0, 3.4, 10], target: [0.6, -0.73, 0], zoom: 1.1 },
   storm: { position: [3.2, 2.6, 10], target: [0.4, -0.3, 0], zoom: 0.8 },
-  closes: { position: [3.6, 1.4, 9], target: [0.5, -0.65, 0], zoom: 1.05 },
+  closes: { position: [4.6, 1.5, 9], target: [-0.75, -0.95, 0], zoom: 0.95 },
   house: { position: [-3.4, 2.8, 10], target: [-0.6, -0.4, 0], zoom: 0.79 },
-  tryit: { position: [-2.6, 3.0, 10], target: [-1.75, -0.45, 0], zoom: 0.75 },
+  tryit: { position: [3.4, 3.0, 10], target: [-1.2, -0.45, 0], zoom: 0.75 },
   // the No valve view of the Flap shuts step: there is no flap, so it pulls back to show the flooded floor
   closes_none: { position: [-2.6, 3.0, 10], target: [-0.15, -0.3, 0], zoom: 0.75 },
 };
@@ -152,6 +156,7 @@ function tinted(mesh, hex) { mesh.material.color.setHex(hex); return mesh; }
 function liquid(geo, color, plane, opacity = 0.62) {
   const mat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.22, roughness: 0.25, metalness: 0.02, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide });
   mat.userData.isLiquid = true; mat.userData.baseOpacity = opacity; mat.userData.baseTransparent = true;
+  mat.userData.keepDark = true; // water keeps its own colour in both themes
   if (plane) mat.clippingPlanes = [plane];
   const mesh = new THREE.Mesh(geo, mat);
   mesh.renderOrder = 3; mesh.userData.isLiquid = true;
@@ -236,7 +241,8 @@ export function mount(canvas, ctx = {}) {
   [-0.07, -0.14, -0.21].forEach((z) => floorDrain.add(plate(2 * Math.sqrt(0.27 * 0.27 - z * z), 0.012, 0.03, [FD_X, FLOOR + 0.004, z], "graphite", { bevel: 0 }))); // slots
   floorDrain.add(solid(halfTube(BRANCH, BR_OUT, BR_IN, BRANCH_END_Y), "clayLight", { side: THREE.DoubleSide, roughness: 0.5 }, 30));
   const trapPath = BRANCH.filter(([x, y]) => x < FD_X + 0.75 && y < WEIR_Y + 0.12);
-  floorDrain.add(liquid(halfRod(trapPath, BR_IN - 0.006), FLOW.drain, trapPlane, 0.7)); // the water seal in the trap
+  const trapWater = liquid(halfRod(trapPath, BR_IN - 0.006), FLOW.drain, trapPlane, 0.7);               // the water seal in the trap
+  floorDrain.add(trapWater);
   stage.registerPart("floor_drain", floorDrain, { anchor: [FD_X, FLOOR + 0.01, -0.12], accent: "cobalt" });
 
   /* ---------------------------------------------------------------- valve body: cut open, with a hub at each end */
@@ -253,32 +259,40 @@ export function mount(canvas, ctx = {}) {
   body.add(solid(extrude([[VB0, 0], [OP0, 0], [OP0, 0.42], [OP1, 0.42], [OP1, 0], [VB1, 0], [VB1, 0.58], [VB0, 0.58]], 0.06).rotateX(-Math.PI / 2).translate(0, BODY_TOP - 0.06, 0), "clayMid"));
   body.add(halfPipe(VB0 - 0.35, VB0, 0.36, R_OUT, "clayMid"));                                       // inlet hub: the house pipe is glued in here
   body.add(halfPipe(VB1, VB1 + 0.35, 0.36, R_OUT, "clayMid"));                                       // outlet hub
-  stage.registerPart("valve_body", body, { anchor: [1.3, -1.5, -0.52], accent: "cobalt" });
+  stage.registerPart("valve_body", body, { anchor: [VB1 - 0.03, BODY_TOP - 0.12, 0], accent: "cobalt" }); // top of the outlet end
 
   /* ---------------------------------------------------------------- seat: the rubber ring the flap shuts against */
   const seat = new THREE.Group(); seat.name = "part_seat";
-  seat.add(halfPipe(VB0 + 0.06, VB0 + 0.16, 0.31, R_IN, "clayMid"));
-  const gasket = solid(new THREE.TorusGeometry(0.28, 0.03, 10, 28, Math.PI).rotateZ(-Math.PI / 2).rotateY(Math.PI / 2), "graphite", { roughness: 0.8 });
-  gasket.position.set(VB0 + 0.165, PIPE_Y, 0);
+  seat.add(halfPipe(VB0 + 0.06, SEAT_X - SEAT_T, 0.31, R_IN, "clayMid"));                          // collar the ring sits in
+  // The rubber ring itself stays black in both themes, so it reads against the pale body and the pale flap.
+  // Like the flap it is drawn whole, so its near half shows in front of the sewer water and around the flap's rim.
+  const gasket = solid(new THREE.TorusGeometry(SEAT_R, SEAT_T, 12, 56).rotateY(Math.PI / 2), "graphite", { roughness: 0.8 });
+  gasket.position.set(SEAT_X, PIPE_Y, 0);
+  gasket.userData.keepDark = true; gasket.material.userData.keepDark = true;
   seat.add(gasket);
-  stage.registerPart("seat", seat, { anchor: [VB0 + 0.17, PIPE_Y + 0.27, -0.06], accent: "teal" });
+  // the dot lands on the near upper part of the ring, outside the rim of the shut flap
+  stage.registerPart("seat", seat, { anchor: [SEAT_X - 0.02, PIPE_Y + (SEAT_R + SEAT_T) * 0.82, (SEAT_R + SEAT_T) * 0.57], accent: "teal" });
 
   /* ---------------------------------------------------------------- flap (gate), hinged at the bottom of the inlet */
+  // Lying flat, the flap's top faces the house water. Swung up 90 degrees it stands across the inlet, its top
+  // facing the house and its underside facing the sewer. The floats hang from the underside, so when the flap
+  // is shut they sit on the sewer side, in the sewer water.
   const gate = new THREE.Group(); gate.name = "part_gate";
   gate.position.set(HX, HY, 0);
-  const disc = solid(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 36), "clayLight", { roughness: 0.45 });
-  disc.position.set(0.32, 0, 0);
+  const disc = solid(new THREE.CylinderGeometry(DISC_R, DISC_R, 0.04, 40), "clayDark", { roughness: 0.45 });
+  disc.position.set(DISC_C, 0, 0);
   gate.add(disc);
   gate.add(rod(0.035, 0.5, [0, 0, 0], "z", "graphite", { metalness: 0.4 }));                         // hinge pin
   gate.add(plate(0.12, 0.03, 0.3, [0.04, 0, 0], "clayDark"));                                        // hinge arm
-  gate.add(plate(0.44, 0.03, 0.05, [0.3, 0.032, 0], "clayDark"));                                    // stiffening rib
-  stage.registerPart("gate", gate, { anchor: [0.36, 0.03, 0.16], accent: "orange" });
+  gate.add(plate(0.44, 0.03, 0.05, [DISC_C, 0.032, 0], "clayLight"));                                // stiffening rib, house side
+  // the dot lands on the rim at the far end of the flap: its top edge once shut
+  stage.registerPart("gate", gate, { anchor: [DISC_C + DISC_R * 0.94, 0, DISC_R * 0.34], accent: "orange" });
 
   const floats = new THREE.Group(); floats.name = "part_floats";
   floats.position.set(HX, HY, 0);
-  floats.add(plate(0.07, 0.03, 0.96, [0.36, 0.034, 0], "clayDark"));                                 // arm that carries the floats
-  [-0.41, 0.41].forEach((z) => floats.add(plate(0.3, 0.13, 0.15, [0.36, 0.075, z], "clayLight")));
-  stage.registerPart("floats", floats, { anchor: [0.36, 0.14, 0.41], accent: "orange" });
+  floats.add(plate(0.07, 0.03, 0.74, [0.3, -0.035, -0.1], "clayDark"));                              // arm under the flap that carries the floats
+  floats.add(plate(0.24, 0.08, 0.12, [0.3, -0.06, -0.41], "clayLight"));                             // the far float (the near one is cut away)
+  stage.registerPart("floats", floats, { anchor: [0.3, -0.1, -0.35], accent: "orange" });
 
   /* ---------------------------------------------------------------- clear cover on top of the body */
   const cover = new THREE.Group(); cover.name = "part_cover";
@@ -309,30 +323,12 @@ export function mount(canvas, ctx = {}) {
 
   /* ---------------------------------------------------------------- pipe on to the city sewer */
   const cityPipe = new THREE.Group(); cityPipe.name = "part_city_pipe";
-  cityPipe.add(halfPipe(VB1 + 0.02, X_STUB, R_OUT, R_IN));
+  cityPipe.add(halfPipe(VB1 + 0.02, XR, R_OUT, R_IN));                          // cut off flush with the block
   stage.registerPart("city_pipe", cityPipe, { anchor: [3.0, PIPE_Y - 0.12, -0.22], accent: "cobalt" });
-
-  /* ---------------------------------------------------------------- level gauge (a teaching aid, not a real part) */
-  const gauge = new THREE.Group(); gauge.name = "part_gauge";
-  const TUBE_BOT = PIPE_Y + 0.26, TUBE_H = GAUGE_TOP - TUBE_BOT;
-  gauge.add(rod(0.13, 0.16, [GX, TUBE_BOT + 0.04, GZ], "y", "clayDark"));                           // socket on the pipe
-  const tube = glass(new THREE.CylinderGeometry(0.085, 0.085, TUBE_H, 24, 1, true), 0.3);
-  tube.position.set(GX, TUBE_BOT + TUBE_H / 2, GZ);
-  gauge.add(tube);
-  const column = liquid(new THREE.CylinderGeometry(0.068, 0.068, TUBE_H, 20), SEWER_WATER, sewerPlane, 0.9);
-  column.position.copy(tube.position);
-  gauge.add(column);
-  for (let m = -0.2; m <= 0.301; m += 0.1) {                                                         // a mark every 10 cm
-    const atFloor = Math.abs(m) < 1e-6;
-    gauge.add(rod(atFloor ? 0.11 : 0.095, atFloor ? 0.03 : 0.012, [GX, yOf(m), GZ], "y", "graphite"));
-  }
-  gauge.add(plate(0.36, 0.03, 0.03, [GX - 0.28, FLOOR, GZ], "graphite", { bevel: 0 }));             // pointer at floor level
-  gauge.add(rod(0.1, 0.04, [GX, GAUGE_TOP + 0.02, GZ], "y", "clayDark"));
-  stage.registerPart("gauge", gauge, { anchor: [GX, yOf(0.18), GZ + 0.085], accent: "orange" });
 
   /* ---------------------------------------------------------------- sewer water: in the pipe, the valve body, and with no valve the basement */
   const sewerWater = new THREE.Group(); sewerWater.name = "part_sewer_water";
-  sewerWater.add(liquid(halfRod(line([VB1 - 0.06, PIPE_Y], [X_STUB - 0.01, PIPE_Y]), R_IN - 0.006), SEWER_WATER, sewerPlane));
+  sewerWater.add(liquid(halfRod(line([VB1 - 0.06, PIPE_Y], [XR - 0.005, PIPE_Y]), R_IN - 0.006), SEWER_WATER, sewerPlane));
   const bodyWater = liquid(new THREE.BoxGeometry(VBL - 0.13, BODY_TOP - BODY_BOT - 0.13, 0.515).translate(VBM, (BODY_TOP + BODY_BOT) / 2, -0.26), SEWER_WATER, sewerPlane);
   sewerWater.add(bodyWater);
   const flood = new THREE.Group();
@@ -360,14 +356,14 @@ export function mount(canvas, ctx = {}) {
   /* ---------------------------------------------------------------- flows */
   const Y_WASTE = INVERT + 0.09, Z_WASTE = -0.07, Y_BACK = PIPE_Y + 0.06, Z_BACK = -0.15;
   const wasteFlow = new THREE.Group(); wasteFlow.name = "part_waste_flow";
-  const wasteIn = flowRibbon({ curves: [[[XL - 0.5, Y_WASTE, Z_WASTE], [-3.4, Y_WASTE, Z_WASTE], [-1.8, Y_WASTE, Z_WASTE], [HX - 0.05, Y_WASTE, Z_WASTE]]], radius: 0.04, color: WASTE, speed: 0.5, particleCount: 12, opacity: 0.8 });
-  const wasteOut = flowRibbon({ curves: [[[HX - 0.05, Y_WASTE, Z_WASTE], [0.3, Y_WASTE + 0.03, Z_WASTE], [1.2, Y_WASTE, Z_WASTE], [VB1, Y_WASTE, Z_WASTE], [3.2, Y_WASTE, Z_WASTE], [X_STUB + 0.5, Y_WASTE, Z_WASTE]]], radius: 0.04, color: WASTE, speed: 0.5, particleCount: 14, opacity: 0.8 });
+  const wasteIn = flowRibbon({ curves: [[[XL + 0.06, Y_WASTE, Z_WASTE], [-3.4, Y_WASTE, Z_WASTE], [-1.8, Y_WASTE, Z_WASTE], [HX - 0.05, Y_WASTE, Z_WASTE]]], radius: 0.05, color: WASTE, speed: 0.5, particleCount: 16, opacity: 0.9 });
+  const wasteOut = flowRibbon({ curves: [[[HX - 0.05, Y_WASTE, Z_WASTE], [0.3, Y_WASTE + 0.03, Z_WASTE], [1.2, Y_WASTE, Z_WASTE], [VB1, Y_WASTE, Z_WASTE], [3.2, Y_WASTE, Z_WASTE], [XR - 0.06, Y_WASTE, Z_WASTE]]], radius: 0.05, color: WASTE, speed: 0.5, particleCount: 16, opacity: 0.9 });
   wasteFlow.add(wasteIn.group, wasteOut.group);
   stage.registerPart("waste_flow", wasteFlow, { anchor: [-1.0, Y_WASTE, Z_WASTE + 0.02], accent: "gold" });
 
   const backflow = new THREE.Group(); backflow.name = "part_backflow";
-  const backCity = flowRibbon({ curves: [[[X_STUB + 0.5, Y_BACK, Z_BACK], [3.4, Y_BACK, Z_BACK], [VB1, Y_BACK, Z_BACK], [1.2, Y_BACK, Z_BACK], [0.55, Y_BACK - 0.04, Z_BACK]]], radius: 0.04, color: SEWER_WATER, speed: 0.4, particleCount: 12, opacity: 0.85 });
-  const backHouse = flowRibbon({ curves: [[[0.55, Y_BACK - 0.04, Z_BACK], [VB0, Y_BACK, Z_BACK], [-1.6, Y_BACK, Z_BACK], [-3.4, Y_BACK, Z_BACK], [XL - 0.5, Y_BACK, Z_BACK]]], radius: 0.04, color: SEWER_WATER, speed: 0.4, particleCount: 12, opacity: 0.85 });
+  const backCity = flowRibbon({ curves: [[[XR - 0.06, Y_BACK, Z_BACK], [3.4, Y_BACK, Z_BACK], [VB1, Y_BACK, Z_BACK], [1.2, Y_BACK, Z_BACK], [0.55, Y_BACK - 0.04, Z_BACK]]], radius: 0.04, color: SEWER_WATER, speed: 0.4, particleCount: 12, opacity: 0.85 });
+  const backHouse = flowRibbon({ curves: [[[0.55, Y_BACK - 0.04, Z_BACK], [VB0, Y_BACK, Z_BACK], [-1.6, Y_BACK, Z_BACK], [-3.4, Y_BACK, Z_BACK], [XL + 0.06, Y_BACK, Z_BACK]]], radius: 0.04, color: SEWER_WATER, speed: 0.4, particleCount: 12, opacity: 0.85 });
   // up the branch and out of the floor drain: sewer water with no valve, the house's own water with one
   const upPath = [...BRANCH].reverse().filter((_, i) => i % 2 === 0).map(([x, y]) => [x, y, -0.07]);
   const branchUp = flowRibbon({ curves: [[[WYE_X + 0.2, PIPE_Y, -0.07], ...upPath, [FD_X, FLOOR + 0.12, -0.07], [FD_X - 0.12, FLOOR + 0.3, -0.07]]], radius: 0.035, color: SEWER_WATER, speed: 0.4, particleCount: 12, opacity: 0.85 });
@@ -431,6 +427,8 @@ export function mount(canvas, ctx = {}) {
     floodBody.scale.y = Math.max(0.01, yOf(sDraw) - FLOOR);
     hw.forEach((m) => { m.material.color.copy(cHouse); m.material.emissive.copy(cHouse); });
     puddle.visible = pool > 0.01;
+    // once house water fills the trap, the trap holds house water, so the clean seal water is not drawn over it
+    trapWater.visible = yOf(hDraw) < WEIR_Y - 0.02;
     const pr = 0.3 + 0.85 * pool;
     puddle.scale.set(pr, 1, pr);
 
@@ -465,7 +463,9 @@ export function mount(canvas, ctx = {}) {
     if (variant !== camVariant) applyCamera(variant);
     baseUpdate(dt, sim);
   };
-  handle.getCalloutPos = (id) => (partById[id]?.userData.hiddenBySim ? { x: 0, y: 0, visible: false } : basePos(id));
+  // With no valve the water in the house pipes is sewage, so the house water label is not shown there either.
+  const hiddenLabel = (id) => partById[id]?.userData.hiddenBySim || (id === "house_water" && camVariant === "none");
+  handle.getCalloutPos = (id) => (hiddenLabel(id) ? { x: 0, y: 0, visible: false } : basePos(id));
   return handle;
 }
 

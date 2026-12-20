@@ -1,0 +1,797 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout of a private well system with a submersible pump, a pitless adapter and a bladder pressure tank. Wells, pumps, tanks and controls differ by maker, site and installer; some houses use a jet pump, a constant pressure controller or a cistern instead.",
+    "The numbers come from an illustrative steady-state model of the pump's on and off cycle while the house draws water at a steady rate. They do not predict the behaviour of any particular well, pump or tank. Real water use comes in bursts.",
+    "These values are assumptions made for the model: a 120 L tank; a pump that moves a steady 40 L/min over the whole switch range; a switch that starts the pump at 280 kPa and stops it at 420 kPa; a relief valve set at 520 kPa; a healthy air charge of 265 kPa and a waterlogged one of 100 kPa; 89 kPa of outdoor air pressure for Calgary's height; air that stays at one temperature; and a limit of 20 starts an hour for short cycling. The well is drawn far shorter than a real one and the burial depth in the drawing is not a code requirement.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Wells, pumps and pressure tanks are installed and serviced by licensed water well drilling and pump installation contractors, and the pump wiring by a licensed electrician. Owners are responsible for testing their own well water.",
+    "The pressure switch has live electrical parts under its cover even while the pump is off. A pump that starts every minute or so, or a relief valve that lets out water, should be checked by a licensed pump contractor."
+  ],
+  "claims": [
+    {
+      "id": "well-system",
+      "kind": "estimated",
+      "steps": [
+        0
+      ],
+      "text": "On an acreage the water usually comes from a private well rather than a city main. A pump in a drilled well pushes the water through a buried pipe to a pressure tank in the house.",
+      "basis": "General description of a private well water system; not pinned to a source text. Some acreages use a cistern, a shared water co-op line or a shallow dug well instead."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "text": "The cutaway shows one common layout: the yard and the basement wall cut open, a drilled well with a submersible pump, a pitless adapter, a buried water line and a bladder pressure tank drawn cut open, with its tank tee, pressure switch, gauge and relief valve. The labels name the part each leader points at.",
+      "basis": "Chosen for clarity. The well is drawn far shorter than a real one, pipe and casing sizes are enlarged, and the distance from the well to the house is shortened. Part shapes are schematic and are not any maker's product. Close-up steps hide the yard so the tank can be seen."
+    },
+    {
+      "id": "air-cushion",
+      "kind": "estimated",
+      "steps": [
+        0,
+        3
+      ],
+      "text": "The pump does not run every time a tap opens. Squeezed air in the pressure tank pushes water to the taps until the pressure falls to the switch's cut-in pressure, and only then does the pump start.",
+      "basis": "General description of a pressure tank system; not pinned to a source text. Details vary by tank type and installation."
+    },
+    {
+      "id": "most-time",
+      "kind": "simulated",
+      "steps": [
+        0
+      ],
+      "when": "preset",
+      "text": "At both presets, with 6 litres a minute in use, the model's pump runs about 15 percent of each cycle, so most of the time the tank alone supplies the house.",
+      "basis": "Model: run share = run time / (run time + rest time) = (D / 34) / (D / 6 + D / 34) = 6 / 40 = 0.15 for any drawdown D at 6 L/min, because the tank must be refilled at 34 L/min and is emptied at 6 L/min.",
+      "checks": [
+        {
+          "field": "runShare",
+          "max": 0.5
+        }
+      ]
+    },
+    {
+      "id": "well-casing",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "A drilled well is a narrow hole lined with steel pipe called casing. It reaches a water-bearing layer, called an aquifer, and water enters through a slotted screen or open hole at the bottom.",
+      "basis": "General description of a drilled water well; not pinned to a source text. Many wells are finished in bedrock with an open hole below the casing instead of a screen. Casing material and depth follow provincial water well rules."
+    },
+    {
+      "id": "submersible",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "A submersible pump hangs in the water near the bottom of the well, with its sealed electric motor below the pump stages, and pushes water up a drop pipe while it runs.",
+      "basis": "General description of a submersible well pump; not pinned to a source text. Some wells use a jet pump in the house instead; shallow wells and older systems often do."
+    },
+    {
+      "id": "pump-flow",
+      "kind": "illustrative",
+      "steps": [
+        1
+      ],
+      "text": "The model's pump moves 40 litres a minute while it runs.",
+      "basis": "An assumed steady flow across the whole switch range. A real pump delivers somewhat more at cut-in than at cut-out. A rough check: about 66 m of total lift at 40 L/min is 9.81 x 66 x 0.000667 = 0.43 kW of useful work, about half of what a pump motor of 0.75 kW draws.",
+      "checks": [
+        {
+          "field": "pumpLpm",
+          "eq": 40
+        }
+      ]
+    },
+    {
+      "id": "depth",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "A real drilled well is far deeper than drawn here, often tens of metres.",
+      "basis": "Domestic drilled wells in the prairies range from under 15 m to well over 100 m deep. Not pinned to a source text."
+    },
+    {
+      "id": "frost",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Water in a pipe near the surface can freeze in a Calgary winter, so the water line is buried below the depth frost usually reaches.",
+      "basis": "General description; not pinned to a source text. Frost depth depends on soil, snow cover and the winter. The burial depth is set by local rules and the installer, not by this lesson."
+    },
+    {
+      "id": "pitless",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "A pitless adapter carries the water out through the side of the casing below the frost line, so the top of the well needs no heated pit. The water line and the pump's power cable run in a trench to the house and enter through a sealed sleeve in the foundation wall.",
+      "basis": "General description of a pitless adapter installation; not pinned to a source text. Some installers run the cable in its own conduit or route it differently into the house."
+    },
+    {
+      "id": "burial-depth",
+      "kind": "illustrative",
+      "steps": [
+        2
+      ],
+      "text": "In this drawing the line and the cable are about 2.4 metres down.",
+      "basis": "A depth chosen for the drawing. It is not a code requirement or advice for any site."
+    },
+    {
+      "id": "bladder",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "In a bladder pressure tank the water is held in a rubber bladder and air is trapped above it in the steel shell. Filling the bladder squeezes the air and raises its pressure. When a tap opens, the squeezed air pushes water out while the pump is off, and its pressure falls as it spreads out again.",
+      "basis": "General description of a bladder pressure tank; not pinned to a source text. Diaphragm tanks and older plain steel tanks without a bladder work by the same squeezed air."
+    },
+    {
+      "id": "boyle",
+      "kind": "derived",
+      "steps": [
+        3,
+        5
+      ],
+      "text": "For trapped air kept at one temperature, absolute pressure times volume stays the same (Boyle's law), so squeezing the air into less space raises its pressure.",
+      "basis": "Boyle's law. The model adds 89 kPa of outdoor air pressure to every gauge reading, for Calgary's height of about 1,050 m. Healthy tank: 120 L x 354 kPa = 509 kPa x 83.5 L at cut-out."
+    },
+    {
+      "id": "drawdown-healthy",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "when": "preset",
+      "variant": "healthy",
+      "text": "In this model the healthy tank, with a 265 kPa air charge, gives 31.7 litres between pump starts.",
+      "basis": "Model: 120 L x (265 + 89) x (1 / (280 + 89) - 1 / (420 + 89)) = 42,480 x 0.00074539 = 31.66 L, shown as 31.7 L.",
+      "checks": [
+        {
+          "field": "drawdownL",
+          "eq": 31.7
+        },
+        {
+          "field": "airChargeKPa",
+          "eq": 265
+        }
+      ]
+    },
+    {
+      "id": "waterlogged-preset",
+      "kind": "illustrative",
+      "steps": [
+        3,
+        5
+      ],
+      "text": "The waterlogged preset is a tank that has lost much of its air: its air charge has fallen from 265 to 100 kPa, so its bladder stays mostly full.",
+      "basis": "A value chosen for the lesson so that the waterlogged tank works poorly but does not yet short cycle with one tap running. Real tanks lose air at very different rates, and a burst bladder can leave almost no air at all."
+    },
+    {
+      "id": "drawdown-waterlogged",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "when": "preset",
+      "variant": "waterlogged",
+      "text": "In this model the waterlogged tank, with a 100 kPa air charge, still holds 58.5 litres of water at cut-in and gives only 16.9 litres between pump starts.",
+      "basis": "Model: air at cut-in 120 x 189 / 369 = 61.46 L, so 58.54 L of water; air at cut-out 120 x 189 / 509 = 44.56 L; drawdown 16.91 L, shown as 16.9 L.",
+      "checks": [
+        {
+          "field": "drawdownL",
+          "eq": 16.9
+        },
+        {
+          "field": "waterAtCutInL",
+          "eq": 58.5
+        }
+      ]
+    },
+    {
+      "id": "switch",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "A pressure switch senses the water pressure. It starts the pump when the pressure falls to the cut-in pressure and stops it at the cut-out pressure. A gauge shows the pressure. A relief valve opens if the pressure climbs too high, for example if the switch fails to stop the pump.",
+      "basis": "General description of a well pressure switch, gauge and relief valve; not pinned to a source text. Some systems use a constant pressure controller instead of a plain switch."
+    },
+    {
+      "id": "settings",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "text": "The model's switch starts the pump at 280 kPa and stops it at 420 kPa, and its relief valve opens at 520 kPa.",
+      "basis": "Assumed settings, close to a common switch range. The installer chooses the real settings and the relief valve rating.",
+      "checks": [
+        {
+          "field": "cutInKPa",
+          "eq": 280
+        },
+        {
+          "field": "cutOutKPa",
+          "eq": 420
+        },
+        {
+          "field": "reliefKPa",
+          "eq": 520
+        }
+      ]
+    },
+    {
+      "id": "one-tap",
+      "kind": "illustrative",
+      "steps": [
+        4,
+        5
+      ],
+      "text": "Water use of 6 litres a minute stands for about one tap running.",
+      "basis": "A typical flow for a kitchen or bathroom tap, chosen for the presets. A real house uses water in bursts, not at a steady rate."
+    },
+    {
+      "id": "cycle-healthy",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "healthy",
+      "text": "With 6 litres a minute in use, the model's pump runs for about 56 seconds and then rests for about 5.3 minutes with the healthy tank.",
+      "basis": "Model: run 31.7 / (40 - 6) = 0.932 min = 56 s; rest 31.7 / 6 = 5.28 min, shown as 5.3 min.",
+      "checks": [
+        {
+          "field": "runSec",
+          "eq": 56
+        },
+        {
+          "field": "restMin",
+          "eq": 5.3
+        },
+        {
+          "field": "useLpm",
+          "eq": 6
+        }
+      ]
+    },
+    {
+      "id": "cycle-waterlogged",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "waterlogged",
+      "text": "With 6 litres a minute in use, the model's pump runs for about 30 seconds and then rests for only about 2.8 minutes with the waterlogged tank.",
+      "basis": "Model: run 16.9 / 34 = 0.497 min = 30 s; rest 16.9 / 6 = 2.82 min, shown as 2.8 min.",
+      "checks": [
+        {
+          "field": "runSec",
+          "eq": 30
+        },
+        {
+          "field": "restMin",
+          "eq": 2.8
+        },
+        {
+          "field": "useLpm",
+          "eq": 6
+        }
+      ]
+    },
+    {
+      "id": "short-cycling",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "When the tank gives only a little water each time, the pump starts again and again in short bursts, which is called short cycling. Each start heats the pump motor and wears the switch, so a short cycling pump can fail early.",
+      "basis": "General description; not pinned to a source text. Starting current heats the motor windings and each start makes and breaks the switch contacts. How many starts a pump can take depends on the motor."
+    },
+    {
+      "id": "air-loss",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "Over time a pressure tank slowly loses its air. A tank that holds too much water and too little air is called waterlogged.",
+      "basis": "General description; not pinned to a source text. Air passes slowly through the bladder and out through the air valve; a torn bladder lets the shell fill with water."
+    },
+    {
+      "id": "healthy-limit",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "In this model a healthy tank never gets past 20 starts an hour, whatever the water use.",
+      "basis": "Starts an hour = 60 x q x (40 - q) / (31.7 x 40), largest at q = 20 L/min: 60 x 20 x 20 / 1,268 = 18.9. So with a 265 kPa air charge no Water use setting from 1 to 30 L/min passes 20."
+    },
+    {
+      "id": "waterlogged-starts",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "waterlogged",
+      "text": "In this model the waterlogged tank starts the pump 18.1 times an hour with 6 litres a minute in use.",
+      "basis": "Model: 60 x 6 x 34 / (16.9 x 40) = 12,240 / 676 = 18.1 starts an hour.",
+      "checks": [
+        {
+          "field": "startsPerHour",
+          "eq": 18.1
+        }
+      ]
+    },
+    {
+      "id": "threshold",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "This lesson counts more than 20 pump starts an hour as short cycling.",
+      "basis": "A limit chosen for the lesson. Pump makers set their own limits on starts, which differ with motor size, and many installers also aim for each run to last at least a minute or two."
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "success",
+      "text": "In this model the challenge is met when the pump starts more than 20 times an hour, shown to one decimal, which this lesson counts as short cycling.",
+      "basis": "Model rule: shortCycling is true when starts an hour, rounded to 0.1, is above 20. Starts an hour = 60 x q x (40 - q) / (drawdown x 40), with the drawdown rounded to 0.1 L. Waterlogged tank at 7 L/min: 60 x 7 x 33 / (16.9 x 40) = 20.5. The 20 starts limit is an assumption.",
+      "checks": [
+        {
+          "field": "shortCycling",
+          "eq": true
+        },
+        {
+          "field": "startsPerHour",
+          "min": 20.1
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "well-system",
+        "air-cushion"
+      ],
+      "narration": [
+        "well-system",
+        "drawing",
+        "air-cushion",
+        "most-time"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "submersible",
+        "well-casing"
+      ],
+      "narration": [
+        "well-casing",
+        "submersible",
+        "pump-flow",
+        "depth",
+        "drawing"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "pitless",
+        "frost"
+      ],
+      "narration": [
+        "frost",
+        "pitless",
+        "burial-depth"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "bladder",
+        "boyle"
+      ],
+      "narration": [
+        "drawing",
+        "bladder",
+        "boyle",
+        "drawdown-healthy"
+      ],
+      "variant.waterlogged": [
+        "drawing",
+        "bladder",
+        "boyle",
+        "waterlogged-preset",
+        "drawdown-waterlogged"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "switch"
+      ],
+      "narration": [
+        "switch",
+        "settings",
+        "one-tap",
+        "cycle-healthy"
+      ],
+      "variant.waterlogged": [
+        "switch",
+        "settings",
+        "one-tap",
+        "cycle-waterlogged"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "short-cycling",
+        "air-loss"
+      ],
+      "narration": [
+        "short-cycling",
+        "air-loss",
+        "healthy-limit",
+        "threshold"
+      ],
+      "variant.waterlogged": [
+        "short-cycling",
+        "air-loss",
+        "waterlogged-preset",
+        "waterlogged-starts",
+        "one-tap"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ],
+      "prompt": [
+        "challenge",
+        "threshold"
+      ],
+      "success": [
+        "challenge",
+        "threshold"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "healthy-cycle-share",
+      "claim": "most-time",
+      "step": 0,
+      "variant": "healthy",
+      "params": {
+        "useLpm": 6,
+        "airChargeKPa": 265
+      },
+      "basis": "Run 31.7 / 34 = 0.932 min, rest 31.7 / 6 = 5.283 min; share 0.932 / 6.216 = 0.15.",
+      "checks": [
+        {
+          "field": "runShare",
+          "eq": 0.15
+        }
+      ]
+    },
+    {
+      "id": "waterlogged-cycle-share",
+      "claim": "most-time",
+      "step": 0,
+      "variant": "waterlogged",
+      "params": {
+        "useLpm": 6,
+        "airChargeKPa": 100
+      },
+      "basis": "Run 16.9 / 34 = 0.497 min, rest 16.9 / 6 = 2.817 min; share 0.497 / 3.314 = 0.15.",
+      "checks": [
+        {
+          "field": "runShare",
+          "eq": 0.15
+        }
+      ]
+    },
+    {
+      "id": "pump-flow",
+      "claim": "pump-flow",
+      "step": 1,
+      "variant": "healthy",
+      "params": {
+        "useLpm": 6,
+        "airChargeKPa": 265
+      },
+      "basis": "The pump flow is a constant 40 L/min in the model.",
+      "checks": [
+        {
+          "field": "pumpLpm",
+          "eq": 40
+        }
+      ]
+    },
+    {
+      "id": "healthy-drawdown",
+      "claim": "drawdown-healthy",
+      "step": 3,
+      "variant": "healthy",
+      "params": {
+        "useLpm": 6,
+        "airChargeKPa": 265
+      },
+      "basis": "Air at cut-out 120 x 354 / 509 = 83.46 L, water 36.54 L. Air at cut-in 120 x 354 / 369 = 115.12 L, water 4.88 L. Drawdown 115.12 - 83.46 = 31.66 L.",
+      "checks": [
+        {
+          "field": "drawdownL",
+          "eq": 31.7
+        },
+        {
+          "field": "waterAtCutOutL",
+          "eq": 36.5
+        },
+        {
+          "field": "waterAtCutInL",
+          "eq": 4.9
+        }
+      ]
+    },
+    {
+      "id": "waterlogged-drawdown",
+      "claim": "drawdown-waterlogged",
+      "step": 3,
+      "variant": "waterlogged",
+      "params": {
+        "useLpm": 6,
+        "airChargeKPa": 100
+      },
+      "basis": "Air at cut-out 120 x 189 / 509 = 44.56 L, water 75.44 L. Air at cut-in 120 x 189 / 369 = 61.46 L, water 58.54 L. Drawdown 16.91 L.",
+      "checks": [
+        {
+          "field": "drawdownL",
+          "eq": 16.9
+        },
+        {
+          "field": "waterAtCutOutL",
+          "eq": 75.4
+        },
+        {
+          "field": "waterAtCutInL",
+          "eq": 58.5
+        }
+      ]
+    },
+    {
+      "id": "switch-settings",
+      "claim": "settings",
+      "step": 4,
+      "variant": "healthy",
+      "params": {
+        "useLpm": 6,
+        "airChargeKPa": 265
+      },
+      "basis": "Fixed settings in the model.",
+      "checks": [
+        {
+          "field": "cutInKPa",
+          "eq": 280
+        },
+        {
+          "field": "cutOutKPa",
+          "eq": 420
+        },
+        {
+          "field": "reliefKPa",
+          "eq": 520
+        }
+      ]
+    },
+    {
+      "id": "healthy-cycle",
+      "claim": "cycle-healthy",
+      "step": 4,
+      "variant": "healthy",
+      "params": {
+        "useLpm": 6,
+        "airChargeKPa": 265
+      },
+      "basis": "Run 31.7 / 34 = 0.9324 min = 55.9 s, shown 56 s. Rest 31.7 / 6 = 5.283 min, shown 5.3. Starts 60 / 6.216 = 9.65, shown 9.7.",
+      "checks": [
+        {
+          "field": "runSec",
+          "eq": 56
+        },
+        {
+          "field": "restMin",
+          "eq": 5.3
+        },
+        {
+          "field": "startsPerHour",
+          "eq": 9.7
+        }
+      ]
+    },
+    {
+      "id": "waterlogged-cycle",
+      "claim": "cycle-waterlogged",
+      "step": 4,
+      "variant": "waterlogged",
+      "params": {
+        "useLpm": 6,
+        "airChargeKPa": 100
+      },
+      "basis": "Run 16.9 / 34 = 0.4971 min = 29.8 s, shown 30 s. Rest 16.9 / 6 = 2.817 min, shown 2.8.",
+      "checks": [
+        {
+          "field": "runSec",
+          "eq": 30
+        },
+        {
+          "field": "restMin",
+          "eq": 2.8
+        }
+      ]
+    },
+    {
+      "id": "waterlogged-one-tap",
+      "claim": "waterlogged-starts",
+      "step": 5,
+      "variant": "waterlogged",
+      "params": {
+        "useLpm": 6,
+        "airChargeKPa": 100
+      },
+      "accepted": false,
+      "basis": "60 x 6 x 34 / (16.9 x 40) = 12,240 / 676 = 18.1 starts an hour, not above 20.",
+      "checks": [
+        {
+          "field": "startsPerHour",
+          "eq": 18.1
+        },
+        {
+          "field": "shortCycling",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "waterlogged-7",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "waterlogged",
+      "params": {
+        "useLpm": 7,
+        "airChargeKPa": 100
+      },
+      "accepted": true,
+      "basis": "60 x 7 x 33 / (16.9 x 40) = 13,860 / 676 = 20.50 starts an hour, above 20.",
+      "checks": [
+        {
+          "field": "startsPerHour",
+          "eq": 20.5
+        },
+        {
+          "field": "shortCycling",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "healthy-charge-85",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "healthy",
+      "params": {
+        "useLpm": 6,
+        "airChargeKPa": 85
+      },
+      "accepted": false,
+      "basis": "Drawdown 120 x 174 x 0.00074539 = 15.56 L, shown 15.6. Starts 12,240 / (15.6 x 40) = 19.6, not above 20.",
+      "checks": [
+        {
+          "field": "drawdownL",
+          "eq": 15.6
+        },
+        {
+          "field": "startsPerHour",
+          "eq": 19.6
+        },
+        {
+          "field": "shortCycling",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "healthy-charge-80",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "healthy",
+      "params": {
+        "useLpm": 6,
+        "airChargeKPa": 80
+      },
+      "accepted": true,
+      "basis": "Drawdown 120 x 169 x 0.00074539 = 15.12 L, shown 15.1. Starts 12,240 / (15.1 x 40) = 20.26, shown 20.3, above 20.",
+      "checks": [
+        {
+          "field": "drawdownL",
+          "eq": 15.1
+        },
+        {
+          "field": "startsPerHour",
+          "eq": 20.3
+        },
+        {
+          "field": "shortCycling",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "healthy-busiest",
+      "claim": "healthy-limit",
+      "step": 5,
+      "variant": "healthy",
+      "params": {
+        "useLpm": 20,
+        "airChargeKPa": 265
+      },
+      "accepted": false,
+      "basis": "60 x 20 x 20 / (31.7 x 40) = 24,000 / 1,268 = 18.93 starts an hour, the most a healthy tank gives in the model.",
+      "checks": [
+        {
+          "field": "startsPerHour",
+          "eq": 18.9
+        },
+        {
+          "field": "shortCycling",
+          "eq": false
+        }
+      ]
+    }
+  ]
+}
