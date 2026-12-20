@@ -636,3 +636,6 @@ html.mdl-lv-open { overflow: hidden; }
 .mdl-lsn-chip:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
 @keyframes mdl-lsn-pulse { 0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.45); } 70%, 100% { box-shadow: 0 0 0 12px rgba(var(--accent-rgb), 0); } }
 @media (prefers-reduced-motion: reduce) { .mdl-lsn-chip { animation: none; } }
+.mdl-lsns--in { margin: 14px 0 4px; }
+.mdl__guides--lsn button.is-lesson { border-color: rgba(var(--accent-rgb), 0.28); background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.09), rgba(var(--ink-rgb), 0.6) 55%); }
+.mdl__guides--lsn button.is-lesson svg { width: 26px; height: 26px; }

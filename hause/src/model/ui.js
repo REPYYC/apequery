@@ -323,6 +323,8 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   hazards.forEach((h, i) => index.push({ kind: "Hazard", title: h.name, sub: h.blurb, text: h.name + " " + h.blurb + " " + h.signs.join(" "), run: () => openHazard(i) }));
   glossary.forEach((t) => index.push({ kind: "Term", title: t.term, sub: t.text, text: t.term + " " + t.text, run: () => jump(t.go) }));
   index.forEach((x) => { x.lt = x.title.toLowerCase(); x.lx = x.text.toLowerCase(); });
+  // other modules (the 3D lessons) add their own entries to the search
+  function addSearch(items) { items.forEach((x) => { x.lt = x.title.toLowerCase(); x.lx = x.text.toLowerCase(); index.push(x); }); }
   function jump(addr) {
     if (!addr) return;
     const st = $("mdlStage"), up = () => { if (st) st.scrollIntoView({ block: "start", behavior: smooth }); };
@@ -335,9 +337,9 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   let hits = [], sel = 0;
   function search(q) {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) { hits = index.filter((x) => x.kind === "Guide").slice(0, 5).concat(index.filter((x) => x.kind === "Hazard").slice(0, 4), index.filter((x) => x.kind === "System").slice(1, 4)); }
+    if (!words.length) { hits = index.filter((x) => x.kind === "Guide").slice(0, 5).concat(index.filter((x) => x.kind === "Hazard").slice(0, 4), index.filter((x) => x.kind === "System").slice(1, 4), index.filter((x) => x.kind === "Lesson").slice(0, 3)); }
     else {
-      const rank = { Guide: 3, System: 4, Type: 3, Step: 1, Term: 2, Hazard: 4 }, seen = new Set();
+      const rank = { Guide: 3, System: 4, Type: 3, Step: 1, Term: 2, Hazard: 4, Lesson: 5 }, seen = new Set();
       hits = index.map((x) => { let s = 0; for (const w of words) { if (x.lt.startsWith(w)) s += 9; else if (x.lt.includes(w)) s += 6; else if (x.lx.includes(w)) s += 2; else return null; } return { x, s: s + rank[x.kind] }; })
         .filter(Boolean).sort((a, b) => b.s - a.s).map((h) => h.x).filter((x) => { const k = x.kind + x.title; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 14);
     }
@@ -444,5 +446,5 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   }
   // tab counts in the rail head
   document.querySelectorAll("#mdlTabs button").forEach((b) => { const n = { systems: systems.length, guides: guides.length, hazards: hazards.length }[b.dataset.tab]; if (n && !b.querySelector("em")) b.insertAdjacentHTML("beforeend", `<em>${n}</em>`); });
-  return { go, jumpTo, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
+  return { go, jumpTo, addSearch, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
 }

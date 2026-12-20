@@ -7,11 +7,14 @@ const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/
 const CUBE = "M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5";
 
 // `for` lists the system views (system--type) a lesson belongs to; the first is where its Back link returns.
+// `guides` and `hazards` list the guides and hazards that offer it, and `words` are extra search terms.
 export const LESSONS = [
   {
-    id: "furnace-he", name: "Inside a condensing furnace", steps: 6,
+    id: "furnace-he", name: "Inside a condensing furnace", kind: "Heating", steps: 6,
     blurb: "Open the cabinet, follow the house air and the flame, then find out why a clogged filter shuts a furnace off.",
     for: ["heating--furnace-he", "heating--dual-fuel"],
+    guides: ["no-heat", "cold-room", "before-winter", "diy-filter"], hazards: ["carbon-monoxide"],
+    words: "furnace burner heat exchanger filter blower inducer condensate limit switch flame gas",
   },
 ];
 
@@ -21,6 +24,13 @@ export function mountLessons({ ui, engine }) {
   const panel = $("mdlPanel");
   const here = () => { const s = systems[state.sys], v = s && s.variants[state.variant]; return s ? s.id + (v ? "--" + v.id : "") : ""; };
   const forView = (addr) => LESSONS.filter((l) => l.for.includes(addr));
+  // the lessons that belong to whatever the panel is showing: a system view, a guide or a hazard
+  const forNow = () => {
+    if (state.mode === "system") return forView(here());
+    if (state.mode === "guide") { const g = ui.guides[state.guide]; return g ? LESSONS.filter((l) => (l.guides || []).includes(g.id)) : []; }
+    if (state.mode === "hazard") { const h = ui.hazards[state.hazard]; return h ? LESSONS.filter((l) => (l.hazards || []).includes(h.id)) : []; }
+    return [];
+  };
   const card = (l) => `<button type="button" class="mdl-lsn" data-lesson="${esc(l.id)}"><span class="mdl-lsn__ico">${icon(CUBE)}</span><span class="mdl-lsn__txt"><em>3D lesson · ${l.steps} steps</em><strong>${esc(l.name)}</strong><small>${esc(l.blurb)}</small></span><i aria-hidden="true">Open</i></button>`;
 
   /* ---------------------------------------------------------------- the layer a lesson opens in */
@@ -63,27 +73,44 @@ export function mountLessons({ ui, engine }) {
   /* ---------------------------------------------------------------- a card in the panel of each matching system view */
   function paint() {
     if (!panel) return;
-    const want = state.mode === "system" ? forView(here()).map((l) => l.id).join(",") : "";
+    const list = forNow(), want = state.mode + ":" + list.map((l) => l.id).join(",");
+    // on the 3D view: the lesson for the view in front of the learner, which in a guide changes stop by stop
+    const near = state.mode === "system" ? list[0] : state.mode === "guide" && state.stop != null ? forView(here())[0] || null : list[0];
+    chip.hidden = !near;
+    if (near) { chip.dataset.lesson = near.id; chip.querySelector("span").textContent = "Look inside"; chip.setAttribute("aria-label", "Open the 3D lesson: " + near.name); }
     const old = panel.querySelector(".mdl-lsns");
-    if (old && old.dataset.for === want && chip.dataset.for === want) return;
+    if (old && old.dataset.for === want) return;
     if (old) old.remove();
-    chip.dataset.for = want; chip.hidden = !want;
-    if (!want) return;
-    const first = forView(here())[0];
-    chip.dataset.lesson = first.id; chip.querySelector("span").textContent = "Look inside";
-    chip.setAttribute("aria-label", "Open the 3D lesson: " + first.name);
-    const at = panel.querySelector(".mdl-card"); if (!at) return;
-    at.insertAdjacentHTML("beforebegin", `<div class="mdl-lsns" data-for="${esc(want)}">${forView(here()).map(card).join("")}</div>`);
+    if (!list.length) return;
+    const html = `<div class="mdl-lsns${state.mode === "system" ? "" : " mdl-lsns--in"}" data-for="${esc(want)}">${list.map(card).join("")}</div>`;
+    if (state.mode === "system") { const at = panel.querySelector(".mdl-card"); if (at) at.insertAdjacentHTML("beforebegin", html); }
+    else { const at = panel.querySelector(".mdl-sum"); if (at) at.insertAdjacentHTML("afterend", html); }
   }
   // and a chip on the 3D view itself
   const stage = $("mdlStage"), chip = document.createElement("button");
-  chip.type = "button"; chip.className = "mdl-lsn-chip"; chip.hidden = true; chip.dataset.for = "";
+  chip.type = "button"; chip.className = "mdl-lsn-chip"; chip.hidden = true;
   chip.innerHTML = icon(CUBE) + "<span></span><em>3D lesson</em>";
   if (stage) stage.appendChild(chip);
-  chip.addEventListener("click", () => show(chip.dataset.lesson, here()));
+  // where the address returns to when a lesson opened from here closes
+  const back = () => (state.mode === "guide" ? "guide-" + ui.guides[state.guide].id : state.mode === "hazard" ? "hazard-" + ui.hazards[state.hazard].id : here());
+  chip.addEventListener("click", () => show(chip.dataset.lesson, back()));
   document.addEventListener("hause:state", paint);
-  if (panel) panel.addEventListener("click", (e) => { const b = e.target.closest("[data-lesson]"); if (b) show(b.dataset.lesson, here()); });
+  if (panel) panel.addEventListener("click", (e) => { const b = e.target.closest("[data-lesson]"); if (b) show(b.dataset.lesson, back()); });
   paint();
+
+  // open a lesson from outside any view (search, the launcher, the list below the model): go to its system first
+  const openFresh = (id) => { const l = LESSONS.find((x) => x.id === id); if (!l) return; if (ui.jumpTo) ui.jumpTo(l.for[0]); show(l.id, l.for[0]); };
+
+  /* ---------------------------------------------------------------- in the search */
+  if (ui.addSearch) ui.addSearch(LESSONS.map((l) => ({ kind: "Lesson", title: l.name, sub: l.blurb, text: l.name + " " + l.blurb + " " + (l.words || "") + " 3d lesson look inside", run: () => openFresh(l.id) })));
+
+  /* ---------------------------------------------------------------- and in a section of their own below the model */
+  const grid = $("mdlLessons");
+  if (grid) {
+    grid.innerHTML = LESSONS.map((l) => `<li><button type="button" class="is-lesson" data-lesson="${esc(l.id)}">${icon(CUBE)}<strong>${esc(l.name)}</strong><span>${esc(l.blurb)}</span><em>${esc(l.kind)} · ${l.steps} steps →</em></button></li>`).join("");
+    grid.addEventListener("click", (e) => { const b = e.target.closest("[data-lesson]"); if (b) openFresh(b.dataset.lesson); });
+    const n = $("mdlLessonCount"); if (n) n.textContent = String(LESSONS.length);
+  }
 
   /* ---------------------------------------------------------------- every lesson, in the Explore launcher */
   const ex = $("mdlEx"), starts = ex && ex.querySelector(".mdl-ex__starts");
@@ -91,14 +118,14 @@ export function mountLessons({ ui, engine }) {
     starts.insertAdjacentHTML("afterend", `<section class="mdl-ex__lsn" aria-labelledby="exL"><h3 id="exL"><b>${LESSONS.length}</b> 3D lessons <small>Open one piece of equipment and see inside it</small></h3><div>${LESSONS.map(card).join("")}</div></section>`);
     ex.addEventListener("click", (e) => {
       const b = e.target.closest("[data-lesson]"); if (!b) return;
-      const l = LESSONS.find((x) => x.id === b.dataset.lesson), x = ex.querySelector('[data-x="close"]');
+      const x = ex.querySelector('[data-x="close"]');
       if (x) x.click();
-      if (l) { ui.jumpTo && ui.jumpTo(l.for[0]); show(l.id, l.for[0]); }
+      openFresh(b.dataset.lesson);
     });
   }
 
   /* ---------------------------------------------------------------- #lesson-<id> in the address */
-  const fromHash = () => { const h = location.hash.replace(/^#/, ""); if (h.startsWith("lesson-")) { const l = LESSONS.find((x) => x.id === h.slice(7)); if (l) { ui.jumpTo && ui.jumpTo(l.for[0]); show(l.id, l.for[0]); } } };
+  const fromHash = () => { const h = location.hash.replace(/^#/, ""); if (h.startsWith("lesson-")) openFresh(h.slice(7)); };
   window.addEventListener("hashchange", fromHash);
   fromHash();
 
