@@ -9,7 +9,7 @@
 //   Lift: 3.0 m from the water in the pit to the high point of the discharge pipe, where it passes out
 //     through the rim of the house (pit water about 0.5 m below the floor, pipe 2.5 m above the floor).
 //   Pump curve, a straight line: flow = max flow x (1 - head / shutoff head).
-//     Main pump (mains power):  max 200 L/min, shutoff head 7.5 m  ->  200 x (1 - 3.0 / 7.5) = 120 L/min.
+//     Main pump (house power):  max 200 L/min, shutoff head 7.5 m  ->  200 x (1 - 3.0 / 7.5) = 120 L/min.
 //     Backup pump (battery):    max 100 L/min, shutoff head 6.0 m  ->  100 x (1 - 3.0 / 6.0) =  50 L/min.
 //     Check: 120 L/min lifted 3 m is 0.002 m3/s x 1000 kg/m3 x 9.81 x 3 = 59 W of useful work, a believable
 //     share of a motor of about 250 W for a small pump.
@@ -20,8 +20,8 @@
 //     Water it holds = pi / 4 x 0.038 x 0.038 x 2.2 x 1000 = 2.5 L.
 
 export const VARIANTS = {
-  mains: { label: "Mains power", inflowLpm: 20, blockedPct: 0 },
-  outage: { label: "Power cut", inflowLpm: 20, blockedPct: 0 },
+  mains: { label: "House power", inflowLpm: 20, blockedPct: 0 },
+  outage: { label: "Power outage", inflowLpm: 20, blockedPct: 0 },
 };
 
 export const BASE_VARIANT = "mains";

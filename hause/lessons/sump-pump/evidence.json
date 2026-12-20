@@ -4,7 +4,9 @@
   "limits": [
     "This is one common layout. Builders and makers arrange the pit, the pump, the float and the discharge line differently. Many houses have no backup pump, and some drain their weeping tile to a storm sewer and have no pit.",
     "The numbers come from an illustrative steady-state water balance with straight-line pump curves. It compares rates and reports times. It does not predict the performance of any particular pump or how much water reaches any particular house. The drawing moves the pit level much faster than real time.",
-    "The pit size (0.45 m across, 0.75 m deep), the 0.20 m between the float's two levels, the 3.0 m lift, both pump curves, the 38 mm pipe bore, the 20 and 60 L/min inflows and the rule that turns a blocked line into extra head are assumptions made for the model. Pipe friction on a clear line and water stored in the gravel and weeping tile are left out. On mains power the model does not add the backup pump.",
+    "The pit size (0.45 m across, 0.75 m deep), the 0.20 m between the float's two levels, the 3.0 m lift, both pump curves, the 38 mm pipe bore, the 20 and 60 L/min inflows and the rule that turns a blocked line into extra head are assumptions made for the model. Pipe friction on a clear line and water stored in the gravel and weeping tile are left out. On house power the model does not add the backup pump.",
+    "The model's pit, 0.45 m across, is narrower than building codes now ask for in many new houses, which call for a floor area of about 0.25 m2 (about 0.57 m across). A wider pit holds more water between the float's two levels, so the pump would start less often.",
+    "Other simplifications: the pumps, stand and pipes in the pit take up some of its volume, about 1 L drains back from below the check valve each cycle, the backup pump's real lift is nearer 2.9 m than 3.0 m, and the time to reach the floor uses a fixed lift and the pit volume only.",
     "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
     "Nothing here is a repair instruction. Sump pumps and discharge lines are installed and serviced by licensed plumbers, and the wiring and outlets that feed them by licensed electricians.",
     "Water on a basement floor can carry electricity from outlets, cords and appliances. Stay out of standing water until the power to that area is off."
@@ -31,7 +33,7 @@
         4,
         5
       ],
-      "text": "The cutaway shows one common layout, cut through the yard, the foundation wall, the basement floor and the pit liner. The pit cover is left off. The water pipes are drawn see-through and a little thicker than real pipe. One short piece of weeping tile stands for the pipe that runs around the footing. Groundwater and discharge water share one colour.",
+      "text": "The cutaway shows one common layout, cut through the yard, the foundation wall, the basement floor and the pit liner. The pit cover is left off. The water pipes are drawn see-through and a little thicker than real pipe. One short piece of weeping tile stands for the pipe that runs around the footing. A short post with a strap holds up the outdoor pipe. Groundwater and discharge water share one colour.",
       "basis": "Chosen for clarity. Part shapes, sizes and proportions are schematic and are not any maker's product. The pit level moves much faster than real time. Labels name the part each leader points at."
     },
     {
@@ -52,7 +54,7 @@
         0,
         3
       ],
-      "text": "A submersible sump pump sits under water at the bottom of the pit. A sealed electric motor spins a wheel called an impeller, which drives the water up the discharge pipe and back outdoors.",
+      "text": "A submersible sump pump sits in the water at the bottom of the pit. A sealed electric motor spins a wheel called an impeller, which drives the water up the discharge pipe and back outdoors.",
       "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Pedestal pumps, with the motor above the pit, are also used. The impeller is inside the pump body and is not shown."
     },
     {
@@ -62,7 +64,7 @@
         2
       ],
       "text": "The model's sump pit is a round plastic liner set into the basement floor, 0.45 m across inside and 0.75 m deep.",
-      "basis": "Sizes chosen for the model, inside the range of common house pit liners. Each metre of depth holds pi / 4 x 0.45 x 0.45 x 1000 = 159.04 L.",
+      "basis": "Sizes chosen for the model. Building codes for new houses can ask for a wider pit than this (see the limits). Each metre of depth holds pi / 4 x 0.45 x 0.45 x 1000 = 159.04 L.",
       "checks": [
         {
           "field": "pitDepthM",
@@ -88,7 +90,7 @@
       ],
       "when": "preset",
       "text": "With 20 L/min coming in, the pit takes about 1.6 minutes to fill the 31.8 L between the level where the pump stops and the level where it starts.",
-      "basis": "Model: 159.04 L per metre x 0.20 m between the two levels = 31.8 L. 31.8 / 20 = 1.59 min, shown as 1.6. The 0.20 m band and the 20 L/min inflow are assumptions. The result is the same on mains power and on a power cut.",
+      "basis": "Model: 159.04 L per metre x 0.20 m between the two levels = 31.8 L. 31.8 / 20 = 1.59 min, shown as 1.6. The 0.20 m band and the 20 L/min inflow are assumptions. The result is the same on house power and on a power outage.",
       "checks": [
         {
           "field": "fillMin",
@@ -119,7 +121,7 @@
       ],
       "when": "preset",
       "variant": "mains",
-      "text": "On mains power with a clear line, the model's main pump moves 120 L/min up a lift of 3 m.",
+      "text": "On house power with a clear line, the model's main pump moves 120 L/min up a lift of 3 m.",
       "basis": "Model: 200 x (1 - 3.0 / 7.5) = 120 L/min. The 200 L/min, the 7.5 m and the 3.0 m are assumptions.",
       "checks": [
         {
@@ -160,10 +162,12 @@
       "id": "backup",
       "kind": "estimated",
       "steps": [
+        2,
         3,
+        4,
         5
       ],
-      "text": "Some pits have a second, smaller pump that runs from a battery when the power is out. Its float is set higher than the main pump's float, so it starts only when the main pump has not kept the water down. It has its own check valve and joins the same discharge line.",
+      "text": "Some pits have a second, smaller pump that runs from a battery when the power is out. Its float is set higher than the main pump's float, so it starts only when the main pump has not kept the water down. When the power is out the main pump's float still reaches its switch, but the main pump cannot run. The backup pump has its own float switch and its own check valve, and joins the same discharge line.",
       "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Many houses have no backup pump. Other kinds of backup exist. The drawing leaves out the charger that keeps the battery full."
     },
     {
@@ -175,7 +179,7 @@
       ],
       "when": "preset",
       "variant": "outage",
-      "text": "On a power cut with a clear line, the model's backup pump moves 50 L/min up the same lift of 3 m.",
+      "text": "On a power outage with a clear line, the model's backup pump moves 50 L/min up the same lift of 3 m.",
       "basis": "Model: 100 x (1 - 3.0 / 6.0) = 50 L/min. The 100 L/min, the 6.0 m and the 3.0 m are assumptions.",
       "checks": [
         {
@@ -189,12 +193,22 @@
       ]
     },
     {
+      "id": "backup-float",
+      "kind": "illustrative",
+      "steps": [
+        2,
+        3
+      ],
+      "text": "In the model the backup pump's float starts it at 0.42 m above the pit floor and stops it at 0.22 m. That is 0.1 m higher than the main pump's 0.32 m and 0.12 m.",
+      "basis": "Float levels chosen for the model. Both bands are 0.20 m, so each pump moves 31.8 L a cycle. Real switch heights depend on the pumps and how they are mounted."
+    },
+    {
       "id": "outdoors",
       "kind": "estimated",
       "steps": [
         4
       ],
-      "text": "The discharge pipe climbs the basement wall and leaves the house above ground level, here through the rim joist, the board that sits on top of the foundation wall. Outdoors it ends away from the wall, on a splash pad, on ground that slopes away from the house.",
+      "text": "The discharge pipe rises from the pit to the ceiling of the basement, turns, and leaves the house above ground level, here through the rim joist, the board that sits on top of the foundation wall. Outdoors it ends away from the wall, on a splash pad, on ground that slopes away from the house.",
       "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Water left beside the wall would soak back down to the weeping tile. Where sump water may be sent is set by local rules, and the outdoor end can freeze in winter."
     },
     {
@@ -205,7 +219,7 @@
       ],
       "when": "preset",
       "variant": "mains",
-      "text": "On mains power with 20 L/min coming in, the pump runs about 19 seconds each cycle.",
+      "text": "On house power with 20 L/min coming in, the pump runs about 19 seconds each cycle.",
       "basis": "Model: while the pump runs the pit empties at 120 - 20 = 100 L/min. 31.8 / 100 = 0.318 min, reported as 0.32 min, which is 19 s.",
       "checks": [
         {
@@ -215,6 +229,27 @@
         {
           "field": "netLpm",
           "eq": 100
+        }
+      ]
+    },
+    {
+      "id": "backup-run-time",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "outage",
+      "text": "On a power outage with 20 L/min coming in, the model's backup pump runs about 64 seconds each cycle.",
+      "basis": "Model: while the backup pump runs the pit empties at 50 - 20 = 30 L/min. 31.8 / 30 = 1.06 min, which is 64 s.",
+      "checks": [
+        {
+          "field": "runMin",
+          "eq": 1.06
+        },
+        {
+          "field": "netLpm",
+          "eq": 30
         }
       ]
     },
@@ -246,6 +281,15 @@
       "basis": "120 is more than 60. 50 is 10 L/min short of 60, so the 52.5 L between the backup pump's start level and the floor fill in 52.5 / 10 = 5.3 min after rounding. The backup pump keeps up once the inflow is 50 L/min or less."
     },
     {
+      "id": "mains-no-backup",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "On house power this model counts only the main pump and leaves the backup pump out. In a real pit the backup pump would start when the water reached its float.",
+      "basis": "A simplification chosen for the model, so the challenge is about one pump at a time. With the backup added on house power, the pit in the challenge would hold until the line was more blocked."
+    },
+    {
       "id": "overflow",
       "kind": "simulated",
       "steps": [
@@ -253,7 +297,7 @@
       ],
       "when": "success",
       "text": "In this model the challenge is met when the pump in use moves less water than is coming in. The pit then keeps rising past the float and spills onto the basement floor.",
-      "basis": "Model rule: flooding is true when the inflow is greater than the pump flow, both taken to 0.1 L/min, which is the same as a net rate of -0.1 L/min or lower. With 60 L/min on mains power that first happens at 51 % blocked: 120 x (1 - 0.51) = 58.8 L/min. The 68.4 L between the start level and the floor then fill in 68.4 / (60 - 58.8) = 57 min. On mains power the model does not add the backup pump, which in a real pit would start once the water reached its float.",
+      "basis": "Model rule: flooding is true when the inflow is greater than the pump flow, both taken to 0.1 L/min, which is the same as a net rate of -0.1 L/min or lower. With 60 L/min on house power that first happens at 51 % blocked: 120 x (1 - 0.51) = 58.8 L/min. The 68.4 L between the start level and the floor then fill in 68.4 / (60 - 58.8) = 57 min. On house power the model does not add the backup pump, which in a real pit would start once the water reached its float.",
       "checks": [
         {
           "field": "flooding",
@@ -305,6 +349,7 @@
       ],
       "narration": [
         "pit",
+        "drawing",
         "weeping-tile",
         "float-switch",
         "fill-time"
@@ -314,6 +359,15 @@
       ],
       "callout.1": [
         "drawing"
+      ],
+      "variant.outage": [
+        "pit",
+        "drawing",
+        "weeping-tile",
+        "float-switch",
+        "backup",
+        "backup-float",
+        "fill-time"
       ]
     },
     {
@@ -325,10 +379,12 @@
         "pump-curve",
         "main-flow",
         "check-valve",
-        "held-water"
+        "held-water",
+        "backup"
       ],
       "variant.outage": [
         "backup",
+        "backup-float",
         "pump-curve",
         "backup-flow",
         "check-valve"
@@ -355,6 +411,12 @@
       ],
       "callout.1": [
         "drawing"
+      ],
+      "variant.outage": [
+        "outdoors",
+        "float-switch",
+        "backup",
+        "backup-run-time"
       ]
     },
     {
@@ -366,6 +428,8 @@
         "main-flow",
         "keeps-up",
         "blocked-line",
+        "backup",
+        "mains-no-backup",
         "overflow"
       ],
       "variant.outage": [
@@ -539,6 +603,31 @@
         {
           "field": "dutyPct",
           "eq": 17
+        }
+      ]
+    },
+    {
+      "id": "outage-preset-run",
+      "claim": "backup-run-time",
+      "step": 4,
+      "variant": "outage",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0
+      },
+      "basis": "50 - 20 = 30 L/min net. 31.8 / 30 = 1.06 min, which is 1.06 x 60 = 64 s. The backup pump runs 20 / 50 = 40 % of the time.",
+      "checks": [
+        {
+          "field": "netLpm",
+          "eq": 30
+        },
+        {
+          "field": "runMin",
+          "eq": 1.06
+        },
+        {
+          "field": "dutyPct",
+          "eq": 40
         }
       ]
     },

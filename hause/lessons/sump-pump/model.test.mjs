@@ -165,6 +165,16 @@ describe("sump-pump simulation model", () => {
     assert.equal(s.status, "No water coming in");
   });
 
+  it("names the two variants in Canadian usage and keeps their keys", () => {
+    assert.deepEqual(Object.keys(VARIANTS), ["mains", "outage"]);
+    assert.equal(VARIANTS.mains.label, "House power");
+    assert.equal(VARIANTS.outage.label, "Power outage");
+    // the backup pump on a power outage runs 31.8 / (50 - 20) = 1.06 min, which the page shows as 64 s
+    const o = simModel({}, "outage");
+    assert.equal(o.runMin, 1.06);
+    assert.equal(Math.round(o.runMin * 60), 64);
+  });
+
   it("clamps bad input", () => {
     const s = simModel({ inflowLpm: Number.NaN, blockedPct: 9999 }, "nope");
     assert.equal(s.variant, "mains");

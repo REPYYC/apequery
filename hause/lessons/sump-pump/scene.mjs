@@ -53,7 +53,7 @@ const CAMERA_PRESETS = {
   hero: { position: [-1.1, 2.35, 8.9], target: [0.25, 0.7, -0.1], zoom: 0.5 },
   tile: { position: [-0.9, 1.2, 9.0], target: [0.1, -0.2, 0], zoom: 1.0 },
   float: { position: [-1.6, 1.15, 9.0], target: [-0.5, -0.33, 0], zoom: 1.25 },
-  pump: { position: [-1.7, 1.3, 9.0], target: [-0.5, -0.22, 0], zoom: 1.12 },
+  pump: { position: [-1.7, 1.18, 9.0], target: [-0.5, -0.34, 0], zoom: 1.1 },
   outlet: { position: [2.6, 3.45, 8.4], target: [0.3, 0.57, -0.1], zoom: 0.48 },
   storm: { position: [-1.1, 2.2, 8.9], target: [0.25, 0.57, -0.1], zoom: 0.48 },
 };
@@ -126,8 +126,8 @@ const samples = (curve, n) => curve.getSpacedPoints(n).map((v) => [v.x, v.y, v.z
 // a see-through pipe wall, so the water inside shows
 function clearTube(curve, r, segs = 96) {
   // a cool grey on the light background, near white on the dark one, so an empty pipe still reads in both themes
-  const mat = new THREE.MeshStandardMaterial({ color: 0xb9cbd8, roughness: 0.2, metalness: 0.05, transparent: true, opacity: 0.42, depthWrite: false });
-  mat.userData.isGlass = true; mat.userData.baseOpacity = 0.42; mat.userData.baseTransparent = true; mat.userData.darkTintHex = 0xeef3f6;
+  const mat = new THREE.MeshStandardMaterial({ color: 0x8fa6b8, roughness: 0.2, metalness: 0.05, transparent: true, opacity: 0.5, depthWrite: false });
+  mat.userData.isGlass = true; mat.userData.baseOpacity = 0.5; mat.userData.baseTransparent = true; mat.userData.darkTintHex = 0xeef3f6;
   const m = new THREE.Mesh(new THREE.TubeGeometry(curve, segs, r, 16, false), mat);
   m.renderOrder = 5; m.userData.isGlass = true;
   return m;
@@ -145,6 +145,15 @@ function waterTube(curve, r, segs = 64, opacity = 0.78) {
   m.renderOrder = 3; m.userData.isLiquid = true;
   return m;
 }
+// a dark part (cord, collar) that takes a light grey in the dark theme so it still reads on the dark ground
+function darkTint(obj, hex = 0xc9cdd3) {
+  obj.traverse((m) => {
+    if (!m.isMesh || !m.material || m.material.transparent) return;
+    m.material = m.material.clone();
+    m.material.userData.darkTintHex = hex;
+  });
+  return obj;
+}
 const line = (a, b) => new THREE.LineCurve3(new THREE.Vector3(a[0], a[1], a[2]), new THREE.Vector3(b[0], b[1], b[2]));
 
 // a swing check valve: see-through body, two union rings and a flap hinged on one side
@@ -152,8 +161,8 @@ function checkValve(x, y, z, bore, tone = "graphite") {
   const g = new THREE.Group();
   const bodyR = bore * 1.85, h = bore * 5.4;
   g.add(clearCan(bodyR, h, [x, y, z]));
-  g.add(rod(bodyR + 0.006, 0.022, [x, y - h / 2, z], "y", tone));
-  g.add(rod(bodyR + 0.006, 0.022, [x, y + h / 2, z], "y", tone));
+  g.add(darkTint(rod(bodyR + 0.006, 0.022, [x, y - h / 2, z], "y", tone)));
+  g.add(darkTint(rod(bodyR + 0.006, 0.022, [x, y + h / 2, z], "y", tone)));
   const hinge = new THREE.Group();
   hinge.position.set(x - bore, y - 0.01, z);
   const flap = solid(new THREE.CylinderGeometry(bore, bore, 0.009, 24), "graphite");
@@ -197,23 +206,29 @@ export function mount(canvas, ctx = {}) {
     ground.add(turf);
   }
   // drainage gravel: around the weeping tile and under the floor slab (its cut face sits 5 mm proud of the soil)
-  ground.add(earthBox(-0.82, -0.35, -0.46, -0.1, -DEPTH, 0.005, COLOUR.gravel));
-  ground.add(earthBox(-0.82, -0.2, -0.1, 0.12, -DEPTH, 0.005, COLOUR.gravel));
+  {
+    const s = new THREE.Shape();                                                              // one L-shaped bed beside the footing and wall
+    s.moveTo(-0.82, -0.46); s.lineTo(-0.35, -0.46); s.lineTo(-0.35, -0.1); s.lineTo(-0.2, -0.1);
+    s.lineTo(-0.2, 0.12); s.lineTo(-0.82, 0.12); s.closePath();
+    const g = new THREE.ExtrudeGeometry(s, { depth: DEPTH + 0.005, bevelEnabled: false });
+    g.translate(0, 0, -DEPTH);
+    ground.add(earth(g, COLOUR.gravel));
+  }
   ground.add(earth(layerGeo(0.15, X_IN, -0.3, -0.1, true), COLOUR.gravel));
   {
     const spots = [];
     let seed = 7;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     const scatter = (x0, x1, y0, y1, n, z) => { for (let i = 0; i < n; i++) spots.push([x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0), z, 0.012 + rnd() * 0.012]); };
-    scatter(-0.8, -0.37, -0.44, -0.12, 46, 0.006);
-    scatter(-0.8, -0.22, -0.08, 0.1, 30, 0.006);
+    scatter(-0.8, -0.37, -0.44, -0.12, 58, 0.006);
+    scatter(-0.8, -0.22, -0.08, 0.1, 38, 0.006);
     scatter(0.17, 0.25, -0.28, -0.12, 5, 0.001);
     scatter(0.75, X_IN - 0.02, -0.28, -0.12, 34, 0.001);
     const stones = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: COLOUR.stone, roughness: 0.95 }), spots.length);
     stones.material.userData.lockColor = true;
     const d = new THREE.Object3D();
     spots.forEach(([x, y, z, r], i) => {
-      if ((x - (-0.5)) ** 2 + (y - (-0.3)) ** 2 < 0.075 ** 2) y += 0.14;   // keep clear of the weeping tile
+      if ((x - (-0.5)) ** 2 + (y - (-0.25)) ** 2 < 0.075 ** 2) y += 0.14;   // keep clear of the weeping tile
       d.position.set(x, y, z); d.scale.set(r, r * 0.8, r * 0.6); d.rotation.set(i, i * 1.7, i * 0.6); d.updateMatrix(); stones.setMatrixAt(i, d.matrix);
     });
     ground.add(stones);
@@ -236,13 +251,13 @@ export function mount(canvas, ctx = {}) {
   /* ---------------------------------------------------------------- rim joist: the board on top of the wall that the pipe passes through */
   const rim = new THREE.Group(); rim.name = "part_rim";
   rim.add(earth(boardGeo(-0.2, 0.038, 2.44, 2.68, OUT_Y, RISER.z, RISER.r + 0.004), COLOUR.wood)); // rim joist, with the pipe hole
-  rim.add(rod(RISER.r + 0.016, 0.012, [-0.156, OUT_Y, RISER.z], "x", "graphite"));            // collar, inside face of the rim
-  rim.add(rod(RISER.r + 0.016, 0.012, [-0.228, OUT_Y, RISER.z], "x", "graphite"));            // collar, outside face of the siding
+  rim.add(rod(RISER.r + 0.016, 0.012, [-0.156, OUT_Y, RISER.z], "x", "clayDark"));            // collar, inside face of the rim
+  rim.add(rod(RISER.r + 0.016, 0.012, [-0.228, OUT_Y, RISER.z], "x", "clayDark"));            // collar, outside face of the siding
   register("rim", rim, { anchor: [-0.236, OUT_Y + RISER.r + 0.014, RISER.z], accent: "gold" });
 
   /* ---------------------------------------------------------------- weeping tile: perforated pipe beside the footing */
   const tile = new THREE.Group(); tile.name = "part_weeping_tile";
-  const TILE = { x: -0.5, y: -0.3, r: 0.05, z0: -DEPTH + 0.01, z1: 0.36 };
+  const TILE = { x: -0.5, y: -0.25, r: 0.05, z0: -DEPTH + 0.01, z1: 0.36 };
   const tileBody = rod(TILE.r, TILE.z1 - TILE.z0, [TILE.x, TILE.y, (TILE.z0 + TILE.z1) / 2], "z", "clayLight");
   tileBody.castShadow = false;
   tile.add(tileBody);
@@ -267,10 +282,10 @@ export function mount(canvas, ctx = {}) {
 
   /* ---------------------------------------------------------------- inlet: solid pipe from the weeping tile, under the footing, into the pit */
   const inlet = new THREE.Group(); inlet.name = "part_inlet";
-  const INLET_PTS = [[-0.47, -0.31, 0], [-0.4, -0.35, 0], [-0.3, -0.372, 0], [0.0, -0.381, 0], [0.2, -0.387, 0], [0.292, -0.39, 0]];
+  const INLET_PTS = [[-0.47, -0.262, 0], [-0.42, -0.305, 0], [-0.36, -0.347, 0], [-0.3, -0.366, 0], [0.0, -0.379, 0], [0.2, -0.387, 0], [0.292, -0.39, 0]];
   inlet.add(clearTube(smooth(INLET_PTS), 0.045, 60));
-  inlet.add(rod(0.058, 0.014, [PIT.x - PIT.rOut - 0.004, -0.39, 0], "x", "graphite"));        // grommet where it passes through the liner
-  inlet.add(rod(0.056, 0.02, [-0.445, -0.322, 0], "x", "clayDark"));                           // tee fitting on the weeping tile
+  inlet.add(rod(0.058, 0.014, [PIT.x - PIT.rOut - 0.004, -0.39, 0], "x", "clayDark"));        // grommet where it passes through the liner
+  inlet.add(rod(0.056, 0.02, [-0.445, -0.272, 0], "x", "clayDark"));                           // tee fitting on the weeping tile
   register("inlet", inlet, { anchor: [-0.08, -0.34, 0.04], accent: "cobalt" });
 
   /* ---------------------------------------------------------------- pit liner, cut in half */
@@ -348,7 +363,10 @@ export function mount(canvas, ctx = {}) {
     pad.position.set(padX, gradeY(padX) + 0.044, RISER.z - 0.02); pad.rotation.z = SLOPE_ANGLE;
     outlet.add(pad);
     const propTop = 2.33 - 0.09 * ((-1.0 + 0.34) / (-1.3 + 0.34)) - RISER.r;                  // underside of the pipe at x = -1.0
-    outlet.add(box(-1.03, -0.97, gradeY(-1.0) + 0.02, propTop, RISER.z - 0.05, RISER.z + 0.05, "clayDark")); // support under the pipe
+    outlet.add(box(-1.03, -0.97, gradeY(-1.0) + 0.02, propTop, RISER.z - 0.05, RISER.z + 0.05, "clayDark")); // post under the pipe
+    const strap = solid(new THREE.TorusGeometry(RISER.r + 0.006, 0.007, 8, 24, Math.PI).rotateY(Math.PI / 2), "clayDark"); // strap over the pipe, fixed to the post
+    strap.position.set(-1.0, propTop + RISER.r, RISER.z);
+    outlet.add(strap);
     outlet.add(rod(RISER.r + 0.008, 0.03, [PIPE_END[0] + 0.015, PIPE_END[1] + 0.0014, RISER.z], "x", "clayDark")); // end collar
   }
   const iceAngle = Math.atan2(2.33 - PIPE_END[1], -0.34 - PIPE_END[0]);
@@ -370,7 +388,7 @@ export function mount(canvas, ctx = {}) {
   const BACKUP_PTS = [[BACKUP.x, F + 0.34, BACKUP.z], [BACKUP.x, -0.1, BACKUP.z], [BACKUP.x, 0.44, BACKUP.z], [0.418, 0.52, -0.105], [0.462, 0.6, -0.145], [RISER.x - 0.012, 0.655, RISER.z]];
   const backupCurve = smooth(BACKUP_PTS);
   backup.add(clearTube(backupCurve, 0.022, 90));
-  backup.add(waterTube(line([BACKUP.x, BACKUP_VALVE_Y, BACKUP.z], [BACKUP.x, 0.44, BACKUP.z]), 0.015, 4));
+  backup.add(waterTube(smooth(samples(backupCurve, 120).filter((p) => p[1] >= BACKUP_VALVE_Y)), 0.015, 60));
   const backupValve = checkValve(BACKUP.x, BACKUP_VALVE_Y, BACKUP.z, 0.018);
   backup.add(backupValve.group);
   const BF = { x: BACKUP.x, z: -0.02 };
@@ -389,7 +407,7 @@ export function mount(canvas, ctx = {}) {
   battery.add(plate(0.33, 0.03, 0.21, [BAT.x, 0.212, BAT.z], "graphite"));                    // lid
   battery.add(rod(0.012, 0.02, [BAT.x - 0.1, 0.236, BAT.z], "y", "clayLight"));
   battery.add(rod(0.012, 0.02, [BAT.x + 0.1, 0.236, BAT.z], "y", "clayLight"));
-  battery.add(pipe({ points: [[BAT.x - 0.1, 0.24, BAT.z], [BAT.x - 0.17, 0.2, BAT.z + 0.02], [BAT.x - 0.2, 0.05, BAT.z + 0.03], [0.68, 0.012, -0.3], [0.52, 0.018, -0.262], [0.44, -0.08, -0.2], [0.41, -0.3, -0.13], [BACKUP.x, F + 0.34, BACKUP.z - 0.02]], r: 0.007, tone: "graphite", flanges: false, tubularSegments: 80, radialSegments: 8 }));
+  battery.add(darkTint(pipe({ points: [[BAT.x - 0.1, 0.24, BAT.z], [BAT.x - 0.17, 0.2, BAT.z + 0.02], [BAT.x - 0.2, 0.05, BAT.z + 0.03], [0.68, 0.012, -0.3], [0.52, 0.018, -0.262], [0.44, -0.08, -0.2], [0.41, -0.3, -0.13], [BACKUP.x, F + 0.34, BACKUP.z - 0.02]], r: 0.008, tone: "graphite", flanges: false, tubularSegments: 80, radialSegments: 8 })));
   const batteryLamp = glow(new THREE.SphereGeometry(0.018, 14, 10), FLOW.power);
   batteryLamp.position.set(BAT.x, 0.16, BAT.z + 0.102); batteryLamp.visible = false;
   battery.add(rod(0.022, 0.006, [BAT.x, 0.16, BAT.z + 0.1], "z", "graphite"), batteryLamp);
@@ -399,8 +417,8 @@ export function mount(canvas, ctx = {}) {
   const power = new THREE.Group(); power.name = "part_power";
   const OUTLET_Z = -0.44;
   power.add(block(0.016, 0.13, 0.085, [0.008, 1.2, OUTLET_Z], "clayLight"));                  // wall outlet
-  power.add(block(0.03, 0.05, 0.05, [0.03, 1.18, OUTLET_Z], "graphite"));                     // plug
-  power.add(pipe({ points: [[MAIN.x, F + 0.325, MAIN.z - 0.03], [MAIN.x + 0.01, -0.22, -0.17], [MAIN.x + 0.02, -0.03, -0.205], [MAIN.x + 0.02, 0.022, -0.255], [0.5, 0.012, -0.4], [0.16, 0.012, OUTLET_Z], [0.05, 0.05, OUTLET_Z], [0.034, 0.4, OUTLET_Z], [0.034, 1.16, OUTLET_Z]], r: 0.007, tone: "graphite", flanges: false, tubularSegments: 110, radialSegments: 8 }));
+  power.add(darkTint(block(0.03, 0.05, 0.05, [0.03, 1.18, OUTLET_Z], "graphite")));                     // plug
+  power.add(darkTint(pipe({ points: [[MAIN.x, F + 0.325, MAIN.z - 0.03], [MAIN.x + 0.01, -0.22, -0.17], [MAIN.x + 0.02, -0.03, -0.205], [MAIN.x + 0.02, 0.022, -0.255], [0.5, 0.012, -0.4], [0.16, 0.012, OUTLET_Z], [0.05, 0.05, OUTLET_Z], [0.034, 0.4, OUTLET_Z], [0.034, 1.16, OUTLET_Z]], r: 0.008, tone: "graphite", flanges: false, tubularSegments: 110, radialSegments: 8 })));
   const mainsLamp = glow(new THREE.SphereGeometry(0.014, 14, 10), 0x57e389);
   mainsLamp.position.set(0.02, 1.245, OUTLET_Z);
   power.add(mainsLamp);

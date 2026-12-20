@@ -49,13 +49,17 @@ const STEPS = [
     tab: "Float",
     title: "Rising water lifts a float",
     narration:
-      "The sump pit is a plastic liner set into the floor. In this model it is 0.75 metres deep. Water from the weeping tile collects in it and the level rises. A float rides on the water and slides up a rod. At the top of its travel the float closes a switch, and the switch starts the pump. With 20 litres a minute coming in, the float takes about 1.6 minutes to rise from its bottom stop to the switch.",
+      "The sump pit is a plastic liner set into the floor. Its cover is left off here so you can see inside. In this model it is 0.75 metres deep. Water from the weeping tile collects in it and the level rises. A float rides on the water and slides up a rod. At the top of its travel the float closes a switch, and the switch starts the pump. With 20 litres a minute coming in, the float takes about 1.6 minutes to rise from its bottom stop to the switch.",
+    narrationByVariant: {
+      outage:
+        "The sump pit is a plastic liner set into the floor. Its cover is left off here so you can see inside. In this model it is 0.75 metres deep. Water from the weeping tile collects in it and the level rises. A float rides on the water and slides up a rod. At the top of its travel it closes a switch that starts a pump. The power is out, so the large float reaches its switch but the main pump cannot start. The backup pump has its own small float, set 0.1 metres higher. With 20 litres a minute coming in, that float takes about 1.6 minutes to rise from its bottom stop to its switch.",
+    },
     focus: ["float", "water", "pit", "inlet_flow"],
     accents: { float: "orange", water: "cobalt", pit: "teal", inlet_flow: "cobalt" },
     reveal: ALL_PARTS,
-    camera: { preset: "float", zoom: 1.25 },
+    camera: { preset: "float", zoom: 1.1 },
     callouts: [
-      { target: "float", label: "Float switch", place: "left" },
+      { target: "float", label: "Main float", place: "left" },
       { target: "pit", label: "Pit liner", place: "left" },
     ],
     tryOut: null,
@@ -65,17 +69,17 @@ const STEPS = [
     tab: "Pump",
     title: "The pump pushes the water up the discharge pipe",
     narration:
-      "The pump sits under water at the bottom of the pit. Its sealed electric motor spins a wheel called an impeller, which drives the water up the discharge pipe. On mains power in this model, the pump moves 120 litres a minute up a lift of 3 metres. Just above the pit is a check valve, a flap that lets water pass upward only. When the pump stops, the flap closes and holds about 2.5 litres in the pipe so it cannot fall back.",
+      "The pump sits in the water at the bottom of the pit. Its sealed electric motor spins a wheel called an impeller, which drives the water up the discharge pipe. On house power in this model, the pump moves 120 litres a minute up a lift of 3 metres. Just above the pit is a check valve, a flap that lets water pass upward only. When the pump stops, the flap closes and holds about 2.5 litres in the pipe so it cannot fall back. The smaller pump beside the main pump is a battery backup for power outages.",
     narrationByVariant: {
       outage:
-        "The power is out, so the main pump cannot run. A smaller backup pump stands beside it and runs from a battery. Its float is set higher, so it starts only when the main pump has not kept the water down. In this model the backup pump moves 50 litres a minute up the same lift of 3 metres. It has its own check valve, a flap that lets water pass upward only.",
+        "The power is out, so the main pump cannot run. A smaller backup pump stands beside it and runs from a battery. Its float is set higher, so it starts only when the main pump has not kept the water down. In this model the backup pump moves 50 litres a minute up the same lift of 3 metres. It has its own check valve below the main one, a flap that lets water pass upward only.",
     },
     focus: ["pump", "check_valve", "discharge", "discharge_flow", "water", "backup"],
     accents: { pump: "orange", check_valve: "orange", discharge: "cobalt", discharge_flow: "cobalt", water: "cobalt", backup: "teal" },
     reveal: ALL_PARTS,
-    camera: { preset: "pump", zoom: 1.12 },
+    camera: { preset: "pump", zoom: 1.1 },
     callouts: [
-      { target: "pump", label: "Pump", place: "left" },
+      { target: "pump", label: "Main pump", place: "left" },
       { target: "check_valve", label: "Check valve", place: "left" },
     ],
     tryOut: null,
@@ -85,9 +89,13 @@ const STEPS = [
     tab: "The cycle",
     title: "The water goes outdoors and the cycle starts again",
     narration:
-      "The discharge pipe climbs the basement wall and passes out above ground through the rim joist, the board on top of the foundation wall. Outdoors it ends on a splash pad, on ground that slopes away from the house. As the pit empties the float drops, the switch opens and the pump stops. Then the pit fills and it all repeats. On mains power with 20 litres a minute coming in, the pump runs about 19 seconds each time.",
-    focus: ["outlet", "rim", "discharge", "discharge_flow", "water", "float"],
-    accents: { outlet: "orange", rim: "orange", discharge: "cobalt", discharge_flow: "cobalt", water: "cobalt", float: "orange" },
+      "The discharge pipe rises from the pit to the ceiling of the basement. There it turns and passes out above ground through the rim joist, the board on top of the foundation wall. Outdoors it ends on a splash pad, on ground that slopes away from the house. As the pit empties the float drops, the switch opens and the pump stops. Then the pit fills and it all repeats. On house power with 20 litres a minute coming in, the pump runs about 19 seconds each time.",
+    narrationByVariant: {
+      outage:
+        "The discharge pipe rises from the pit to the ceiling of the basement. There it turns and passes out above ground through the rim joist, the board on top of the foundation wall. Outdoors it ends on a splash pad, on ground that slopes away from the house. As the pit empties the backup pump's float drops, its switch opens and the pump stops. Then the pit fills and it all repeats. On a power outage with 20 litres a minute coming in, the backup pump runs about 64 seconds each time.",
+    },
+    focus: ["outlet", "rim", "discharge", "discharge_flow", "water"],
+    accents: { outlet: "orange", rim: "orange", discharge: "cobalt", discharge_flow: "cobalt", water: "cobalt" },
     reveal: ALL_PARTS,
     camera: { preset: "outlet", zoom: 0.48 },
     callouts: [
@@ -101,15 +109,15 @@ const STEPS = [
     tab: "Try it",
     title: "When the pump cannot keep up",
     narration:
-      "A storm is now sending 60 litres a minute into the pit. The main pump can move 120, so it keeps up. Ice or debris in the discharge line can hold the water back. Once the pump moves less than the storm brings in, the pit rises past the float and spills onto the floor. Open Tune and raise Blocked line to see it happen.",
+      "A storm is now sending 60 litres a minute into the pit. The main pump can move 120, so it keeps up. Ice or debris in the discharge line can hold the water back. Once the main pump moves less than the storm brings in, the pit keeps rising. In a real pit the backup pump would start when the water reached its float. This model leaves the backup out while the power is on, so here the pit spills onto the floor. Open Tune and raise Blocked line to see it happen.",
     narrationByVariant: {
       outage:
-        "A storm is now sending 60 litres a minute into the pit and the power is out. The backup pump moves only 50, so it is already falling behind and the pit spills onto the floor. Open Tune and lower Inflow until the backup pump keeps up. Then raise Blocked line to see ice or debris in the discharge line hold it back again.",
+        "A storm is now sending 60 litres a minute into the pit and the power is out. With a clear line the backup pump moves only 50, so it is already falling behind and the pit spills onto the floor. Open Tune and lower Inflow until the backup pump keeps up. Then raise Blocked line to see ice or debris in the discharge line hold it back again.",
     },
     variant: "mains",
     sim: { inflowLpm: 60 },
-    focus: ["pump", "backup", "battery", "outlet", "water", "discharge", "discharge_flow"],
-    accents: { pump: "orange", backup: "teal", battery: "teal", outlet: "orange", water: "cobalt", discharge: "cobalt", discharge_flow: "cobalt" },
+    focus: ["backup", "battery", "outlet", "water", "discharge", "discharge_flow"],
+    accents: { backup: "orange", battery: "orange", outlet: "orange", water: "cobalt", discharge: "cobalt", discharge_flow: "cobalt" },
     reveal: ALL_PARTS,
     camera: { preset: "storm", zoom: 0.48 },
     callouts: [
@@ -132,8 +140,8 @@ await buildLesson({
   description: "An interactive 3D lesson on how a sump pit and pump collect groundwater from around a foundation and send it outdoors.",
   home: { href: "../model.html#drainage--rain", label: "Drainage" },
   variants: [
-    { name: "mains", label: "Mains power", defaults: { inflowLpm: 20, blockedPct: 0 } },
-    { name: "outage", label: "Power cut", defaults: { inflowLpm: 20, blockedPct: 0 } },
+    { name: "mains", label: "House power", defaults: { inflowLpm: 20, blockedPct: 0 } },
+    { name: "outage", label: "Power outage", defaults: { inflowLpm: 20, blockedPct: 0 } },
   ],
   controls: [
     { id: "inflowLpm", label: "Inflow", min: 0, max: 150, step: 1, unit: "L/min" },
