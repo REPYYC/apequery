@@ -65,8 +65,8 @@
       "steps": [
         1
       ],
-      "text": "A drilled well is a narrow hole lined with steel pipe called casing. It reaches a layer of sand, gravel or rock that holds water, called an aquifer. Water enters through a slotted screen at the bottom, as drawn here, or through an open hole in many wells finished in rock.",
-      "basis": "General description of a drilled water well; not pinned to a source text. Many wells, including many on acreages near Calgary, are finished in bedrock with an open hole or a perforated liner below the casing instead of a screen. Casing material and depth follow provincial water well rules."
+      "text": "A drilled well is a narrow hole lined with steel or plastic pipe called casing. It reaches a layer of sand, gravel or rock that holds water, called an aquifer. Water enters through a slotted screen at the bottom, as drawn here, or through an open hole in many wells finished in rock.",
+      "basis": "General description of a drilled water well; not pinned to a source text. Many wells, including many on acreages near Calgary, are finished in bedrock with an open hole or a perforated liner below the casing instead of a screen. Casing material and depth follow provincial water well rules. Both steel and plastic casing are common; the casing is drawn here as steel."
     },
     {
       "id": "submersible",
@@ -360,7 +360,7 @@
         5
       ],
       "text": "This lesson counts more than 20 pump starts an hour as short cycling.",
-      "basis": "A limit chosen for the lesson. Pump makers set their own limits on starts, which differ with motor size, and many installers also aim for each run to last at least a minute or two."
+      "basis": "A limit chosen for the lesson. Pump makers set their own limits on starts, which differ with motor size, and many installers also aim for each run to last at least a minute or two. Some makers state their limit per day rather than per hour, so the 20 an hour line stands for a busy hour of water use."
     },
     {
       "id": "challenge",
@@ -381,6 +381,15 @@
           "min": 20.1
         }
       ]
+    },
+    {
+      "id": "air-charge",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "The air charge is the air pressure in the tank when it holds no water. It is usually set a little below the cut-in pressure.",
+      "basis": "General description of a bladder pressure tank; not pinned to a source text. Installers check the charge with the pump off and the tank drained. In this model the healthy tank's 265 kPa charge sits 15 kPa below the 280 kPa cut-in."
     }
   ],
   "coverage": [
@@ -499,14 +508,16 @@
         "short-cycling",
         "air-loss",
         "healthy-limit",
-        "threshold"
+        "threshold",
+        "air-charge"
       ],
       "variant.waterlogged": [
         "short-cycling",
         "air-loss",
         "waterlogged-preset",
         "waterlogged-starts",
-        "one-tap"
+        "one-tap",
+        "air-charge"
       ],
       "callout.0": [
         "drawing"

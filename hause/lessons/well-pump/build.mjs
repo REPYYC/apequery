@@ -37,14 +37,14 @@ const STEPS = [
     tab: "Well",
     title: "A pump hangs near the bottom of a drilled well",
     narration:
-      "A drilled well is a narrow hole lined with steel pipe called casing. It reaches a layer of sand, gravel or rock that holds water, called an aquifer. In this drawing water seeps in through a slotted screen at the bottom. Many wells in rock have an open hole there instead. The submersible pump hangs just above the screen, so water flowing up past its sealed motor keeps it cool. In this model it pushes 40 litres a minute up the drop pipe it hangs from. A check valve, often in the pump, stops the water running back down. A real well is far deeper than drawn here, often tens of metres.",
+      "A drilled well is a narrow hole lined with steel or plastic pipe called casing. It reaches a layer of sand, gravel or rock that holds water, called an aquifer. In this drawing water seeps in through a slotted screen at the bottom. Many wells in rock have an open hole there instead. The submersible pump hangs just above the screen, so water flowing up past its sealed motor keeps it cool. In this model it pushes 40 litres a minute up the drop pipe it hangs from. A check valve, often in the pump, stops the water running back down. A real well is far deeper than drawn here, often tens of metres.",
     focus: ["pump", "casing", "drop_pipe", "well_water", "well_flow"],
     accents: { pump: "orange", casing: "teal", drop_pipe: "cobalt", well_water: "cobalt", well_flow: "cobalt" },
     reveal: ALL_PARTS,
     camera: { preset: "well", zoom: 0.54 },
     callouts: [
       { target: "pump", label: "Submersible pump", place: "left" },
-      { target: "casing", label: "Steel casing", place: "left" },
+      { target: "casing", label: "Well casing", place: "left" },
     ],
     tryOut: null,
   },
@@ -89,10 +89,10 @@ const STEPS = [
     tab: "Switch",
     title: "A pressure switch starts and stops the pump",
     narration:
-      "A pressure switch on the pipe below the tank senses the water pressure. When it falls to 280 kilopascals, or kPa, the switch starts the pump. That is about 40 pounds per square inch, or psi, the unit on many gauges. It is called the cut-in pressure. At 420 kPa, about 60 psi, the cut-out pressure, the switch stops it. The gauge needle swings between the two. If the switch ever failed to stop the pump, the relief valve could open at 520 kPa. With one tap running at 6 litres a minute, the pump in this model runs for about 56 seconds, then rests for about 5.3 minutes.",
+      "A pressure switch on the pipe that feeds the tank senses the water pressure. When it falls to 280 kilopascals, or kPa, the switch starts the pump. That is about 40 pounds per square inch, or psi, the unit on many gauges. It is called the cut-in pressure. At 420 kPa, about 60 psi, the cut-out pressure, the switch stops it. The gauge needle swings between the two. If the switch ever failed to stop the pump, the relief valve could open at 520 kPa. With one tap running at 6 litres a minute, the pump in this model runs for about 56 seconds, then rests for about 5.3 minutes.",
     narrationByVariant: {
       waterlogged:
-        "A pressure switch on the pipe below the tank senses the water pressure. When it falls to 280 kilopascals, or kPa, the switch starts the pump. That is about 40 pounds per square inch, or psi, the unit on many gauges. It is called the cut-in pressure. At 420 kPa, about 60 psi, the cut-out pressure, the switch stops it. The gauge needle swings between the two. If the switch ever failed to stop the pump, the relief valve could open at 520 kPa. With one tap running at 6 litres a minute, the pump in this model runs for about 30 seconds, then rests for only about 2.8 minutes.",
+        "A pressure switch on the pipe that feeds the tank senses the water pressure. When it falls to 280 kilopascals, or kPa, the switch starts the pump. That is about 40 pounds per square inch, or psi, the unit on many gauges. It is called the cut-in pressure. At 420 kPa, about 60 psi, the cut-out pressure, the switch stops it. The gauge needle swings between the two. If the switch ever failed to stop the pump, the relief valve could open at 520 kPa. With one tap running at 6 litres a minute, the pump in this model runs for about 30 seconds, then rests for only about 2.8 minutes.",
     },
     focus: ["switch", "gauge", "relief", "tee", "house_flow"],
     accents: { switch: "orange", gauge: "teal", relief: "ember", tee: "cobalt", house_flow: "cobalt" },
@@ -109,10 +109,10 @@ const STEPS = [
     tab: "Try it",
     title: "How a waterlogged tank pushes the pump toward short cycling",
     narration:
-      "When the tank gives only a little water each time, the pump has to start again and again in short bursts. This is called short cycling. Each start heats the pump motor and wears the switch, so a short cycling pump can fail early. Over time a tank slowly loses its air. One that holds too much water is called waterlogged. In this model a healthy tank never gets past 20 starts an hour, whatever the water use. Open Tune and lower Tank air charge first, then change Water use.",
+      "When the tank gives only a little water each time, the pump has to start again and again in short bursts. This is called short cycling. Each start heats the pump motor and wears the switch, so a short cycling pump can fail early. The air charge is the air pressure in the tank when it holds no water. It is usually set a little below the cut-in pressure. Over time a tank slowly loses its air. One that holds too much water is called waterlogged. In this model a healthy tank never gets past 20 starts an hour, whatever the water use. Open Tune and lower Tank air charge first, then change Water use.",
     narrationByVariant: {
       waterlogged:
-        "When the tank gives only a little water each time, the pump has to start again and again in short bursts. This is called short cycling. Each start heats the pump motor and wears the switch, so a short cycling pump can fail early. This tank has lost much of its air and holds too much water, so it is called waterlogged. In this model it already starts the pump 18.1 times an hour with one tap running. Open Tune and raise Water use a little.",
+        "When the tank gives only a little water each time, the pump has to start again and again in short bursts. This is called short cycling. Each start heats the pump motor and wears the switch, so a short cycling pump can fail early. The air charge is the air pressure in the tank when it holds no water. It is usually set a little below the cut-in pressure. This tank has lost much of its air and holds too much water, so it is called waterlogged. In this model it already starts the pump 18.1 times an hour with one tap running. Open Tune and raise Water use a little.",
     },
     focus: ["tank_air", "bladder", "switch", "house_flow"],
     accents: { tank_air: "orange", bladder: "cobalt", switch: "orange", house_flow: "cobalt" },
