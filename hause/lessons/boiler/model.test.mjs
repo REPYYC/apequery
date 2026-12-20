@@ -165,6 +165,54 @@ describe("boiler simulation model", () => {
     assert.equal(simModel({ supplyTempC: 85 }, "radiators").atFullFire, false); // 0.2 x 65 = 13 kW
   });
 
+  it("heat is in proportion to flow and to temperature drop (double either one and the heat doubles)", () => {
+    // In-floor has twice the radiator flow (17.2 vs 8.6 L/min) and half the drop (10 vs 20 K), so the same 12 kW.
+    const rad = simModel({}, "radiators"), flr = simModel({}, "infloor");
+    assert.equal(flr.flowLpm, 2 * rad.flowLpm);
+    assert.equal(rad.tempDropC, 2 * flr.tempDropC);
+    assert.equal(rad.heatKW, flr.heatKW);
+    // heat / (flow x drop) is the same constant, 4.186 / 60 = 0.0698, wherever the boiler is below full output
+    for (const variant of Object.keys(VARIANTS)) {
+      for (let supply = 30; supply <= 85; supply += 5) {
+        const s = simModel({ supplyTempC: supply }, variant);
+        assert.ok(Math.abs(s.heatKW / (s.flowLpm * s.tempDropC) - 4.186 / 60) < 0.002, `${variant} ${supply}`);
+      }
+    }
+  });
+
+  it("-30 C is the design day; the Outdoors slider goes colder, where the radiators fall short", () => {
+    // design day: 80 C supply gives exactly the 12 kW the house loses at -30 C
+    const design = simModel({ supplyTempC: 80, outdoorTempC: -30 }, "radiators");
+    assert.equal(design.loadKW, 12);
+    assert.equal(design.keepsUp, true);
+    // at -35 C the house needs 0.24 x 55 = 13.2 kW; the hottest radiator water, 85 C, gives 0.2 x 65 = 13 kW
+    const colder = simModel({ supplyTempC: 85, outdoorTempC: -35 }, "radiators");
+    assert.equal(colder.loadKW, 13.2);
+    assert.equal(colder.heatKW, 13);
+    assert.equal(colder.keepsUp, false);
+  });
+
+  it("in-floor water gets no hotter above a 70 C setting, because the boiler is at full output", () => {
+    const at70 = simModel({ supplyTempC: 70 }, "infloor");
+    for (let supply = 71; supply <= 85; supply++) {
+      const s = simModel({ supplyTempC: supply }, "infloor");
+      assert.equal(s.atFullFire, true);
+      assert.equal(s.supplyActualC, 70);
+      assert.equal(s.returnTempC, at70.returnTempC);
+      assert.equal(s.efficiencyPct, at70.efficiencyPct);
+    }
+  });
+
+  it("the loop pressure stays well below the relief setting at every slider setting", () => {
+    let max = 0;
+    for (const variant of Object.keys(VARIANTS))
+      for (let supply = 30; supply <= 85; supply++)
+        for (let outdoor = -35; outdoor <= 10; outdoor += 5) max = Math.max(max, simModel({ supplyTempC: supply, outdoorTempC: outdoor }, variant).pressureKPa);
+    // hottest case: radiators at 85 C, average water 74.2 C -> 122.1 kPa against 207 kPa
+    assert.equal(max, 122.1);
+    assert.ok(max < 123 && max < SPEC.reliefKPa);
+  });
+
   it("clamps bad input", () => {
     const s = simModel({ supplyTempC: Number.NaN, outdoorTempC: 9999 }, "nope");
     assert.equal(s.variant, "radiators");

@@ -16,20 +16,28 @@ import { FLOW, glow, plate, rod, sceneHandle, solid } from "../_shared/scene-kit
  *     top and turns out through the wall. Water that condenses drips into the sump under the coil and drains
  *     through a trap and a tube to a floor drain.
  *   - Water side: return water enters the BOTTOM of the coil, where the exhaust is coolest, and leaves hot
- *     from the TOP (counterflow). Supply runs down the right side of the case and out the bottom.
+ *     from the TOP (counterflow). Supply runs down the right side of the case and out the bottom. The return
+ *     comes up through the case bottom, passes under the condensate sump, rises outside the shell on the
+ *     right and goes in through the shell wall to the end of the bottom turn. It never touches the sump.
+ *   - Exhaust path: from the flame it spreads outward through the gaps between the coil turns into the narrow
+ *     space between the coil and the shell, sinks down that space below the bottom turn, and leaves through
+ *     the flue outlet at the left rear.
  *   - Outside, in flow order: supply pipe with the relief valve close to the boiler, pressure gauge, tee to
  *     the expansion tank, circulator (it pumps away from the tank), then the radiator (in at the top, out at
  *     the bottom) or the in-floor tubing, then the return pipe back along the floor to the boiler.
  *   - Every pipe passes through the case bottom or top in a collar. Gas, exhaust and intake pass through the
- *     mounting board and the wall in collars. The relief valve pipe ends open, just above the floor.
+ *     mounting board and the wall in collars. The relief valve pipe ends in an open end fitting, just above the floor.
  *   - The boiler hangs on a mounting board that is fixed to the wall. Just under the case the supply, the
  *     return and the condensate tube each have a union (a joint that unscrews). The two close-up steps show
  *     only the board, the boiler and the pipes down to those unions; the wall, the loop and the drain line
- *     are separate parts (wall, supply_run, return_run, drain_line) that the wide steps bring back.
+ *     are separate parts (wall, supply_run, return_run, drain_line) that the wide steps bring back. The close-ups
+ *     show a faint short stub of each pipe below its union instead (pipe_stubs), so the pipes do not stop dead.
  *   - Canonical numbers used by the model: 12 kW to the rooms at both presets; radiators 80 C out and 60 C
  *     back at 8.6 L/min; in-floor 45 C out and 35 C back at 17.2 L/min; exhaust dew point about 55 C.
  *   - Colours follow the house model: supply water red-orange, return water amber, gas yellow, outdoor air
- *     mint, exhaust red fading to pale grey, condensate light blue.
+ *     mint, exhaust red fading to pale grey, condensate light blue. Two are set locally so they do not look
+ *     alike here: the return amber is pushed a little toward yellow, and the hot exhaust toward rose, so it
+ *     cannot be mistaken for the red supply water.
  *
  * Coordinates: 1 unit is about 0.3 m. Y is up, the floor is at Y -2.2. The wall is at the back (-Z) and the
  * camera looks from +Z. The boiler case runs X -2.45..-0.55, Y -0.2..2.3, Z -0.66..0.5 with its front open.
@@ -84,6 +92,9 @@ const PIPE_Z = 0.1;                                              // the loop pip
 const SUPPLY_X = -0.78, RETURN_X = -1.22, GAS_X = -2.26, DRAIN_X = -2.05, FLUE_X = -2.18, INTAKE_X = -0.85, VENT_Z = -0.36;
 const SUPPLY_Y = -0.9, RETURN_Y = -2.0, FLOOR_Y = -2.2, UNION_Y = -0.33, STUB_END = UNION_Y - 0.04;
 const R_WATER = 0.055;
+const RISER_X = -0.93;                                           // where the return rises, outside the heat exchanger shell
+// local flow colours (see the header): return water further from the supply red, hot exhaust apart from both
+const WARM_WATER = 0xffb43c, HOT_EXHAUST = 0xd8457c;
 const TANK = { x: -0.08, yTop: -1.14, yBot: -1.72, r: 0.34 };
 const PUMP = { x: 0.55 };
 const RAD = { x0: 1.3, x1: 3.1, yTop: -0.75, yBot: -1.95 };
@@ -158,7 +169,7 @@ export function mount(canvas, ctx = {}) {
     turn.position.set(HX.x, y, HX.z);
     hx.add(turn);
     [A_START, A_START + ARC].forEach((a, e) => {
-      const cap = glow(new THREE.CircleGeometry(COIL_TUBE * 0.82, 20), mixHex(FLOW.warmWater, FLOW.hotWater, i / (COIL_Y.length - 1)));
+      const cap = glow(new THREE.CircleGeometry(COIL_TUBE * 0.82, 20), mixHex(WARM_WATER, FLOW.hotWater, i / (COIL_Y.length - 1)));
       const t = new THREE.Vector3(-Math.sin(a), 0, Math.cos(a)).multiplyScalar(e === 0 ? -1 : 1);
       cap.position.set(HX.x + COIL_R * Math.cos(a), y, HX.z + COIL_R * Math.sin(a)).addScaledVector(t, 0.003);
       cap.lookAt(cap.position.clone().add(t));
@@ -208,6 +219,7 @@ export function mount(canvas, ctx = {}) {
   const elbow = (x) => [[x, 2.6, VENT_Z], [x, 2.72, -0.38], [x, 2.8, -0.48], [x, 2.82, -0.6], [x, 2.82, -0.72]];
   intake.add(pipe({ points: elbow(INTAKE_X), r: 0.1, tone: "clayLight", flanges: false, roughness: 0.4, metalness: 0.02 }));
   intake.add(collar(INTAKE_X, 2.82, -0.68, 0.14, "z"));
+  intake.add(plate(0.36, 0.36, 0.02, [INTAKE_X, 2.82, -0.665], "clayDark"));             // wall plate where it goes through the wall
   const intakeAir = flowRibbon({
     curves: [[[INTAKE_X, 2.8, -0.56], [INTAKE_X, 2.72, -0.4], [INTAKE_X + 0.01, 2.5, -0.33], [INTAKE_X + 0.01, 2.3, -0.33], [-0.88, 2.15, -0.2], [-0.97, 2.07, -0.09], [-1.2, 2.06, HX.z]]],
     radius: 0.028, color: FLOW.freshAir, speed: 0.6, particleCount: 10, opacity: 0.85,
@@ -224,17 +236,36 @@ export function mount(canvas, ctx = {}) {
   flue.add(rod(0.1, 0.02, [FLUE_X, 0.61, VENT_Z], "y", "clayLight"));
   flue.add(pipe({ points: elbow(FLUE_X), r: 0.1, tone: "clayLight", flanges: false, roughness: 0.4, metalness: 0.02 }));
   flue.add(collar(FLUE_X, 2.82, -0.68, 0.14, "z"));
+  flue.add(plate(0.36, 0.36, 0.02, [FLUE_X, 2.82, -0.665], "clayDark"));                 // wall plate where it goes through the wall
   stage.registerPart("flue", flue, { anchor: [-2.11, 2.5, -0.29], accent: "gold" });
 
-  const exhaustPath = (ax, az) => [
-    [HX.x + ax * 0.6, 1.82, HX.z + az * 0.6], [HX.x + ax, 1.6, HX.z + az], [HX.x + ax, 1.0, HX.z + az], [HX.x + ax * 0.6, 0.74, HX.z + az * 0.6],
-    [-1.68, 0.7, -0.14], [-1.9, 0.74, -0.25], [-2.08, 0.76, -0.32], [FLUE_X + 0.015, 0.95, -0.33], [FLUE_X + 0.015, 1.6, -0.33], [FLUE_X + 0.015, 2.55, -0.33],
-    [FLUE_X, 2.74, -0.4], [FLUE_X, 2.8, -0.56],
+  // Exhaust: from the flame, out through a gap between two coil turns (gy, halfway between turns), down the
+  // narrow space between the coil (outer radius 0.44) and the shell (inner radius 0.47), round under the
+  // bottom turn to the flue outlet at the left rear (angle about 203 degrees), then up the flue and outdoors.
+  // Angles are measured with X = cos and Z = sin about the heat exchanger axis, so +Z (the camera) is 90.
+  const P = (r, deg, y) => { const a = THREE.MathUtils.degToRad(deg); return [HX.x + r * Math.cos(a), y, HX.z + r * Math.sin(a)]; };
+  const FLUE_TAIL = [[-1.9, 0.7, -0.25], [-2.08, 0.74, -0.32], [FLUE_X + 0.015, 0.95, -0.33], [FLUE_X + 0.015, 1.6, -0.33], [FLUE_X + 0.015, 2.55, -0.33], [FLUE_X, 2.74, -0.4], [FLUE_X, 2.8, -0.56]];
+  // The coil turns run from 140 round the back to 370 (10) degrees; the camera side between is cut away. Two
+  // ribbons leave just inside each cut end, where the camera sees them slip between the turns and drop down
+  // beside the coil. On the right they swing round the back above the return pipe (which comes in at 0
+  // degrees, y 0.80) before they sink to the outlet.
+  const exhaustPath = (deg, ys, gy, around, yLow = 0.71) => [
+    P(0.17, deg, ys), P(0.3, deg, gy + 0.03), P(0.38, deg, gy), P(0.455, deg, gy - 0.03), P(0.455, deg, (gy + yLow) / 2), P(0.455, deg, yLow),
+    ...around.map((a, i) => P(0.455, a, yLow + ((0.69 - yLow) * (i + 1)) / around.length)), ...FLUE_TAIL,
   ];
+  const GAP = (i) => (COIL_Y[i] + COIL_Y[i + 1]) / 2;                                    // the gap above turn i
   const exhaust = flowRibbon({
-    curves: [exhaustPath(0.07, 0.25), exhaustPath(0.19, 0.17)],
-    radius: 0.028, color: FLOW.flueCool, colorStops: { start: FLOW.flueHot, mid: FLOW.flueCool, end: FLOW.flueCool, midAt: 0.32 },
-    speed: 0.8, particleCount: 20, opacity: 0.85,
+    curves: [
+      exhaustPath(148, 1.66, GAP(4), [170, 190]),
+      exhaustPath(148, 1.42, GAP(2), [170, 190]),
+      exhaustPath(4, 1.6, GAP(3), [330, 290, 250, 220], 1.0),
+      exhaustPath(4, 1.4, GAP(1), [330, 290, 250, 220], 0.92),
+      exhaustPath(148, 1.36, GAP(0), [170, 190]),
+      exhaustPath(4, 1.52, GAP(2), [330, 290, 250, 220], 0.96),
+      exhaustPath(280, 1.5, GAP(0), [250, 225]),
+    ],
+    radius: 0.027, color: FLOW.flueCool, colorStops: { start: HOT_EXHAUST, mid: FLOW.flueCool, end: FLOW.flueCool, midAt: 0.34 },
+    speed: 0.8, particleCount: 56, opacity: 1,
   });
   const flueFlow = new THREE.Group(); flueFlow.add(exhaust.group);
   stage.registerPart("flue_flow", flueFlow, { anchor: [-1.42, 1.1, 0.18], accent: "ember" });
@@ -291,25 +322,56 @@ export function mount(canvas, ctx = {}) {
 
   /* ---------------------------------------------------------------- return pipe: cooler water back to the boiler */
   const ret = new THREE.Group(); ret.name = "part_return_pipe";
-  ret.add(rod(R_WATER, 0.56 - STUB_END, [RETURN_X, (0.56 + STUB_END) / 2, PIPE_Z], "y", "clayMid")); // from the union, through the case bottom, up into the bottom of the coil
-  ret.add(collar(RETURN_X, 0.55, PIPE_Z, 0.08));
+  // From the union, up through the case bottom, across under the condensate sump (which ends at y 0.42), up
+  // outside the shell (radius 0.5, so x -0.93 clears it) and in through the shell wall to the end of the bottom
+  // coil turn at y 0.80, angle 0, next to its amber end.
+  const BOTTOM_TURN = COIL_Y[0];
+  const R_PATH = [[RETURN_X, -0.2, PIPE_Z], [RETURN_X, 0.25, PIPE_Z], [RISER_X, 0.25, PIPE_Z], [RISER_X, BOTTOM_TURN, PIPE_Z], [-1.0, BOTTOM_TURN, -0.04], [-1.1, BOTTOM_TURN, HX.z]];
+  ret.add(tube(R_PATH, R_WATER));
+  ret.add(rod(R_WATER, -0.2 - STUB_END, [RETURN_X, (STUB_END - 0.2) / 2, PIPE_Z], "y", "clayMid")); // stub under the case
+  ret.add(rod(0.075, 0.05, [-1.0, BOTTOM_TURN, -0.04], "x", "clayDark"));               // grommet where it passes through the shell
   ret.add(union(RETURN_X, PIPE_Z, 0.085));
   const returnFlow = flowRibbon({
-    curves: [beside([[RETURN_X, -0.1, PIPE_Z], [RETURN_X, 0.5, PIPE_Z]], R_WATER)],
-    radius: 0.03, color: FLOW.warmWater, speed: 0.7, particleCount: 6, opacity: 0.9,
+    curves: [beside(route([[RETURN_X, -0.1, PIPE_Z], ...R_PATH.slice(1, 4), [RISER_X, BOTTOM_TURN + 0.02, 0.0]]), R_WATER)],
+    radius: 0.03, color: WARM_WATER, speed: 0.7, particleCount: 10, opacity: 0.9,
   });
   ret.add(returnFlow.group);
-  stage.registerPart("return_pipe", ret, { anchor: [RETURN_X, 0.22, PIPE_Z + 0.06], accent: "gold" });
+  stage.registerPart("return_pipe", ret, { anchor: [RISER_X, 0.5, PIPE_Z + 0.06], accent: "gold" });
 
   // the rest of the return: back along the floor from the emitter and up to the union under the boiler
   const returnRun = new THREE.Group(); returnRun.name = "part_return_run";
   returnRun.add(tube([[0.75, RETURN_Y, PIPE_Z], [RETURN_X, RETURN_Y, PIPE_Z], [RETURN_X, STUB_END, PIPE_Z]], R_WATER));
   const returnRunFlow = flowRibbon({
     curves: [beside(route([[0.75, RETURN_Y, PIPE_Z], [RETURN_X, RETURN_Y, PIPE_Z], [RETURN_X, UNION_Y - 0.1, PIPE_Z]]), R_WATER)],
-    radius: 0.03, color: FLOW.warmWater, speed: 0.7, particleCount: 18, opacity: 0.9,
+    radius: 0.03, color: WARM_WATER, speed: 0.7, particleCount: 18, opacity: 0.9,
   });
   returnRun.add(returnRunFlow.group);
   stage.registerPart("return_run", returnRun, { anchor: [-0.4, RETURN_Y + 0.02, PIPE_Z + 0.06], accent: "gold" });
+
+  // Short stubs of the supply, return and drain below their unions, shown faintly in the close-up steps only
+  // (the wide steps show the whole run instead). They stop above the bottom of the mounting board.
+  // Each stub fades out downward in three pieces, so it reads as a pipe that carries on out of the picture.
+  const STUB_Y = -0.88, FADE = [0.5, 0.26, 0.1];
+  const stubs = new THREE.Group(); stubs.name = "part_pipe_stubs";
+  const fadingStub = (x, z, r, tone) => FADE.forEach((op, i) => {
+    const h = (STUB_END - STUB_Y) / FADE.length, y = STUB_END - h * (i + 0.5);
+    const m = solid(new THREE.CylinderGeometry(r, r, h, 28, 1, true), tone);              // open ended, so the joins do not show
+    m.position.set(x, y, z);
+    m.traverse((o) => {
+      if (o.isLineSegments || o.isLine) o.visible = false;                              // no edge rings at the joins
+      if (o.isMesh && o.material) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = op; o.material.depthWrite = false; o.castShadow = false; }
+    });
+    stubs.add(m);
+  });
+  fadingStub(SUPPLY_X, PIPE_Z, R_WATER, "clayMid");
+  fadingStub(RETURN_X, PIPE_Z, R_WATER, "clayMid");
+  fadingStub(DRAIN_X, 0, 0.032, "clayLight");
+  const stubFlows = [
+    flowRibbon({ curves: [beside([[SUPPLY_X, UNION_Y - 0.1, PIPE_Z], [SUPPLY_X, STUB_Y + 0.12, PIPE_Z]], R_WATER)], radius: 0.03, color: FLOW.hotWater, speed: 0.7, particleCount: 4, opacity: 0.55 }),
+    flowRibbon({ curves: [beside([[RETURN_X, STUB_Y + 0.12, PIPE_Z], [RETURN_X, UNION_Y - 0.1, PIPE_Z]], R_WATER)], radius: 0.03, color: WARM_WATER, speed: 0.7, particleCount: 4, opacity: 0.55 }),
+  ];
+  stubFlows.forEach((f) => stubs.add(f.group));
+  stage.registerPart("pipe_stubs", stubs, { anchor: [RETURN_X, -0.7, PIPE_Z + 0.06], accent: "gold" });
 
   /* ---------------------------------------------------------------- relief valve, on the supply close to the boiler */
   const relief = new THREE.Group(); relief.name = "part_relief_valve";
@@ -317,7 +379,8 @@ export function mount(canvas, ctx = {}) {
   relief.add(plate(0.15, 0.2, 0.15, [-0.99, -0.5, PIPE_Z], "clayDark"));                 // valve body
   relief.add(rod(0.055, 0.08, [-0.99, -0.36, PIPE_Z], "y", "clayMid"));                  // spring cap
   relief.add(plate(0.2, 0.025, 0.05, [-0.97, -0.31, PIPE_Z], "graphite"));               // test lever
-  relief.add(pipe({ points: [[-0.99, -0.6, PIPE_Z], [-0.99, -1.2, PIPE_Z], [-0.99, -1.75, PIPE_Z]], r: 0.035, tone: "clayMid", flanges: false })); // open-ended pipe toward the floor
+  relief.add(pipe({ points: [[-0.99, -0.6, PIPE_Z], [-0.99, -1.2, PIPE_Z], [-0.99, -1.75, PIPE_Z]], r: 0.035, tone: "clayMid", flanges: false })); // discharge pipe toward the floor
+  relief.add(rod(0.055, 0.08, [-0.99, -1.77, PIPE_Z], "y", "clayDark"));                 // its open end fitting, about 130 mm above the floor
   stage.registerPart("relief_valve", relief, { anchor: [-0.99, -0.48, PIPE_Z + 0.08], accent: "ember" });
 
   /* ---------------------------------------------------------------- expansion tank (cut open) and pressure gauge */
@@ -330,7 +393,7 @@ export function mount(canvas, ctx = {}) {
   tank.add(dome(TANK.yTop, false), dome(TANK.yBot, true));
   tank.add(rod(0.02, 0.07, [TANK.x, TANK.yBot - 0.11, PIPE_Z], "y", "graphite"));        // air valve
   const tankAir = gasVolume({ height: 0.4, radius: TANK.r - 0.03, y0: TANK.yBot, openDeg: OPEN_DEG, color: 0xd8e1ec, opacity: 0.32 });
-  const tankWater = gasVolume({ height: 0.1, radius: TANK.r - 0.03, y0: 0, openDeg: OPEN_DEG, color: FLOW.warmWater, opacity: 0.7 });
+  const tankWater = gasVolume({ height: 0.1, radius: TANK.r - 0.03, y0: 0, openDeg: OPEN_DEG, color: WARM_WATER, opacity: 0.7 });
   [tankAir, tankWater].forEach((v) => { v.group.position.x = TANK.x; v.group.position.z = PIPE_Z; tank.add(v.group); });
   const diaphragm = solid(new THREE.CylinderGeometry(TANK.r - 0.022, TANK.r - 0.022, 0.02, 36), "graphite");
   diaphragm.position.set(TANK.x, TANK.yTop - 0.05, PIPE_Z);
@@ -394,7 +457,7 @@ export function mount(canvas, ctx = {}) {
   const RZ = PIPE_Z + 0.17;
   const radFlow = flowRibbon({
     curves: [1.7, 2.15, 2.6, 3.0].map((x) => [[0.95, SUPPLY_Y, RZ], [x - 0.14, SUPPLY_Y, RZ], [x, SUPPLY_Y - 0.12, RZ], [x, -1.72, RZ], [x - 0.14, -1.85, RZ], [1.2, -1.85, RZ], [1.0, -1.88, RZ], [0.88, RETURN_Y, RZ], [0.75, RETURN_Y, RZ]]),
-    radius: 0.03, color: FLOW.warmWater, colorStops: { start: FLOW.hotWater, mid: mixHex(FLOW.hotWater, FLOW.warmWater, 0.5), end: FLOW.warmWater, midAt: 0.5 },
+    radius: 0.03, color: WARM_WATER, colorStops: { start: FLOW.hotWater, mid: mixHex(FLOW.hotWater, WARM_WATER, 0.5), end: WARM_WATER, midAt: 0.5 },
     speed: 0.6, particleCount: 26, opacity: 0.85,
   });
   radiator.add(radFlow.group);
@@ -410,7 +473,7 @@ export function mount(canvas, ctx = {}) {
   floor.add(pipe({ points: FLOOR_RETURN, r: 0.045, tone: "clayMid", flanges: false }));
   const floorFlow = flowRibbon({
     curves: [[...shift(route(FLOOR_SUPPLY.slice(0, 3)), 0.03, 0, 0.085), ...shift(LOOP, 0, 0.075, 0), [0.88, -1.92, -0.16], [0.8, -1.93, 0.02], [0.75, RETURN_Y, PIPE_Z + 0.085]]],
-    radius: 0.028, color: FLOW.warmWater, colorStops: { start: FLOW.hotWater, mid: mixHex(FLOW.hotWater, FLOW.warmWater, 0.5), end: FLOW.warmWater, midAt: 0.5 },
+    radius: 0.028, color: WARM_WATER, colorStops: { start: FLOW.hotWater, mid: mixHex(FLOW.hotWater, WARM_WATER, 0.5), end: WARM_WATER, midAt: 0.5 },
     speed: 0.9, particleCount: 40, opacity: 0.9,
   });
   floor.add(floorFlow.group);
@@ -445,7 +508,7 @@ export function mount(canvas, ctx = {}) {
     // water: the circulator and the ribbons move faster at a higher flow
     impeller.rotation.z -= d * (2 + 9 * flow);
     const water = { speedScale: 0.35 + 1.1 * flow, opacityScale: 1 };
-    [supplyFlow, supplyRunFlow, returnFlow, returnRunFlow, radFlow, floorFlow].forEach((f) => f.update(d, water));
+    [supplyFlow, supplyRunFlow, returnFlow, returnRunFlow, radFlow, floorFlow, ...stubFlows].forEach((f) => f.update(d, water));
 
     // emitter: show the one that matches the variant
     if (floor.visible !== inFloor) {
