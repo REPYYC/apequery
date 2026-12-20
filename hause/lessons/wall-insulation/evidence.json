@@ -1,0 +1,725 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common Canadian wood-frame wall, built on a floor platform. Walls differ by age, region and builder: most walls built before the 1990s have no rainscreen gap and have building paper instead of house wrap, some have plank, plywood or fibreboard sheathing, and some older walls have no poly at all. The drawing shows the same outer layers on both walls so they can be compared.",
+    "The numbers come from an illustrative steady-state model of heat flow through the wall, using thermal resistances (RSI) and the parallel-path method. They do not predict the heat loss of any particular house, and the model leaves out air leaks, windows and the rim joist.",
+    "Assumed values: outside and inside air films RSI 0.03 and 0.12, siding 0.11, wood sheathing 0.10, drywall 0.08, wood 0.0085 per millimetre, batts RSI 2.11 in the 2x4 wall and 3.52 in the 2x6 wall, 23 % of the wall area is wood framing, rigid foam RSI 0.88 for each 25 mm, an empty bay RSI 0.17, and house air at 21 C and 30 % relative humidity. The thermal picture uses one path at a time for its surface temperatures. The model credits the siding with RSI 0.11 and an outside film of 0.03 even though the gap is vented; the usual convention for a vented gap drops the siding and uses a still-air film of about 0.12. That changes both walls by about 0.02 and leaves the 25 mm answer unchanged.",
+    "The drawing is not to scale. The wall is drawn shorter and its layers thicker than real, the thin films thicker still, and the air leak path is drawn to show the idea, not measured. The model shows frost or damp at the back of the sheathing but does not track how much water collects.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Opening walls, re-siding and adding exterior insulation are jobs for qualified contractors, and some need a building permit. Electrical boxes and wiring in the wall are work for a licensed electrician.",
+    "Older walls can hide vermiculite insulation or products that contain asbestos. Have them tested before anyone opens a wall."
+  ],
+  "claims": [
+    {
+      "id": "layers",
+      "kind": "estimated",
+      "steps": [
+        0,
+        3
+      ],
+      "text": "An outside wall of a wood-frame house is built in layers. From outside in: siding, a rainscreen gap on strapping, the sheathing membrane, wood sheathing, studs with batts of insulation between them, a polyethylene air and vapour barrier, and drywall. Each layer has a job: shed rain, hold the house up, slow the heat or stop moist air. The siding is on the outside and the insulation is inside the frame.",
+      "basis": "General description of a Canadian platform-frame wall; not pinned to a source text. Many walls differ, as the limits say."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The cutaway shows a slice of one outside wall, from the foundation to the floor above, cut at the left end, with its layers peeled back in steps. The wall is drawn shorter and its layers thicker than real. On some steps the drywall is cut away to show what is behind it. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. Along the wall 1 drawing unit is 0.25 m, up the wall about 0.5 m and through the wall 0.1 m, so the layers are drawn two and a half times thicker than the length. Part shapes and counts are schematic."
+    },
+    {
+      "id": "variants",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        7
+      ],
+      "text": "The 1970s wall has 2x4 studs, 89 millimetres deep, with RSI 2.11 batts. The modern wall has deeper 2x6 studs, 140 millimetres deep, so the bays hold thicker batts of RSI 3.52. Most walls built before the 1990s have siding nailed over building paper with no gap. This drawing shows the gap on both walls so you can compare them.",
+      "basis": "Typical sizes: a 2x4 stud is 38 by 89 mm and a 2x6 stud is 38 by 140 mm. RSI 2.11 (R-12) and RSI 3.52 (R-20) batts are common fills for those depths; RSI 2.11 is the upper end for a 1970s wall, and many have R-8 to R-11. Walls of the 1970s were usually built with siding straight over building paper, with no rainscreen gap, on plank, plywood or fibreboard sheathing; rainscreen gaps and house wrap came into wide use later. The drawing keeps the same outer layers on both walls so that only the stud depth and batts change between them. Walls of either age vary."
+    },
+    {
+      "id": "rain",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "Siding sheds most rain, but some always gets behind it. Wood strips called strapping hold the siding off the wall and leave a gap, the rainscreen gap. Water in the gap runs down and drains out over a flashing at the bottom, and drips off its edge. Behind the gap, the sheathing membrane, or house wrap, stops liquid water but lets water vapour out.",
+      "basis": "General description of a rainscreen wall; not pinned to a source text. Strictly, a rainscreen is the whole system of siding, drained gap and flashing; the lesson calls the gap itself the rainscreen gap. The gap, its venting and the flashing detail vary."
+    },
+    {
+      "id": "frame",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Wood sheathing, under the membrane, is nailed to the studs, the upright boards of the frame, and stiffens the wall against wind. The studs stand 400 millimetres apart and carry the floor above down to the foundation.",
+      "basis": "General description of platform framing; not pinned to a source text. 400 mm (16 in) apart is the common stud spacing; some walls use 600 mm."
+    },
+    {
+      "id": "poly",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "Batts of insulation fill the bays between the studs and slow the heat. On the warm side a polyethylene sheet, the poly, is the air and vapour barrier. It keeps moist house air away from the cold sheathing. Drywall covers it.",
+      "basis": "General description of a cold-climate wall; not pinned to a source text. Some walls use a sealed drywall air barrier or a vapour retarder paint instead of poly."
+    },
+    {
+      "id": "thermal-bridge",
+      "kind": "illustrative",
+      "steps": [
+        4,
+        6
+      ],
+      "text": "Studs are thermal bridges. Wood lets heat through about three times faster than batts, so on a thermal camera each stud shows as a cooler, redder stripe on the inside face. The whole-wall rating counts studs and bays together. RSI is the metric R-value.",
+      "basis": "Model values: wood 0.0085 RSI per mm. Batt 2.11 / 89 mm = 0.0237 RSI per mm, 2.8 times the wood; 3.52 / 140 mm = 0.0251, 3.0 times. The stud and bay paths are combined by area (23 % and 77 %). R-value = RSI x 5.678."
+    },
+    {
+      "id": "thermal-colours",
+      "kind": "illustrative",
+      "steps": [
+        4,
+        6
+      ],
+      "text": "The thermal picture is coloured from the model's inside surface temperatures, on a scale from purple at 10 °C through red and orange to yellow at 21 °C. At -30 °C outdoors the 1970s wall's insulated bays show about 18.6 °C, orange, and its studs about 15.9 °C, a cooler pink-red. The modern wall's bays show about 19.5 °C, yellow-orange, and its studs about 17.2 °C, a cooler red-orange. A bay with no insulation shows about 11.0 °C, near purple.",
+      "basis": "Colour scale chosen for clarity: purple at 10 C, magenta-red at 15.5 C, orange at 18.25 C and yellow at 21 C, blended between. Surface = 21 - 51 x 0.12 / path RSI: 2x4 bay path 2.55 gives 18.6 C (orange), stud path 1.1965 gives 15.9 C (pink-red); 2x6 bay path 3.96 gives 19.5 C (yellow-orange), stud path 1.63 gives 17.2 C (red-orange); empty bay path 0.61 gives 11.0 C. One path at a time is a simplification; heat spreads sideways a little in a real wall. The picture is drawn just in front of the drywall, so it hides the outlet's cover plate."
+    },
+    {
+      "id": "rating-old",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "old",
+      "text": "In this model, with no foam, at -30 °C outdoors and 21 °C indoors, the 1970s 2x4 wall, counting studs and bays, rates RSI 2.02 (R-11.5) and loses 25.2 watts per square metre.",
+      "basis": "Bay path 0.44 + 2.11 = 2.55. Stud path 0.44 + 0.0085 x 89 = 1.1965. U = 0.77 / 2.55 + 0.23 / 1.1965 = 0.49419, so RSI 2.0235, shown 2.02, and R = 2.0235 x 5.678 = 11.5. Heat loss = 51 x 0.49419 = 25.2 W/m2.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "effectiveRsi",
+          "eq": 2.02
+        },
+        {
+          "field": "heatLossW",
+          "eq": 25.2
+        },
+        {
+          "field": "foamMm",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "rating-modern",
+      "kind": "simulated",
+      "steps": [
+        4,
+        7
+      ],
+      "when": "preset",
+      "variant": "modern",
+      "text": "In this model, with no foam, at -30 °C outdoors and 21 °C indoors, the modern 2x6 wall rates RSI 2.98 (R-16.9) and loses 17.1 watts per square metre.",
+      "basis": "Bay path 0.44 + 3.52 = 3.96. Stud path 0.44 + 0.0085 x 140 = 1.63. U = 0.77 / 3.96 + 0.23 / 1.63 = 0.33555, so RSI 2.9802, shown 2.98, and R-16.9. Heat loss = 51 x 0.33555 = 17.1 W/m2.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "effectiveRsi",
+          "eq": 2.98
+        },
+        {
+          "field": "heatLossW",
+          "eq": 17.1
+        },
+        {
+          "field": "foamMm",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "leak",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "Where the poly was cut loosely around an outlet box and the house air pushes outward, warm moist air slips through the gap into the wall and up to the back of the sheathing. In very cold weather its water vapour freezes there as frost.",
+      "basis": "General description of air leakage condensation; not pinned to a source text. House air pushes outward mostly high in a heated house in winter; how much air leaks depends on the gap and the pressure."
+    },
+    {
+      "id": "sheathing-old",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "old",
+      "text": "In this model, with no foam, at -30 °C outdoors, the back of the sheathing behind a batt in the 1970s wall is -25.2 °C, below the dew point of the house air.",
+      "basis": "The temperature drops in step with the resistances. Outside the back of the sheathing: 0.03 + 0.11 + 0.10 = 0.24 of the 2.55 bay path. -30 + 51 x 0.24 / 2.55 = -25.2 C.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "foamMm",
+          "eq": 0
+        },
+        {
+          "field": "sheathingC",
+          "eq": -25.2
+        },
+        {
+          "field": "belowDewPoint",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "sheathing-modern",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "modern",
+      "text": "In this model, with no foam, at -30 °C outdoors, the back of the sheathing behind a batt in the modern wall is -26.9 °C, below the dew point of the house air.",
+      "basis": "-30 + 51 x 0.24 / 3.96 = -26.9 C. Deeper batts put more of the drop inside the sheathing, so it runs colder.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "foamMm",
+          "eq": 0
+        },
+        {
+          "field": "sheathingC",
+          "eq": -26.9
+        },
+        {
+          "field": "belowDewPoint",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "dew-point",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "The house air is taken as 21 °C at 30 % relative humidity, so its dew point is 2.7 °C. Moist air that reaches a surface colder than that leaves water on it, and below 0 °C, frost.",
+      "basis": "30 % is an assumed winter indoor humidity, at the high end of common advice for very cold days. Magnus formula (17.62, 243.12 C): g = ln(0.30) + 17.62 x 21 / 264.12 = 0.19698; dew point = 243.12 x 0.19698 / (17.62 - 0.19698) = 2.7 C. Other saturation formulas give 2.8 C, so the last digit depends on the formula.",
+      "checks": [
+        {
+          "field": "dewPointC",
+          "eq": 2.7
+        }
+      ]
+    },
+    {
+      "id": "problems",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Old walls feel cold. Frost from air leaks melts in spring and can grow mould on the sheathing. Siding nailed tight, with no gap, can hold rain against the sheathing, and sheathing that stays wet can rot. A thermal camera finds a bay where the batt slumped or was never put in.",
+      "basis": "General description of common wall problems; not pinned to a source text. Whether a given wall rots or grows mould depends on how wet it gets and how fast it dries. Many walls with siding nailed tight have lasted for decades, especially in a dry climate."
+    },
+    {
+      "id": "hazards",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Older walls can hide vermiculite or products with asbestos, so have them tested before a wall is opened.",
+      "basis": "General safety statement; not pinned to a source text. Some vermiculite insulation and some older building products contain asbestos."
+    },
+    {
+      "id": "foam",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "Re-siding is the time to add rigid foam outside the sheathing. The foam covers the studs too, so it cuts their thermal bridges and warms the sheathing, though on the coldest days the sheathing can stay below the dew point. A wall with poly inside needs enough foam outside, so contractors size it.",
+      "basis": "General description of exterior insulation; not pinned to a source text. In the model, 25 mm of foam raises the back of the sheathing on the 2x4 wall at -30 C from -25.2 C to -13.3 C: -30 + 51 x 1.12 / 3.43. Even 100 mm of foam only brings it to 1.6 C at -30 C (-30 + 51 x 3.76 / 6.07), still below the 2.7 C dew point. Foam has a low vapour permeance, so with poly on the inside the wall dries poorly both ways; building codes set how much of the wall's insulation must be outside the sheathing for that case. That sizing is not modelled here."
+    },
+    {
+      "id": "contractors",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "Re-siding and adding foam are jobs for qualified contractors, and some jobs need a permit.",
+      "basis": "General statement; permit rules vary by municipality."
+    },
+    {
+      "id": "foam-step",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "For the challenge, foam is added 5 mm at a time on the 1970s 2x4 wall, and the target is the modern 2x6 wall's rating, RSI 2.98. The old wall counts as matching when its rating, before rounding, is at least the modern wall's.",
+      "basis": "The 5 mm step and the choice of the modern wall as the target are made for the lesson. The model gives foam RSI 0.88 for each 25 mm (0.0352 per mm), an assumed typical value."
+    },
+    {
+      "id": "foam-modern",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model, 25 mm of foam takes the modern 2x6 wall to RSI 3.99.",
+      "basis": "Bay path 0.44 + 0.88 + 3.52 = 4.84. Stud path 0.44 + 0.88 + 1.19 = 2.51. U = 0.77 / 4.84 + 0.23 / 2.51 = 0.25073, so RSI 3.988, shown 3.99."
+    },
+    {
+      "id": "foam-target",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model 25 mm of foam is the least, in 5 mm steps, that brings the 1970s 2x4 wall up to a modern 2x6 wall's rating: it then rates RSI 2.98. At 20 mm it rates only 2.80.",
+      "basis": "25 mm: bay 0.44 + 0.88 + 2.11 = 3.43, stud 0.44 + 0.88 + 0.7565 = 2.0765, U = 0.22449 + 0.11076 = 0.33525, RSI 2.9828, at least the modern 2.9802. 20 mm: bay 3.254, stud 1.9005, U = 0.35765, RSI 2.7960, shown 2.80, short of it. The margin is small: 2.9828 against 2.9802, so the two walls are equal at two decimals, and a slightly different assumed foam or siding value could move the answer by one step.",
+      "checks": [
+        {
+          "field": "leastFoamMatch",
+          "eq": true
+        },
+        {
+          "field": "foamMm",
+          "eq": 25
+        },
+        {
+          "field": "effectiveRsi",
+          "eq": 2.98
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "layers"
+      ],
+      "narration": [
+        "drawing",
+        "layers",
+        "variants"
+      ],
+      "variant.modern": [
+        "drawing",
+        "layers",
+        "variants"
+      ],
+      "callout.0": [
+        "rain",
+        "drawing"
+      ],
+      "callout.1": [
+        "layers",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "rain"
+      ],
+      "narration": [
+        "rain",
+        "variants",
+        "drawing"
+      ],
+      "callout.0": [
+        "rain",
+        "drawing"
+      ],
+      "callout.1": [
+        "rain",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "frame"
+      ],
+      "narration": [
+        "frame",
+        "variants"
+      ],
+      "variant.modern": [
+        "frame",
+        "variants"
+      ],
+      "callout.0": [
+        "frame",
+        "drawing"
+      ],
+      "callout.1": [
+        "frame",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "poly",
+        "layers"
+      ],
+      "narration": [
+        "poly",
+        "drawing"
+      ],
+      "callout.0": [
+        "poly",
+        "drawing"
+      ],
+      "callout.1": [
+        "poly",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "thermal-bridge"
+      ],
+      "narration": [
+        "thermal-colours",
+        "thermal-bridge",
+        "rating-old"
+      ],
+      "variant.modern": [
+        "thermal-colours",
+        "thermal-bridge",
+        "rating-modern"
+      ],
+      "callout.0": [
+        "thermal-bridge",
+        "thermal-colours"
+      ],
+      "callout.1": [
+        "thermal-colours"
+      ]
+    },
+    {
+      "title": [
+        "leak"
+      ],
+      "narration": [
+        "drawing",
+        "leak",
+        "sheathing-old",
+        "dew-point"
+      ],
+      "variant.modern": [
+        "drawing",
+        "leak",
+        "sheathing-modern",
+        "dew-point"
+      ],
+      "callout.0": [
+        "leak",
+        "drawing"
+      ],
+      "callout.1": [
+        "leak",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "problems"
+      ],
+      "narration": [
+        "problems",
+        "hazards"
+      ],
+      "callout.0": [
+        "problems",
+        "thermal-colours"
+      ],
+      "callout.1": [
+        "problems"
+      ]
+    },
+    {
+      "title": [
+        "foam",
+        "foam-target"
+      ],
+      "narration": [
+        "foam",
+        "contractors",
+        "variants",
+        "foam-step"
+      ],
+      "variant.modern": [
+        "foam",
+        "foam-modern",
+        "contractors",
+        "variants",
+        "foam-step"
+      ],
+      "callout.0": [
+        "foam",
+        "drawing"
+      ],
+      "callout.1": [
+        "foam",
+        "drawing"
+      ],
+      "prompt": [
+        "foam-step",
+        "rating-modern",
+        "variants"
+      ],
+      "success": [
+        "foam-target"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "old-preset",
+      "claim": "rating-old",
+      "step": 4,
+      "variant": "old",
+      "params": {
+        "outdoorC": -30,
+        "foamMm": 0
+      },
+      "basis": "U = 0.77 / 2.55 + 0.23 / 1.1965 = 0.30196 + 0.19223 = 0.49419; 1 / U = 2.0235, shown 2.02; R = 2.0235 x 5.678 = 11.49, shown 11.5; 51 x 0.49419 = 25.20 W/m2.",
+      "checks": [
+        {
+          "field": "effectiveRsi",
+          "eq": 2.02
+        },
+        {
+          "field": "rValue",
+          "eq": 11.5
+        },
+        {
+          "field": "heatLossW",
+          "eq": 25.2
+        }
+      ]
+    },
+    {
+      "id": "modern-preset",
+      "claim": "rating-modern",
+      "step": 4,
+      "variant": "modern",
+      "params": {
+        "outdoorC": -30,
+        "foamMm": 0
+      },
+      "basis": "U = 0.77 / 3.96 + 0.23 / 1.63 = 0.19444 + 0.14110 = 0.33555; 1 / U = 2.9802, shown 2.98; R = 16.92, shown 16.9; 51 x 0.33555 = 17.11 W/m2.",
+      "checks": [
+        {
+          "field": "effectiveRsi",
+          "eq": 2.98
+        },
+        {
+          "field": "rValue",
+          "eq": 16.9
+        },
+        {
+          "field": "heatLossW",
+          "eq": 17.1
+        }
+      ]
+    },
+    {
+      "id": "old-sheathing",
+      "claim": "sheathing-old",
+      "step": 5,
+      "variant": "old",
+      "params": {
+        "outdoorC": -30,
+        "foamMm": 0
+      },
+      "basis": "-30 + 51 x 0.24 / 2.55 = -30 + 4.80 = -25.20 C, below 2.7 C.",
+      "checks": [
+        {
+          "field": "sheathingC",
+          "eq": -25.2
+        },
+        {
+          "field": "belowDewPoint",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "modern-sheathing",
+      "claim": "sheathing-modern",
+      "step": 5,
+      "variant": "modern",
+      "params": {
+        "outdoorC": -30,
+        "foamMm": 0
+      },
+      "basis": "-30 + 51 x 0.24 / 3.96 = -30 + 3.09 = -26.91 C, below 2.7 C.",
+      "checks": [
+        {
+          "field": "sheathingC",
+          "eq": -26.9
+        },
+        {
+          "field": "belowDewPoint",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "house-dew-point",
+      "claim": "dew-point",
+      "step": 5,
+      "variant": "old",
+      "params": {
+        "outdoorC": -30,
+        "foamMm": 0
+      },
+      "basis": "Magnus: g = ln(0.30) + 17.62 x 21 / 264.12 = -1.20397 + 1.40095 = 0.19698; 243.12 x 0.19698 / 17.42302 = 2.749, shown 2.7.",
+      "checks": [
+        {
+          "field": "dewPointC",
+          "eq": 2.7
+        }
+      ]
+    },
+    {
+      "id": "foam-0-old",
+      "claim": "foam-target",
+      "step": 7,
+      "variant": "old",
+      "params": {
+        "outdoorC": -30,
+        "foamMm": 0
+      },
+      "accepted": false,
+      "basis": "No foam: RSI 2.0235, below 2.9802.",
+      "checks": [
+        {
+          "field": "leastFoamMatch",
+          "eq": false
+        },
+        {
+          "field": "effectiveRsi",
+          "eq": 2.02
+        }
+      ]
+    },
+    {
+      "id": "foam-20-old",
+      "claim": "foam-target",
+      "step": 7,
+      "variant": "old",
+      "params": {
+        "outdoorC": -30,
+        "foamMm": 20
+      },
+      "accepted": false,
+      "basis": "Foam 20 x 0.0352 = 0.704. Bay 0.44 + 0.704 + 2.11 = 3.254, stud 0.44 + 0.704 + 0.7565 = 1.9005. U = 0.77 / 3.254 + 0.23 / 1.9005 = 0.23663 + 0.12102 = 0.35765; RSI 2.7960, shown 2.80, below 2.9802.",
+      "checks": [
+        {
+          "field": "leastFoamMatch",
+          "eq": false
+        },
+        {
+          "field": "effectiveRsi",
+          "eq": 2.8
+        }
+      ]
+    },
+    {
+      "id": "foam-25-old",
+      "claim": "foam-target",
+      "step": 7,
+      "variant": "old",
+      "params": {
+        "outdoorC": -30,
+        "foamMm": 25
+      },
+      "accepted": true,
+      "basis": "Foam 25 x 0.0352 = 0.88. Bay 3.43, stud 2.0765. U = 0.77 / 3.43 + 0.23 / 2.0765 = 0.22449 + 0.11076 = 0.33525; RSI 2.9828, at least 2.9802, shown 2.98. 20 mm fell short, so 25 mm is the least. Heat loss 51 x 0.33525 = 17.1 W/m2.",
+      "checks": [
+        {
+          "field": "leastFoamMatch",
+          "eq": true
+        },
+        {
+          "field": "effectiveRsi",
+          "eq": 2.98
+        },
+        {
+          "field": "heatLossW",
+          "eq": 17.1
+        }
+      ]
+    },
+    {
+      "id": "foam-30-old",
+      "claim": "foam-target",
+      "step": 7,
+      "variant": "old",
+      "params": {
+        "outdoorC": -30,
+        "foamMm": 30
+      },
+      "accepted": false,
+      "basis": "Foam 1.056. Bay 3.606, stud 2.2525. U = 0.21353 + 0.10211 = 0.31564; RSI 3.168, shown 3.17. It matches the modern wall but is not the least foam that does.",
+      "checks": [
+        {
+          "field": "leastFoamMatch",
+          "eq": false
+        },
+        {
+          "field": "effectiveRsi",
+          "eq": 3.17
+        }
+      ]
+    },
+    {
+      "id": "foam-25-modern",
+      "claim": "foam-modern",
+      "step": 7,
+      "variant": "modern",
+      "params": {
+        "outdoorC": -30,
+        "foamMm": 25
+      },
+      "accepted": false,
+      "basis": "Bay 0.44 + 0.88 + 3.52 = 4.84, stud 0.44 + 0.88 + 1.19 = 2.51. U = 0.15909 + 0.09163 = 0.25072; RSI 3.988, shown 3.99. The challenge is for the 1970s wall only.",
+      "checks": [
+        {
+          "field": "leastFoamMatch",
+          "eq": false
+        },
+        {
+          "field": "effectiveRsi",
+          "eq": 3.99
+        }
+      ]
+    }
+  ]
+}

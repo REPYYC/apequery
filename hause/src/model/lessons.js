@@ -177,6 +177,13 @@ export const LESSONS = [
     guides: ["windows", "damp-air"], hazards: ["mould"],
     words: "window windows glass pane double pane triple pane argon low-e coating spacer sealed unit seal failure fog between panes condensation frost on windows humidity dew point window frame vinyl sill stool heat register drafty window energy rating u-factor",
   },
+  {
+    id: "wall-insulation", name: "Inside an outside wall", kind: "Structure", steps: 8,
+    blurb: "Peel an outside wall apart layer by layer, see heat slip through the studs and damp air leak in at an outlet, then find how much outside foam lets a 1970s wall match a modern one.",
+    for: ["structure--wall-layers", "envelope--original", "envelope--upgraded"],
+    guides: ["older-home", "high-bills"], hazards: ["mould"],
+    words: "wall insulation outside wall exterior wall batts fibreglass studs thermal bridge sheathing house wrap building paper rainscreen siding vapour barrier poly air barrier drywall outlet air leak dew point condensation rot exterior foam rigid insulation 2x4 2x6 rsi r-value retrofit",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
