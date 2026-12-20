@@ -18,6 +18,7 @@ import { GLOSSARY } from "./catalog/glossary.js";
 import { mountUI } from "./ui.js";
 import { mountNav } from "./nav.js";
 import { mountStudio } from "./studio.js";
+import { mountLessons } from "./lessons.js";
 import { createDollhouse } from "./dollhouse.js";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -252,6 +253,7 @@ function createEngine(host, canvas, labelBox) {
 
   // ---- frame loop, with the resolution following the frame rate
   let time = 0, last = performance.now(), acc = 0, count = 0, calm = 0;
+  let paused = false; // a lesson is open over the model
   function tune(raw) {
     if (raw > 0.25) return; // a pause (tab switch), not a slow frame
     acc += raw; count++;
@@ -264,7 +266,7 @@ function createEngine(host, canvas, labelBox) {
   function frame() {
     requestAnimationFrame(frame);
     const now = performance.now(), raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now;
-    if (!visible || document.hidden || lost) return;
+    if (!visible || document.hidden || lost || paused) return;
     tune(raw);
     time = (time + dt * (reduce ? 0.25 : 1) * speedMul) % 3600; uniforms.uTime.value = time;
     if (reveal) { const t = Math.min(1, (now - reveal.t0) / reveal.ms); uniforms.uReveal.value = reveal.from + (reveal.to - reveal.from) * t; if (t >= 1) { uniforms.uReveal.value = reveal.done; reveal = null; } }
@@ -293,6 +295,7 @@ function createEngine(host, canvas, labelBox) {
   return {
     select, step, stepForLabel, setOverlay,
     home() { flyTo(homePose()); },
+    setPaused(on) { paused = !!on; },
     spin(on) { controls.autoRotate = !!on && !reduce; },
     showLabels(on) { labelBox.hidden = !on; },
     setGlass(on) { state.glassUser = !!on; paintGlass(); },
@@ -347,5 +350,6 @@ function start() {
   window.HAUSE_MODEL = { engine, systems: SYSTEMS, guides: GUIDES, hazards: HAZARDS, ui: mountUI({ systems: SYSTEMS, layers: LAYERS, levels: LEVELS, guides: GUIDES, groups: GUIDE_GROUPS, calendar: CALENDAR, hazards: HAZARDS, risks: HAZARD_RISKS, glossary: GLOSSARY, engine, reduce }) };
   window.HAUSE_MODEL.nav = mountNav({ ui: window.HAUSE_MODEL.ui, engine, reduce });
   window.HAUSE_MODEL.studio = mountStudio({ ui: window.HAUSE_MODEL.ui, engine });
+  window.HAUSE_MODEL.lessons = mountLessons({ ui: window.HAUSE_MODEL.ui, engine });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

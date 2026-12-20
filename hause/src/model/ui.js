@@ -330,6 +330,8 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     if (addr.startsWith("guide-")) { const gi = guides.findIndex((x) => x.id === addr.slice(6)); if (gi >= 0) { openGuide(gi); up(); } return; }
     const [a, b] = addr.split("--"), si = systems.findIndex((s) => s.id === a); if (si < 0) return; go(si, Math.max(0, systems[si].variants.findIndex((v) => v.id === b))); up();
   }
+  // open a system view by its address without touching the page address or scrolling
+  function jumpTo(addr) { const [x, y] = String(addr || "").split("--"), si = systems.findIndex((q) => q.id === x); if (si >= 0) go(si, Math.max(0, systems[si].variants.findIndex((v) => v.id === y)), true); }
   let hits = [], sel = 0;
   function search(q) {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -442,5 +444,5 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   }
   // tab counts in the rail head
   document.querySelectorAll("#mdlTabs button").forEach((b) => { const n = { systems: systems.length, guides: guides.length, hazards: hazards.length }[b.dataset.tab]; if (n && !b.querySelector("em")) b.insertAdjacentHTML("beforeend", `<em>${n}</em>`); });
-  return { go, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
+  return { go, jumpTo, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
 }

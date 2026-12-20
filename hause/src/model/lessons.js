@@ -1,0 +1,106 @@
+// 3D lessons: a close look inside one piece of equipment, opened from the matching system in the model.
+// Each lesson is its own page under /lessons/ (built from hause/lessons/). Here it opens in a full-screen
+// layer over the model, so the learner never leaves the house. #lesson-<id> in the address opens one directly.
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const CUBE = "M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5";
+
+// `for` lists the system views (system--type) a lesson belongs to; the first is where its Back link returns.
+export const LESSONS = [
+  {
+    id: "furnace-he", name: "Inside a condensing furnace", steps: 6,
+    blurb: "Open the cabinet, follow the house air and the flame, then find out why a clogged filter shuts a furnace off.",
+    for: ["heating--furnace-he", "heating--dual-fuel"],
+  },
+];
+
+export function mountLessons({ ui, engine }) {
+  if (!ui) return null;
+  const { systems, state } = ui;
+  const panel = $("mdlPanel");
+  const here = () => { const s = systems[state.sys], v = s && s.variants[state.variant]; return s ? s.id + (v ? "--" + v.id : "") : ""; };
+  const forView = (addr) => LESSONS.filter((l) => l.for.includes(addr));
+  const card = (l) => `<button type="button" class="mdl-lsn" data-lesson="${esc(l.id)}"><span class="mdl-lsn__ico">${icon(CUBE)}</span><span class="mdl-lsn__txt"><em>3D lesson · ${l.steps} steps</em><strong>${esc(l.name)}</strong><small>${esc(l.blurb)}</small></span><i aria-hidden="true">Open</i></button>`;
+
+  /* ---------------------------------------------------------------- the layer a lesson opens in */
+  const lv = document.createElement("div");
+  lv.className = "mdl-lv"; lv.id = "mdlLesson"; lv.hidden = true;
+  lv.setAttribute("role", "dialog"); lv.setAttribute("aria-modal", "true");
+  lv.innerHTML = `<header class="mdl-lv__bar"><button type="button" class="mdl-lv__back" data-lv="close">${icon("M15 6l-6 6 6 6")}<span>Back to the house</span></button><p><em>3D lesson</em><strong id="mdlLessonName"></strong></p><kbd>Esc</kbd></header><div class="mdl-lv__frame" id="mdlLessonFrame"></div>`;
+  document.body.appendChild(lv);
+  const frameBox = lv.querySelector("#mdlLessonFrame"), nameEl = lv.querySelector("#mdlLessonName");
+  let open = null, lastFocus = null, returnTo = "";
+
+  function show(id, from) {
+    const l = LESSONS.find((x) => x.id === id); if (!l) return false;
+    if (open === id) return true;
+    lastFocus = document.activeElement; returnTo = from || (state.mode === "system" && l.for.includes(here()) ? here() : l.for[0]);
+    open = id; nameEl.textContent = l.name; lv.setAttribute("aria-label", l.name);
+    // a fresh frame each time, so a closed lesson stops drawing
+    frameBox.innerHTML = `<iframe name="hause-lesson" title="${esc(l.name)}" src="lessons/${esc(l.id)}.html" allow="fullscreen"></iframe>`;
+    lv.hidden = false; document.documentElement.classList.add("mdl-lv-open");
+    requestAnimationFrame(() => lv.classList.add("is-in"));
+    if (engine && engine.setPaused) engine.setPaused(true);
+    if (ui.stop) ui.stop();
+    try { history.replaceState(null, "", "#lesson-" + l.id); } catch (e) { /* ignore */ }
+    lv.querySelector(".mdl-lv__back").focus();
+    return true;
+  }
+  function close() {
+    if (!open) return;
+    open = null; lv.classList.remove("is-in"); document.documentElement.classList.remove("mdl-lv-open");
+    lv.hidden = true; frameBox.innerHTML = "";
+    if (engine && engine.setPaused) engine.setPaused(false);
+    try { history.replaceState(null, "", "#" + returnTo); } catch (e) { /* ignore */ }
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  lv.addEventListener("click", (e) => { if (e.target.closest('[data-lv="close"]')) close(); });
+  document.addEventListener("keydown", (e) => { if (open && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); } }, true);
+  // the lesson page asks to close when Escape is pressed inside it
+  window.addEventListener("message", (e) => { if (open && e.data && e.data.hause === "lesson-close") close(); });
+
+  /* ---------------------------------------------------------------- a card in the panel of each matching system view */
+  function paint() {
+    if (!panel) return;
+    const want = state.mode === "system" ? forView(here()).map((l) => l.id).join(",") : "";
+    const old = panel.querySelector(".mdl-lsns");
+    if (old && old.dataset.for === want && chip.dataset.for === want) return;
+    if (old) old.remove();
+    chip.dataset.for = want; chip.hidden = !want;
+    if (!want) return;
+    const first = forView(here())[0];
+    chip.dataset.lesson = first.id; chip.querySelector("span").textContent = "Look inside";
+    chip.setAttribute("aria-label", "Open the 3D lesson: " + first.name);
+    const at = panel.querySelector(".mdl-card"); if (!at) return;
+    at.insertAdjacentHTML("beforebegin", `<div class="mdl-lsns" data-for="${esc(want)}">${forView(here()).map(card).join("")}</div>`);
+  }
+  // and a chip on the 3D view itself
+  const stage = $("mdlStage"), chip = document.createElement("button");
+  chip.type = "button"; chip.className = "mdl-lsn-chip"; chip.hidden = true; chip.dataset.for = "";
+  chip.innerHTML = icon(CUBE) + "<span></span><em>3D lesson</em>";
+  if (stage) stage.appendChild(chip);
+  chip.addEventListener("click", () => show(chip.dataset.lesson, here()));
+  document.addEventListener("hause:state", paint);
+  if (panel) panel.addEventListener("click", (e) => { const b = e.target.closest("[data-lesson]"); if (b) show(b.dataset.lesson, here()); });
+  paint();
+
+  /* ---------------------------------------------------------------- every lesson, in the Explore launcher */
+  const ex = $("mdlEx"), starts = ex && ex.querySelector(".mdl-ex__starts");
+  if (starts) {
+    starts.insertAdjacentHTML("afterend", `<section class="mdl-ex__lsn" aria-labelledby="exL"><h3 id="exL"><b>${LESSONS.length}</b> 3D lessons <small>Open one piece of equipment and see inside it</small></h3><div>${LESSONS.map(card).join("")}</div></section>`);
+    ex.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-lesson]"); if (!b) return;
+      const l = LESSONS.find((x) => x.id === b.dataset.lesson), x = ex.querySelector('[data-x="close"]');
+      if (x) x.click();
+      if (l) { ui.jumpTo && ui.jumpTo(l.for[0]); show(l.id, l.for[0]); }
+    });
+  }
+
+  /* ---------------------------------------------------------------- #lesson-<id> in the address */
+  const fromHash = () => { const h = location.hash.replace(/^#/, ""); if (h.startsWith("lesson-")) { const l = LESSONS.find((x) => x.id === h.slice(7)); if (l) { ui.jumpTo && ui.jumpTo(l.for[0]); show(l.id, l.for[0]); } } };
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+
+  return { show, close, list: LESSONS, isOpen: () => open };
+}

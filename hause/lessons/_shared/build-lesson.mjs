@@ -80,7 +80,7 @@ export async function buildLesson(def) {
     '<link rel="icon" href="data:image/svg+xml;base64,' + readFileSync(join(SHARED, "..", "..", "public", "assets", "mark.svg")).toString("base64") + '">\n' +
     "<style>" + css + "</style>\n" +
     // opened inside the house model (an iframe named hause-lesson): hide the link home, the model has its own Close
-    '<script>if(window.name==="hause-lesson"||window.self!==window.top)document.documentElement.setAttribute("data-embed","");</script>\n';
+    '<script>if(window.name==="hause-lesson"||window.self!==window.top){document.documentElement.setAttribute("data-embed","");addEventListener("keydown",function(e){if(e.key==="Escape"&&!document.querySelector("dialog[open]"))parent.postMessage({hause:"lesson-close"},"*")})}</script>\n';
   const crumb = '<a class="hz-home" href="' + esc(home.href) + '"><b>HAUSE</b><span>' + esc(home.label) + "</span></a>";
   if (!html.includes("</head>") || !html.includes('<div class="sd-brand">')) throw new Error("Lesson page layout changed; update build-lesson.mjs");
   html = html.replace("</head>", head + "</head>").replace('<div class="sd-brand">', '<div class="sd-brand">\n      ' + crumb);

@@ -1103,7 +1103,7 @@ body[data-theme="light"] {
 html[data-embed] .hz-home { display: none; }
 @media (max-width: 760px) { .hz-home span { display: none; } }
 </style>
-<script>if(window.name==="hause-lesson"||window.self!==window.top)document.documentElement.setAttribute("data-embed","");</script>
+<script>if(window.name==="hause-lesson"||window.self!==window.top){document.documentElement.setAttribute("data-embed","");addEventListener("keydown",function(e){if(e.key==="Escape"&&!document.querySelector("dialog[open]"))parent.postMessage({hause:"lesson-close"},"*")})}</script>
 </head>
 <body data-theme="dark" data-scene="furnace-he" data-controls-open="false">
   <main class="sd-stage" aria-label="How a Condensing Furnace Works interactive stage">
