@@ -149,6 +149,13 @@ export const LESSONS = [
     guides: ["slow-drains", "strange-smell"], hazards: [],
     words: "drain vent plumbing vent stack roof vent p-trap trap seal sewer gas gurgle gurgling slow drain air admittance valve cheater vent floor drain cleanout building drain frost vent blocked vent siphon",
   },
+  {
+    id: "generator", name: "Inside a standby generator", kind: "Electrical", steps: 8,
+    blurb: "Watch the grid go down, a gas generator start by itself and a transfer switch move the house over, then find the smallest generator that can still start the air conditioner.",
+    for: ["electrical--generator"],
+    guides: ["storm", "emergency"], hazards: ["power", "carbon-monoxide"],
+    words: "generator standby generator backup generator transfer switch automatic transfer switch power outage blackout natural gas propane exhaust carbon monoxide kilowatt kW surge starting current air conditioner sump pump essential circuits whole house load shed",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {

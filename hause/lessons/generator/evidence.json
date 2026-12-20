@@ -1,0 +1,1405 @@
+{
+ "version": 2,
+ "sources": [],
+ "limits": [
+  "This is one common layout: a natural gas standby generator in the side yard, the gas and utility meters on the outside wall, and an automatic transfer switch beside the main panel in the basement. Makers, utilities and installers differ. Many houses have an overhead service, a switch built into the meter base, a load-shed module, or a propane supply instead.",
+  "The numbers come from an illustrative steady-state model: the generator is taken to run steadily with nothing changing. The steps show the outage in order (engine off, engine running with no load, then carrying the house, then cooling down with no load after the grid returns), but each is a steady state. The model does not show warm-up and cool-down times, voltage and frequency changes, or loads switching on and off through the day.",
+  "These values are assumptions chosen to show the trends, not measurements of any real generator or house: house loads of 6 kW (whole house) and 2 kW (essentials); an air conditioner that runs at 3.5 kW in summer and is off in the winter problems step; a sump pump that runs at 0.8 kW; a start draw of 3 times the running power; a surge capacity of 1.5 times the rating; gas use of 0.6 kW for each kW of rating plus 3.4 kW for each kW delivered; and 37.3 MJ in each cubic metre of natural gas. The generator sizes are taken as the real output. A real generator gives less than its nameplate rating on natural gas than on propane, and less again high above sea level, as in Calgary at about 1,050 m.",
+  "The drawing is simplified. Heights and the distances between the generator, the wall and the panels are squeezed to fit, the transfer switch is drawn with its cover off and its moving contacts as one copper bar, the alternator is drawn partly cut open, and from the inside step on the generator's lid and front panel are drawn off. The generator's power conduit is buried between the generator and the wall, so only its ends show. The house gas line is drawn up to where it passes through the basement wall toward the furnace and water heater, which are not drawn, and the house wiring beyond the panels and the controller wiring between the switch and the generator are not drawn either.",
+  "The squeezed drawing puts the generator much closer to the window, the gas meter and regulator vent, and the wall than real installs allow, and the two meters closer together. Real installs keep the clearances that the generator's maker, the gas code and the electrical code set from windows, doors, air intakes, the gas meter and the wall.",
+  "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+  "Nothing in this lesson is a repair instruction. Installing a standby generator and a transfer switch needs permits, a licensed electrician for the wiring and a licensed gas fitter for the gas piping, and service belongs to a qualified generator technician.",
+  "For safety, keep the generator's exhaust clear of windows, doors and air intakes and keep snow away from the enclosure, keep working carbon monoxide alarms in the home, and never run a portable generator indoors or plug one into a house outlet."
+ ],
+ "claims": [
+  {
+   "id": "drawing",
+   "kind": "illustrative",
+   "steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "text": "The drawing shows one common layout: a natural gas standby generator on a pad in the side yard, the gas meter and the utility meter on the outside wall, and an automatic transfer switch beside the main panel in the basement. Parts are simplified. The transfer switch is drawn with its cover off, the alternator is drawn partly cut open, and from the inside step on the generator's lid and front panel are drawn off. Heights and the distances between the generator, the wall and the panels are squeezed to fit, closer than real clearance rules allow.",
+   "basis": "Drawn for teaching from the general arrangement of home standby generators. Makers, utilities and installers differ."
+  },
+  {
+   "id": "standby-auto",
+   "kind": "estimated",
+   "steps": [
+    0
+   ],
+   "text": "A home standby generator is fixed in place outdoors, runs on the house's natural gas supply, and starts by itself when grid power fails. An automatic transfer switch moves the house circuits from the grid to the generator.",
+   "basis": "General description of home standby generators and automatic transfer switches."
+  },
+  {
+   "id": "essentials-panel",
+   "kind": "estimated",
+   "steps": [
+    0,
+    1,
+    4,
+    5,
+    7
+   ],
+   "text": "With an essential circuits setup, the transfer switch feeds a small subpanel that holds only chosen circuits, such as the furnace fan, the fridge, the sump pump and some lights. The rest of the house stays off during an outage.",
+   "basis": "General description of a load-side transfer switch feeding an essential loads subpanel."
+  },
+  {
+   "id": "load-whole",
+   "kind": "illustrative",
+   "steps": [
+    0,
+    4
+   ],
+   "text": "In this model, with the whole house setup, the house uses 6 kW plus 3.5 kW for the running air conditioner, 9.5 kW in all, which is 48 per cent of a 20 kW generator.",
+   "basis": "Assumed loads. Hand calculation: 6 + 3.5 = 9.5 kW; 9.5 / 20 = 0.475, shown as 48 per cent.",
+   "when": "preset",
+   "variant": "whole",
+   "checks": [
+    {
+     "field": "loadKW",
+     "eq": 6
+    },
+    {
+     "field": "genKW",
+     "eq": 20
+    },
+    {
+     "field": "motorRunKW",
+     "eq": 3.5
+    },
+    {
+     "field": "demandKW",
+     "eq": 9.5
+    },
+    {
+     "field": "loadPct",
+     "eq": 48
+    }
+   ]
+  },
+  {
+   "id": "load-essential",
+   "kind": "illustrative",
+   "steps": [
+    0,
+    4
+   ],
+   "text": "In this model, with the essential circuits setup, the essentials use 2 kW plus 0.8 kW for the running sump pump, 2.8 kW in all, which is 28 per cent of a 10 kW generator.",
+   "basis": "Assumed loads. Hand calculation: 2 + 0.8 = 2.8 kW; 2.8 / 10 = 0.28, shown as 28 per cent.",
+   "when": "preset",
+   "variant": "essential",
+   "checks": [
+    {
+     "field": "loadKW",
+     "eq": 2
+    },
+    {
+     "field": "genKW",
+     "eq": 10
+    },
+    {
+     "field": "motorRunKW",
+     "eq": 0.8
+    },
+    {
+     "field": "demandKW",
+     "eq": 2.8
+    },
+    {
+     "field": "loadPct",
+     "eq": 28
+    }
+   ]
+  },
+  {
+   "id": "size-assumptions",
+   "kind": "illustrative",
+   "steps": [
+    0,
+    6,
+    7
+   ],
+   "text": "The house loads, the motors and the generator sizes are assumed values chosen to be typical for a detached house, not measurements: about 20 kW is a common size for a whole house, an air conditioner compressor is taken to run at 3.5 kW and a sump pump at 0.8 kW, and the air conditioner is not on the essentials panel.",
+   "basis": "Assumed values chosen to give believable loads. Real loads change through the day and from house to house."
+  },
+  {
+   "id": "service-path",
+   "kind": "estimated",
+   "steps": [
+    1
+   ],
+   "text": "Grid power reaches the house through the service conductors, here an underground service that rises in conduit to the utility meter, and from the meter base through the wall to the service equipment inside.",
+   "basis": "General description of a residential electrical service. Many houses have an overhead service instead."
+  },
+  {
+   "id": "ats-service",
+   "kind": "estimated",
+   "steps": [
+    1,
+    4
+   ],
+   "text": "In a whole house setup the transfer switch sits between the meter and the main panel: the utility feed goes into the switch, and the switch feeds the main panel. A switch used this way must be rated as service equipment.",
+   "basis": "General description of service-entrance-rated automatic transfer switches."
+  },
+  {
+   "id": "ats-essential-wiring",
+   "kind": "estimated",
+   "steps": [
+    1,
+    4,
+    5
+   ],
+   "text": "In an essential circuits setup the utility feeds the main panel as usual, a breaker in the main panel feeds the utility side of the transfer switch, and the switch feeds the essentials panel.",
+   "basis": "General description of a load-side transfer switch with an essential loads subpanel."
+  },
+  {
+   "id": "ats-sensing",
+   "kind": "estimated",
+   "steps": [
+    1
+   ],
+   "text": "An automatic transfer switch, or the generator controller wired to it, keeps checking the utility voltage. When the voltage is lost or stays too low for a few seconds, it signals the generator to start.",
+   "basis": "General description of automatic transfer switch sensing. The delay is adjustable and differs between makers."
+  },
+  {
+   "id": "electrician-only",
+   "kind": "estimated",
+   "steps": [
+    1,
+    4
+   ],
+   "text": "A transfer switch and an electrical panel hold live parts that can kill. Only a licensed electrician should open them.",
+   "basis": "General electrical safety practice."
+  },
+  {
+   "id": "battery-crank",
+   "kind": "estimated",
+   "steps": [
+    2,
+    6
+   ],
+   "text": "The generator controller uses a 12 volt starting battery and an electric starter to crank the engine, the way a car starts, and opens a gas shutoff valve so the engine can fire.",
+   "basis": "General description of how home standby generators start."
+  },
+  {
+   "id": "same-meter",
+   "kind": "estimated",
+   "steps": [
+    2
+   ],
+   "text": "A natural gas standby generator usually takes its gas from the same meter as the house, through its own branch line. The meter and the gas piping must be big enough for the generator and the house appliances together.",
+   "basis": "General description of gas supply to standby generators."
+  },
+  {
+   "id": "branch-parts",
+   "kind": "estimated",
+   "steps": [
+    2
+   ],
+   "text": "The gas branch to an appliance such as a generator has its own shutoff valve near the appliance, then a sediment trap: a tee with a short capped pipe below it, where dirt and water drop out before the gas turns toward the appliance. A short approved flexible connector joins the rigid pipe to the generator's gas inlet.",
+   "basis": "General description of gas appliance connections. Local gas codes set the details."
+  },
+  {
+   "id": "fuel-model",
+   "kind": "illustrative",
+   "steps": [
+    2,
+    4,
+    5,
+    7
+   ],
+   "text": "The model takes the gas burned as 0.6 kW for each kW of generator rating just to turn at speed with no load, plus 3.4 kW for each kW the generator delivers, with 37.3 MJ in each cubic metre of natural gas. That makes a 20 kW unit about 25 per cent efficient at full load.",
+   "basis": "Assumed straight-line fuel use chosen to give believable gas use. Full load for a 20 kW unit: 12 + 3.4 x 20 = 80 kW of gas for 20 kW out, 20 / 80 = 25 per cent. 37.3 MJ per cubic metre is a typical higher heating value for natural gas."
+  },
+  {
+   "id": "gas-whole",
+   "kind": "illustrative",
+   "steps": [
+    4
+   ],
+   "text": "In this model, with the whole house setup, once the switch has moved the 20 kW generator delivers 9.5 kW and burns about 4.28 cubic metres of gas an hour.",
+   "basis": "Hand calculation with the assumed values: gas power = 0.6 x 20 + 3.4 x 9.5 = 12 + 32.3 = 44.3 kW; 44.3 x 3.6 / 37.3 = 4.276, shown as 4.28 cubic metres an hour.",
+   "when": "preset",
+   "variant": "whole",
+   "checks": [
+    {
+     "field": "genKW",
+     "eq": 20
+    },
+    {
+     "field": "outputKW",
+     "eq": 9.5
+    },
+    {
+     "field": "fuelKW",
+     "eq": 44.3
+    },
+    {
+     "field": "gasM3h",
+     "eq": 4.28
+    },
+    {
+     "field": "atsNorm",
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "id": "gas-essential",
+   "kind": "illustrative",
+   "steps": [
+    4
+   ],
+   "text": "In this model, with the essential circuits setup, once the switch has moved the 10 kW generator delivers 2.8 kW and burns about 1.50 cubic metres of gas an hour.",
+   "basis": "Hand calculation with the assumed values: gas power = 0.6 x 10 + 3.4 x 2.8 = 6 + 9.52 = 15.52 kW; 15.52 x 3.6 / 37.3 = 1.498, shown as 1.50 cubic metres an hour.",
+   "when": "preset",
+   "variant": "essential",
+   "checks": [
+    {
+     "field": "genKW",
+     "eq": 10
+    },
+    {
+     "field": "outputKW",
+     "eq": 2.8
+    },
+    {
+     "field": "gasM3h",
+     "eq": 1.5
+    },
+    {
+     "field": "atsNorm",
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "id": "engine-alternator",
+   "kind": "estimated",
+   "steps": [
+    3,
+    7
+   ],
+   "text": "In a home standby generator an engine turns an alternator bolted to it on the same shaft. The spinning rotor carries a set of electromagnets, fed with a small current by the generator's voltage regulator, past copper windings, and that makes the electricity. Some small units use permanent magnets instead.",
+   "basis": "General description of engine-driven alternators."
+  },
+  {
+   "id": "air-cooled",
+   "kind": "estimated",
+   "steps": [
+    3,
+    6
+   ],
+   "text": "Many home standby generators of this size have air-cooled engines. Outdoor air comes in through louvres in the enclosure, cools the engine and feeds the burning gas, and the warm air leaves through other openings.",
+   "basis": "General description of air-cooled standby generators. Air paths differ between makers."
+  },
+  {
+   "id": "exhaust-path",
+   "kind": "estimated",
+   "steps": [
+    3,
+    6
+   ],
+   "text": "Exhaust from the engine runs through a muffler and leaves through an outlet that points away from the house.",
+   "basis": "General description of standby generator exhaust."
+  },
+  {
+   "id": "controller",
+   "kind": "estimated",
+   "steps": [
+    3,
+    5
+   ],
+   "text": "The controller watches the engine and the grid, starts and stops the engine, runs the test runs, and shows status and faults on a small display.",
+   "basis": "General description of standby generator controllers."
+  },
+  {
+   "id": "one-bar",
+   "kind": "estimated",
+   "steps": [
+    4,
+    5,
+    7
+   ],
+   "text": "A transfer switch connects the house to either the utility or the generator, never both. Many automatic switches move one set of contacts for each wire, or tie the two sets together with a mechanical interlock, so one side must open before the other closes. Real switches pivot or swing their contacts. The drawing shows the moving contacts as one copper bar that slides between the utility contacts and the generator contacts.",
+   "basis": "General description of break-before-make transfer switches, simplified for the drawing."
+  },
+  {
+   "id": "backfeed",
+   "kind": "estimated",
+   "steps": [
+    4,
+    6
+   ],
+   "text": "Without a transfer switch, a generator connected to house wiring can send power back out through the meter into the street lines, where it can injure or kill a line worker fixing them.",
+   "basis": "General electrical safety statement about backfeed."
+  },
+  {
+   "id": "conduit-sealed",
+   "kind": "estimated",
+   "steps": [
+    4
+   ],
+   "text": "The generator's power conductors run in conduit, often buried between the generator and the house, as drawn here. Where the conduit passes through the outside wall, here the foundation wall above grade, the opening is sealed against water, air and pests.",
+   "basis": "General description of exterior wall penetrations for electrical conduit."
+  },
+  {
+   "id": "transfer-delay",
+   "kind": "estimated",
+   "steps": [
+    2,
+    3,
+    4
+   ],
+   "text": "The generator usually runs for a few seconds to come up to speed and steady its voltage before the switch moves the load onto it. Until the switch moves, the generator runs with no load and no power flows out of it.",
+   "basis": "General description of automatic transfer timing. The delay differs between makers."
+  },
+  {
+   "id": "retransfer",
+   "kind": "estimated",
+   "steps": [
+    5
+   ],
+   "text": "When the switch sees steady grid voltage again for a set time, from several seconds to a few minutes depending on the maker, it moves back to the utility side. The generator then runs with no load for a minute or more to cool down before it stops.",
+   "basis": "General description of retransfer and cool-down timing. The times differ between makers."
+  },
+  {
+   "id": "idle-whole",
+   "kind": "illustrative",
+   "steps": [
+    5
+   ],
+   "text": "In this model, while it cools down with no load, the 20 kW generator burns about 1.16 cubic metres of gas an hour.",
+   "basis": "Hand calculation with the assumed values: idle gas power = 0.6 x 20 = 12 kW; 12 x 3.6 / 37.3 = 1.158, shown as 1.16 cubic metres an hour.",
+   "when": "preset",
+   "variant": "whole",
+   "checks": [
+    {
+     "field": "gridUp",
+     "eq": 1
+    },
+    {
+     "field": "genKW",
+     "eq": 20
+    },
+    {
+     "field": "outputKW",
+     "eq": 0
+    },
+    {
+     "field": "gasM3h",
+     "eq": 1.16
+    }
+   ]
+  },
+  {
+   "id": "idle-essential",
+   "kind": "illustrative",
+   "steps": [
+    5
+   ],
+   "text": "In this model, while it cools down with no load, the 10 kW generator burns about 0.58 cubic metres of gas an hour.",
+   "basis": "Hand calculation with the assumed values: idle gas power = 0.6 x 10 = 6 kW; 6 x 3.6 / 37.3 = 0.579, shown as 0.58 cubic metres an hour.",
+   "when": "preset",
+   "variant": "essential",
+   "checks": [
+    {
+     "field": "gridUp",
+     "eq": 1
+    },
+    {
+     "field": "genKW",
+     "eq": 10
+    },
+    {
+     "field": "outputKW",
+     "eq": 0
+    },
+    {
+     "field": "gasM3h",
+     "eq": 0.58
+    }
+   ]
+  },
+  {
+   "id": "exercise",
+   "kind": "estimated",
+   "steps": [
+    5,
+    6
+   ],
+   "text": "Most standby generators run a short automatic test, often once a week, so problems such as a weak battery show up between outages.",
+   "basis": "General description of standby generator exercise runs. Schedules differ."
+  },
+  {
+   "id": "battery-fail",
+   "kind": "estimated",
+   "steps": [
+    6
+   ],
+   "text": "A weak or dead starting battery is one of the most common reasons a standby generator fails to start.",
+   "basis": "General statement from standby generator service experience."
+  },
+  {
+   "id": "snow",
+   "kind": "estimated",
+   "steps": [
+    6
+   ],
+   "text": "Snow or ice drifted against the enclosure can block the air louvres or the exhaust outlet.",
+   "basis": "General statement about outdoor generators in snowy climates."
+  },
+  {
+   "id": "low-oil",
+   "kind": "estimated",
+   "steps": [
+    6
+   ],
+   "text": "If the oil level or oil pressure is too low, the controller shuts the engine down to protect it.",
+   "basis": "General description of standby generator engine protection."
+  },
+  {
+   "id": "motor-surge",
+   "kind": "illustrative",
+   "steps": [
+    6,
+    7
+   ],
+   "text": "In this model a starting motor takes 3 times its running power for a moment, and the generator can give 1.5 times its rating for that moment. These are assumptions of the model. Real motors and generators differ: a compressor can draw 5 to 7 times its running current while it starts, and real starting draw and surge capacity vary with the motor, the generator and any soft-start device.",
+   "basis": "Assumed values chosen to show the trend. A 3.5 kW air conditioner then needs 3 x 3.5 = 10.5 kW to start. Locked-rotor current of 5 to 7 times running current is a common range for small motors, from general knowledge, not a cited source."
+  },
+  {
+   "id": "voltage-sag",
+   "kind": "estimated",
+   "steps": [
+    6,
+    7
+   ],
+   "text": "When a big motor starts on a generator that is too small, the voltage sags. The motor may stall and its own protection stop it, or the generator's breaker may trip.",
+   "basis": "General description of motor starting on a generator."
+  },
+  {
+   "id": "stall-whole",
+   "kind": "illustrative",
+   "steps": [
+    6,
+    7
+   ],
+   "text": "In summer, with the air conditioner on, in this model with the whole house setup at a 6 kW house load, a 10 kW generator would carry the 9.5 kW running load, but starting the air conditioner needs 16.5 kW for a moment and it gives only 15 kW, so the voltage sags and the start fails.",
+   "basis": "Hand calculation with the assumed values: running load 6 + 3.5 = 9.5 kW, no more than 10 kW. Start 6 + 3 x 3.5 = 16.5 kW, more than 1.5 x 10 = 15 kW. Checked by the reference case at Generator size 10 kW."
+  },
+  {
+   "id": "pump-essential",
+   "kind": "illustrative",
+   "steps": [
+    6
+   ],
+   "text": "In this model, with the essential circuits setup, the 10 kW generator starts the sump pump with 10.6 kW to spare.",
+   "basis": "Hand calculation with the assumed values: start 2 + 3 x 0.8 = 4.4 kW, against 1.5 x 10 = 15 kW, leaves 15 - 4.4 = 10.6 kW.",
+   "when": "preset",
+   "variant": "essential",
+   "checks": [
+    {
+     "field": "genKW",
+     "eq": 10
+    },
+    {
+     "field": "loadKW",
+     "eq": 2
+    },
+    {
+     "field": "startKW",
+     "eq": 4.4
+    },
+    {
+     "field": "surgeKW",
+     "eq": 15
+    },
+    {
+     "field": "headroomKW",
+     "eq": 10.6
+    },
+    {
+     "field": "starts",
+     "eq": true
+    }
+   ]
+  },
+  {
+   "id": "co",
+   "kind": "estimated",
+   "steps": [
+    6
+   ],
+   "text": "Engine exhaust holds carbon monoxide, a poison gas you cannot see or smell. A generator's exhaust outlet must stay well away from windows, doors and air intakes, and a home needs working carbon monoxide alarms.",
+   "basis": "General carbon monoxide safety statement. Required clearances come from the maker and local codes."
+  },
+  {
+   "id": "portable",
+   "kind": "estimated",
+   "steps": [
+    6
+   ],
+   "text": "A portable generator must never run in a garage or near a window, and must never be plugged into a house outlet, because that can feed power back through the house wiring into the street lines.",
+   "basis": "General generator safety statement."
+  },
+  {
+   "id": "bigger-idles",
+   "kind": "illustrative",
+   "steps": [
+    7
+   ],
+   "text": "In this model a bigger generator burns more gas just to idle, because the idle gas is 0.6 kW for each kW of rating.",
+   "basis": "Assumed fuel model. For example, idle gas for 12 kW is 0.6 x 12 = 7.2 kW, and for 20 kW it is 12 kW."
+  },
+  {
+   "id": "fit-rule",
+   "kind": "illustrative",
+   "steps": [
+    7
+   ],
+   "text": "The model counts a generator size as big enough when the running load, the house plus the running air conditioner, is no more than its rating, and the house load plus the air conditioner's start is no more than 1.5 times its rating.",
+   "basis": "Assumed threshold. Real sizing also allows for future loads, altitude and the maker's ratings."
+  },
+  {
+   "id": "challenge",
+   "kind": "simulated",
+   "steps": [
+    7
+   ],
+   "text": "In this model, with the whole house setup at a 6 kW house load, the answer is 12 kW. It carries the 9.5 kW running load, and 1.5 x 12 = 18 kW covers the 16.5 kW start. One step smaller, at 10 kW, the generator can give only 15 kW for the start, so it fails.",
+   "basis": "Computed with the model formulas. Running load 6 + 3.5 = 9.5 kW: 10 kW and up carry it. Start 6 + 3 x 3.5 = 16.5 kW: 1.5 x 10 = 15 is short by 1.5 kW, 1.5 x 12 = 18 leaves 1.5 kW spare. So 12 kW is the smallest size that does both.",
+   "when": "success",
+   "checks": [
+    {
+     "field": "acOnGenerator",
+     "eq": true
+    },
+    {
+     "field": "loadKW",
+     "eq": 6
+    },
+    {
+     "field": "smallestFit",
+     "eq": true
+    }
+   ]
+  },
+  {
+   "id": "phase-off",
+   "kind": "illustrative",
+   "steps": [
+    1
+   ],
+   "text": "In this model, at the moment the grid goes down, the engine is still off, the transfer switch is still on the utility side and nothing feeds the house, so no gas burns.",
+   "basis": "Chosen state for the step: phase 0 in the model. Engine off, so the gas use is 0; the switch has not moved, so the generator delivers 0 kW.",
+   "when": "preset",
+   "checks": [
+    {
+     "field": "phase",
+     "eq": 0
+    },
+    {
+     "field": "engineOn",
+     "eq": false
+    },
+    {
+     "field": "atsNorm",
+     "eq": 0
+    },
+    {
+     "field": "outputKW",
+     "eq": 0
+    },
+    {
+     "field": "gasM3h",
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "id": "idle-start-whole",
+   "kind": "illustrative",
+   "steps": [
+    2,
+    3
+   ],
+   "text": "In this model, with the whole house setup, while the engine runs with no load before the switch moves, the 20 kW generator delivers nothing and burns about 1.16 cubic metres of gas an hour.",
+   "basis": "Hand calculation with the assumed values: idle gas power = 0.6 x 20 = 12 kW; 12 x 3.6 / 37.3 = 1.158, shown as 1.16 cubic metres an hour.",
+   "when": "preset",
+   "variant": "whole",
+   "checks": [
+    {
+     "field": "phase",
+     "eq": 1
+    },
+    {
+     "field": "atsNorm",
+     "eq": 0
+    },
+    {
+     "field": "genKW",
+     "eq": 20
+    },
+    {
+     "field": "outputKW",
+     "eq": 0
+    },
+    {
+     "field": "gasM3h",
+     "eq": 1.16
+    }
+   ]
+  },
+  {
+   "id": "idle-start-essential",
+   "kind": "illustrative",
+   "steps": [
+    2,
+    3
+   ],
+   "text": "In this model, with the essential circuits setup, while the engine runs with no load before the switch moves, the 10 kW generator delivers nothing and burns about 0.58 cubic metres of gas an hour.",
+   "basis": "Hand calculation with the assumed values: idle gas power = 0.6 x 10 = 6 kW; 6 x 3.6 / 37.3 = 0.579, shown as 0.58 cubic metres an hour.",
+   "when": "preset",
+   "variant": "essential",
+   "checks": [
+    {
+     "field": "phase",
+     "eq": 1
+    },
+    {
+     "field": "atsNorm",
+     "eq": 0
+    },
+    {
+     "field": "genKW",
+     "eq": 10
+    },
+    {
+     "field": "outputKW",
+     "eq": 0
+    },
+    {
+     "field": "gasM3h",
+     "eq": 0.58
+    }
+   ]
+  },
+  {
+   "id": "winter-step",
+   "kind": "illustrative",
+   "steps": [
+    6
+   ],
+   "text": "In this model the problems step is a winter day, so in the whole house setup the air conditioner is off and only the house load runs.",
+   "basis": "Chosen state for the step: winter in the model turns the air conditioner off. With 6 kW on a 20 kW unit: 6 / 20 = 30 per cent.",
+   "when": "preset",
+   "variant": "whole",
+   "checks": [
+    {
+     "field": "winter",
+     "eq": 1
+    },
+    {
+     "field": "motorOn",
+     "eq": false
+    },
+    {
+     "field": "outputKW",
+     "eq": 6
+    }
+   ]
+  },
+  {
+   "id": "derate",
+   "kind": "estimated",
+   "steps": [
+    7
+   ],
+   "text": "A generator gives less than its nameplate rating when it runs on natural gas rather than propane, and less again high above sea level, as in Calgary, where the thinner air lets the engine burn less fuel.",
+   "basis": "General description of generator derating for fuel and altitude. Makers publish their own derating figures."
+  }
+ ],
+ "coverage": [
+  {
+   "title": [
+    "standby-auto"
+   ],
+   "narration": [
+    "standby-auto",
+    "drawing",
+    "load-whole",
+    "size-assumptions"
+   ],
+   "variant.essential": [
+    "standby-auto",
+    "essentials-panel",
+    "drawing",
+    "load-essential",
+    "size-assumptions"
+   ],
+   "callout.0": [
+    "standby-auto",
+    "drawing"
+   ],
+   "callout.1": [
+    "standby-auto"
+   ]
+  },
+  {
+   "title": [
+    "ats-sensing"
+   ],
+   "narration": [
+    "service-path",
+    "ats-service",
+    "drawing",
+    "ats-sensing",
+    "electrician-only",
+    "phase-off"
+   ],
+   "variant.essential": [
+    "service-path",
+    "ats-essential-wiring",
+    "essentials-panel",
+    "drawing",
+    "ats-sensing",
+    "electrician-only",
+    "phase-off"
+   ],
+   "callout.0": [
+    "service-path"
+   ],
+   "callout.1": [
+    "ats-sensing",
+    "drawing"
+   ]
+  },
+  {
+   "title": [
+    "battery-crank"
+   ],
+   "narration": [
+    "battery-crank",
+    "same-meter",
+    "branch-parts",
+    "transfer-delay",
+    "idle-start-whole",
+    "fuel-model"
+   ],
+   "variant.essential": [
+    "battery-crank",
+    "same-meter",
+    "branch-parts",
+    "transfer-delay",
+    "idle-start-essential",
+    "fuel-model"
+   ],
+   "callout.0": [
+    "same-meter"
+   ],
+   "callout.1": [
+    "branch-parts"
+   ]
+  },
+  {
+   "title": [
+    "engine-alternator"
+   ],
+   "narration": [
+    "drawing",
+    "engine-alternator",
+    "transfer-delay",
+    "air-cooled",
+    "exhaust-path",
+    "controller"
+   ],
+   "callout.0": [
+    "engine-alternator"
+   ],
+   "callout.1": [
+    "engine-alternator",
+    "drawing"
+   ]
+  },
+  {
+   "title": [
+    "one-bar",
+    "transfer-delay"
+   ],
+   "narration": [
+    "transfer-delay",
+    "one-bar",
+    "backfeed",
+    "conduit-sealed",
+    "ats-service",
+    "load-whole",
+    "gas-whole",
+    "fuel-model"
+   ],
+   "variant.essential": [
+    "transfer-delay",
+    "one-bar",
+    "backfeed",
+    "conduit-sealed",
+    "ats-essential-wiring",
+    "essentials-panel",
+    "load-essential",
+    "gas-essential",
+    "fuel-model"
+   ],
+   "callout.0": [
+    "conduit-sealed"
+   ],
+   "callout.1": [
+    "one-bar"
+   ]
+  },
+  {
+   "title": [
+    "retransfer"
+   ],
+   "narration": [
+    "retransfer",
+    "one-bar",
+    "idle-whole",
+    "fuel-model",
+    "exercise",
+    "controller"
+   ],
+   "variant.essential": [
+    "retransfer",
+    "one-bar",
+    "ats-essential-wiring",
+    "essentials-panel",
+    "idle-essential",
+    "fuel-model",
+    "exercise",
+    "controller"
+   ],
+   "callout.0": [
+    "controller"
+   ],
+   "callout.1": [
+    "one-bar"
+   ]
+  },
+  {
+   "title": [
+    "battery-fail",
+    "snow",
+    "low-oil",
+    "voltage-sag"
+   ],
+   "narration": [
+    "battery-fail",
+    "exercise",
+    "battery-crank",
+    "snow",
+    "drawing",
+    "air-cooled",
+    "exhaust-path",
+    "low-oil",
+    "stall-whole",
+    "motor-surge",
+    "voltage-sag",
+    "co",
+    "portable",
+    "backfeed",
+    "winter-step"
+   ],
+   "variant.essential": [
+    "battery-fail",
+    "exercise",
+    "battery-crank",
+    "snow",
+    "drawing",
+    "air-cooled",
+    "exhaust-path",
+    "low-oil",
+    "pump-essential",
+    "motor-surge",
+    "voltage-sag",
+    "size-assumptions",
+    "co",
+    "portable",
+    "backfeed"
+   ],
+   "callout.0": [
+    "snow",
+    "drawing"
+   ],
+   "callout.1": [
+    "co"
+   ]
+  },
+  {
+   "title": [
+    "fit-rule",
+    "motor-surge"
+   ],
+   "narration": [
+    "bigger-idles",
+    "fuel-model",
+    "voltage-sag",
+    "motor-surge",
+    "fit-rule",
+    "challenge",
+    "derate"
+   ],
+   "variant.essential": [
+    "bigger-idles",
+    "fuel-model",
+    "voltage-sag",
+    "size-assumptions",
+    "essentials-panel",
+    "fit-rule",
+    "challenge",
+    "derate"
+   ],
+   "callout.0": [
+    "engine-alternator"
+   ],
+   "callout.1": [
+    "one-bar",
+    "fit-rule"
+   ],
+   "prompt": [
+    "challenge",
+    "fit-rule",
+    "size-assumptions"
+   ],
+   "success": [
+    "challenge",
+    "fit-rule"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "load-whole-preset",
+   "claim": "load-whole",
+   "step": 0,
+   "variant": "whole",
+   "params": {
+    "loadKW": 6,
+    "genKW": 20
+   },
+   "basis": "6 + 3.5 = 9.5 kW; 9.5 / 20 = 47.5 per cent, shown as 48.",
+   "checks": [
+    {
+     "field": "demandKW",
+     "eq": 9.5
+    },
+    {
+     "field": "loadPct",
+     "eq": 48
+    }
+   ]
+  },
+  {
+   "id": "load-essential-preset",
+   "claim": "load-essential",
+   "step": 0,
+   "variant": "essential",
+   "params": {
+    "loadKW": 2,
+    "genKW": 10
+   },
+   "basis": "2 + 0.8 = 2.8 kW; 2.8 / 10 = 28 per cent.",
+   "checks": [
+    {
+     "field": "demandKW",
+     "eq": 2.8
+    },
+    {
+     "field": "loadPct",
+     "eq": 28
+    }
+   ]
+  },
+  {
+   "id": "gas-whole-preset",
+   "claim": "gas-whole",
+   "step": 4,
+   "variant": "whole",
+   "params": {
+    "loadKW": 6,
+    "genKW": 20
+   },
+   "basis": "0.6 x 20 + 3.4 x 9.5 = 44.3 kW; 44.3 x 3.6 / 37.3 = 4.276, shown as 4.28.",
+   "checks": [
+    {
+     "field": "fuelKW",
+     "eq": 44.3
+    },
+    {
+     "field": "gasM3h",
+     "eq": 4.28
+    },
+    {
+     "field": "atsNorm",
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "id": "gas-essential-preset",
+   "claim": "gas-essential",
+   "step": 4,
+   "variant": "essential",
+   "params": {
+    "loadKW": 2,
+    "genKW": 10
+   },
+   "basis": "0.6 x 10 + 3.4 x 2.8 = 15.52 kW; 15.52 x 3.6 / 37.3 = 1.498, shown as 1.50.",
+   "checks": [
+    {
+     "field": "gasM3h",
+     "eq": 1.5
+    },
+    {
+     "field": "atsNorm",
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "id": "idle-whole-preset",
+   "claim": "idle-whole",
+   "step": 5,
+   "variant": "whole",
+   "params": {
+    "loadKW": 6,
+    "genKW": 20
+   },
+   "basis": "Grid back, no load: 0.6 x 20 = 12 kW; 12 x 3.6 / 37.3 = 1.158, shown as 1.16.",
+   "checks": [
+    {
+     "field": "outputKW",
+     "eq": 0
+    },
+    {
+     "field": "gasM3h",
+     "eq": 1.16
+    }
+   ]
+  },
+  {
+   "id": "idle-essential-preset",
+   "claim": "idle-essential",
+   "step": 5,
+   "variant": "essential",
+   "params": {
+    "loadKW": 2,
+    "genKW": 10
+   },
+   "basis": "Grid back, no load: 0.6 x 10 = 6 kW; 6 x 3.6 / 37.3 = 0.579, shown as 0.58.",
+   "checks": [
+    {
+     "field": "outputKW",
+     "eq": 0
+    },
+    {
+     "field": "gasM3h",
+     "eq": 0.58
+    }
+   ]
+  },
+  {
+   "id": "stall-whole-preset",
+   "claim": "stall-whole",
+   "step": 7,
+   "variant": "whole",
+   "params": {
+    "loadKW": 6,
+    "genKW": 10
+   },
+   "basis": "Summer, the try-it step's state: running 6 + 3.5 = 9.5 kW <= 10 kW. Start 6 + 10.5 = 16.5 kW > 1.5 x 10 = 15 kW, so the start fails. Not the challenge answer.",
+   "checks": [
+    {
+     "field": "carries",
+     "eq": true
+    },
+    {
+     "field": "starts",
+     "eq": false
+    },
+    {
+     "field": "stalled",
+     "eq": true
+    },
+    {
+     "field": "startKW",
+     "eq": 16.5
+    },
+    {
+     "field": "surgeKW",
+     "eq": 15
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "id": "pump-essential-preset",
+   "claim": "pump-essential",
+   "step": 6,
+   "variant": "essential",
+   "params": {
+    "loadKW": 2,
+    "genKW": 10
+   },
+   "basis": "Start 2 + 3 x 0.8 = 4.4 kW; 1.5 x 10 = 15 kW; 15 - 4.4 = 10.6 kW to spare.",
+   "checks": [
+    {
+     "field": "headroomKW",
+     "eq": 10.6
+    },
+    {
+     "field": "starts",
+     "eq": true
+    }
+   ]
+  },
+  {
+   "id": "try-whole-12",
+   "claim": "challenge",
+   "step": 7,
+   "variant": "whole",
+   "params": {
+    "loadKW": 6,
+    "genKW": 12
+   },
+   "basis": "Running 9.5 kW <= 12 kW. Start 16.5 kW <= 1.5 x 12 = 18 kW, headroom 1.5 kW. At 10 kW the start needs 16.5 kW but only 15 kW is there, so 12 kW is the smallest that fits.",
+   "checks": [
+    {
+     "field": "acOnGenerator",
+     "eq": true
+    },
+    {
+     "field": "loadKW",
+     "eq": 6
+    },
+    {
+     "field": "smallestFit",
+     "eq": true
+    },
+    {
+     "field": "headroomKW",
+     "eq": 1.5
+    }
+   ],
+   "accepted": true
+  },
+  {
+   "id": "try-whole-10",
+   "claim": "challenge",
+   "step": 7,
+   "variant": "whole",
+   "params": {
+    "loadKW": 6,
+    "genKW": 10
+   },
+   "basis": "Running 9.5 kW <= 10 kW, but the start needs 16.5 kW and 1.5 x 10 = 15 kW, 1.5 kW short. It does not fit.",
+   "checks": [
+    {
+     "field": "acOnGenerator",
+     "eq": true
+    },
+    {
+     "field": "smallestFit",
+     "eq": false
+    },
+    {
+     "field": "headroomKW",
+     "eq": -1.5
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "id": "try-whole-14",
+   "claim": "challenge",
+   "step": 7,
+   "variant": "whole",
+   "params": {
+    "loadKW": 6,
+    "genKW": 14
+   },
+   "basis": "Running 9.5 kW <= 14 kW and start 16.5 kW <= 21 kW, so it fits, but 12 kW also fits, so 14 kW is not the smallest.",
+   "checks": [
+    {
+     "field": "acOnGenerator",
+     "eq": true
+    },
+    {
+     "field": "smallestFit",
+     "eq": false
+    },
+    {
+     "field": "headroomKW",
+     "eq": 4.5
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "id": "try-essential-12",
+   "claim": "challenge",
+   "step": 7,
+   "variant": "essential",
+   "params": {
+    "loadKW": 6,
+    "genKW": 12
+   },
+   "basis": "On the essentials panel there is no air conditioner, so the challenge cannot be met here: acOnGenerator is false.",
+   "checks": [
+    {
+     "field": "acOnGenerator",
+     "eq": false
+    },
+    {
+     "field": "smallestFit",
+     "eq": false
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "id": "phase-off-whole",
+   "claim": "phase-off",
+   "step": 1,
+   "variant": "whole",
+   "params": {
+    "loadKW": 6,
+    "genKW": 20
+   },
+   "basis": "Engine off, so 0 kW of gas and 0 cubic metres an hour; the switch is still on the utility side, so the generator delivers 0 kW.",
+   "checks": [
+    {
+     "field": "engineOn",
+     "eq": false
+    },
+    {
+     "field": "atsNorm",
+     "eq": 0
+    },
+    {
+     "field": "outputKW",
+     "eq": 0
+    },
+    {
+     "field": "gasM3h",
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "id": "phase-off-essential",
+   "claim": "phase-off",
+   "step": 1,
+   "variant": "essential",
+   "params": {
+    "loadKW": 2,
+    "genKW": 10
+   },
+   "basis": "Engine off, so no gas burns; the switch is still on the utility side, so the generator delivers 0 kW.",
+   "checks": [
+    {
+     "field": "engineOn",
+     "eq": false
+    },
+    {
+     "field": "atsNorm",
+     "eq": 0
+    },
+    {
+     "field": "outputKW",
+     "eq": 0
+    },
+    {
+     "field": "gasM3h",
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "id": "idle-start-whole-preset",
+   "claim": "idle-start-whole",
+   "step": 2,
+   "variant": "whole",
+   "params": {
+    "loadKW": 6,
+    "genKW": 20
+   },
+   "basis": "No load before the switch moves: 0.6 x 20 = 12 kW; 12 x 3.6 / 37.3 = 1.158, shown as 1.16.",
+   "checks": [
+    {
+     "field": "outputKW",
+     "eq": 0
+    },
+    {
+     "field": "gasM3h",
+     "eq": 1.16
+    }
+   ]
+  },
+  {
+   "id": "idle-start-essential-preset",
+   "claim": "idle-start-essential",
+   "step": 2,
+   "variant": "essential",
+   "params": {
+    "loadKW": 2,
+    "genKW": 10
+   },
+   "basis": "No load before the switch moves: 0.6 x 10 = 6 kW; 6 x 3.6 / 37.3 = 0.579, shown as 0.58.",
+   "checks": [
+    {
+     "field": "outputKW",
+     "eq": 0
+    },
+    {
+     "field": "gasM3h",
+     "eq": 0.58
+    }
+   ]
+  },
+  {
+   "id": "winter-whole-preset",
+   "claim": "winter-step",
+   "step": 6,
+   "variant": "whole",
+   "params": {
+    "loadKW": 6,
+    "genKW": 20
+   },
+   "basis": "Winter: air conditioner off, so the running load is the 6 kW house load; 6 / 20 = 30 per cent; gas 12 + 3.4 x 6 = 32.4 kW; 32.4 x 3.6 / 37.3 = 3.127, shown as 3.13.",
+   "checks": [
+    {
+     "field": "motorOn",
+     "eq": false
+    },
+    {
+     "field": "outputKW",
+     "eq": 6
+    },
+    {
+     "field": "loadPct",
+     "eq": 30
+    },
+    {
+     "field": "gasM3h",
+     "eq": 3.13
+    }
+   ]
+  }
+ ]
+}
