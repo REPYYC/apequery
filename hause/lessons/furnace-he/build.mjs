@@ -52,7 +52,7 @@ const STEPS = [
     focus: ["burners", "primary_hx", "air_intake"],
     accents: { burners: "ember", primary_hx: "orange", air_intake: "teal" },
     reveal: ALL_PARTS,
-    camera: { preset: "burner", zoom: 1.12 },
+    camera: { preset: "burner", zoom: 1.04 },
     callouts: [
       { target: "burners", label: "Burners", place: "left" },
       { target: "primary_hx", label: "Primary heat exchanger", place: "top" },
@@ -68,8 +68,8 @@ const STEPS = [
     focus: ["secondary_hx", "flue_flow"],
     accents: { secondary_hx: "orange", flue_flow: "ember" },
     reveal: ALL_PARTS,
-    camera: { preset: "secondary", zoom: 1.2 },
-    callouts: [{ target: "secondary_hx", label: "Secondary heat exchanger", place: "bottom" }],
+    camera: { preset: "secondary", zoom: 1.0 },
+    callouts: [{ target: "secondary_hx", label: "Secondary heat exchanger", place: "right" }],
     tryOut: null,
   },
   {

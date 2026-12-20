@@ -25,8 +25,8 @@ import { FLOW, clay, plate, rod, sceneHandle, solid } from "../_shared/scene-kit
 const CAMERA_PRESETS = {
   hero: { position: [-3.6, 2.7, 9.6], target: [0.1, -0.25, 0], zoom: 1.0 },
   air: { position: [2.6, 1.6, 9.8], target: [0.25, -0.25, 0], zoom: 1.0 },
-  burner: { position: [-2.4, 2.6, 8.6], target: [0.05, -0.25, 0], zoom: 1.12 },
-  secondary: { position: [-1.0, 2.2, 9.2], target: [0.15, -0.3, 0], zoom: 1.2 },
+  burner: { position: [-2.4, 2.6, 8.6], target: [0.05, -0.2, 0], zoom: 1.04 },
+  secondary: { position: [-1.0, 2.2, 9.2], target: [0.15, -0.25, 0], zoom: 1.0 },
   vent: { position: [-5.2, 2.2, 7.6], target: [-0.45, -0.25, 0.1], zoom: 1.0 },
   limit: { position: [-2.6, 2.2, 9.4], target: [0.1, -0.25, 0], zoom: 1.0 },
 };
@@ -165,10 +165,13 @@ export function mount(canvas, ctx = {}) {
   const inducer = new THREE.Group(); inducer.name = "part_inducer";
   inducer.add(rod(0.2, 0.12, [-0.72, 0.12, -0.2], "x", "clayDark"));
   inducer.add(rod(0.1, 0.18, [-0.87, 0.12, -0.2], "x", "clayMid"));
+  // discharge box and collar: the fan housing ends in a socket, and the plastic vent pipe is glued into it
+  inducer.add(plate(0.3, 0.2, 0.26, [-0.8, 0.2, -0.44], "clayDark"));
+  inducer.add(rod(0.108, 0.1, [-0.9, 0.34, -0.5], "y", "clayDark"));
   stage.registerPart("inducer", inducer, { anchor: [-0.8, 0.2, 0.0], accent: "orange" });
 
   const exhaust = new THREE.Group(); exhaust.name = "part_exhaust_vent";
-  exhaust.add(pipe({ points: [[-0.74, 0.3, -0.32], [-0.86, 0.42, -0.46], [-0.9, 0.7, -0.5], [-0.9, 1.4, -0.5], [-0.9, 2.15, -0.5]], r: 0.085, tone: "clayLight", flanges: false, roughness: 0.4, metalness: 0.02 }));
+  exhaust.add(pipe({ points: [[-0.9, 0.3, -0.5], [-0.9, 0.9, -0.5], [-0.9, 1.4, -0.5], [-0.9, 2.15, -0.5]], r: 0.085, tone: "clayLight", flanges: false, roughness: 0.4, metalness: 0.02 }));
   stage.registerPart("exhaust_vent", exhaust, { anchor: [-0.9, 1.9, -0.41], accent: "gold" });
 
   const intake = new THREE.Group(); intake.name = "part_air_intake";
@@ -222,7 +225,7 @@ export function mount(canvas, ctx = {}) {
   const flueCool = flowRibbon({
     curves: [[
       [0.88, 0.2, 0.46], [0.7, 0.1, 0.5], [0.0, 0.1, 0.58], [-0.42, 0.1, 0.56],
-      [-0.58, 0.12, 0.2], [-0.66, 0.14, -0.15], [-0.76, 0.26, -0.32], [-0.88, 0.5, -0.5], [-0.9, 1.3, -0.5], [-0.9, 2.15, -0.5], [-0.86, 2.6, -0.5],
+      [-0.58, 0.12, 0.2], [-0.66, 0.14, -0.15], [-0.74, 0.18, -0.34], [-0.86, 0.24, -0.47], [-0.9, 0.5, -0.5], [-0.9, 1.3, -0.5], [-0.9, 2.15, -0.5], [-0.86, 2.6, -0.5],
     ]],
     radius: 0.03, color: FLOW.flueCool, colorStops: { start: FLOW.flueHot, mid: FLOW.flueCool, end: FLOW.flueCool, midAt: 0.3 }, speed: 0.8, particleCount: 18, opacity: 0.75,
   });
