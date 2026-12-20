@@ -1,0 +1,719 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout for a house with a basement on clay soil: a two-compartment concrete tank, a pump chamber and a pressure-dosed field of gravel trenches. Makers and installers differ. Many systems use a one-compartment tank, a plastic or fibreglass tank, gravity flow to a distribution box, plastic chambers instead of gravel, or a raised mound.",
+    "The numbers come from an illustrative steady-state model. It does not predict when any real tank needs pumping. Real build-up depends on the people, their habits, the tank and its bacteria, and only measuring the layers in the tank shows it.",
+    "These values are assumptions made for the model: a tank holding 4500 L of liquid; 70 L of sludge and scum per person a year that stays in the tank; 250 L of water per person a day with older fixtures and 150 L with water-saving fixtures; a third of the tank as the point to pump; 24 h as the shortest time the water should stay; and that once sludge and scum fill 70 % of the tank, solids wash out as fast as they come in. In the drawing three quarters of the solids sit in the first compartment and a third of each compartment's solids float as scum.",
+    "Depths, heights and distances in the drawing are squeezed to fit, the layers are drawn to the model's numbers, and the pump's doses are sped up.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Pump-outs, inspections and repairs are done by a licensed pump-out service and a certified septic installer, and the pump's wiring is work for a licensed electrician.",
+    "Never enter or lean into a septic tank. The gases inside and the lack of oxygen can kill within minutes. Keep the lids secured."
+  ],
+  "claims": [
+    {
+      "id": "septic-basics",
+      "kind": "estimated",
+      "steps": [
+        0
+      ],
+      "text": "Many homes outside town have no sewer. A septic system treats their waste water in the yard: a buried tank holds back the solids, and a drain field lets the soil clean the water.",
+      "basis": "General description of an on-site septic system; not pinned to a source text."
+    },
+    {
+      "id": "one-pipe",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "Every fixture drains into one building drain under the basement floor, which the basement floor drain joins. A cleanout gives access to clear a blockage. The drain leaves through a sealed sleeve in the foundation wall and slopes down to the tank, so it flows by gravity.",
+      "basis": "General description of house drainage to a septic tank; not pinned to a source text."
+    },
+    {
+      "id": "settling",
+      "kind": "estimated",
+      "steps": [
+        2,
+        7
+      ],
+      "text": "In the still water of the tank heavy solids sink as sludge and grease and light material float as scum. Bacteria that live without air break some of it down, but much of it stays, so both layers grow until the tank is pumped. The clear liquid between them moves on.",
+      "basis": "General description of how a septic tank works; not pinned to a source text."
+    },
+    {
+      "id": "rule-24h",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "A common rule is that water should stay in a septic tank at least 24 hours so the solids can settle.",
+      "basis": "Common rule of thumb for septic tank sizing; not pinned to a source text."
+    },
+    {
+      "id": "tank-parts",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "An inlet baffle turns incoming water down below the scum. A wall with an opening at mid depth splits the tank in two so solids that drift past settle in the second part. The outlet draws from mid depth through an effluent filter, which needs regular cleaning. Risers bring the lids up to the lawn.",
+      "basis": "General description of a two-compartment septic tank; not pinned to a source text."
+    },
+    {
+      "id": "tank-danger",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "Never enter or lean into a septic tank. The gases inside and the lack of oxygen can kill within minutes. Keep the lids secured.",
+      "basis": "General safety statement; not pinned to a source text."
+    },
+    {
+      "id": "trades",
+      "kind": "estimated",
+      "steps": [
+        3,
+        7
+      ],
+      "text": "Pump-outs and repairs are done by a licensed pump-out service and a certified septic installer.",
+      "basis": "General statement on who does the work; licensing rules differ between provinces. Not pinned to a source text."
+    },
+    {
+      "id": "dosing",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "Where the soil takes in water slowly, as clay does, a pump chamber after the tank often sends the effluent to the field in doses through a small pressure pipe. A float switch starts and stops the pump. In a cold climate the pressure pipe is laid so it drains back into the chamber after each dose, with no check valve holding water in it, so little water stays in it between doses and it is less likely to freeze; the header and laterals drain out through their holes into the trenches. A higher float turns on an alarm when the water rises too high, because the pump fails or the field cannot take the dose, as long as the alarm has power. On sandier soil the water often runs by gravity to a distribution box that splits it between the trenches.",
+      "basis": "General description of pressure-dosed and gravity fields and of drain-back pressure lines in cold climates; not pinned to a source text."
+    },
+    {
+      "id": "field",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "Each trench holds gravel, or a plastic chamber, around a pipe with small holes. A biomat grows where the gravel meets the soil, slowing the water and trapping germs. Below it the water seeps through soil that still has air in it, where bacteria clean it further. This needs enough soil with air in it between the trenches and the water table.",
+      "basis": "General description of a drain field; not pinned to a source text."
+    },
+    {
+      "id": "failure",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "A field often fails when solids wash over from a tank left too long and seal the biomat, so water cannot pass. Signs are ponding in the trenches, soggy ground, bright green stripes over the trenches, a sewage smell, slow and gurgling drains, and a backup at the lowest drain, often the basement floor drain, before the others. In a pump-dosed system like this one the high water alarm light often comes on first, and a clogged effluent filter can also make drains back up. Grease, wipes, harsh chemicals, all the laundry in one day, driving on the field and tree roots all harm a system.",
+      "basis": "General description of drain field failure; not pinned to a source text."
+    },
+    {
+      "id": "pump-rule",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "A common rule is to have the tank pumped before sludge and scum fill a third of it, often every 3 to 5 years. If they fill much more, solids wash out, clog the effluent filter first and then reach the field and clog it.",
+      "basis": "Common rule of thumb; the 3 to 5 years matches the house model's septic entry. Not pinned to a source text."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The drawing is a section cut straight down through the house, the tank, the pump chamber and the field. Depths, heights and distances are squeezed to fit, pipes in the cut are cut down the middle so the water shows, and the pump's doses are sped up. The overview shows the storey and roof above the basement, with the stack running up through the roof as a vent. Close views leave out the storey and roof. The views of the tank, the field and the failing field also leave out the floor framing and the panel; the pumping view keeps the panel and its alarm light, and the last step shows the ground round the tank on its own, with its pipes cut at its edges. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. Shapes, sizes and positions are schematic and are not any maker's product. The storey above the basement is drawn short and shallow, and the panel post is drawn short. The pump's outlet has a union but no check valve, so the pressure pipe drains back after each dose. House waste water is drawn in the house model's drain and waste colour, a deeper shade of it inside the tank; effluent in a murkier olive khaki; water that has passed through the soil turns to light blue."
+    },
+    {
+      "id": "older-preset",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "when": "preset",
+      "variant": "older",
+      "text": "At the Older fixtures preset four people use 250 litres each a day, so about 1000 litres a day leave the house, pass through the tank and go to the field.",
+      "basis": "4 x 250 = 1000 L a day. The 250 L per person is an assumption for older fixtures.",
+      "checks": [
+        {
+          "field": "people",
+          "eq": 4
+        },
+        {
+          "field": "litresPerPerson",
+          "eq": 250
+        },
+        {
+          "field": "flowLpd",
+          "eq": 1000
+        }
+      ]
+    },
+    {
+      "id": "saving-preset",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "when": "preset",
+      "variant": "saving",
+      "text": "At the Water-saving fixtures preset four people use 150 litres each a day, so about 600 litres a day leave the house, pass through the tank and go to the field.",
+      "basis": "4 x 150 = 600 L a day. The 150 L per person is an assumption for water-saving fixtures.",
+      "checks": [
+        {
+          "field": "people",
+          "eq": 4
+        },
+        {
+          "field": "litresPerPerson",
+          "eq": 150
+        },
+        {
+          "field": "flowLpd",
+          "eq": 600
+        }
+      ]
+    },
+    {
+      "id": "stay-older",
+      "kind": "illustrative",
+      "steps": [
+        2
+      ],
+      "when": "preset",
+      "variant": "older",
+      "text": "At the Older fixtures preset the water stays in the tank about 95 hours on average in this model, well over 24 hours.",
+      "basis": "2 years x 4 people x 70 L = 560 L of sludge and scum; 4500 - 560 = 3940 L of clear liquid; 3940 / 1000 L a day x 24 = 94.56 h, shown as 94.6 and said as about 95. It is a volume over flow average; some water passes faster and some slower.",
+      "checks": [
+        {
+          "field": "solidsL",
+          "eq": 560
+        },
+        {
+          "field": "clearL",
+          "eq": 3940
+        },
+        {
+          "field": "hrtH",
+          "eq": 94.6
+        }
+      ]
+    },
+    {
+      "id": "stay-saving",
+      "kind": "illustrative",
+      "steps": [
+        2
+      ],
+      "when": "preset",
+      "variant": "saving",
+      "text": "At the Water-saving fixtures preset less water comes in, so it stays in the tank about 160 hours on average in this model.",
+      "basis": "Same 3940 L of clear liquid as the other preset; 3940 / 600 L a day x 24 = 157.6 h, said as about 160. It is a volume over flow average.",
+      "checks": [
+        {
+          "field": "clearL",
+          "eq": 3940
+        },
+        {
+          "field": "flowLpd",
+          "eq": 600
+        },
+        {
+          "field": "hrtH",
+          "eq": 157.6
+        }
+      ]
+    },
+    {
+      "id": "fault-drawn",
+      "kind": "illustrative",
+      "steps": [
+        6
+      ],
+      "text": "The failing field and the backup at the floor drain are only drawn for this step and do not follow the model. The readouts do not show the failure.",
+      "basis": "The fault part is a static drawing revealed only on this step; the model has no field failure."
+    },
+    {
+      "id": "buildup",
+      "kind": "derived",
+      "steps": [
+        7
+      ],
+      "text": "In this model sludge and scum grow by 70 litres per person each year until they fill 70 % of the tank (3150 litres), where the model stops them and marks the tank as washing out. The fixtures change only how much water passes.",
+      "basis": "Model rule: added sludge and scum = people x 70 L x years; sludge and scum in the tank = the smaller of that and 3150 L, and washout is true when the added amount is over 3150 L. The litres per person a day only change the daily flow and the time in the tank."
+    },
+    {
+      "id": "threshold",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "For four people the model reaches a third of the tank between 5 years (1400 litres) and 6 years (1680 litres). A third of 4500 litres is 1500 litres.",
+      "basis": "4 x 70 = 280 L a year; 280 x 5 = 1400 < 1500; 280 x 6 = 1680 >= 1500. The 70 L per person a year and the third rule are assumptions."
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model the challenge is met when there are 4 people, sludge and scum have not yet reached a third of the tank, and one more year would take them to a third or more.",
+      "basis": "Model rules: overThird is people x 70 x years >= 1500; oneMoreYearOverThird is people x 70 x (years + 1) >= 1500. For 4 people only 5 years meets both: 1400 < 1500 and 1680 >= 1500.",
+      "checks": [
+        {
+          "field": "people",
+          "eq": 4
+        },
+        {
+          "field": "overThird",
+          "eq": false
+        },
+        {
+          "field": "oneMoreYearOverThird",
+          "eq": true
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "septic-basics"
+      ],
+      "narration": [
+        "septic-basics",
+        "drawing",
+        "older-preset"
+      ],
+      "variant.saving": [
+        "septic-basics",
+        "drawing",
+        "saving-preset"
+      ],
+      "callout.0": [
+        "drawing",
+        "septic-basics"
+      ],
+      "callout.1": [
+        "drawing",
+        "septic-basics"
+      ]
+    },
+    {
+      "title": [
+        "one-pipe"
+      ],
+      "narration": [
+        "one-pipe",
+        "older-preset"
+      ],
+      "variant.saving": [
+        "one-pipe",
+        "saving-preset"
+      ],
+      "callout.0": [
+        "drawing",
+        "one-pipe"
+      ],
+      "callout.1": [
+        "drawing",
+        "one-pipe"
+      ]
+    },
+    {
+      "title": [
+        "settling"
+      ],
+      "narration": [
+        "settling",
+        "rule-24h",
+        "stay-older"
+      ],
+      "variant.saving": [
+        "settling",
+        "rule-24h",
+        "stay-saving"
+      ],
+      "callout.0": [
+        "drawing",
+        "settling"
+      ],
+      "callout.1": [
+        "drawing",
+        "settling"
+      ]
+    },
+    {
+      "title": [
+        "tank-parts"
+      ],
+      "narration": [
+        "tank-parts",
+        "drawing",
+        "older-preset",
+        "tank-danger",
+        "trades"
+      ],
+      "variant.saving": [
+        "tank-parts",
+        "drawing",
+        "saving-preset",
+        "tank-danger",
+        "trades"
+      ],
+      "callout.0": [
+        "drawing",
+        "tank-parts"
+      ],
+      "callout.1": [
+        "drawing",
+        "tank-parts"
+      ]
+    },
+    {
+      "title": [
+        "dosing"
+      ],
+      "narration": [
+        "dosing",
+        "drawing",
+        "older-preset"
+      ],
+      "variant.saving": [
+        "dosing",
+        "drawing",
+        "saving-preset"
+      ],
+      "callout.0": [
+        "drawing",
+        "dosing"
+      ],
+      "callout.1": [
+        "drawing",
+        "dosing"
+      ]
+    },
+    {
+      "title": [
+        "field"
+      ],
+      "narration": [
+        "field",
+        "older-preset"
+      ],
+      "variant.saving": [
+        "field",
+        "saving-preset"
+      ],
+      "callout.0": [
+        "drawing",
+        "field"
+      ],
+      "callout.1": [
+        "drawing",
+        "field"
+      ]
+    },
+    {
+      "title": [
+        "failure"
+      ],
+      "narration": [
+        "failure",
+        "fault-drawn"
+      ],
+      "variant.saving": [
+        "failure",
+        "fault-drawn"
+      ],
+      "callout.0": [
+        "drawing",
+        "failure",
+        "fault-drawn"
+      ],
+      "callout.1": [
+        "drawing",
+        "failure"
+      ]
+    },
+    {
+      "title": [
+        "pump-rule",
+        "buildup"
+      ],
+      "narration": [
+        "settling",
+        "pump-rule",
+        "trades"
+      ],
+      "variant.saving": [
+        "settling",
+        "pump-rule",
+        "trades",
+        "buildup"
+      ],
+      "callout.0": [
+        "drawing",
+        "settling"
+      ],
+      "callout.1": [
+        "drawing",
+        "settling"
+      ],
+      "prompt": [
+        "challenge",
+        "threshold"
+      ],
+      "success": [
+        "challenge",
+        "threshold",
+        "buildup"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "older-flow",
+      "claim": "older-preset",
+      "step": 1,
+      "variant": "older",
+      "params": {
+        "people": 4,
+        "years": 2
+      },
+      "basis": "4 people x 250 L = 1000 L a day.",
+      "checks": [
+        {
+          "field": "people",
+          "eq": 4
+        },
+        {
+          "field": "litresPerPerson",
+          "eq": 250
+        },
+        {
+          "field": "flowLpd",
+          "eq": 1000
+        }
+      ]
+    },
+    {
+      "id": "saving-flow",
+      "claim": "saving-preset",
+      "step": 1,
+      "variant": "saving",
+      "params": {
+        "people": 4,
+        "years": 2
+      },
+      "basis": "4 people x 150 L = 600 L a day.",
+      "checks": [
+        {
+          "field": "people",
+          "eq": 4
+        },
+        {
+          "field": "litresPerPerson",
+          "eq": 150
+        },
+        {
+          "field": "flowLpd",
+          "eq": 600
+        }
+      ]
+    },
+    {
+      "id": "older-preset",
+      "claim": "stay-older",
+      "step": 2,
+      "variant": "older",
+      "params": {
+        "people": 4,
+        "years": 2
+      },
+      "basis": "4 x 250 = 1000 L a day; 4 x 70 x 2 = 560 L; (4500 - 560) / 1000 x 24 = 94.56 h; 560 / 4500 = 12.4 %.",
+      "checks": [
+        {
+          "field": "flowLpd",
+          "eq": 1000
+        },
+        {
+          "field": "hrtH",
+          "eq": 94.6
+        },
+        {
+          "field": "solidsPct",
+          "eq": 12.4
+        },
+        {
+          "field": "overThird",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "saving-preset",
+      "claim": "stay-saving",
+      "step": 2,
+      "variant": "saving",
+      "params": {
+        "people": 4,
+        "years": 2
+      },
+      "basis": "4 x 150 = 600 L a day; same 560 L of sludge and scum; 3940 / 600 x 24 = 157.6 h.",
+      "checks": [
+        {
+          "field": "flowLpd",
+          "eq": 600
+        },
+        {
+          "field": "hrtH",
+          "eq": 157.6
+        },
+        {
+          "field": "solidsPct",
+          "eq": 12.4
+        },
+        {
+          "field": "overThird",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "five-years-accepted",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "older",
+      "params": {
+        "people": 4,
+        "years": 5
+      },
+      "accepted": true,
+      "basis": "280 x 5 = 1400 L, under 1500; 280 x 6 = 1680 L, over 1500.",
+      "checks": [
+        {
+          "field": "solidsL",
+          "eq": 1400
+        },
+        {
+          "field": "overThird",
+          "eq": false
+        },
+        {
+          "field": "oneMoreYearOverThird",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "five-years-saving-accepted",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "saving",
+      "params": {
+        "people": 4,
+        "years": 5
+      },
+      "accepted": true,
+      "basis": "The fixtures do not change the build-up: 1400 L after 5 years, 1680 L after 6.",
+      "checks": [
+        {
+          "field": "solidsL",
+          "eq": 1400
+        },
+        {
+          "field": "overThird",
+          "eq": false
+        },
+        {
+          "field": "oneMoreYearOverThird",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "six-years-over",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "older",
+      "params": {
+        "people": 4,
+        "years": 6
+      },
+      "accepted": false,
+      "basis": "280 x 6 = 1680 L, already a third or more of the tank.",
+      "checks": [
+        {
+          "field": "solidsL",
+          "eq": 1680
+        },
+        {
+          "field": "overThird",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "four-years-not-most",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "older",
+      "params": {
+        "people": 4,
+        "years": 4
+      },
+      "accepted": false,
+      "basis": "280 x 4 = 1120 L, and one more year makes 1400 L, still under 1500, so 4 years is not the most.",
+      "checks": [
+        {
+          "field": "solidsL",
+          "eq": 1120
+        },
+        {
+          "field": "oneMoreYearOverThird",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "five-people-not-accepted",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "older",
+      "params": {
+        "people": 5,
+        "years": 4
+      },
+      "accepted": false,
+      "basis": "5 x 70 x 4 = 1400 L and one more year makes 1750 L, but the prompt keeps People at 4.",
+      "checks": [
+        {
+          "field": "people",
+          "eq": 5
+        },
+        {
+          "field": "overThird",
+          "eq": false
+        },
+        {
+          "field": "oneMoreYearOverThird",
+          "eq": true
+        }
+      ]
+    }
+  ]
+}

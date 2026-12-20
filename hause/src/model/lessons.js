@@ -135,6 +135,13 @@ export const LESSONS = [
     guides: ["heat-pump-fit", "ac-weak", "cold-room"], hazards: [],
     words: "ductless mini-split heat pump indoor head wall unit outdoor unit inverter compressor refrigerant line set wall sleeve drain hose defrost frost cop zone heating cooling air conditioner cold climate",
   },
+  {
+    id: "septic", name: "Inside a septic system", kind: "Drains", steps: 8,
+    blurb: "Follow waste water from the house into a buried tank, through a pump chamber and out to a drain field, then find how long the tank can go between pump-outs.",
+    for: ["drains--septic"],
+    guides: ["slow-drains", "moved-in"], hazards: ["sewer-backup"],
+    words: "septic tank septic system drain field leach field weeping bed sludge scum effluent baffle effluent filter pump chamber float alarm pump out pumping riser lid biomat rural acreage no sewer",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
