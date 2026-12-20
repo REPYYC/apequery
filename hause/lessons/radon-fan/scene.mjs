@@ -23,9 +23,12 @@ import { FLOW, glow, plate, rod, sceneHandle, solid } from "../_shared/scene-kit
  *     through the fan and out to the open air. A little basement air is drawn down through the open gaps.
  *     With the house winning (fan off, or too little suction on a cold day): soil gas comes up through the
  *     floor-wall joint and the fine crack into the basement.
- *   - Warm house air rises toward the floors above (the stack effect), which is what pulls on the basement floor.
- *   - Colours: soil gas in the house model's radon lilac, fading to pale grey once it mixes with outdoor air;
- *     basement air on its way out (rising to the floors above, or drawn down through the gaps) in stale-air tan.
+ *   - Warm house air rises from the basement floor and up through the stair opening in the floor above (the stack
+ *     effect), which is what pulls on the basement floor.
+ *   - Colours: soil gas in the house model's radon lilac, fading to pale grey once it mixes with outdoor air.
+ *     House air (rising to the floors above, or drawn down through the gaps) is drawn as wide, soft, pale cream
+ *     streaks, a local colour chosen so it cannot be mistaken for a crack or for the soil gas.
+ *   - The sump pit has a little water in the bottom, so it reads as a sump and not as a second suction point.
  *   - Canonical numbers used by the model: 10 Pa of suction at the far edge of the slab, 200 Pa (about 20 mm of
  *     water) at the gauge, a stack pull of 6.6 Pa at -15 C.
  *
@@ -37,7 +40,7 @@ import { FLOW, glow, plate, rod, sceneHandle, solid } from "../_shared/scene-kit
 
 const DEPTH = 1.4;
 const X_OUT = -3.9, X_IN = 3.4;
-const FLOOR_Y = -1.2, SLAB_BOT = -1.42, GRAVEL_BOT = -1.8, SOIL_BOT = -2.3, GRADE_Y = 1.0;
+const FLOOR_Y = -1.2, SLAB_BOT = -1.42, GRAVEL_BOT = -1.8, SOIL_BOT = -2.3, GRADE_Y = 0.8;
 const WALL = { x0: -3.0, x1: -2.6, top: 2.0 };
 const FOOT = { x0: -3.3, x1: -2.3, y0: -2.2 };
 const JOINT = 0.025;                       // the floor-wall joint: the gap between the slab edge and the wall
@@ -51,6 +54,8 @@ const CX1 = 0.35, CX2 = 1.35;              // sealed crack, and an open fine cra
 const RIM = { x0: -3.0, x1: -2.95, y0: 2.06, y1: 2.46 };
 const GAUGE = { xL: -1.62, xR: -1.44, z: -0.04, base: -0.26, mid: 0.0, top: 0.3 };
 const SOIL_GAS = 0xd98cff;                 // radon in soil gas, as in the house model legend
+const HOUSE_AIR = 0xfff6ec;                // house air: a pale cream, local to this lesson (see the note above)
+const OPEN = { x0: 1.6, x1: 2.75, z0: -1.25, z1: -0.45 };   // stair opening in the floor above the basement
 
 const COLOUR = { soil: 0x9a8a78, gravel: 0xb7b2a7, stone: 0x8f8b82, grass: 0x8aa570, wood: 0xd8bc90, woodDark: 0xc4a678, liquid: 0xff5a3c };
 
@@ -231,8 +236,16 @@ export function mount(canvas, ctx = {}) {
   const rim = new THREE.Group(); rim.name = "part_rim";
   rim.add(earthBox(WALL.x0, WALL.x0 + 0.3, WALL.top, RIM.y0, -DEPTH, 0, COLOUR.woodDark));                // sill plate
   rim.add(earth(boardGeo(RIM.x0, RIM.x1 - RIM.x0, RIM.y0, RIM.y1, DY, PR + 0.006), COLOUR.wood));        // rim joist, with the pipe hole
-  rim.add(earthBox(RIM.x1, X_IN, RIM.y0, RIM.y1, -1.0, -0.94, COLOUR.wood));                              // one floor joist
-  rim.add(earthBox(WALL.x0, X_IN, RIM.y1, RIM.y1 + 0.04, -DEPTH, 0, COLOUR.woodDark));                    // subfloor
+  // one floor joist, cut short at the stair opening, and the two headers that frame the opening
+  rim.add(earthBox(RIM.x1, OPEN.x0 - 0.06, RIM.y0, RIM.y1, -1.0, -0.94, COLOUR.wood));
+  rim.add(earthBox(OPEN.x1 + 0.06, X_IN, RIM.y0, RIM.y1, -1.0, -0.94, COLOUR.wood));
+  rim.add(earthBox(OPEN.x0 - 0.06, OPEN.x0, RIM.y0, RIM.y1, OPEN.z0, OPEN.z1, COLOUR.wood));
+  rim.add(earthBox(OPEN.x1, OPEN.x1 + 0.06, RIM.y0, RIM.y1, OPEN.z0, OPEN.z1, COLOUR.wood));
+  // subfloor, with the stair opening that leads to the floors above
+  rim.add(earthBox(WALL.x0, OPEN.x0, RIM.y1, RIM.y1 + 0.04, -DEPTH, 0, COLOUR.woodDark));
+  rim.add(earthBox(OPEN.x1, X_IN, RIM.y1, RIM.y1 + 0.04, -DEPTH, 0, COLOUR.woodDark));
+  rim.add(earthBox(OPEN.x0, OPEN.x1, RIM.y1, RIM.y1 + 0.04, -DEPTH, OPEN.z0, COLOUR.woodDark));
+  rim.add(earthBox(OPEN.x0, OPEN.x1, RIM.y1, RIM.y1 + 0.04, OPEN.z1, 0, COLOUR.woodDark));
   rim.add(solid(boardGeo(WALL.x0 - 0.04, 0.04, 1.9, RIM.y1 + 0.04, DY, PR + 0.006), "clayLight"));       // siding over the rim, with the pipe hole
   stage.registerPart("rim", rim, { anchor: [-3.02, 2.62, 0], accent: "gold" });
 
@@ -261,6 +274,17 @@ export function mount(canvas, ctx = {}) {
   sump.add(halfRingY(SUMP.x, FLOOR_Y, FLOOR_Y + 0.045, SUMP.r + 0.07, 0.001, "clayMid"));             // lid, cut in half
   sump.add(halfTorus(SUMP.x, FLOOR_Y + 0.008, SUMP.r + 0.035, 0.014, "clayDark"));                   // gasket under the lid
   [-0.22, 0.22].forEach((dx) => sump.add(rod(0.016, 0.02, [SUMP.x + dx, FLOOR_Y + 0.055, -0.05], "y", "clayDark"))); // lid bolts
+  {
+    // a little groundwater standing in the bottom of the sump, cut in half like the liner
+    const wr = SUMP.r - 0.022, wy0 = SUMP.bot + 0.03, wh = 0.16;
+    const waterMat = new THREE.MeshStandardMaterial({ color: FLOW.drain, roughness: 0.25, metalness: 0, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+    waterMat.userData.lockColor = true; waterMat.userData.baseOpacity = 0.85; waterMat.userData.baseTransparent = true;
+    const water = new THREE.Mesh(new THREE.CylinderGeometry(wr, wr, wh, 40, 1, false, Math.PI / 2, Math.PI), waterMat);
+    water.position.set(SUMP.x, wy0 + wh / 2, 0);
+    const waterCut = new THREE.Mesh(new THREE.PlaneGeometry(wr * 2, wh), waterMat);
+    waterCut.position.set(SUMP.x, wy0 + wh / 2, 0.001);
+    sump.add(water, waterCut);
+  }
   stage.registerPart("sump", sump, { anchor: [SUMP.x + 0.2, FLOOR_Y + 0.045, -0.02], accent: "teal" });
 
   /* ---------------------------------------------------------------- suction pit and the pipe through the slab */
@@ -268,7 +292,7 @@ export function mount(canvas, ctx = {}) {
   pit.add(halfRingY(PX, PIT.bot, SLAB_BOT, PIT.r + 0.006, PIT.r, "clayDark"));                       // the wall of the hollow in the gravel
   pit.add(halfRingY(PX, PIT.bot, PIT.bot + 0.006, PIT.r + 0.006, 0.001, "clayDark"));                // its floor
   pit.add(halfTorus(PX, FLOOR_Y + 0.006, PR + 0.018, 0.018, "clayDark"));                           // sealant round the pipe at the floor
-  stage.registerPart("pit", pit, { anchor: [PX + 0.2, PIT.bot + 0.06, 0], accent: "orange" });
+  stage.registerPart("pit", pit, { anchor: [PX - 0.2, PIT.bot + 0.06, 0], accent: "orange" });
 
   /* ---------------------------------------------------------------- the pipe: up from the pit to the fan, and on out through the rim */
   const pipeG = new THREE.Group(); pipeG.name = "part_pipe";
@@ -300,9 +324,10 @@ export function mount(canvas, ctx = {}) {
   fan.add(halfRingY(PX, FAN.y0 + 0.06, FAN.y1 - 0.06, FAN.r, FAN.r - 0.02, "clayLight"));             // housing wall
   const impeller = new THREE.Group();
   impeller.add(rod(FAN.r - 0.05, 0.02, [0, -0.08, 0], "y", "clayMid"));                              // back plate
+  impeller.add(rod(0.05, 0.1, [0, -0.03, 0], "y", "clayDark"));                                      // hub
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2;
-    const vane = plate(0.12, 0.1, 0.014, [Math.cos(a) * 0.15, -0.025, Math.sin(a) * 0.15], "clayDark");
+    const vane = plate(0.15, 0.11, 0.018, [Math.cos(a) * 0.14, -0.02, Math.sin(a) * 0.14], "clayMid");
     vane.rotation.y = -a + 0.5;
     impeller.add(vane);
   }
@@ -348,8 +373,9 @@ export function mount(canvas, ctx = {}) {
   const G_SCALE = 1.5, G_PIVOT = new THREE.Vector3(PX + PR, 0.48, -0.1);
   gauge.scale.setScalar(G_SCALE);
   gauge.position.copy(G_PIVOT).multiplyScalar(1 - G_SCALE);
-  const gaugeAt = (x, y, z) => new THREE.Vector3(x, y, z).multiplyScalar(G_SCALE).add(gauge.position).toArray();
-  stage.registerPart("gauge", gauge, { anchor: gaugeAt(GAUGE.xR + 0.08, 0.2, -0.075), accent: "orange" });
+  // The anchor is in the gauge group's own coordinates (the stage applies the group's scale), so it sits on the
+  // right edge of the board.
+  stage.registerPart("gauge", gauge, { anchor: [GAUGE.xR + 0.07, 0.2, -0.075], accent: "orange" });
 
   /* ---------------------------------------------------------------- flows */
   const ZF = 0.03;   // just in front of the cut faces
@@ -365,7 +391,7 @@ export function mount(canvas, ctx = {}) {
   });
   // up the pipe, through the fan, out through the rim and into the open air, where it thins out
   const up = samples(elbowPath([[PX, PIT.bot + 0.06, -0.04], [PX, DY, -0.04], [PIPE_END + 0.1, DY, -0.04]], 0.24), 70);
-  const pipeGas = flowRibbon({ curves: [up], radius: 0.028, color: SOIL_GAS, speed: 0.6, particleCount: 24, opacity: 0.95 });
+  const pipeGas = flowRibbon({ curves: [up], radius: 0.034, color: SOIL_GAS, speed: 0.6, particleCount: 24, opacity: 1.0 });
   // out of the end of the pipe into the open air, where it mixes in and thins out
   const exhaust = flowRibbon({
     curves: [
@@ -374,47 +400,78 @@ export function mount(canvas, ctx = {}) {
     ],
     radius: 0.03, color: FLOW.flueCool, colorStops: { start: SOIL_GAS, mid: SOIL_GAS, end: FLOW.flueCool, midAt: 0.3 }, speed: 0.5, particleCount: 18, opacity: 0.9,
   });
-  const gasFlow = new THREE.Group(); gasFlow.add(toPit.group, pipeGas.group, exhaust.group);
+  const gasFlow = new THREE.Group(); gasFlow.add(toPit.group);
   stage.registerPart("gas_flow", gasFlow, { anchor: [-0.6, -1.54, ZF], accent: "orange" });
+  // The soil gas in the pipe is drawn over everything near it (the cut pipe wall, the fan's motor and impeller),
+  // so it stays visible while the pipe and the fan are tinted for focus.
+  pipeGas.group.traverse((o) => {
+    if (!o.isMesh) return;
+    o.renderOrder = 12;
+    for (const m of Array.isArray(o.material) ? o.material : [o.material]) m.depthTest = false;
+  });
+  const pipeFlow = new THREE.Group(); pipeFlow.add(pipeGas.group, exhaust.group);
+  stage.registerPart("pipe_gas", pipeFlow, { anchor: [PX, 0.2, -0.04], accent: "orange" });
 
-  // soil gas coming into the basement through the joint and the fine crack (only while the house pulls harder)
+  // Soil gas coming into the basement through the floor-wall joint and the fine crack (only while the house pulls
+  // harder). Each ribbon runs straight up the drawn gap (several points on the gap's centre line keep the curve
+  // inside it), then turns into the room and mixes into the house air.
   const JX = WALL.x1 + JOINT / 2;
+  const throughGap = (x) => [[x, -1.47, ZF], [x, -1.4, ZF], [x, -1.33, ZF], [x, -1.26, ZF], [x, -1.19, ZF], [x, -1.12, ZF]];
   const entry = flowRibbon({
     curves: [
-      [[-2.45, -1.76, ZF], [-2.55, -1.58, ZF], [JX, -1.4, 0.02], [JX, -1.16, 0.0], [-2.48, -0.92, -0.25], [-2.3, -0.55, -0.5], [-2.05, -0.2, -0.65]],
-      [[1.0, -2.2, ZF], [1.15, -1.85, ZF], [1.28, -1.58, ZF], [CX2, -1.4, 0.02], [CX2, -1.16, 0.0], [1.45, -0.9, -0.3], [1.65, -0.5, -0.55], [1.95, -0.15, -0.7]],
-      [[1.8, -1.72, ZF], [1.5, -1.6, ZF], [CX2 + 0.02, -1.45, 0.02], [CX2, -1.18, -0.1], [1.2, -0.85, -0.35], [1.05, -0.45, -0.6]],
+      [[-2.5, -1.76, ZF], [-2.56, -1.6, ZF], ...throughGap(JX), [JX + 0.02, -1.0, -0.05], [-2.42, -0.84, -0.3], [-2.25, -0.72, -0.6]],
+      [[1.05, -2.2, ZF], [1.2, -1.88, ZF], [1.32, -1.6, ZF], ...throughGap(CX2), [CX2 + 0.04, -1.0, -0.05], [1.5, -0.84, -0.3], [1.68, -0.72, -0.6]],
+      [[1.75, -1.74, ZF], [1.45, -1.62, ZF], ...throughGap(CX2), [CX2 - 0.04, -1.0, -0.05], [1.2, -0.86, -0.3], [1.04, -0.75, -0.6]],
     ],
-    radius: 0.024, color: SOIL_GAS, speed: 0.4, particleCount: 24, opacity: 0.9,
+    radius: 0.024, color: SOIL_GAS, colorStops: { start: SOIL_GAS, mid: SOIL_GAS, end: HOUSE_AIR, midAt: 0.72 }, speed: 0.4, particleCount: 24, opacity: 0.9,
   });
-  // basement air drawn down through the same gaps to the pit (only while the fan wins)
-  const down = flowRibbon({
-    curves: [
-      [[-2.35, -0.75, -0.3], [-2.52, -1.02, -0.08], [JX, -1.2, 0.0], [JX, -1.42, 0.02], [-2.45, -1.53, ZF], [-2.22, -1.5, ZF]],
-      [[1.15, -0.75, -0.3], [1.3, -1.02, -0.06], [CX2, -1.2, 0.0], [CX2, -1.42, 0.02], [1.2, -1.47, ZF], [0.7, -1.46, ZF]],
-    ],
-    radius: 0.018, color: FLOW.staleAir, speed: 0.3, particleCount: 12, opacity: 0.85,
-  });
-  const entryFlow = new THREE.Group(); entryFlow.add(entry.group, down.group);
+  const entryFlow = new THREE.Group(); entryFlow.add(entry.group);
   stage.registerPart("entry_flow", entryFlow, { anchor: [CX2 + 0.15, -0.95, -0.25], accent: "ember" });
 
-  // warm house air rising toward the floors above: the stack effect that pulls on the basement floor
-  const rise = flowRibbon({
-    curves: [
-      [[0.0, -0.95, -0.6], [0.15, 0.2, -0.6], [0.2, 1.3, -0.6], [0.3, 2.4, -0.6]],
-      [[2.5, -0.95, -0.7], [2.35, 0.2, -0.7], [2.3, 1.3, -0.7], [2.2, 2.4, -0.7]],
-      [[1.2, -0.6, -0.8], [1.25, 0.6, -0.8], [1.2, 1.6, -0.8], [1.25, 2.4, -0.8]],
-    ],
-    radius: 0.03, color: FLOW.staleAir, speed: 0.35, particleCount: 24, opacity: 0.6,
+  // House air. Warm air rises from the basement floor and leaves through the stair opening to the floors above
+  // (the stack effect that pulls on the basement floor). Wide, soft, pale streaks with an arrowhead where they
+  // leave, so they read as moving air and not as cracks.
+  const OX = (OPEN.x0 + OPEN.x1) / 2, OZ = (OPEN.z0 + OPEN.z1) / 2, TOP = RIM.y1 + 0.5;
+  const riseCurves = [
+    [[-0.3, FLOOR_Y + 0.03, -0.45], [0.2, -0.4, -0.55], [1.2, 0.7, -0.7], [1.85, 1.7, -0.8], [OX - 0.28, RIM.y1 + 0.02, OZ], [OX - 0.3, TOP, OZ]],
+    [[1.0, FLOOR_Y + 0.03, -1.05], [1.4, -0.2, -1.0], [1.85, 0.9, -0.95], [2.1, 1.8, -0.9], [OX, RIM.y1 + 0.02, OZ - 0.1], [OX, TOP, OZ - 0.1]],
+    [[3.15, FLOOR_Y + 0.03, -0.55], [3.0, -0.2, -0.6], [2.75, 0.9, -0.7], [2.55, 1.8, -0.78], [OX + 0.28, RIM.y1 + 0.02, OZ], [OX + 0.3, TOP, OZ]],
+  ];
+  const rise = flowRibbon({ curves: riseCurves, radius: 0.05, color: HOUSE_AIR, speed: 0.35, particleCount: 24, opacity: 0.55, swirlAmp: 0.01 });
+  const arrowMat = new THREE.MeshBasicMaterial({ color: HOUSE_AIR, transparent: true, opacity: 0.8, depthWrite: false });
+  const arrows = riseCurves.map((pts) => {
+    const [a, b] = [pts[pts.length - 2], pts[pts.length - 1]];
+    const m = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.2, 16), arrowMat);
+    m.position.set(b[0], b[1] - 0.12, b[2]);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize());
+    m.renderOrder = 4;
+    return m;
   });
-  const houseAir = new THREE.Group(); houseAir.add(rise.group);
-  stage.registerPart("house_air", houseAir, { anchor: [2.25, 1.3, -0.8], accent: "gold" });
+  // Basement air drawn down through the same gaps and on to the pit (only while the fan wins). It starts in the
+  // room just above each gap, runs straight down the gap and ends at the pit.
+  const PIT_L = PX - PIT.r + 0.02, PIT_R = PX + PIT.r - 0.02;
+  const downGap = (x) => [[x, FLOOR_Y + 0.32, ZF], [x, FLOOR_Y + 0.16, ZF], [x, -1.26, ZF], [x, -1.33, ZF], [x, -1.4, ZF]];
+  const down = flowRibbon({
+    curves: [
+      [...downGap(JX), [JX + 0.04, -1.47, ZF], [-2.45, -1.5, ZF], [PIT_L, -1.5, ZF]],
+      [...downGap(CX2), [CX2 - 0.04, -1.46, ZF], [1.1, -1.47, ZF], [0.2, -1.47, ZF], [-0.7, -1.47, ZF], [PIT_R, -1.47, ZF]],
+    ],
+    radius: 0.03, color: HOUSE_AIR, colorStops: { start: HOUSE_AIR, mid: HOUSE_AIR, end: SOIL_GAS, midAt: 0.6 }, speed: 0.3, particleCount: 14, opacity: 0.7, swirlAmp: 0.004,
+  });
+  const houseAir = new THREE.Group(); houseAir.add(rise.group, down.group, ...arrows);
+  stage.registerPart("house_air", houseAir, { anchor: [2.55, 1.8, -0.78], accent: "gold" });
 
   const num = (v, f) => (Number.isFinite(Number(v)) ? Number(v) : f);
   const MM_TO_UNITS = 0.01;    // drawn scale of the gauge: 10 mm of difference is one tick, 0.1 units
   let shownMm = 20;
 
-  return sceneHandle(stage, (d, sim) => {
+  // The arrowheads sit above the floor, against the page itself. In the light theme a pale cream would vanish
+  // there, so they take a warm grey instead.
+  const ARROW_HEX = { dark: HOUSE_AIR, light: 0xb9a68e };
+  const setArrowTheme = (t) => arrowMat.color.setHex(ARROW_HEX[t === "dark" ? "dark" : "light"]);
+  setArrowTheme(ctx.theme);
+
+  const handle = sceneHandle(stage, (d, sim) => {
     const fanNorm = Math.max(0, Math.min(1, num(sim.fanNorm, 0.667)));
     const fanOn = sim.fanOn !== undefined ? Boolean(sim.fanOn) : true;
     const entering = Boolean(sim.entering);
@@ -436,8 +493,14 @@ export function mount(canvas, ctx = {}) {
     exhaust.update(d, pull);
     entry.update(d, entering ? { speedScale: 0.5 + 1.6 * entryNorm, opacityScale: 0.55 + 0.6 * Math.min(1, entryNorm * 3) } : off);
     down.update(d, fanOn && !entering ? { speedScale: 0.6, opacityScale: 0.9 } : off);
-    rise.update(d, { speedScale: 0.3 + 1.1 * stackNorm, opacityScale: 0.25 + 0.85 * stackNorm });
+    const riseOpacity = 0.25 + 0.85 * stackNorm;
+    rise.update(d, { speedScale: 0.3 + 1.1 * stackNorm, opacityScale: riseOpacity });
+    const ud = houseAir.userData;
+    arrowMat.opacity = Math.min(0.85, 0.8 * riseOpacity) * num(ud.focusOpacityScale, 1) * num(ud.revealAlpha, 1);
   });
+  const setTheme = handle.setTheme;
+  handle.setTheme = (t) => { setTheme(t); setArrowTheme(t); };
+  return handle;
 }
 
 globalThis.STUDIO_SCENE = { mount };

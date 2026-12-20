@@ -9,7 +9,7 @@ import { buildLesson } from "../_shared/build-lesson.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-const ALL_PARTS = ["soil", "wall", "rim", "slab", "gaps", "crack_seal", "sump", "pit", "pipe", "outlet", "fan", "gauge", "gas_flow", "entry_flow", "house_air"];
+const ALL_PARTS = ["soil", "wall", "rim", "slab", "gaps", "crack_seal", "sump", "pit", "pipe", "outlet", "fan", "gauge", "gas_flow", "pipe_gas", "entry_flow", "house_air"];
 
 const STEPS = [
   {
@@ -26,7 +26,7 @@ const STEPS = [
     camera: { preset: "hero", zoom: 1.0 },
     callouts: [
       { target: "fan", label: "Radon fan", place: "right" },
-      { target: "pit", label: "Suction pit", place: "right" },
+      { target: "pit", label: "Suction pit", place: "left" },
     ],
     tryOut: null,
   },
@@ -37,7 +37,7 @@ const STEPS = [
     narration:
       "Warm air rises and leaks out near the top of the house. This stack effect leaves the basement floor at lower pressure than the soil gas below, so soil gas is drawn in through the floor-wall joint and cracks. The colder it is outdoors, the harder the pull: 6.6 pascals, a tiny pressure, at minus 15 degrees here. With the fan off, the model gives 416 becquerels per cubic metre, over Canada's guideline of 200.",
     narrationByVariant: {
-      on: "Warm air rises and leaks out near the top of the house. This stack effect leaves the basement floor at lower pressure than the soil gas below, so soil gas is drawn toward the floor-wall joint and cracks. The colder it is outdoors, the harder the pull. Here the fan pulls harder than the house, so the gas goes to the pipe instead. Switch to Fan off to see it come in.",
+      on: "Warm air rises and leaks out near the top of the house. This stack effect leaves the basement floor at lower pressure than the soil gas below, so soil gas is drawn toward the floor-wall joint and cracks. The colder it is outdoors, the harder the pull. At the Fan on preset the fan pulls harder than the house, so the gas goes to the pipe instead. Switch to Fan off to see it come in.",
     },
     variant: "off",
     focus: ["gaps", "entry_flow", "house_air"],
@@ -45,7 +45,7 @@ const STEPS = [
     reveal: ALL_PARTS,
     camera: { preset: "stack", zoom: 1.0 },
     callouts: [
-      { target: "gaps", label: "Fine crack", place: "top" },
+      { target: "gaps", label: "Fine crack", place: "left" },
       { target: "house_air", label: "Warm air rises", place: "right" },
     ],
     tryOut: null,
@@ -60,12 +60,12 @@ const STEPS = [
       off: "A hole is cored through the floor, a small pit is dug in the gravel below, and a sealed pipe stands in it. A running fan pulls on the pipe and the gravel spreads that suction, so soil gas flows to the pit, not the room. Sealing the cracks and the sump lid keeps the fan from pulling basement air through them. Here the fan is off, so soil gas still comes in.",
     },
     variant: "on",
-    focus: ["pit", "gas_flow", "crack_seal", "sump"],
-    accents: { pit: "orange", gas_flow: "orange", crack_seal: "teal", sump: "teal" },
+    focus: ["pit", "gas_flow", "pipe_gas", "crack_seal", "sump"],
+    accents: { pit: "orange", gas_flow: "orange", pipe_gas: "orange", crack_seal: "teal", sump: "teal" },
     reveal: ALL_PARTS,
     camera: { preset: "suction", zoom: 1.0 },
     callouts: [
-      { target: "pit", label: "Suction pit", place: "right" },
+      { target: "pit", label: "Suction pit", place: "left" },
       { target: "sump", label: "Sealed sump lid", place: "top" },
     ],
     tryOut: null,
@@ -75,16 +75,16 @@ const STEPS = [
     tab: "Fan and outlet",
     title: "The fan runs all the time and sends the gas outdoors",
     narration:
-      "The fan sits in the pipe on rubber couplings and runs day and night. It sends the gas up the pipe and out through the rim joist, the wooden board on top of the foundation wall. Outdoors the gas mixes into the air and thins out. The outlet sits above the snow, away from windows, doors and air intakes. Some installers run the pipe up to the roof line instead.",
+      "The fan sits in the pipe on rubber couplings and runs day and night. It sends the gas up the pipe and out through the rim joist, the wooden board around the edge of the floor framing, just above the foundation wall. Outdoors the gas mixes into the air and thins out. The outlet sits above the snow, away from windows, doors and air intakes. Some installers run the pipe up to the roof line instead.",
     narrationByVariant: {
-      off: "The fan sits in the pipe on rubber couplings and is meant to run day and night. It sends the gas up the pipe and out through the rim joist, the wooden board on top of the foundation wall. The outlet sits above the snow, away from windows, doors and air intakes. Here the fan is off, so no gas moves up the pipe.",
+      off: "The fan sits in the pipe on rubber couplings and is meant to run day and night. It sends the gas up the pipe and out through the rim joist, the wooden board around the edge of the floor framing, just above the foundation wall. The outlet sits above the snow, away from windows, doors and air intakes. Here the fan is off, so no gas moves up the pipe.",
     },
-    focus: ["fan", "pipe", "outlet", "rim"],
-    accents: { fan: "orange", pipe: "orange", outlet: "orange", rim: "gold" },
+    focus: ["fan", "pipe", "pipe_gas", "outlet", "rim"],
+    accents: { fan: "orange", pipe: "orange", pipe_gas: "orange", outlet: "orange", rim: "gold" },
     reveal: ALL_PARTS,
     camera: { preset: "fan", zoom: 1.0 },
     callouts: [
-      { target: "fan", label: "Inline fan", place: "right" },
+      { target: "fan", label: "Radon fan", place: "right" },
       { target: "outlet", label: "Outlet", place: "top" },
     ],
     tryOut: null,
@@ -94,12 +94,12 @@ const STEPS = [
     tab: "Gauge",
     title: "A U-tube gauge shows the fan is pulling",
     narration:
-      "A U-tube gauge is joined to the pipe on one side and open to the room on the other. When the fan pulls, the liquid rises on the pipe side. At the Fan on preset it shows about 20 millimetres, or 200 pascals in the pipe. Even levels mean the fan has stopped. The gauge does not measure radon. Only a long-term test, at least three months in the heating season, does that.",
+      "A U-tube gauge is joined to the pipe on one side and open to the room on the other. When the fan pulls, the liquid rises on the pipe side. At the Fan on preset it shows about 20 millimetres, or 200 pascals in the pipe. Even levels usually mean the fan has stopped. The gauge does not measure radon. Only a long-term test, at least three months in the heating season, does that.",
     narrationByVariant: {
       off: "A U-tube gauge is joined to the pipe on one side and open to the room on the other. When the fan pulls, the liquid rises on the pipe side. At the Fan off preset the levels are even, which is how a stopped fan looks. The gauge does not measure radon. Only a long-term test, at least three months in the heating season, does that.",
     },
-    focus: ["gauge", "pipe"],
-    accents: { gauge: "orange", pipe: "teal" },
+    focus: ["gauge", "pipe", "pipe_gas"],
+    accents: { gauge: "orange", pipe: "teal", pipe_gas: "orange" },
     reveal: ALL_PARTS,
     camera: { preset: "gauge", zoom: 1.1 },
     callouts: [
@@ -118,13 +118,13 @@ const STEPS = [
       off: "With the fan off, soil gas comes in at every outdoor temperature in this model. Raise Slab suction in Tune to start the fan. Then make it colder outdoors, or lower the suction, until soil gas comes in again while the fan runs. A certified radon professional sizes a real system with room to spare.",
     },
     variant: "on",
-    focus: ["gaps", "entry_flow", "fan", "gas_flow"],
-    accents: { gaps: "ember", entry_flow: "ember", fan: "orange", gas_flow: "orange" },
+    focus: ["gaps", "entry_flow", "fan", "gas_flow", "pipe_gas"],
+    accents: { gaps: "ember", entry_flow: "ember", fan: "orange", gas_flow: "orange", pipe_gas: "orange" },
     reveal: ALL_PARTS,
     camera: { preset: "tryit", zoom: 1.0 },
     callouts: [
-      { target: "gaps", label: "Fine crack", place: "top" },
-      { target: "fan", label: "Fan", place: "right" },
+      { target: "gaps", label: "Fine crack", place: "left" },
+      { target: "fan", label: "Radon fan", place: "right" },
     ],
     tryOut: {
       prompt: "In Tune, lower Outdoors or lower Slab suction until soil gas comes into the basement again while the fan still runs.",
@@ -152,7 +152,7 @@ await buildLesson({
   telemetry: [
     { id: "stackPa", label: "House pull", formatSrc: "(s) => `${s.stackPa} Pa`" },
     { id: "gaugeMm", label: "Gauge", formatSrc: "(s) => `${s.gaugeMm} mm`" },
-    { id: "radonBq", label: "Radon", formatSrc: "(s) => `${s.radonBq} Bq/m³ · guide 200`" },
+    { id: "radonBq", label: "Radon", formatSrc: "(s) => `${s.radonBq} Bq/m³ · guide 200 Bq/m³`" },
   ],
   steps: STEPS,
 });

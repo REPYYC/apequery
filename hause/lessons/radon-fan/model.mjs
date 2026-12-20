@@ -23,6 +23,10 @@
 //     10 Pa under the slab -> 200 Pa at the gauge.
 //   A U-tube gauge shows suction as a difference in liquid level. For water, 998 kg/m3 x 9.81 m/s2 = 9.79 Pa
 //   for each millimetre. 200 / 9.79 = 20.4 mm, shown as 20 mm.
+//   The model measures the gauge against outdoor pressure. A real gauge's open leg is in the basement, which is
+//   lower than outdoors by the stack pull. That would lower the reading by stack pull / 9.79 mm: 6.6 / 9.79 =
+//   0.7 mm at -15 C (20.4 - 0.7 = 19.7, still shown as 20 mm) and 12.3 / 9.79 = 1.3 mm at -40 C. The model leaves
+//   this small difference out.
 //
 //   Which way soil gas goes. Both pulls are measured against the same outdoor pressure, so they compare directly.
 //   Soil gas moves into the basement only when the stack pull is larger than the fan pull.
@@ -94,7 +98,7 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
   const fanOn = suctionPa > 0;
   const stackPa = round1(stackPull(outdoorC)); // how far the basement air at the floor is below outdoor pressure
   const gaugePa = Math.round(suctionPa / SPEC.gaugeShare); // suction in the pipe at the gauge
-  const gaugeMm = Math.round(gaugePa / SPEC.waterPaPerMm); // difference between the two liquid levels, as water
+  const gaugeMm = Math.round(gaugePa / SPEC.waterPaPerMm); // difference between the two liquid levels, as water (against outdoor pressure; see the note above)
 
   // Compare the two pulls as shown (both to 0.1 Pa).
   const entering = stackPa > suctionPa; // the house pulls harder than the fan: soil gas comes into the room

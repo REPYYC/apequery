@@ -5,10 +5,12 @@
     "This is one common Canadian layout of a sub-slab depressurization system: one suction point, an inline fan in the basement and a pipe that leaves through the rim joist. Installers differ. Some use several suction points, put the fan outdoors or in the attic, or run the pipe up to the roof line.",
     "The numbers come from an illustrative steady-state pressure balance at the basement floor. They do not predict the radon level or the pressures in any particular house. Real radon levels change from day to day and from house to house, and only a long-term test shows them.",
     "These values are assumptions made for the model: the basement floor sits 4.0 m below the neutral level of the house; the house is kept at 21 C; the soil gas away from the house is at outdoor pressure; 5 % of the suction at the gauge reaches the far edge of the slab; 0.3 m3/h of soil gas enters for each pascal of net pull; the soil gas holds 36,000 Bq/m3; the house is ventilated at 180 m3/h; 20 Bq/m3 is present with no soil gas coming in. Wind, a furnace, exhaust fans and soil moisture also change the pull on a real floor, and the model leaves them out.",
+    "The Slab suction control is the suction under the far edge of the floor, measured against the soil gas away from the house, which the model takes to be at outdoor pressure. An installer measures the suction under a floor against the basement air, which in winter is lower than outdoors by the stack pull, so the margin against the basement is smaller (3.4 Pa at the Fan on preset). In the same way the model reads the gauge against outdoor pressure, which differs from a real reading by under 1.5 mm.",
+    "In the drawing the gauge is drawn 1.5 times life size and the difference between its liquid levels is exaggerated, so it can be read at this distance.",
     "Canada's guideline of 200 Bq/m3 is shown only as a reference line. The model's radon numbers are illustrative and are not a health assessment.",
     "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
     "Nothing here is a repair instruction. Radon systems should be designed and installed by a certified radon professional, and the fan's wiring is electrical work for a licensed electrician where the code requires one.",
-    "Never switch off or unplug a radon fan, and never block its outlet. If the two levels in the U-tube gauge are even, the fan has stopped: call the installer, and test again after it is fixed."
+    "Never switch off or unplug a radon fan, and never block its outlet. If the two levels in the U-tube gauge are even, the fan has usually stopped: call the installer, and test again after it is fixed."
   ],
   "claims": [
     {
@@ -52,8 +54,8 @@
         4,
         5
       ],
-      "text": "The drawing is a section: everything in front of the cut is removed, and the pipe and the fan housing are cut down the middle so the gas inside shows. The fan's impeller and motor are drawn whole. Layer thicknesses are exaggerated. Labels name the part each leader points at.",
-      "basis": "Chosen for clarity. Shapes, sizes and positions are schematic and are not any maker's product. Soil gas is drawn in the house model's radon colour; basement air on its way out is drawn in the stale-air colour."
+      "text": "The drawing is a section: everything in front of the cut is removed, and the pipe and the fan housing are cut down the middle so the gas inside shows. The fan's impeller and motor are drawn whole. Layer thicknesses and the difference between the gauge's liquid levels are exaggerated. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. Shapes, sizes and positions are schematic and are not any maker's product. Soil gas is drawn in the house model's radon colour. House air (rising through the stair opening to the floors above, or drawn down through the gaps) is drawn as wide pale cream streaks, a colour chosen for this lesson so it cannot be mistaken for a crack. The gauge is drawn 1.5 times life size and its level difference at about 7 times life. The sump pit holds a little water so it reads as a sump."
     },
     {
       "id": "stack-effect",
@@ -167,6 +169,7 @@
       "id": "fan-preset",
       "kind": "illustrative",
       "steps": [
+        1,
         2
       ],
       "when": "preset",
@@ -223,7 +226,7 @@
       "steps": [
         3
       ],
-      "text": "The inline fan sits in the pipe on rubber couplings and is meant to run day and night. It sends the soil gas up the pipe and out through the rim joist, the wooden board on top of the foundation wall. Outdoors the gas mixes into the air and thins out. The outlet is placed above the snow, away from windows, doors and air intakes.",
+      "text": "The inline fan sits in the pipe on rubber couplings and is meant to run day and night. It sends the soil gas up the pipe and out through the rim joist, the wooden board around the edge of the floor framing, just above the foundation wall. Outdoors the gas mixes into the air and thins out. The outlet is placed above the snow, away from windows, doors and air intakes.",
       "basis": "General description of a side-wall discharge; not pinned to a source text. Exact clearances are set by the installation standard and local rules."
     },
     {
@@ -232,8 +235,8 @@
       "steps": [
         4
       ],
-      "text": "A U-tube gauge (manometer) is a U-shaped tube of coloured liquid joined to the pipe on one side and open to the room on the other. When the fan pulls, the liquid rises on the pipe side, and the difference between the two levels shows the suction. Even levels mean the fan has stopped. The gauge does not measure radon.",
-      "basis": "How a liquid manometer works: the liquid moves toward the lower pressure until the weight of the raised column balances the difference. Not pinned to a source text."
+      "text": "A U-tube gauge (manometer) is a U-shaped tube of coloured liquid joined to the pipe on one side and open to the room on the other. When the fan pulls, the liquid rises on the pipe side, and the difference between the two levels shows the suction. Even levels usually mean the fan has stopped. The gauge does not measure radon.",
+      "basis": "How a liquid manometer works: the liquid moves toward the lower pressure until the weight of the raised column balances the difference. Not pinned to a source text. A cracked or loose gauge tube can also give even levels."
     },
     {
       "id": "gauge-preset",
@@ -367,7 +370,8 @@
       "variant.on": [
         "stack-effect",
         "entry-points",
-        "fan-wins"
+        "fan-wins",
+        "fan-preset"
       ],
       "callout.0": [
         "drawing",
