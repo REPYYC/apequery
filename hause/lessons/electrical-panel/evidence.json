@@ -1,0 +1,839 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout of a house electrical service in Canada: an underground service, a meter on the outside wall and a main breaker panel in the basement. Utilities, electricians and makers differ. Many houses have an overhead service, a panel on another floor, a separate main disconnect, or neutral and ground bars laid out differently. The drawing shows two ground rods much closer together than real: where rods are used, Canadian practice usually needs at least two, about 3 m apart, and some houses use another kind of grounding electrode. The drawing leaves out the panel door, the circuit directory, the bonding to a metal water pipe, and most of the circuits a real panel feeds.",
+    "The numbers come from an illustrative steady-state model of one 120 V branch circuit and of the share of the service in use. It does not predict any particular house, cable or breaker. It leaves out how a cable warms up over time, the cable's length and its voltage drop, the heat of the plug and outlet, and the way real loads switch on and off.",
+    "These values are assumptions made for the model: 120 V on the branch circuit and 240 V between the two hot wires; 14 AWG copper cable at 0.0083 ohm per metre of each conductor; a 15 A breaker; 80 % of the rating as the most a load should use for hours; an illustrative thermal trip curve t = 100 s / ((I / 15)^2 - 1), which is not any standard's table or maker's curve and is used only from 1.35 times the rating up; a 200 A service in the newer house and a 100 A service in the older house; a rest-of-the-house load set by its slider, 8 kW to start; and loads shared evenly between the two hot wires.",
+    "The Circuit readout shows the current and what the breaker does at that current in this model. A short circuit, an arc fault and a ground fault are described in words only; the sliders cannot make them. Between the breaker's rating and 1.35 times the rating a real breaker may take a long time to trip or may not trip at all, so there the model gives no trip time.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Only a licensed electrician works inside a panel or on house wiring, and most changes need a permit and an inspection from the provincial electrical safety authority. The utility owns the service up to the meter.",
+    "Never take the cover off a panel. The wires from the meter and the lugs on top of the main breaker stay live even when the main breaker is off. If a breaker trips again and again, feels hot, buzzes or smells burnt, leave it off and call a licensed electrician."
+  ],
+  "claims": [
+    {
+      "id": "c-overview",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "Power from the street reaches a house through the meter, which counts the energy the house uses, and goes into the electrical panel. The panel splits it into circuits. Each circuit has a breaker that shuts it off if it carries too much current.",
+      "basis": "General description of a house electrical service in Canada; not pinned to a source text. Details vary by utility, electrician and maker."
+    },
+    {
+      "id": "c-drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The drawing is a section, like a builder's cut drawing, through one corner of a house: the soil, the foundation, the floor framing and the wall above are cut away in front. Heights and distances are squeezed: the panel and the outlet are drawn a little larger than real, and the two ground rods much closer together. From the Layers step on, the inner cover is drawn lifted away, and in the close-ups the cables above the panel are drawn cut off short. In the older house the followed 15 A breaker is drawn as a plain breaker, and the panel has no car charger circuit.",
+      "basis": "Chosen for clarity. Part shapes, counts and spacings are schematic and are not any maker's product. A coloured ribbon beside a cable or conduit shows current in it: yellow for current going out and for the service, blue for current coming back on the neutral wire. The other circuits' cables are drawn cut off where the section cuts the floor framing. In the newer house the followed breaker is drawn as an AFCI breaker with a test button, its white pigtail to the neutral bar and the circuit's white wire on the breaker; in the older house the circuit's white wire goes straight to the neutral bar."
+    },
+    {
+      "id": "c-cover",
+      "kind": "estimated",
+      "steps": [
+        0,
+        2,
+        6
+      ],
+      "text": "The panel's cover should always be on, and a homeowner should never take it off. The inner cover, called the dead front, keeps fingers away from live parts; only a licensed electrician opens it. The wires from the meter and the lugs on top of the main breaker stay live even when the main breaker is off.",
+      "basis": "General electrical safety practice; not pinned to a source text. The service wires ahead of the main breaker can only be shut off by the utility."
+    },
+    {
+      "id": "c-rating",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "text": "The newer house in this lesson has a 200 A service and a 200 A main breaker. The older house has a 100 A service and a 100 A main breaker.",
+      "basis": "Assumed sizes. Many newer Canadian houses have a 200 A service, and many older ones 100 A or less; actual sizes vary."
+    },
+    {
+      "id": "c-service",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "The utility's cable often runs underground in a buried conduit, a protective pipe, as drawn here, and rises up the outside wall into the meter base, where the meter plugs in. A second conduit carries the wires through a sealed fitting in the wall to the panel. Two hot wires and a neutral wire come in. Each hot wire is 120 V from the neutral wire and 240 V from the other hot wire.",
+      "basis": "General description of a 120/240 V single-phase residential service in Canada; not pinned to a source text. Utilities set their own rules for meter bases, conduits and where the meter goes. Many underground services are direct-buried cable, with a conduit only where it rises up the wall."
+    },
+    {
+      "id": "c-overhead",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "Some older houses get their service wires from a pole overhead instead of a buried cable.",
+      "basis": "General description; not pinned to a source text. Both overhead and underground services are common."
+    },
+    {
+      "id": "c-service-newer",
+      "kind": "illustrative",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "newer",
+      "text": "In this model the rest of the house uses 8 kW and the heater 1200 W, so the house uses 9.2 kW. Shared evenly over the two hot wires at 240 V, that is about 38.3 A on each hot wire, which is 19.2 % of a 200 A service.",
+      "basis": "Total 8000 + 1200 = 9200 W, shown as 9.2 kW. Per hot wire 9200 / 240 = 38.33 A, shown as 38.3. Share 9200 / (240 x 200) x 100 = 19.17 %, shown as 19.2. The house load and the even split between the two hot wires are assumptions.",
+      "checks": [
+        {
+          "field": "totalKW",
+          "eq": 9.2
+        },
+        {
+          "field": "legAmps",
+          "eq": 38.3
+        },
+        {
+          "field": "servicePct",
+          "eq": 19.2
+        }
+      ]
+    },
+    {
+      "id": "c-service-older",
+      "kind": "illustrative",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "older",
+      "text": "In this model the same 9.2 kW, about 38.3 A on each hot wire, is 38.3 % of a 100 A service.",
+      "basis": "Total 8000 + 1200 = 9200 W, shown as 9.2 kW. Per hot wire 9200 / 240 = 38.33 A, shown as 38.3. Share 9200 / (240 x 100) x 100 = 38.33 %, shown as 38.3. The house load and the even split are assumptions.",
+      "checks": [
+        {
+          "field": "totalKW",
+          "eq": 9.2
+        },
+        {
+          "field": "legAmps",
+          "eq": 38.3
+        },
+        {
+          "field": "servicePct",
+          "eq": 38.3
+        }
+      ]
+    },
+    {
+      "id": "c-layers",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Inside a main service panel the hot wires land on top of the main breaker, which can shut off the whole house. Below it two metal bus bars, one for each hot wire, run down the middle. Their tabs alternate from row to row, so a one-row breaker gets 120 V and a two-row breaker gets 240 V. Most white neutral wires land on the neutral bar and bare ground wires on the ground bar. The two bars are joined only in the main panel, and a bare copper wire runs from them to the grounding electrode, often rods driven in the soil.",
+      "basis": "General description of a typical residential load centre with a main breaker; not pinned to a source text. Bus bars are often tin-plated aluminum or copper. Makers lay out bars and lugs differently, and some panels combine the neutral and ground bars. An AFCI or GFCI breaker takes its circuit's white wire on the breaker itself, with its own pigtail to the neutral bar. Where rod electrodes are used, Canadian practice usually needs at least two, about 3 m apart; some houses use other electrodes or also bond to a metal water pipe."
+    },
+    {
+      "id": "c-circuit",
+      "kind": "estimated",
+      "steps": [
+        3,
+        7
+      ],
+      "text": "On a 120 V circuit, current leaves the breaker on the black hot wire, goes through the load and comes back on the white neutral wire to the panel. The bare ground wire carries no current unless something goes wrong. House current goes back and forth 60 times a second. The circuit followed here has a 15 A breaker and runs up through the floor to an outlet.",
+      "basis": "General description of a 120 V, 60 Hz branch circuit; not pinned to a source text. The ribbons show the path of the current, not its direction at each instant."
+    },
+    {
+      "id": "c-branch-preset",
+      "kind": "illustrative",
+      "steps": [
+        3
+      ],
+      "when": "preset",
+      "text": "In this model the 1200 W heater draws 10 A at 120 V, and each metre of cable gives off 1.7 W of heat.",
+      "basis": "Current 1200 / 120 = 10 A. Heat per metre 2 x 10 x 10 x 0.0083 = 1.66 W, shown as 1.7. Two conductors carry the current; 0.0083 ohm per metre for each 14 AWG copper conductor is an assumption.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 10
+        },
+        {
+          "field": "cableWpm",
+          "eq": 1.7
+        }
+      ]
+    },
+    {
+      "id": "c-overload",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "text": "In this model a 3000 W load draws 25 A, over the 15 A rating, and the cable gives off 10.4 W per metre, about six times the 1.7 W per metre at 10 A. On the model's illustrative trip curve the breaker opens after about 56 s.",
+      "basis": "Current 3000 / 120 = 25 A. Heat 2 x 25 x 25 x 0.0083 = 10.375 W per metre, shown as 10.4; 10.375 / 1.66 = 6.25. Trip curve t = 100 / ((25 / 15)^2 - 1) = 100 / 1.778 = 56.25 s, shown as 56. The curve is an assumption, not any standard's table or maker's curve.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 25
+        },
+        {
+          "field": "cableWpm",
+          "eq": 10.4
+        },
+        {
+          "field": "tripSec",
+          "eq": 56
+        }
+      ]
+    },
+    {
+      "id": "c-thermal",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "Too much current heats the wire and its plastic coating. A breaker's thermal trip is a metal strip that bends as it warms; it opens the circuit after a delay that gets shorter as the overload grows. Two heaters on the same circuit is a common way to overload it. Older panels with fuses do the same job by melting a link.",
+      "basis": "General description of thermal-magnetic breakers and fuses; not pinned to a source text."
+    },
+    {
+      "id": "c-faults",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "In a short circuit a hot wire touches a neutral or ground wire, and hundreds of amps can flow; a magnet inside the breaker trips it at once. An arc fault is a spark across a damaged cord or a loose connection. It may not draw much current but can start a fire. An AFCI breaker watches for the pattern of arcing and shuts the circuit off. A GFCI outlet or breaker, used near water, compares the current going out with the current coming back. It senses a leak of about 5 mA, perhaps through a person, and trips fast, in a fraction of a second, at the higher currents of a shock. Older houses often have plain breakers without arc fault protection.",
+      "basis": "General description of magnetic trips, AFCI and Class A GFCI devices; not pinned to a source text. A Class A GFCI trips at about 4 to 6 mA; right at that level it may take a few seconds, and at higher leakage it trips faster. Exact trip levels and times are set by product standards."
+    },
+    {
+      "id": "c-problems",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Signs that call for a licensed electrician include a breaker that trips again and again, feels warm or buzzes, scorch marks or a burnt smell, and two wires squeezed under a screw made for one, which can work loose and overheat. Older houses may have aluminum branch wiring, which needs special connectors.",
+      "basis": "General home safety guidance; not pinned to a source text. Some breakers are rated for two wires under one screw; most are not."
+    },
+    {
+      "id": "c-ev",
+      "kind": "illustrative",
+      "steps": [
+        6
+      ],
+      "text": "A car charger that draws 7.7 kW at 240 V takes about 32 A. That is about 16 % of a 200 A service and about 32 % of a 100 A service, so a smaller service may need an upgrade first.",
+      "basis": "7700 / 240 = 32.1 A. 32.1 / 200 = 16 %; 32.1 / 100 = 32 %. The charger size is an assumption; chargers range from about 3 kW to over 11 kW. Whether a service needs an upgrade depends on a load calculation by an electrician."
+    },
+    {
+      "id": "c-heater",
+      "kind": "illustrative",
+      "steps": [
+        4,
+        7
+      ],
+      "text": "A common portable heater uses 1500 W, which draws about 12.5 A at 120 V. Two of them make 3000 W.",
+      "basis": "1500 / 120 = 12.5 A; 2 x 1500 = 3000 W. 1500 W is a common size for a plug-in heater; heaters differ."
+    },
+    {
+      "id": "c-slow-trip",
+      "kind": "illustrative",
+      "steps": [
+        4,
+        7
+      ],
+      "text": "In this model, from just over the 15 A rating up to 1.35 times the rating, the readout says the breaker may trip slowly or not at all, and it gives no trip time. From 1.35 times the rating up it gives the time from the illustrative curve.",
+      "basis": "A real breaker may take a long time to trip just over its rating, or may not trip at all. 1.35 x 15 = 20.25 A, which is 2430 W at 120 V; on the 60 W slider the first load in that range is 2460 W, 20.5 A, about 115 s on the curve. The threshold 1.35 is an assumption made for the model."
+    },
+    {
+      "id": "c-continuous",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "A breaker can carry its full rating for a while, but a load that runs for hours should use no more than 80 % of it. For a 15 A breaker that is 12 A, or 1440 W at 120 V.",
+      "basis": "Common Canadian practice for continuous loads, used here as the model's threshold; not pinned to a source text. 0.8 x 15 = 12 A; 12 x 120 = 1440 W."
+    },
+    {
+      "id": "c-try-start",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "The challenge starts the plugged-in load at 3000 W, far more than the circuit can carry for hours. The readouts show the current, how the breaker responds and how warm the cable runs.",
+      "basis": "The step's starting value, chosen so no version opens with the challenge already met."
+    },
+    {
+      "id": "c-same-circuit",
+      "kind": "estimated",
+      "steps": [
+        3,
+        7
+      ],
+      "text": "The branch circuit works the same way in an older house; this circuit is the same in both versions of the lesson.",
+      "basis": "Both versions use the same 15 A circuit in the model; only the service size differs."
+    },
+    {
+      "id": "c-success",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model 1440 W draws 12 A, 80 % of the 15 A breaker, and the cable gives off 2.4 W per metre. The next step up, 1500 W, draws 12.5 A, more than 12 A.",
+      "basis": "1440 / 120 = 12 A, which is 0.8 x 15. Heat 2 x 12 x 12 x 0.0083 = 2.39 W per metre, shown as 2.4. 1500 / 120 = 12.5 A. The slider moves in 60 W steps, so 1440 W is the only setting from 1400 to 1440 W.",
+      "checks": [
+        {
+          "field": "loadW",
+          "eq": 1440
+        },
+        {
+          "field": "amps",
+          "eq": 12
+        },
+        {
+          "field": "cableWpm",
+          "eq": 2.4
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "c-overview"
+      ],
+      "narration": [
+        "c-overview",
+        "c-service",
+        "c-drawing",
+        "c-cover"
+      ],
+      "variant.older": [
+        "c-overview",
+        "c-service",
+        "c-drawing",
+        "c-cover",
+        "c-rating"
+      ],
+      "callout.0": [
+        "c-overview"
+      ],
+      "callout.1": [
+        "c-overview"
+      ]
+    },
+    {
+      "title": [
+        "c-service"
+      ],
+      "narration": [
+        "c-service",
+        "c-overview",
+        "c-rating",
+        "c-service-newer",
+        "c-drawing"
+      ],
+      "variant.older": [
+        "c-service",
+        "c-overhead",
+        "c-rating",
+        "c-service-older",
+        "c-drawing"
+      ],
+      "callout.0": [
+        "c-overview",
+        "c-service"
+      ],
+      "callout.1": [
+        "c-service"
+      ]
+    },
+    {
+      "title": [
+        "c-layers",
+        "c-drawing"
+      ],
+      "narration": [
+        "c-layers",
+        "c-drawing",
+        "c-cover",
+        "c-rating"
+      ],
+      "variant.older": [
+        "c-layers",
+        "c-drawing",
+        "c-cover",
+        "c-rating"
+      ],
+      "callout.0": [
+        "c-layers"
+      ],
+      "callout.1": [
+        "c-layers"
+      ]
+    },
+    {
+      "title": [
+        "c-circuit"
+      ],
+      "narration": [
+        "c-circuit",
+        "c-drawing",
+        "c-branch-preset"
+      ],
+      "variant.older": [
+        "c-circuit",
+        "c-same-circuit",
+        "c-drawing",
+        "c-branch-preset"
+      ],
+      "callout.0": [
+        "c-circuit"
+      ],
+      "callout.1": [
+        "c-circuit"
+      ]
+    },
+    {
+      "title": [
+        "c-thermal",
+        "c-overload"
+      ],
+      "narration": [
+        "c-overload",
+        "c-thermal",
+        "c-heater"
+      ],
+      "variant.older": [
+        "c-overload",
+        "c-thermal",
+        "c-heater"
+      ],
+      "callout.0": [
+        "c-thermal",
+        "c-overload"
+      ],
+      "callout.1": [
+        "c-thermal"
+      ]
+    },
+    {
+      "title": [
+        "c-faults"
+      ],
+      "narration": [
+        "c-faults",
+        "c-drawing"
+      ],
+      "variant.older": [
+        "c-faults",
+        "c-drawing"
+      ],
+      "callout.0": [
+        "c-faults"
+      ],
+      "callout.1": [
+        "c-faults",
+        "c-drawing"
+      ]
+    },
+    {
+      "title": [
+        "c-problems"
+      ],
+      "narration": [
+        "c-problems",
+        "c-ev",
+        "c-cover",
+        "c-rating"
+      ],
+      "variant.older": [
+        "c-problems",
+        "c-ev",
+        "c-cover",
+        "c-rating"
+      ],
+      "callout.0": [
+        "c-problems"
+      ],
+      "callout.1": [
+        "c-cover"
+      ]
+    },
+    {
+      "title": [
+        "c-continuous"
+      ],
+      "narration": [
+        "c-continuous",
+        "c-heater",
+        "c-try-start",
+        "c-slow-trip"
+      ],
+      "variant.older": [
+        "c-continuous",
+        "c-same-circuit",
+        "c-heater",
+        "c-try-start",
+        "c-slow-trip"
+      ],
+      "callout.0": [
+        "c-circuit"
+      ],
+      "callout.1": [
+        "c-continuous",
+        "c-try-start"
+      ],
+      "prompt": [
+        "c-continuous",
+        "c-success"
+      ],
+      "success": [
+        "c-success",
+        "c-continuous"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "newer-service",
+      "claim": "c-service-newer",
+      "step": 1,
+      "variant": "newer",
+      "params": {
+        "loadW": 1200,
+        "houseKW": 8
+      },
+      "basis": "Hand calculation: 8000 + 1200 = 9200 W; 9200 / 240 = 38.33 A; 9200 / 48000 = 19.17 %.",
+      "checks": [
+        {
+          "field": "totalKW",
+          "eq": 9.2
+        },
+        {
+          "field": "legAmps",
+          "eq": 38.3
+        },
+        {
+          "field": "servicePct",
+          "eq": 19.2
+        }
+      ]
+    },
+    {
+      "id": "older-service",
+      "claim": "c-service-older",
+      "step": 1,
+      "variant": "older",
+      "params": {
+        "loadW": 1200,
+        "houseKW": 8
+      },
+      "basis": "Hand calculation: 9200 / 240 = 38.33 A; 9200 / 24000 = 38.33 %.",
+      "checks": [
+        {
+          "field": "totalKW",
+          "eq": 9.2
+        },
+        {
+          "field": "legAmps",
+          "eq": 38.3
+        },
+        {
+          "field": "servicePct",
+          "eq": 38.3
+        }
+      ]
+    },
+    {
+      "id": "branch-preset",
+      "claim": "c-branch-preset",
+      "step": 3,
+      "variant": "newer",
+      "params": {
+        "loadW": 1200,
+        "houseKW": 8
+      },
+      "basis": "Hand calculation: 1200 / 120 = 10 A; 2 x 100 x 0.0083 = 1.66 W/m, shown as 1.7; under 12 A, so it holds for hours.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 10
+        },
+        {
+          "field": "cableWpm",
+          "eq": 1.7
+        },
+        {
+          "field": "breakerText",
+          "eq": "holds for hours"
+        }
+      ]
+    },
+    {
+      "id": "branch-older",
+      "claim": "c-branch-preset",
+      "step": 3,
+      "variant": "older",
+      "params": {
+        "loadW": 1200,
+        "houseKW": 8
+      },
+      "basis": "Same circuit in the older house: 10 A and 1.7 W/m.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 10
+        },
+        {
+          "field": "cableWpm",
+          "eq": 1.7
+        }
+      ]
+    },
+    {
+      "id": "overload",
+      "claim": "c-overload",
+      "step": 4,
+      "variant": "newer",
+      "params": {
+        "loadW": 3000,
+        "houseKW": 8
+      },
+      "basis": "Hand calculation: 3000 / 120 = 25 A; 2 x 625 x 0.0083 = 10.375 W/m; 100 / ((25/15)^2 - 1) = 56.25 s, shown as 56; service 11000 / 48000 = 22.9 %.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 25
+        },
+        {
+          "field": "cableWpm",
+          "eq": 10.4
+        },
+        {
+          "field": "tripSec",
+          "eq": 56
+        },
+        {
+          "field": "breakerText",
+          "eq": "trips in about 56 s"
+        },
+        {
+          "field": "servicePct",
+          "eq": 22.9
+        }
+      ]
+    },
+    {
+      "id": "overload-older",
+      "claim": "c-overload",
+      "step": 4,
+      "variant": "older",
+      "params": {
+        "loadW": 3000,
+        "houseKW": 8
+      },
+      "basis": "Same circuit: 25 A, 10.4 W/m, about 56 s; service 11000 / 24000 = 45.8 %.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 25
+        },
+        {
+          "field": "tripSec",
+          "eq": 56
+        },
+        {
+          "field": "servicePct",
+          "eq": 45.8
+        }
+      ]
+    },
+    {
+      "id": "try-pass",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "newer",
+      "params": {
+        "loadW": 1440,
+        "houseKW": 8
+      },
+      "basis": "Hand calculation: 1440 / 120 = 12 A = 0.8 x 15; 2 x 144 x 0.0083 = 2.39 W/m, shown as 2.4; not over 12 A, so it holds for hours.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 12
+        },
+        {
+          "field": "cableWpm",
+          "eq": 2.4
+        },
+        {
+          "field": "overHours",
+          "eq": false
+        },
+        {
+          "field": "breakerText",
+          "eq": "holds for hours"
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "id": "try-pass-older",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "older",
+      "params": {
+        "loadW": 1440,
+        "houseKW": 8
+      },
+      "basis": "Same circuit in the older house: 12 A, 2.4 W/m.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 12
+        },
+        {
+          "field": "cableWpm",
+          "eq": 2.4
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "id": "try-over",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "newer",
+      "params": {
+        "loadW": 1500,
+        "houseKW": 8
+      },
+      "basis": "Hand calculation: 1500 / 120 = 12.5 A, over 12 A, so it should not run for hours; under 15 A, so the breaker holds.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 12.5
+        },
+        {
+          "field": "overHours",
+          "eq": true
+        },
+        {
+          "field": "breakerText",
+          "eq": "holds, not for hours"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "try-under",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "newer",
+      "params": {
+        "loadW": 1380,
+        "houseKW": 8
+      },
+      "basis": "Hand calculation: 1380 / 120 = 11.5 A, within 12 A, but 1440 W also fits, so it is not the most.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 11.5
+        },
+        {
+          "field": "overHours",
+          "eq": false
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "try-start",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "newer",
+      "params": {
+        "loadW": 3000,
+        "houseKW": 8
+      },
+      "basis": "The step starts at 3000 W: 25 A, over the 15 A rating.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 25
+        },
+        {
+          "field": "overRating",
+          "eq": true
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "slow-trip",
+      "claim": "c-slow-trip",
+      "step": 7,
+      "variant": "newer",
+      "params": {
+        "loadW": 1860,
+        "houseKW": 8
+      },
+      "basis": "Hand calculation: 1860 / 120 = 15.5 A, 1.03 times the rating, under 1.35 times, so no trip time is given.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 15.5
+        },
+        {
+          "field": "overRating",
+          "eq": true
+        },
+        {
+          "field": "tripSure",
+          "eq": false
+        },
+        {
+          "field": "breakerText",
+          "eq": "may trip slowly or not at all"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "sure-trip",
+      "claim": "c-slow-trip",
+      "step": 7,
+      "variant": "newer",
+      "params": {
+        "loadW": 2460,
+        "houseKW": 8
+      },
+      "basis": "Hand calculation: 2460 / 120 = 20.5 A, 1.367 times the rating. 100 / ((20.5 / 15)^2 - 1) = 100 / 0.8678 = 115.2 s, shown as 115.",
+      "checks": [
+        {
+          "field": "amps",
+          "eq": 20.5
+        },
+        {
+          "field": "tripSure",
+          "eq": true
+        },
+        {
+          "field": "tripSec",
+          "eq": 115
+        },
+        {
+          "field": "breakerText",
+          "eq": "trips in about 115 s"
+        }
+      ],
+      "accepted": false
+    }
+  ]
+}

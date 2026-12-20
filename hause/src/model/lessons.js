@@ -121,6 +121,13 @@ export const LESSONS = [
     guides: ["before-winter", "going-away", "water-on-floor"], hazards: ["frozen-pipes"],
     words: "frozen pipe freeze ice plug burst pipe split copper pex rim joist sill draft insulation hose bib outdoor tap water meter shutoff valve thaw flood leak cold snap chinook drip tap",
   },
+  {
+    id: "electrical-panel", name: "Inside an electrical panel", kind: "Electrical", steps: 8,
+    blurb: "Follow power from the street through the meter into the panel and out to a heater, then load the circuit until the breaker trips.",
+    for: ["electrical--grid", "electrical--old-wiring", "electrical--ev"],
+    guides: ["breaker-trips", "older-home"], hazards: ["house-fire", "power"],
+    words: "electrical panel breaker box service meter main breaker bus bar neutral ground rod circuit breaker trip overload amps watts gfci afci 100 amp 200 amp upgrade ev charger space heater wire cable heat",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
