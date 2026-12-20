@@ -1,0 +1,782 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout: a vinyl window in a wood-frame outside wall, with a stool and a floor register below. Makers build frames, spacers and sealed units differently, and real windows are taller than drawn here.",
+    "The numbers come from an illustrative steady-state model of the inside glass surface with a fixed 21 C room. It does not predict the performance of any particular window, and it leaves out wind, sun, curtains and the warm air from the register.",
+    "The heat-flow values for the middle and the bottom edge of each sealed unit, the inside surface value of 8 W/m2K and the 21 C room temperature are assumptions made for the model. The dew point uses the Magnus formula, and the rule that the edge is wet at or below the dew point, compared at one decimal, is a choice made for the model.",
+    "Real windows, with blinds, curtains and colder corners, often need lower room humidity than this model shows before water forms.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. A failed sealed unit, a leaking frame or missing flashing is a job for a licensed window installer.",
+    "Mould that keeps coming back on a sill or wall means a moisture problem; do not sand or scrape it without protection, and have the cause found by a professional."
+  ],
+  "claims": [
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The drawing is a slice through one common layout: a vinyl window in a wood-frame outside wall, seen from the room, with a stool under the glass and a floor register below. The layers are drawn thicker than real and the window shorter, so everything fits. The triple-pane unit shows two low-e coatings, the double-pane unit one. The layers step lifts the room-side pane and the glazing bead away. Air flows are drawn as ribbons: blue for cool air sinking from the glass, gold for warm air rising from the register, round the nose of the stool and up the glass. The dew point step leaves the cool air off so the warm air reads clearly.",
+      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. Labels name the part each leader points at. Depth is compressed, which the overview narration says once."
+    },
+    {
+      "id": "window-coldest",
+      "kind": "estimated",
+      "steps": [
+        0
+      ],
+      "text": "In winter a window lets heat out much faster than the insulated wall around it, so its inside surface is the coldest part of an outside wall.",
+      "basis": "General description of windows in heated homes in a cold climate; not pinned to a source text. A well insulated wall loses several times less heat per square metre than even a good sealed unit."
+    },
+    {
+      "id": "heat-colours",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        4,
+        5,
+        7
+      ],
+      "text": "The colours on the glass show the temperature of its inside surface, from red near room temperature to dark blue near 0 °C. The middle takes the model's centre temperature and the bottom edge takes the model's edge temperature.",
+      "basis": "Colour scale chosen for the drawing to span what the model produces over the slider range (about -0.3 C to 19.9 C): dark blue at 0 C and below, blue, a pale tint near 8 C, salmon, and red at 20 C. How the colour fades from the edge toward the middle is drawn by hand, not computed."
+    },
+    {
+      "id": "glazing",
+      "kind": "estimated",
+      "steps": [
+        1,
+        3
+      ],
+      "text": "A sealed glass unit holds two or three panes apart with a gas such as argon in the gaps. Argon slows heat more than air does. A low-e coating is a thin metal or metal-oxide film too thin to see that reflects heat back toward the room. Triple-pane units with low heat loss usually carry two such coatings.",
+      "basis": "General description of sealed insulating glass units; not pinned to a source text. Makers use different gases, gap widths and coatings, and which faces carry a coating varies. Soft coatings are thin metal layers; hard coatings are metal-oxide layers. Strictly, the coating gives off little heat rather than reflecting it, which the narration simplifies."
+    },
+    {
+      "id": "glass-loss",
+      "kind": "simulated",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "double",
+      "text": "At the double-pane preset, -25 °C outdoors, the middle of the glass loses 73.6 watts per square metre.",
+      "basis": "Model: heat loss = centre U-value x (indoor - outdoor) = 1.6 x (21 - (-25)) = 1.6 x 46 = 73.6.",
+      "checks": [
+        {
+          "field": "heatLossW",
+          "eq": 73.6
+        },
+        {
+          "field": "outdoorC",
+          "eq": -25
+        }
+      ]
+    },
+    {
+      "id": "glass-loss-triple",
+      "kind": "simulated",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "triple",
+      "text": "At the triple-pane preset, -25 °C outdoors, the middle of the glass loses 36.8 watts per square metre.",
+      "basis": "Model: heat loss = 0.8 x (21 - (-25)) = 0.8 x 46 = 36.8.",
+      "checks": [
+        {
+          "field": "heatLossW",
+          "eq": 36.8
+        },
+        {
+          "field": "outdoorC",
+          "eq": -25
+        }
+      ]
+    },
+    {
+      "id": "u-values",
+      "kind": "illustrative",
+      "steps": [
+        1,
+        4,
+        5
+      ],
+      "text": "The model gives each sealed unit two fixed heat-flow values (U-values), one for the middle of the glass and a higher one for the bottom edge. Double-pane: 1.6 in the middle, 2.8 at the edge. Triple-pane: 0.8 in the middle, 1.8 at the edge.",
+      "basis": "Values in W/m2K chosen to sit in the usual range for argon-filled low-e units with warm-edge spacers. Real values depend on the maker, gap widths, coating, spacer and frame."
+    },
+    {
+      "id": "frame-gap",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Vinyl frames and sashes are hollow, with chambers that trap air. The gap between the frame and the wall is filled with spray foam made to swell only a little, so it does not bow the frame. Tape joins the frame to the wall's air barrier so room air cannot leak past, and a sill pan sloped toward the outside sends water that gets in back outdoors.",
+      "basis": "General description of window installation in a wood-frame wall; not pinned to a source text. Details vary by maker, wall type and local building practice."
+    },
+    {
+      "id": "spacer",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "A spacer bar runs round the edge of a sealed unit and keeps the panes apart. Sealant bonds it to the glass so the gas stays in and damp air stays out. Warm-edge spacers let less heat through than metal ones, and drying beads inside the spacer soak up moisture left in the unit.",
+      "basis": "General description of sealed insulating glass units; not pinned to a source text. Spacer materials and sealant systems vary by maker."
+    },
+    {
+      "id": "edge-cold",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "Glass is coldest at its edges, where heat slips out through the spacer and frame. The bottom edge is coldest of all, because air cooled by the glass gets colder as it slides down the face.",
+      "basis": "General description of window surface temperatures in winter; not pinned to a source text. The gas inside the unit also circulates and chills the bottom of the room-side pane, which the narration leaves out. The model gives the whole bottom edge one temperature; real glass changes gradually."
+    },
+    {
+      "id": "edge-temps",
+      "kind": "simulated",
+      "steps": [
+        4,
+        5
+      ],
+      "when": "preset",
+      "variant": "double",
+      "text": "At the double-pane preset, -25 °C outdoors, the middle of the glass is 11.8 °C and the bottom edge is 4.9 °C.",
+      "basis": "Model: surface = 21 - U x (21 - outdoor) / 8. Middle: 21 - 1.6 x 46 / 8 = 21 - 9.2 = 11.8. Edge: 21 - 2.8 x 46 / 8 = 21 - 16.1 = 4.9.",
+      "checks": [
+        {
+          "field": "centreC",
+          "eq": 11.8
+        },
+        {
+          "field": "edgeC",
+          "eq": 4.9
+        },
+        {
+          "field": "outdoorC",
+          "eq": -25
+        }
+      ]
+    },
+    {
+      "id": "edge-temps-triple",
+      "kind": "simulated",
+      "steps": [
+        4,
+        5
+      ],
+      "when": "preset",
+      "variant": "triple",
+      "text": "At the triple-pane preset, -25 °C outdoors, the middle of the glass is 16.4 °C and the bottom edge is 10.7 °C.",
+      "basis": "Model: middle 21 - 0.8 x 46 / 8 = 21 - 4.6 = 16.4. Edge 21 - 1.8 x 46 / 8 = 21 - 10.35 = 10.65, shown as 10.7.",
+      "checks": [
+        {
+          "field": "centreC",
+          "eq": 16.4
+        },
+        {
+          "field": "edgeC",
+          "eq": 10.7
+        },
+        {
+          "field": "outdoorC",
+          "eq": -25
+        }
+      ]
+    },
+    {
+      "id": "dew-rule",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "Room air carries water vapour. When air touches a surface colder than its dew point, some vapour turns to water on that surface. If the surface is below 0 °C, it forms frost instead.",
+      "basis": "General physics of condensation; not pinned to a source text. The model's frost test uses the dew point over water and an edge below 0 C, so near 0 C it may call frost a little late."
+    },
+    {
+      "id": "dew-point",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "text": "With a 21 °C room at 40 % humidity, the model's dew point is 6.9 °C.",
+      "basis": "Magnus formula with a = 17.62 and b = 243.12 C: g = ln(0.40) + 17.62 x 21 / (243.12 + 21) = -0.9163 + 1.4010 = 0.4847; dew point = 243.12 x 0.4847 / (17.62 - 0.4847) = 6.88, shown as 6.9.",
+      "checks": [
+        {
+          "field": "dewPointC",
+          "eq": 6.9
+        },
+        {
+          "field": "indoorC",
+          "eq": 21
+        },
+        {
+          "field": "humidityPct",
+          "eq": 40
+        }
+      ]
+    },
+    {
+      "id": "wet-double",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "double",
+      "text": "At the double-pane preset, -25 °C outdoors, the bottom edge, at 4.9 °C, is colder than the 6.9 °C dew point, so the model shows water there.",
+      "basis": "4.9 is at or below 6.9, so edgeWet is true. The edge is above 0 C, so it is water, not frost.",
+      "checks": [
+        {
+          "field": "edgeWet",
+          "eq": true
+        },
+        {
+          "field": "surface",
+          "eq": "water"
+        },
+        {
+          "field": "outdoorC",
+          "eq": -25
+        }
+      ]
+    },
+    {
+      "id": "dry-triple",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "triple",
+      "text": "At the triple-pane preset, -25 °C outdoors, the bottom edge, at 10.7 °C, stays warmer than the 6.9 °C dew point, so the model shows dry glass.",
+      "basis": "10.7 is above 6.9, so edgeWet is false.",
+      "checks": [
+        {
+          "field": "edgeWet",
+          "eq": false
+        },
+        {
+          "field": "surface",
+          "eq": "dry"
+        },
+        {
+          "field": "outdoorC",
+          "eq": -25
+        }
+      ]
+    },
+    {
+      "id": "warm-air",
+      "kind": "estimated",
+      "steps": [
+        5,
+        7
+      ],
+      "text": "Warm air rising from a register under a window, and room air moving across the glass, keep the glass warmer and help keep it dry.",
+      "basis": "General description; not pinned to a source text. The model does not compute this effect: the register and its air flow are drawn but leave the numbers unchanged."
+    },
+    {
+      "id": "problems",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Water or frost on the inside of the glass means the room air is too humid for how cold the glass is, or blinds or curtains trap cold air against it. Water that drips can rot sills and grow mould. Fog between the panes means the seal of the unit has failed; it cannot be wiped off and the unit needs replacing by a window installer. A gap around the frame that was never sealed lets drafts in, and without a sill pan rain that gets in can soak the wall.",
+      "basis": "General description of common window problems; not pinned to a source text. The drawing shows fog in the gap and mould spots on the stool all at once for teaching; a real window may show none or one of them."
+    },
+    {
+      "id": "humidity-limit",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "In deep cold the bottom edge of the glass limits how humid a room can be without water forming on the glass. Lowering humidity and keeping air moving across the glass both help. Real windows often need lower humidity than this model shows. This lesson is not a repair guide.",
+      "basis": "General guidance for homes in cold climates; not pinned to a source text. In the model the highest dry humidity at -25 C is 34 % with double-pane glass and 51 % with triple-pane glass. Real windows, with blinds, curtains and colder corners, often need lower humidity than that before water forms."
+    },
+    {
+      "id": "dry-threshold",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "The model counts the bottom edge as dry only while its temperature, rounded to one decimal as the readout shows it, is above the dew point rounded the same way. At or below the dew point it counts as wet.",
+      "basis": "A rule chosen for the model so the readouts and the challenge agree. Real condensation starts gradually and also depends on air movement, which the model leaves out."
+    },
+    {
+      "id": "dry-limit",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model the challenge is met at -25 °C outdoors with the highest humidity on the slider that keeps the bottom edge above the dew point.",
+      "basis": "Model rule: atDryLimit is true when the humidity equals the highest slider value whose rounded dew point is below the rounded edge temperature. At -25 C: double-pane edge 4.9 C, dew point 4.5 C at 34 % and 4.9 C at 35 %, so 34 %; triple-pane edge 10.7 C, dew point 10.5 C at 51 % and 10.8 C at 52 %, so 51 %.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -25
+        },
+        {
+          "field": "atDryLimit",
+          "eq": true
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "window-coldest"
+      ],
+      "narration": [
+        "drawing",
+        "heat-colours",
+        "window-coldest"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "glazing"
+      ],
+      "narration": [
+        "glazing",
+        "glass-loss",
+        "u-values"
+      ],
+      "variant.triple": [
+        "glazing",
+        "glass-loss-triple",
+        "u-values"
+      ],
+      "callout.0": [
+        "drawing",
+        "glazing"
+      ],
+      "callout.1": [
+        "drawing",
+        "glazing"
+      ]
+    },
+    {
+      "title": [
+        "frame-gap"
+      ],
+      "narration": [
+        "frame-gap"
+      ],
+      "callout.0": [
+        "drawing",
+        "frame-gap"
+      ],
+      "callout.1": [
+        "drawing",
+        "frame-gap"
+      ]
+    },
+    {
+      "title": [
+        "spacer"
+      ],
+      "narration": [
+        "drawing",
+        "spacer"
+      ],
+      "variant.triple": [
+        "drawing",
+        "glazing",
+        "spacer"
+      ],
+      "callout.0": [
+        "drawing",
+        "spacer"
+      ],
+      "callout.1": [
+        "drawing",
+        "glazing"
+      ]
+    },
+    {
+      "title": [
+        "edge-cold"
+      ],
+      "narration": [
+        "edge-cold",
+        "drawing",
+        "edge-temps"
+      ],
+      "variant.triple": [
+        "edge-cold",
+        "drawing",
+        "edge-temps-triple"
+      ],
+      "callout.0": [
+        "drawing",
+        "edge-cold"
+      ],
+      "callout.1": [
+        "drawing",
+        "edge-cold"
+      ]
+    },
+    {
+      "title": [
+        "dew-rule"
+      ],
+      "narration": [
+        "dew-rule",
+        "dew-point",
+        "edge-temps",
+        "wet-double",
+        "warm-air"
+      ],
+      "variant.triple": [
+        "dew-rule",
+        "dew-point",
+        "edge-temps-triple",
+        "dry-triple",
+        "warm-air"
+      ],
+      "callout.0": [
+        "drawing",
+        "heat-colours"
+      ],
+      "callout.1": [
+        "drawing",
+        "warm-air"
+      ]
+    },
+    {
+      "title": [
+        "problems"
+      ],
+      "narration": [
+        "problems"
+      ],
+      "callout.0": [
+        "drawing",
+        "problems"
+      ],
+      "callout.1": [
+        "drawing",
+        "problems"
+      ]
+    },
+    {
+      "title": [
+        "humidity-limit"
+      ],
+      "narration": [
+        "humidity-limit",
+        "warm-air",
+        "dry-limit"
+      ],
+      "callout.0": [
+        "drawing",
+        "heat-colours"
+      ],
+      "prompt": [
+        "dry-limit",
+        "dry-threshold"
+      ],
+      "success": [
+        "dry-limit",
+        "dry-threshold"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "double-preset",
+      "claim": "glass-loss",
+      "step": 1,
+      "variant": "double",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 40
+      },
+      "basis": "1.6 x 46 = 73.6.",
+      "checks": [
+        {
+          "field": "heatLossW",
+          "eq": 73.6
+        }
+      ]
+    },
+    {
+      "id": "triple-preset",
+      "claim": "glass-loss-triple",
+      "step": 1,
+      "variant": "triple",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 40
+      },
+      "basis": "0.8 x 46 = 36.8.",
+      "checks": [
+        {
+          "field": "heatLossW",
+          "eq": 36.8
+        }
+      ]
+    },
+    {
+      "id": "double-edge",
+      "claim": "edge-temps",
+      "step": 4,
+      "variant": "double",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 40
+      },
+      "basis": "21 - 2.8 x 46 / 8 = 4.9; 21 - 1.6 x 46 / 8 = 11.8.",
+      "checks": [
+        {
+          "field": "edgeC",
+          "eq": 4.9
+        },
+        {
+          "field": "centreC",
+          "eq": 11.8
+        }
+      ]
+    },
+    {
+      "id": "triple-edge",
+      "claim": "edge-temps-triple",
+      "step": 4,
+      "variant": "triple",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 40
+      },
+      "basis": "21 - 1.8 x 46 / 8 = 10.65, shown as 10.7; 21 - 0.8 x 46 / 8 = 16.4.",
+      "checks": [
+        {
+          "field": "edgeC",
+          "eq": 10.7
+        },
+        {
+          "field": "centreC",
+          "eq": 16.4
+        }
+      ]
+    },
+    {
+      "id": "dew-double",
+      "claim": "dew-point",
+      "step": 5,
+      "variant": "double",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 40
+      },
+      "basis": "Magnus dew point of 21 C air at 40 % is 6.88 C, shown as 6.9.",
+      "checks": [
+        {
+          "field": "dewPointC",
+          "eq": 6.9
+        }
+      ]
+    },
+    {
+      "id": "dew-triple",
+      "claim": "dew-point",
+      "step": 5,
+      "variant": "triple",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 40
+      },
+      "basis": "The dew point depends only on the room air, so it is 6.9 C with either glass.",
+      "checks": [
+        {
+          "field": "dewPointC",
+          "eq": 6.9
+        }
+      ]
+    },
+    {
+      "id": "wet-double-preset",
+      "claim": "wet-double",
+      "step": 5,
+      "variant": "double",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 40
+      },
+      "basis": "Edge 4.9 C is at or below the 6.9 C dew point.",
+      "checks": [
+        {
+          "field": "edgeWet",
+          "eq": true
+        },
+        {
+          "field": "surface",
+          "eq": "water"
+        }
+      ]
+    },
+    {
+      "id": "dry-triple-preset",
+      "claim": "dry-triple",
+      "step": 5,
+      "variant": "triple",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 40
+      },
+      "basis": "Edge 10.7 C is above the 6.9 C dew point.",
+      "checks": [
+        {
+          "field": "edgeWet",
+          "eq": false
+        },
+        {
+          "field": "surface",
+          "eq": "dry"
+        }
+      ]
+    },
+    {
+      "id": "double-at-limit",
+      "claim": "dry-limit",
+      "step": 7,
+      "variant": "double",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 34
+      },
+      "accepted": true,
+      "basis": "At 34 % the dew point is 4.5 C, below the 4.9 C edge, and at 35 % it is 4.9 C, so 34 % is the highest dry setting.",
+      "checks": [
+        {
+          "field": "atDryLimit",
+          "eq": true
+        },
+        {
+          "field": "edgeWet",
+          "eq": false
+        },
+        {
+          "field": "dewPointC",
+          "eq": 4.5
+        }
+      ]
+    },
+    {
+      "id": "double-past-limit",
+      "claim": "dry-limit",
+      "step": 7,
+      "variant": "double",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 35
+      },
+      "accepted": false,
+      "basis": "At 35 % the dew point is 4.9 C, equal to the 4.9 C edge, so the edge counts as wet.",
+      "checks": [
+        {
+          "field": "atDryLimit",
+          "eq": false
+        },
+        {
+          "field": "edgeWet",
+          "eq": true
+        },
+        {
+          "field": "dewPointC",
+          "eq": 4.9
+        }
+      ]
+    },
+    {
+      "id": "triple-at-limit",
+      "claim": "dry-limit",
+      "step": 7,
+      "variant": "triple",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 51
+      },
+      "accepted": true,
+      "basis": "At 51 % the dew point is 10.5 C, below the 10.7 C edge; at 52 % it is 10.8 C.",
+      "checks": [
+        {
+          "field": "atDryLimit",
+          "eq": true
+        },
+        {
+          "field": "edgeWet",
+          "eq": false
+        },
+        {
+          "field": "dewPointC",
+          "eq": 10.5
+        }
+      ]
+    },
+    {
+      "id": "triple-past-limit",
+      "claim": "dry-limit",
+      "step": 7,
+      "variant": "triple",
+      "params": {
+        "outdoorC": -25,
+        "humidityPct": 52
+      },
+      "accepted": false,
+      "basis": "At 52 % the dew point is 10.8 C, above the 10.7 C edge, so the edge is wet.",
+      "checks": [
+        {
+          "field": "atDryLimit",
+          "eq": false
+        },
+        {
+          "field": "edgeWet",
+          "eq": true
+        },
+        {
+          "field": "dewPointC",
+          "eq": 10.8
+        }
+      ]
+    },
+    {
+      "id": "double-dry-elsewhere",
+      "claim": "dry-limit",
+      "step": 7,
+      "variant": "double",
+      "params": {
+        "outdoorC": -20,
+        "humidityPct": 34
+      },
+      "accepted": false,
+      "basis": "The challenge asks for -25 C outdoors, so a dry setting at -20 C does not count.",
+      "checks": [
+        {
+          "field": "atDryLimit",
+          "eq": false
+        },
+        {
+          "field": "outdoorC",
+          "eq": -20
+        }
+      ]
+    }
+  ]
+}

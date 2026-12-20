@@ -170,6 +170,13 @@ export const LESSONS = [
     guides: ["ice-on-roof", "before-winter"], hazards: ["ice-dams", "attic-rain"],
     words: "ice dam ice dams icicles eaves eave gutter roof leak attic insulation air leaks air sealing pot light recessed light attic hatch soffit vent roof vent baffle ice and water membrane shingles snow melt attic frost attic rain",
   },
+  {
+    id: "window", name: "Inside a window in winter", kind: "Structure", steps: 8,
+    blurb: "Pull a window apart pane by pane, see why the bottom edge of the glass is coldest, then find how much indoor humidity a double-pane or triple-pane window can take on a cold night before water forms.",
+    for: ["structure--window"],
+    guides: ["windows", "damp-air"], hazards: ["mould"],
+    words: "window windows glass pane double pane triple pane argon low-e coating spacer sealed unit seal failure fog between panes condensation frost on windows humidity dew point window frame vinyl sill stool heat register drafty window energy rating u-factor",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
