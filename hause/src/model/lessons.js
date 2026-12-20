@@ -107,6 +107,13 @@ export const LESSONS = [
     guides: ["cold-room"], hazards: [],
     words: "radiant in-floor heated floor hydronic slab tubing pex manifold mixing valve boiler electric mat cable thermostat floor sensor tile carpet rug covering warm floor comfort",
   },
+  {
+    id: "central-ac", name: "Inside a central air conditioner", kind: "Cooling", steps: 8,
+    blurb: "Follow heat from the house air into the cold indoor coil and out to the hot coil outside, then find the airflow that keeps the coil from icing.",
+    for: ["cooling--central-ac"],
+    guides: ["ac-weak", "high-bills"], hazards: [],
+    words: "central air conditioner ac cooling condenser outdoor unit compressor indoor coil evaporator refrigerant line set expansion valve drain pan condensate trap filter airflow blower ice frozen coil low refrigerant humidity",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
