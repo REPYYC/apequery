@@ -100,6 +100,13 @@ export const LESSONS = [
     guides: [], hazards: ["radon"],
     words: "radon fan mitigation sub slab depressurization suction pit pipe manometer gauge stack effect soil gas cracks basement lung cancer test",
   },
+  {
+    id: "radiant-floor", name: "Inside a heated floor", kind: "Heating", steps: 8,
+    blurb: "Cut through a heated basement slab and a tiled bathroom floor, peel back the layers to the tubing or cable, then see why a thicker rug needs hotter water.",
+    for: ["heating--radiant", "luxury--heated-floor"],
+    guides: ["cold-room"], hazards: [],
+    words: "radiant in-floor heated floor hydronic slab tubing pex manifold mixing valve boiler electric mat cable thermostat floor sensor tile carpet rug covering warm floor comfort",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {

@@ -1,0 +1,785 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout of a heated basement slab, and of an electric mat under bathroom tile. Installers and makers differ. Tubing can also run in a thin topping over a wood subfloor or under the subfloor, and many systems use other controls, pumps and pipe layouts. The drawing leaves out parts a real hydronic system has: the boiler's own pump and the closely spaced tees or separator that join it to the floor piping, an expansion tank, a pressure relief valve, an air vent, the thermostat wiring to the circulator and the boiler's condensate drain.",
+    "The numbers come from an illustrative steady-state model of one room while the floor is keeping up with the weather. It does not predict the performance of any particular house or product. It leaves out the slab's slow warm-up and cool-down, the heat lost down into the ground and out at the edges, and the parts of a floor near walls and fixtures that have no tubing or cable. The water readout is the water the floor needs on that day. A control that changes the water temperature with the weather is called outdoor reset; a mixing valve set by hand holds one temperature, and the floor then runs on and off instead.",
+    "These values are assumptions made for the model: a room with 20 m2 of heated floor that loses 27 W for each degree between 21 C indoors and outdoors; a floor surface that gives the room 11 W/m2 for each degree it is warmer than the room; a floor surface limit of about 29 C; concrete above the tubing at RSI 0.04; tubing about 240 mm apart, which adds RSI 0.05; a covering from RSI 0.01 for tile to 0.35 for thick carpet and pad; a circulator flow of 0.1 L/min for each m2 of floor; an electric mat that gives 150 W/m2 while it is on; and 45 C as the most the water going into the slab should be.",
+    "In the Electric mat version the third readout shows how much of the time the mat is on and the temperature just under the covering, where the floor sensor lies. Both come from the same heat balance. Real mats limit the floor temperature, and many coverings, carpet most of all, are not allowed over them. A mat laid on a slab with no insulation under it often needs an insulating underlayment.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. The boiler, the gas line and the piping are installed and serviced by a licensed gas fitter or plumber. An electric floor mat and its circuit are installed and serviced by a licensed electrician.",
+    "Never drill or nail into a heated floor without knowing where the tubing or cable runs."
+  ],
+  "claims": [
+    {
+      "id": "c-overview",
+      "kind": "estimated",
+      "steps": [
+        0
+      ],
+      "text": "In a hydronic heated floor, plastic tubing is buried in the concrete slab and warm water from a boiler flows through it. The whole floor warms a few degrees above the room and heats the room from below. A thermostat on the wall controls it.",
+      "basis": "General description of hydronic radiant floor heating in a basement slab; not pinned to a source text. Details vary by installer and maker."
+    },
+    {
+      "id": "c-mat-overview",
+      "kind": "estimated",
+      "steps": [
+        0
+      ],
+      "text": "An electric floor mat is a thin heating cable laid in the tile adhesive, called thin-set, just under the tile. Electricity warms the cable, and the cable warms the tile and the room above it. A thermostat on the wall controls it.",
+      "basis": "General description of electric cable or mat floor warming under tile; not pinned to a source text. Details vary by maker."
+    },
+    {
+      "id": "c-drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "text": "The drawing is a section, like a builder's cut drawing, with the near part of the room cut away. The layers are drawn much thicker than real and the room is squeezed in height. The loops and the cable turn at the back and in the part of the floor drawn cut away, and the dots at the cut face are the tubing or cable, cut through. Over the boiler a notch is cut out of the top of the back wall, so its two vent pipes can be seen passing through the wall to the outdoors. The thermostat's on and off blinking is sped up.",
+      "basis": "Chosen for clarity. Part shapes, counts and spacings are schematic and are not any maker's product. The tubing is drawn about 240 mm apart, inside the usual range of about 150 to 300 mm. The cable is drawn about 120 mm apart, wider than many real mats. No fixtures are drawn in the bathroom, and its circuit is drawn coming down from the ceiling, which is cut away above the wall. A coloured ribbon beside a pipe or wire shows what flows inside it; a soft orange glow over the floor shows heat rising into the room."
+    },
+    {
+      "id": "c-boiler-mix",
+      "kind": "estimated",
+      "steps": [
+        1,
+        7
+      ],
+      "text": "A boiler burns gas and heats water. This one takes its air from outdoors and sends its exhaust outdoors through two vent pipes that run out through the wall. A heated floor spreads heat over a big area, so it needs fairly cool water, and much hotter water would make the floor too warm to stand on. A mixing valve blends the boiler's hot water with cooler water coming back from the floor, and a small pump called a circulator sends the blend into the floor.",
+      "basis": "General description of a mixed-temperature radiant floor system fed by a boiler; not pinned to a source text. Some systems use a low-temperature boiler or a heat pump with no mixing valve, and the pump can sit in other places. Vent pipes may also run up through the roof, and how far their ends must be from windows, doors and the ground is set by the gas code and the maker."
+    },
+    {
+      "id": "c-hyd-water",
+      "kind": "illustrative",
+      "steps": [
+        1,
+        2
+      ],
+      "when": "preset",
+      "variant": "hydronic",
+      "text": "In this model, on a -30 °C day under tile, the water going into the floor is 39.1 °C and it comes back at 29.2 °C, 9.9 degrees cooler.",
+      "basis": "Heat needed: 27 / 20 x (21 - (-30)) = 68.85 W/m2. Floor surface: 21 + 68.85 / 11 = 27.26 C. Average water: 27.26 + 68.85 x (0.04 + 0.05 + 0.01) = 34.14 C. Water carries 0.1 / 60 x 4186 = 6.977 W per degree for each m2, so it cools 68.85 / 6.977 = 9.87 degrees. In: 34.14 + 4.93 = 39.07 C. Back: 34.14 - 4.93 = 29.21 C. The room, the floor and the flow are assumptions.",
+      "checks": [
+        {
+          "field": "waterC",
+          "eq": 39.1
+        },
+        {
+          "field": "returnC",
+          "eq": 29.2
+        },
+        {
+          "field": "dropC",
+          "eq": 9.9
+        }
+      ]
+    },
+    {
+      "id": "c-elec-source",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "An electric floor mat is fed by a cable on its own circuit that comes from the electrical panel, elsewhere in the house, to a wall thermostat with ground fault protection built in. That protection cuts the power in a split second if current leaks out of the cable, for example through water or a damaged wire. From the thermostat a wire called the cold lead, which does not heat, runs down the wall and into the floor, where it joins the heating cable.",
+      "basis": "General description of electric floor warming installations; not pinned to a source text. Some mats are fed through a separate ground fault breaker instead, and some are on a circuit shared with other loads where the electrical code allows it. An electrical panel is not put in a bathroom, so the drawing brings the circuit down from the ceiling."
+    },
+    {
+      "id": "c-manifold",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "The blended water goes to a manifold, a pair of pipes with an outlet for each loop of tubing. Each loop leaves the supply bar, snakes back and forth through the slab and comes back to the return bar. A gauge shows the flow in each loop, and a valve on each loop lets an installer balance the loops. The water cools as it gives up heat, so the first run of each loop is the warmest.",
+      "basis": "General description of a radiant floor manifold and loops; not pinned to a source text. Manifolds differ: some have the gauges on the return bar, some have no gauges, and loops can be laid in other patterns such as a spiral."
+    },
+    {
+      "id": "c-cable",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "An electric floor mat's heating cable is one long wire. It starts at a splice where it joins the cold lead, snakes back and forth across the floor and ends in a sealed cap. It is woven onto a plastic mesh, so the runs stay evenly apart and never touch. Every metre of cable gives about the same heat, so the cable is laid evenly over the open floor, but never under the toilet, vanity or tub.",
+      "basis": "General description of a single-ended electric floor heating mat; not pinned to a source text. Some cables have both ends wired back to the thermostat, and some are laid loose on plastic strips instead of a mesh."
+    },
+    {
+      "id": "c-layers",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "The tubing is tied to wire mesh before the concrete is poured, so it ends up near the middle of the slab, and the floor sensor lies between two runs. Rigid foam insulation under the slab, and a strip of foam along its edge against the foundation wall, keep the heat from soaking down into the cold ground. Without the foam, much of the heat would leak away into the soil.",
+      "basis": "General description of a heated basement slab; not pinned to a source text. Tubing may also be clipped to the foam or held in place by panels; the depth and the foam thickness vary with the design and the local building code. A plastic soil gas barrier is also laid under a basement floor; it is drawn as a thin dark line under the foam, and where it goes in the layers varies."
+    },
+    {
+      "id": "c-mat-layers",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "An electric mat lies on its mesh on top of the slab, with the floor sensor between two runs, and is covered by thin-set and tile. Rigid foam under the slab and along its edge keeps heat from soaking into the cold ground. Where a mat goes over a slab with no foam under it, makers often call for an insulating underlayment under the mat.",
+      "basis": "General description of an electric mat installation over a basement slab; not pinned to a source text. Each maker's instructions set what may go under and over its mat."
+    },
+    {
+      "id": "c-radiant",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "A warm floor gives off heat in two ways: it radiates heat to the people, walls and furniture in the room, the way sunshine warms skin, and it warms the air that touches it. People are warmed directly, so many feel comfortable with the air a little cooler. A thick slab takes hours to warm up or cool down, while a thin mat under tile warms up much faster. A thermostat switches an electric mat on and off to hold the floor temperature.",
+      "basis": "General description of radiant floor comfort and response; not pinned to a source text. How fast a floor responds depends on its thickness, its covering and its controls."
+    },
+    {
+      "id": "c-room-hyd",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "hydronic",
+      "text": "In this model, on a -30 °C day the floor gives 69 watts per square metre with its surface at 27.3 °C.",
+      "basis": "Heat needed: 27 / 20 x (21 - (-30)) = 68.85 W/m2, shown as 69. Floor surface: 21 + 68.85 / 11 = 27.26 C. The room's heat loss and the 11 W/m2 for each degree are assumptions.",
+      "checks": [
+        {
+          "field": "heatW",
+          "eq": 69
+        },
+        {
+          "field": "floorC",
+          "eq": 27.3
+        }
+      ]
+    },
+    {
+      "id": "c-room-elec",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "electric",
+      "text": "In this model, on a -30 °C day the floor must give 69 watts per square metre. The mat gives 150 watts per square metre while it is on, so it is on 46 % of the time. The thermostat holds the floor sensor, just under the tile, at 27.9 °C, about 28 °C, which keeps the surface at 27.3 °C.",
+      "basis": "Heat needed: 27 / 20 x (21 - (-30)) = 68.85 W/m2. Share of time on: 68.85 / 150 = 0.459, shown as 46 %. Floor surface: 21 + 68.85 / 11 = 27.26 C. At the sensor, just under the tile: 27.26 + 68.85 x 0.01 = 27.95 C, shown as 27.9. The mat's output and the room are assumptions.",
+      "checks": [
+        {
+          "field": "heatW",
+          "eq": 69
+        },
+        {
+          "field": "onPct",
+          "eq": 46
+        },
+        {
+          "field": "floorC",
+          "eq": 27.3
+        },
+        {
+          "field": "underC",
+          "eq": 27.9
+        }
+      ]
+    },
+    {
+      "id": "c-comfort",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "text": "This model keeps the floor surface at or under about 29 °C, a common comfort limit for floors people stand on. That limits the heat a floor can give to about 88 watts per square metre.",
+      "basis": "Assumption made for the model. 11 x (29 - 21) = 88 W/m2. Bathrooms and edges of rooms are sometimes allowed warmer floors."
+    },
+    {
+      "id": "c-cover",
+      "kind": "estimated",
+      "steps": [
+        5,
+        7
+      ],
+      "text": "Every floor covering slows heat a little, like a blanket. Its rating is RSI, the metric R-value. To give the same heat through a thicker covering, the water in the tubing has to be hotter, or the cable layer has to run hotter. A hotter slab also loses more heat down into the ground.",
+      "basis": "General heat transfer through layers in series; not pinned to a source text. The covering values in the model are assumptions: tile about RSI 0.01, a thin wood floor about 0.1, carpet with pad about 0.25 to 0.35."
+    },
+    {
+      "id": "c-carpet-hyd",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "hydronic",
+      "text": "In this model, on a -30 °C day the water going into the floor must be 59.0 °C under carpet and pad of RSI 0.30, against 39.1 °C under tile.",
+      "basis": "Heat needed 68.85 W/m2, floor surface 27.26 C, as for tile. Average water: 27.26 + 68.85 x (0.04 + 0.05 + 0.30) = 54.11 C. In: 54.11 + 9.87 / 2 = 59.04 C. Under tile the same sum with 0.01 gives 39.07 C. The covering values are assumptions.",
+      "checks": [
+        {
+          "field": "coverR",
+          "eq": 0.3
+        },
+        {
+          "field": "waterC",
+          "eq": 59
+        }
+      ]
+    },
+    {
+      "id": "c-carpet-elec",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "electric",
+      "text": "In this model the floor sensor under the covering reads 47.9 °C under carpet and pad of RSI 0.30, against 27.9 °C under tile, for the same heat on a -30 °C day.",
+      "basis": "Floor surface 27.26 C and 68.85 W/m2 as before. Under the covering: 27.26 + 68.85 x 0.30 = 47.91 C. Under tile: 27.26 + 68.85 x 0.01 = 27.95 C. The covering values are assumptions.",
+      "checks": [
+        {
+          "field": "coverR",
+          "eq": 0.3
+        },
+        {
+          "field": "underC",
+          "eq": 47.9
+        }
+      ]
+    },
+    {
+      "id": "c-mat-makers",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "Makers of electric floor mats limit which coverings may go over their cable. Most mats are made for tile or stone.",
+      "basis": "General statement about electric floor warming products; not pinned to a source text. Some products are made for wood, vinyl or carpet, each with its own rules."
+    },
+    {
+      "id": "c-problems-hyd",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "A loop whose valve is shut, or with air caught in it, leaves its part of the floor cold, and its flow gauge shows no flow. Air in a loop can make a gurgling sound. A covering too thick for the floor leaves the room cool on the coldest days. A slab answers slowly, so a deep setback at night can leave the room cold for hours.",
+      "basis": "General description of common radiant floor complaints; not pinned to a source text. Other causes include a failed pump, a mixing valve set too low, or a control fault."
+    },
+    {
+      "id": "c-problems-elec",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "A screw or nail driven through the tile can cut an electric floor cable. The ground fault protection then trips, the thermostat shows a fault, and the whole floor stays cold. A cable can also be nicked while the tile is laid, or a part can wear out. If the tile stays cold, or the protection keeps tripping, an electrician should find out why.",
+      "basis": "General description of electric floor warming faults; not pinned to a source text. A single cable has no way around a break, so a cut anywhere stops the whole mat."
+    },
+    {
+      "id": "c-fault-drawing",
+      "kind": "illustrative",
+      "steps": [
+        6
+      ],
+      "text": "The shut loop, the cold floor, the red rings that mark each fault and the cut cable are drawn on this step only. The readouts still come from the model of a working floor.",
+      "basis": "Chosen for teaching. The model has no fault states, so the drawing and the readouts disagree on this step on purpose."
+    },
+    {
+      "id": "c-trades",
+      "kind": "estimated",
+      "steps": [
+        6,
+        7
+      ],
+      "text": "Work on the boiler, the gas line and the piping belongs to a licensed gas fitter or plumber. Work on an electric mat and its circuit belongs to a licensed electrician. Never drill or nail into a heated floor without knowing where the tubing or cable runs.",
+      "basis": "General safety guidance; not pinned to a source text. Licensing rules differ by province."
+    },
+    {
+      "id": "c-limit45",
+      "kind": "illustrative",
+      "steps": [
+        5,
+        7
+      ],
+      "text": "This lesson takes 45 °C as the most the water going into this slab should be. It is an assumed limit for the challenge, not a rule from a code or a maker.",
+      "basis": "Assumption made for the challenge, within the 30 to 45 C range often used to feed a heated slab. Real limits depend on the floor, the covering, the tubing and the maker's instructions."
+    },
+    {
+      "id": "c-elec-try",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "The electric mat has no water, so the challenge is for the hydronic slab. In this model the mat's share of time on depends only on the heat the floor must give, not on the covering, while a thicker covering makes the cable layer and the sensor under it hotter.",
+      "basis": "Model rule: share of time on = heat needed / 150; temperature under the covering = floor surface + heat needed x covering RSI."
+    },
+    {
+      "id": "c-elec-real",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "A real mat under a thicker covering runs a little longer than this model shows, because a hotter cable layer also loses more heat down into the slab.",
+      "basis": "General heat transfer; not pinned to a source text. The model leaves out the heat lost downward, as its limits say. How much longer depends on the insulation under the mat."
+    },
+    {
+      "id": "c-success",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model, a covering of RSI 0.09 is the thickest that keeps the water going in at 45 °C or cooler on a -30 °C day. At RSI 0.09 the water going in is 44.6 °C; at RSI 0.10 it is 45.3 °C.",
+      "basis": "Water in = 27.26 + 68.85 x (0.09 + R) + 9.87 / 2 at -30 C. R 0.09: 27.26 + 12.39 + 4.93 = 44.59 C, shown as 44.6, at or under 45. R 0.10: 27.26 + 13.08 + 4.93 = 45.28 C, shown as 45.3, over 45. thickestOk is true exactly when the water shown is at or under 45 and one more step of covering would put it over; the challenge also asks for the hydronic slab and Outdoors at -30 C.",
+      "checks": [
+        {
+          "field": "hydronic",
+          "eq": true
+        },
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "thickestOk",
+          "eq": true
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "c-overview"
+      ],
+      "narration": [
+        "c-overview",
+        "c-mat-overview",
+        "c-drawing"
+      ],
+      "variant.electric": [
+        "c-mat-overview",
+        "c-overview",
+        "c-drawing"
+      ],
+      "callout.0": [
+        "c-overview",
+        "c-mat-overview"
+      ],
+      "callout.1": [
+        "c-overview",
+        "c-mat-overview"
+      ]
+    },
+    {
+      "title": [
+        "c-boiler-mix",
+        "c-elec-source"
+      ],
+      "narration": [
+        "c-boiler-mix",
+        "c-hyd-water",
+        "c-drawing"
+      ],
+      "variant.electric": [
+        "c-elec-source"
+      ],
+      "callout.0": [
+        "c-boiler-mix",
+        "c-elec-source"
+      ],
+      "callout.1": [
+        "c-boiler-mix"
+      ]
+    },
+    {
+      "title": [
+        "c-manifold",
+        "c-cable"
+      ],
+      "narration": [
+        "c-manifold",
+        "c-hyd-water",
+        "c-drawing"
+      ],
+      "variant.electric": [
+        "c-cable",
+        "c-drawing"
+      ],
+      "callout.0": [
+        "c-manifold"
+      ],
+      "callout.1": [
+        "c-manifold",
+        "c-cable"
+      ]
+    },
+    {
+      "title": [
+        "c-layers",
+        "c-mat-layers",
+        "c-drawing"
+      ],
+      "narration": [
+        "c-layers",
+        "c-drawing"
+      ],
+      "variant.electric": [
+        "c-mat-layers",
+        "c-drawing"
+      ],
+      "callout.0": [
+        "c-layers",
+        "c-mat-layers"
+      ],
+      "callout.1": [
+        "c-layers",
+        "c-mat-layers"
+      ]
+    },
+    {
+      "title": [
+        "c-radiant"
+      ],
+      "narration": [
+        "c-radiant",
+        "c-room-hyd",
+        "c-comfort"
+      ],
+      "variant.electric": [
+        "c-radiant",
+        "c-room-elec",
+        "c-drawing"
+      ],
+      "callout.0": [
+        "c-radiant"
+      ],
+      "callout.1": [
+        "c-radiant"
+      ]
+    },
+    {
+      "title": [
+        "c-cover"
+      ],
+      "narration": [
+        "c-cover",
+        "c-carpet-hyd",
+        "c-limit45"
+      ],
+      "variant.electric": [
+        "c-cover",
+        "c-carpet-elec",
+        "c-mat-makers"
+      ],
+      "callout.0": [
+        "c-cover"
+      ],
+      "callout.1": [
+        "c-cover"
+      ]
+    },
+    {
+      "title": [
+        "c-problems-hyd",
+        "c-problems-elec"
+      ],
+      "narration": [
+        "c-problems-hyd",
+        "c-fault-drawing",
+        "c-trades"
+      ],
+      "variant.electric": [
+        "c-problems-elec",
+        "c-fault-drawing",
+        "c-trades"
+      ],
+      "callout.0": [
+        "c-problems-hyd",
+        "c-problems-elec",
+        "c-fault-drawing"
+      ],
+      "callout.1": [
+        "c-problems-hyd",
+        "c-problems-elec",
+        "c-fault-drawing"
+      ]
+    },
+    {
+      "title": [
+        "c-limit45",
+        "c-cover"
+      ],
+      "narration": [
+        "c-limit45",
+        "c-cover",
+        "c-success",
+        "c-trades"
+      ],
+      "variant.electric": [
+        "c-elec-try",
+        "c-elec-real",
+        "c-trades"
+      ],
+      "callout.0": [
+        "c-cover"
+      ],
+      "callout.1": [
+        "c-boiler-mix"
+      ],
+      "prompt": [
+        "c-limit45",
+        "c-success"
+      ],
+      "success": [
+        "c-success",
+        "c-limit45",
+        "c-cover"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "hydronic-preset",
+      "claim": "c-hyd-water",
+      "step": 1,
+      "variant": "hydronic",
+      "params": {
+        "outdoorC": -30,
+        "coverR": 0.01
+      },
+      "basis": "Hand calculation: 1.35 x 51 = 68.85 W/m2; floor 21 + 6.26 = 27.26 C; average water 27.26 + 68.85 x 0.10 = 34.14 C; drop 68.85 / 6.977 = 9.87; in 39.07 C, back 29.21 C.",
+      "checks": [
+        {
+          "field": "heatW",
+          "eq": 69
+        },
+        {
+          "field": "waterC",
+          "eq": 39.1
+        },
+        {
+          "field": "returnC",
+          "eq": 29.2
+        },
+        {
+          "field": "dropC",
+          "eq": 9.9
+        }
+      ]
+    },
+    {
+      "id": "hydronic-room",
+      "claim": "c-room-hyd",
+      "step": 4,
+      "variant": "hydronic",
+      "params": {
+        "outdoorC": -30,
+        "coverR": 0.01
+      },
+      "basis": "Hand calculation: 27 / 20 x 51 = 68.85 W/m2, shown as 69; floor 21 + 68.85 / 11 = 27.26 C, shown as 27.3.",
+      "checks": [
+        {
+          "field": "heatW",
+          "eq": 69
+        },
+        {
+          "field": "floorC",
+          "eq": 27.3
+        }
+      ]
+    },
+    {
+      "id": "electric-preset",
+      "claim": "c-room-elec",
+      "step": 4,
+      "variant": "electric",
+      "params": {
+        "outdoorC": -30,
+        "coverR": 0.01
+      },
+      "basis": "Hand calculation: 68.85 / 150 = 0.459, shown as 46 %; floor 27.26 C; under tile 27.26 + 68.85 x 0.01 = 27.95 C.",
+      "checks": [
+        {
+          "field": "heatW",
+          "eq": 69
+        },
+        {
+          "field": "onPct",
+          "eq": 46
+        },
+        {
+          "field": "floorC",
+          "eq": 27.3
+        },
+        {
+          "field": "underC",
+          "eq": 27.9
+        }
+      ]
+    },
+    {
+      "id": "hydronic-carpet",
+      "claim": "c-carpet-hyd",
+      "step": 5,
+      "variant": "hydronic",
+      "params": {
+        "outdoorC": -30,
+        "coverR": 0.3
+      },
+      "basis": "Hand calculation: average water 27.26 + 68.85 x 0.39 = 54.11 C; in 54.11 + 4.93 = 59.04 C; back 49.17 C.",
+      "checks": [
+        {
+          "field": "waterC",
+          "eq": 59
+        },
+        {
+          "field": "returnC",
+          "eq": 49.2
+        },
+        {
+          "field": "overLimit",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "electric-carpet",
+      "claim": "c-carpet-elec",
+      "step": 5,
+      "variant": "electric",
+      "params": {
+        "outdoorC": -30,
+        "coverR": 0.3
+      },
+      "basis": "Hand calculation: under the covering 27.26 + 68.85 x 0.30 = 47.91 C; share of time on still 68.85 / 150 = 0.459.",
+      "checks": [
+        {
+          "field": "underC",
+          "eq": 47.9
+        },
+        {
+          "field": "onPct",
+          "eq": 46
+        }
+      ]
+    },
+    {
+      "id": "threshold-pass",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "hydronic",
+      "params": {
+        "outdoorC": -30,
+        "coverR": 0.09
+      },
+      "accepted": true,
+      "basis": "Hand calculation: 27.26 + 68.85 x 0.18 + 4.93 = 44.59 C, shown as 44.6, at or under 45; the next step, RSI 0.10, gives 45.3 C.",
+      "checks": [
+        {
+          "field": "waterC",
+          "eq": 44.6
+        },
+        {
+          "field": "withinLimit",
+          "eq": true
+        },
+        {
+          "field": "thickestOk",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "threshold-over",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "hydronic",
+      "params": {
+        "outdoorC": -30,
+        "coverR": 0.1
+      },
+      "accepted": false,
+      "basis": "Hand calculation: 27.26 + 68.85 x 0.19 + 4.93 = 45.28 C, shown as 45.3, over 45.",
+      "checks": [
+        {
+          "field": "waterC",
+          "eq": 45.3
+        },
+        {
+          "field": "overLimit",
+          "eq": true
+        },
+        {
+          "field": "thickestOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "threshold-under",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "hydronic",
+      "params": {
+        "outdoorC": -30,
+        "coverR": 0.08
+      },
+      "accepted": false,
+      "basis": "Hand calculation: 27.26 + 68.85 x 0.17 + 4.93 = 43.90 C, within 45, but RSI 0.09 also fits, so this is not the thickest.",
+      "checks": [
+        {
+          "field": "waterC",
+          "eq": 43.9
+        },
+        {
+          "field": "withinLimit",
+          "eq": true
+        },
+        {
+          "field": "thickestOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "milder-day",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "hydronic",
+      "params": {
+        "outdoorC": -29,
+        "coverR": 0.09
+      },
+      "accepted": false,
+      "basis": "Hand calculation at -29 C: 1.35 x 50 = 67.5 W/m2; floor 27.14 C; in 27.14 + 67.5 x 0.18 + 67.5 / 6.977 / 2 = 44.12 C. The challenge asks for the coldest day, -30 C.",
+      "checks": [
+        {
+          "field": "waterC",
+          "eq": 44.1
+        },
+        {
+          "field": "thickestOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "electric-try",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "electric",
+      "params": {
+        "outdoorC": -30,
+        "coverR": 0.09
+      },
+      "accepted": false,
+      "basis": "The electric mat has no water, so the challenge cannot be met in that version.",
+      "checks": [
+        {
+          "field": "hydronic",
+          "eq": false
+        },
+        {
+          "field": "onPct",
+          "eq": 46
+        }
+      ]
+    }
+  ]
+}
