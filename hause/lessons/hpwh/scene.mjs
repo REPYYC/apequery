@@ -11,8 +11,10 @@ import { FLOW, clay, glow, plate, rod, sceneHandle, solid } from "../_shared/sce
  *     the steel tank, water. The jacket and foam are cut back further than the steel, so a band of bare tank
  *     shows on each side with the coil wrapped around it.
  *   - Refrigerant loop, in the order the refrigerant travels:
- *       compressor (top unit, at the back) -> hot gas line down the left side of the tank ->
- *       condenser coil, wrapped around the lower part of the tank from top to bottom ->
+ *       compressor (top unit, at the back) -> hot gas line down the left side of the tank, which bends into the
+ *       top turn of the condenser coil on the bare band of tank at the left ->
+ *       condenser coil, wrapped around the lower part of the tank from top to bottom, winding from the left band
+ *       toward the front, round the right side and the back, eleven and a bit turns ->
  *       liquid line up the right side of the tank -> expansion valve (top unit, front right) ->
  *       evaporator, a finned coil standing on the right of the top unit -> suction line -> compressor.
  *   - Air path through the top unit: room air enters through the louvres on the right, crosses the evaporator,
@@ -21,14 +23,19 @@ import { FLOW, clay, glow, plate, rod, sceneHandle, solid } from "../_shared/sce
  *   - Water that condenses on the evaporator drips into a pan under it, leaves through a spout in the housing
  *     wall, and runs down a tube on the outside of the jacket to a floor drain.
  *   - Water path: cold water arrives at the top right and a dip tube carries it down inside the tank to near
- *     the bottom. Hot water leaves through a short fitting at the top left. Both pipes pass up through the top unit.
+ *     the bottom. Hot water leaves through a short fitting at the top left. Both pipes pass up through the top unit
+ *     and are drawn cut off a little above it; the cut face shows the water inside. The house plumbing they join
+ *     is not drawn.
  *   - The backup electric element enters through a flange low on the right side of the tank, below the coil.
  *   - Not drawn: the relief valve, the drain valve, the anode rod, the controls and the wiring.
  *   - Canonical numbers used by the model: heat pump 0.5 kW of electricity, COP 3.0 in a 20 C room, tank set to
  *     55 C, backup element 4.5 kW, heat pump stops below a 7 C room, cold water in at 5 C. The element and the heat
  *     pump take turns; they never run together.
- *   - Colours follow the house model: refrigerant hot gas pink, liquid violet, cool gas light blue; room air in
- *     violet-blue, cooled air out light blue; cold water blue, hot water red-orange; condensate light blue.
+ *   - Colours: each flow keeps one colour family everywhere. Room air in is pale grey-blue and the cooled air out
+ *     a deeper cool blue. The refrigerant never shares a hue with the air: hot gas red-pink, liquid amber, cold
+ *     refrigerant in the evaporator and the suction line teal. These refrigerant and air colours are set in this
+ *     file, not taken from the shared legend, so the two flows cannot be confused here. Tank water shades from
+ *     blue (cold) at the bottom to red-orange (hot) at the top, inside the tank only; condensate is light blue.
  *
  * Coordinates: 1 unit is about 0.37 m. Y is up, the floor is at Y -1.75. The tank's centre line is the Y axis.
  * The camera sits on the +Z side and the cut faces it. Angles around the tank ("az") are measured from +Z toward +X,
@@ -39,7 +46,7 @@ const DEG = Math.PI / 180;
 const FLOOR = -1.75;
 const DECK = 0.85;          // top of the tank jacket, the floor of the heat pump unit
 const UNIT_TOP = 2.3;
-const PIPE_TOP = 2.65;
+const PIPE_TOP = 2.36;        // the water pipes are drawn cut off here, a little above the top unit
 const R_JACKET = 0.85;
 const R_TANK = 0.72;        // steel tank, outside
 const R_TANK_IN = 0.695;
@@ -58,13 +65,14 @@ const EV_ROWS = [1.13, 1.35, 1.57, 1.79, 2.01];
 const FAN_AZ = -68, FAN_Y = 1.6;
 const CMP = { x: 0.06, z: -0.48 };          // compressor
 const VALVE_AZ = 57;                        // expansion valve and the liquid line below it
-const HOT_AZ = -100;                        // hot gas line
+const HOT_AZ = -100;                        // hot gas line, down through the top unit and the deck
+const COIL_AZ0 = -88;                       // where the hot gas line joins the top of the condenser coil
 const DRAIN_AZ = 120;
 const LOUVRE_AZ = 86;                       // the louvre panel left in place runs from here round to the back wall
 const EL_AZ = 70, EL_Y = -1.3;              // backup element
 
 const COIL_TOP = 0.15, COIL_BOT = -1.1;
-const COIL_TURNS = 11 + (260 - VALVE_AZ) / 360;
+const COIL_TURNS = 11 + (((VALVE_AZ - COIL_AZ0) % 360) + 360) % 360 / 360; // ends below the liquid line
 const COIL_PITCH = (COIL_TOP - COIL_BOT) / COIL_TURNS;
 
 // camera positions: looking from azimuth `az` and elevation `el` toward `target`
@@ -75,9 +83,9 @@ const view = (az, el, target, zoom = 1) => ({
 const CAMERA_PRESETS = {
   hero: view(-16, 15, [0, 0.12, 0]),
   air: view(-8, 20, [0, 0.12, 0]),
-  compressor: view(4, 21, [0, 0.12, 0]),
+  compressor: view(2, 31, [0, 0.12, 0]),
   condenser: view(-36, 12, [-0.05, 0.12, 0]),
-  drain: view(30, 15, [0.1, 0.12, 0]),
+  drain: view(16, 15, [0.08, 0.12, 0]),
   tryit: view(14, 14, [0.05, 0.12, 0]),
 };
 
@@ -125,7 +133,23 @@ const domeTop = (r) => TANK_TOP + 0.1 * dome(r);     // tank top
 const headProfile = (f, t) => [...span(0.001, R_TANK_IN, 14).map((r) => [r, f(r) - t]), ...span(R_TANK_IN, 0.001, 14).map((r) => [r, f(r)])];
 
 // the condenser coil is one long helix: s counts turns from the top, where the hot gas enters
-const coilAt = (s, r = R_COIL) => pol(260 - 360 * s, r, COIL_TOP - COIL_PITCH * s);
+const coilAt = (s, r = R_COIL) => pol(COIL_AZ0 + 360 * s, r, COIL_TOP - COIL_PITCH * s);
+// angle of the coil at s, 0..360
+const coilAz = (s) => (((COIL_AZ0 + 360 * s) % 360) + 360) % 360;
+// the stretches of coil from s0 to s1 whose angle lies inside one of the ranges [a0, a1] (degrees, 0..360)
+function coilSpans(s0, s1, ranges) {
+  const out = [];
+  const inside = (s) => ranges.some(([a0, a1]) => { const a = coilAz(s); return a >= a0 - 1e-6 && a <= a1 + 1e-6; });
+  const step = 1 / 720;
+  let start = null;
+  for (let s = s0; s <= s1 + 1e-9; s += step) {
+    const sc = Math.min(s, s1);
+    if (inside(sc)) { if (start === null) start = sc; }
+    else if (start !== null) { if (sc - step - start > 1e-4) out.push([start, sc - step]); start = null; }
+  }
+  if (start !== null && s1 - start > 1e-4) out.push([start, s1]);
+  return out;
+}
 const coilRun = (s0, s1, r = R_COIL) => {
   const n = Math.max(2, Math.ceil((s1 - s0) * 28));
   return Array.from({ length: n + 1 }, (_, i) => coilAt(s0 + ((s1 - s0) * i) / n, r));
@@ -138,11 +162,28 @@ const evW = (lx, y, lz) => {
 };
 
 const copper = { metalness: 0.45, roughness: 0.4 };
-const tube = (points, r = 0.024, tone = "clayMid") => pipe({ points, r, tone, flanges: false, tubularSegments: Math.max(24, points.length * 8), radialSegments: 12, ...copper });
+const tube = (points, r = 0.024, tone = "clayMid", mat = copper) => pipe({ points, r, tone, flanges: false, tubularSegments: Math.max(24, points.length * 8), radialSegments: 16, ...mat }); // 16 sides: no edge line along every facet
 
+// Local flow colours, so that air and refrigerant never share a hue (see the comment at the top).
+const COL = {
+  airIn: 0x9fb2c9,     // room air coming in: pale grey-blue
+  airOut: 0x3d63e8,    // cooled air leaving: a deeper cool blue
+  refHot: 0xff3d8b,    // refrigerant, hot gas: red-pink
+  refLiquid: 0xffb21f, // refrigerant, warm liquid: amber
+  refCold: 0x1fc9a6,   // refrigerant, cold and boiling, then cool gas back to the compressor: teal
+};
 const WATER_COLD = new THREE.Color(FLOW.coldWater);
 const WATER_WARM = new THREE.Color(FLOW.warmWater);
 const WATER_HOT = new THREE.Color(FLOW.hotWater);
+
+// the cut-off top of a water pipe: the cut face, with the pipe wall as a darker ring and the water inside it
+// shown in its flow colour
+function cutEnd(x, hex) {
+  const wall = rod(0.043, 0.008, [x, PIPE_TOP + 0.004, PZ], "y", "clayDark", { metalness: 0.3, roughness: 0.45 });
+  const bore = glow(new THREE.CylinderGeometry(0.03, 0.03, 0.01, 20), hex);
+  bore.position.set(x, PIPE_TOP + 0.006, PZ);
+  return [wall, bore];
+}
 
 export function mount(canvas, ctx = {}) {
   const stage = createStudioStage(canvas, {
@@ -172,7 +213,8 @@ export function mount(canvas, ctx = {}) {
     CUT_TANK, 360 - CUT_TANK, foamMat,
   );
   jacket.add(foamSide, foamTop, foamBase);
-  stage.registerPart("jacket", jacket, { anchor: pol(-CUT_JACKET, 0.79, -0.75), accent: "cobalt" });
+  // anchored on the right-hand cut edge of the jacket, so the Storage tank label sits clear of the tank to its right
+  stage.registerPart("jacket", jacket, { anchor: pol(CUT_JACKET, R_JACKET - 0.007, -0.55), accent: "cobalt" });
 
   /* ---------------------------------------------------------------- steel tank */
   const tank = new THREE.Group(); tank.name = "part_tank";
@@ -180,42 +222,70 @@ export function mount(canvas, ctx = {}) {
   const steel = clay("clayDark", { metalness: 0.25, roughness: 0.55, side: THREE.DoubleSide });
   tank.add(sweep(headProfile(domeBottom, 0.025), CUT_TANK, 360 - CUT_TANK, steel));
   tank.add(sweep(headProfile(domeTop, 0.025), CUT_TANK, 360 - CUT_TANK, steel));
+  // The inside of the tank takes no cast shadows: seen through the water when it is faded on other steps, the hard
+  // shadow edge of the cut jacket read as a stepped notch in the water.
+  tank.traverse((m) => { if (m.isMesh) m.receiveShadow = false; });
   stage.registerPart("tank", tank, { anchor: pol(-72, R_TANK + 0.004, 0.42), accent: "cobalt" });
 
-  /* ---------------------------------------------------------------- water, in layers */
+  /* ---------------------------------------------------------------- water, one body with a smooth colour gradient */
+  // The water is one set of surfaces (back wall, floor, top and the two cut faces) sharing one material. Its colour
+  // is worked out per pixel from the height, so the change from cold to hot is a smooth band with no steps.
   const water = new THREE.Group(); water.name = "part_water";
-  const N_LAYERS = 10, WY0 = TANK_BOT, WY1 = TANK_TOP + 0.1;
-  const layers = [];
+  const WY0 = TANK_BOT, WY1 = TANK_TOP + 0.1;
   const RW = R_TANK_IN - 0.007, wSpan = (WATER_PHI[1] - WATER_PHI[0]) * DEG;
-  for (let k = 0; k < N_LAYERS; k++) {
-    const ya = WY0 + (k * (WY1 - WY0)) / N_LAYERS, yb = WY0 + ((k + 1) * (WY1 - WY0)) / N_LAYERS;
-    const yLo = (r) => Math.max(ya, domeBottom(r) + 0.004), yHi = (r) => Math.max(ya, Math.min(yb, domeTop(r) - 0.03));
-    const mat = new THREE.MeshStandardMaterial({ color: FLOW.hotWater, emissive: FLOW.hotWater, emissiveIntensity: 0.2, roughness: 0.3, metalness: 0.02, transparent: true, opacity: 0.62, depthWrite: false, side: THREE.DoubleSide });
-    mat.userData.isLiquid = true; mat.userData.baseOpacity = 0.62; mat.userData.baseTransparent = true;
-    const slab = new THREE.Group();
-    const lathe = (pts) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), 56, WATER_PHI[0] * DEG, wSpan), mat);
-    // each layer is its outer wall and its two cut faces; only the bottom and top layers get a floor or a lid,
-    // so no faces show between one layer and the next
-    slab.add(lathe([[RW, yLo(RW)], [RW, yHi(RW)]]));
-    if (k === 0) slab.add(lathe(span(0.001, RW, 12).map((r) => [r, yLo(r)])));
-    if (k === N_LAYERS - 1) slab.add(lathe(span(0.001, RW, 12).map((r) => [r, yHi(r)])));
-    const face = new THREE.Shape([...span(0.001, RW, 12).map((r) => new THREE.Vector2(r, yLo(r))), ...span(RW, 0.001, 12).map((r) => new THREE.Vector2(r, yHi(r)))]);
-    for (const phi of WATER_PHI) { const c = new THREE.Mesh(new THREE.ShapeGeometry(face), mat); c.rotation.y = (phi - 90) * DEG; slab.add(c); }
-    slab.traverse((m) => { if (m.isMesh) { m.renderOrder = 3; m.userData.isLiquid = true; } });
-    water.add(slab);
-    layers.push({ slab, mid: (k + 0.5) / N_LAYERS });
-  }
+  const waterU = {
+    uBand: { value: 0.12 }, uY0: { value: WY0 }, uY1: { value: WY1 },
+    uCold: { value: WATER_COLD.clone() }, uWarm: { value: WATER_WARM.clone() }, uHot: { value: WATER_HOT.clone() },
+  };
+  // each surface gets its own material (the stage copies a material that several meshes share, and a copy loses
+  // the shader change), but they all read the same uniforms
+  const waterMat = () => {
+    const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.02, transparent: true, opacity: 0.66, depthWrite: true, side: THREE.DoubleSide });
+    m.userData.isLiquid = true; m.userData.baseOpacity = 0.66; m.userData.baseTransparent = true;
+    m.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, waterU);
+      sh.vertexShader = sh.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying float vWaterY;")
+        .replace("#include <project_vertex>", "#include <project_vertex>\nvWaterY = (modelMatrix * vec4(transformed, 1.0)).y;");
+      sh.fragmentShader = sh.fragmentShader
+        .replace("#include <common>", `#include <common>
+  varying float vWaterY;
+  uniform float uBand, uY0, uY1;
+  uniform vec3 uCold, uWarm, uHot;
+  vec3 waterRamp(float y) {
+    float h = clamp((y - uY0) / (uY1 - uY0), 0.0, 1.0);
+    float s = smoothstep(0.0, 1.0, clamp((h - uBand) / 0.22, 0.0, 1.0));
+    vec3 top = mix(uWarm, uHot, 0.75);
+    return s < 0.5 ? mix(uCold, uWarm, s * 2.0) : mix(uWarm, top, (s - 0.5) * 2.0 * (0.75 + 0.25 * h));
+  }`)
+        .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb = waterRamp(vWaterY);")
+        .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance = diffuseColor.rgb * 0.2;");
+    };
+    m.customProgramCacheKey = () => "hpwh-water";
+    return m;
+  };
+  const yLo = (r) => domeBottom(r) + 0.004, yHi = (r) => domeTop(r) - 0.03;
+  const lathe = (pts) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), 56, WATER_PHI[0] * DEG, wSpan), waterMat());
+  const waterParts = [
+    lathe([[RW, yLo(RW)], [RW, yHi(RW)]]),                       // against the back of the tank wall
+    lathe(span(0.001, RW, 12).map((r) => [r, yLo(r)])),         // on the tank bottom
+    lathe(span(RW, 0.001, 12).map((r) => [r, yHi(r)])),         // under the tank top
+  ];
+  const face = new THREE.Shape([...span(0.001, RW, 12).map((r) => new THREE.Vector2(r, yLo(r))), ...span(RW, 0.001, 12).map((r) => new THREE.Vector2(r, yHi(r)))]);
+  for (const phi of WATER_PHI) { const c = new THREE.Mesh(new THREE.ShapeGeometry(face, 24), waterMat()); c.rotation.y = (phi - 90) * DEG; waterParts.push(c); }
+  // the back surfaces first, then the cut faces over them, the same way every frame
+  waterParts.forEach((m, i) => { m.renderOrder = i < 3 ? 2 : 3; m.userData.isLiquid = true; water.add(m); });
   stage.registerPart("water", water, { anchor: [-0.04, 0.3, 0.01], accent: "ember" });
 
   /* ---------------------------------------------------------------- cold inlet and dip tube */
   const coldInlet = new THREE.Group(); coldInlet.name = "part_cold_inlet";
   coldInlet.add(rod(0.06, 0.1, [CX, DECK + 0.05, PZ], "y", "clayDark"));                                         // fitting in the deck
   coldInlet.add(rod(0.042, PIPE_TOP - DECK, [CX, (PIPE_TOP + DECK) / 2, PZ], "y", "clayMid", { metalness: 0.3, roughness: 0.45 })); // supply pipe, up through the top unit
-  coldInlet.add(rod(0.062, 0.14, [CX, 2.45, PZ], "y", "clayDark"));                                              // shut-off valve body
-  coldInlet.add(plate(0.22, 0.03, 0.05, [CX + 0.08, 2.45, PZ + 0.08], "graphite"));                              // its lever handle
-  const coldDown = flowRibbon({ curves: [[[CX, 2.92, PZ + 0.07], [CX, 2.75, PZ + 0.07], [CX, 2.55, PZ + 0.07], [CX, 2.34, PZ + 0.06]]], radius: 0.03, color: FLOW.coldWater, speed: 0.7, particleCount: 6, opacity: 0.85 });
+  coldInlet.add(...cutEnd(CX, FLOW.coldWater));
+  // the cold water runs down beside the pipe from the cut face to the deck, and never past the cut face
+  const coldDown = flowRibbon({ curves: [[[CX, PIPE_TOP - 0.03, PZ + 0.065], [CX, 2.2, PZ + 0.068], [CX, 2.0, PZ + 0.066], [CX, 1.8, PZ + 0.06]]], radius: 0.026, color: FLOW.coldWater, speed: 0.6, particleCount: 6, opacity: 0.85 });
   coldInlet.add(coldDown.group);
-  stage.registerPart("cold_inlet", coldInlet, { anchor: [CX, 2.56, PZ + 0.045], accent: "cobalt" });
+  stage.registerPart("cold_inlet", coldInlet, { anchor: [CX, 2.3, PZ + 0.045], accent: "cobalt" });
 
   const dipTube = new THREE.Group(); dipTube.name = "part_dip_tube";
   const DIP_BOT = -1.12;
@@ -248,22 +318,22 @@ export function mount(canvas, ctx = {}) {
     ],
     radius: 0.028, color: FLOW.hotWater, speed: 0.55, particleCount: 14, opacity: 0.9,
   });
-  const hotUp = flowRibbon({ curves: [[[HX, 2.34, PZ + 0.06], [HX, 2.55, PZ + 0.07], [HX, 2.75, PZ + 0.07], [HX, 2.92, PZ + 0.07]]], radius: 0.03, color: FLOW.hotWater, speed: 0.7, particleCount: 6, opacity: 0.9 });
+  hotOutlet.add(...cutEnd(HX, FLOW.hotWater));
+  const hotUp = flowRibbon({ curves: [[[HX, 1.8, PZ + 0.06], [HX, 2.0, PZ + 0.066], [HX, 2.2, PZ + 0.068], [HX, PIPE_TOP - 0.03, PZ + 0.065]]], radius: 0.026, color: FLOW.hotWater, speed: 0.6, particleCount: 6, opacity: 0.9 });
   hotOutlet.add(hotGather.group, hotUp.group);
-  stage.registerPart("hot_outlet", hotOutlet, { anchor: [HX, 2.56, PZ + 0.045], accent: "ember" });
+  stage.registerPart("hot_outlet", hotOutlet, { anchor: [HX, 2.3, PZ + 0.045], accent: "ember" });
 
   /* ---------------------------------------------------------------- water warmed by the tank wall, rising */
   const riseGroup = new THREE.Group(); riseGroup.name = "part_convection";
   const rising = flowRibbon({
     curves: [
       [[0.55, -0.95, 0.2], [0.54, -0.5, 0.22], [0.5, 0.0, 0.22], [0.42, 0.34, 0.2]],
-      [[-0.5, -1.0, 0.24], [-0.5, -0.5, 0.26], [-0.48, 0.0, 0.24], [-0.44, 0.3, 0.2]],
       [[0.08, -1.0, 0.1], [0.06, -0.5, 0.12], [0.04, 0.0, 0.12], [0.02, 0.3, 0.12]],
     ],
     radius: 0.026, color: FLOW.hotWater, colorStops: { start: FLOW.coldWater, mid: FLOW.warmWater, end: FLOW.hotWater, midAt: 0.45 }, speed: 0.3, particleCount: 14, opacity: 0.7,
   });
   riseGroup.add(rising.group);
-  stage.registerPart("convection", riseGroup, { anchor: [-0.49, -0.3, 0.26], accent: "ember" });
+  stage.registerPart("convection", riseGroup, { anchor: [0.54, -0.4, 0.22], accent: "ember" });
 
   /* ---------------------------------------------------------------- top unit housing: back wall and inlet louvres (the cover is off) */
   const housing = new THREE.Group(); housing.name = "part_housing";
@@ -298,7 +368,7 @@ export function mount(canvas, ctx = {}) {
   evap.rotation.y = EV.turn * DEG;
   evap.position.set(EV.x, 0, EV.z);
   evaporator.add(evap);
-  stage.registerPart("evaporator", evaporator, { anchor: evW(-0.066, 1.62, 0.2), accent: "cobalt" });
+  stage.registerPart("evaporator", evaporator, { anchor: evW(-0.066, 1.08, 0.24), accent: "cobalt" });
 
   /* ---------------------------------------------------------------- fan: pulls room air through the evaporator and blows it out */
   const fan = new THREE.Group(); fan.name = "part_fan";
@@ -323,49 +393,42 @@ export function mount(canvas, ctx = {}) {
   compressor.add(cap);
   compressor.add(rod(0.186, 0.03, [CMP.x, DECK + 0.5, CMP.z], "y", "clayDark"));                                 // weld seam
   compressor.add(plate(0.13, 0.15, 0.05, [CMP.x - 0.03, DECK + 0.3, CMP.z + 0.185], "clayMid"));                 // terminal cover
-  compressor.add(rod(0.034, 0.05, [CMP.x, DECK + 0.865, CMP.z], "y", "clayDark"));                               // discharge fitting, on top
+  compressor.add(rod(0.034, 0.05, [CMP.x + 0.08, DECK + 0.85, CMP.z - 0.02], "y", "clayDark"));                 // discharge fitting, on top
   const suctionPort = radial(102, rod(0.034, 0.05, [0.19, 0, 0], "x", "clayDark"));                              // suction fitting, on the side
   suctionPort.position.set(CMP.x, 1.45, CMP.z);
   compressor.add(suctionPort);
-  stage.registerPart("compressor", compressor, { anchor: [CMP.x - 0.06, DECK + 0.56, CMP.z + 0.17], accent: "orange" });
+  stage.registerPart("compressor", compressor, { anchor: [CMP.x, DECK + 0.8, CMP.z + 0.06], accent: "orange" });
 
   /* ---------------------------------------------------------------- refrigerant: hot gas line, compressor to condenser */
   const HOT_LINE = [
-    [CMP.x, DECK + 0.88, CMP.z], [CMP.x, 1.92, CMP.z], [CMP.x - 0.1, 2.06, CMP.z - 0.04], [-0.3, 2.1, -0.58], [-0.58, 2.08, -0.45],
-    [-0.74, 2.0, -0.25], pol(HOT_AZ, R_LINE, 1.8), pol(HOT_AZ, R_LINE, 1.3), pol(HOT_AZ, R_LINE, DECK), pol(HOT_AZ, R_LINE, 0.5),
-    pol(HOT_AZ, R_LINE, 0.3), pol(HOT_AZ, R_LINE - 0.015, 0.2), coilAt(0),
+    [CMP.x + 0.08, DECK + 0.87, CMP.z - 0.02], [CMP.x + 0.08, 1.78, CMP.z - 0.02], [CMP.x + 0.05, 1.82, CMP.z - 0.14], [-0.12, 1.84, -0.68], [-0.42, 1.84, -0.66],
+    [-0.66, 1.84, -0.42], [-0.76, 1.83, -0.2], pol(HOT_AZ, R_LINE, 1.7), pol(HOT_AZ, R_LINE, 1.3), pol(HOT_AZ, R_LINE, DECK), pol(HOT_AZ, R_LINE, 0.55),
+    pol(HOT_AZ, R_LINE - 0.01, 0.36), pol(HOT_AZ + 2, R_COIL + 0.015, 0.24), pol(HOT_AZ + 6, R_COIL, 0.175), coilAt(0), coilAt(0.02),
   ];
   const refHot = new THREE.Group(); refHot.name = "part_ref_hot";
   refHot.add(tube(HOT_LINE));
   refHot.add(rod(0.05, 0.04, pol(HOT_AZ, R_LINE, DECK + 0.005), "y", "clayDark"));                               // grommet in the deck
   const out = (p, k) => { const r = Math.hypot(p[0], p[2]) || 1; return [p[0] * (1 + k / r), p[1], p[2] * (1 + k / r)]; };
-  const hotGas = flowRibbon({ curves: [[...HOT_LINE.slice(0, 6).map(([x, y, z]) => [x, y + 0.04, z + 0.03]), ...HOT_LINE.slice(6).map((p) => out(p, 0.045))]], radius: 0.03, color: FLOW.refHotGas, speed: 0.8, particleCount: 20, opacity: 0.9 });
+  const hotGas = flowRibbon({ curves: [[...HOT_LINE.slice(0, 7).map(([x, y, z]) => [x, y + 0.045, z + 0.03]), ...HOT_LINE.slice(7).map((p) => out(p, 0.045))]], radius: 0.03, color: COL.refHot, speed: 0.8, particleCount: 20, opacity: 0.9 });
   refHot.add(hotGas.group);
   stage.registerPart("ref_hot", refHot, { anchor: pol(HOT_AZ + 6, R_LINE + 0.02, 0.55), accent: "ember" });
 
   /* ---------------------------------------------------------------- condenser coil, wrapped around the tank */
   const condenser = new THREE.Group(); condenser.name = "part_condenser";
-  const runs = [[0, 210 / 360]];
-  for (let k = 1; k <= 11; k++) runs.push([k - 50 / 360, Math.min(COIL_TURNS, k + 210 / 360)]);
-  runs.forEach(([s0, s1]) => condenser.add(tube(coilRun(s0, s1), 0.022)));
-  // the refrigerant gives up its heat on the way round: hot gas at the top, liquid at the bottom
-  const R_RIB = R_COIL + 0.032;
-  const bandRuns = (kMin, kMax) => {
-    const curves = [];
-    for (let k = kMin; k <= kMax; k++) {
-      if (k >= 1) curves.push(coilRun(k - 50 / 360, k + 5 / 360, R_RIB));                                        // the stretch that shows on the left band
-      curves.push(coilRun(k + 155 / 360, Math.min(COIL_TURNS, k + 210 / 360), R_RIB));                          // and on the right band
-    }
-    return curves;
-  };
-  const MIX = new THREE.Color(FLOW.refHotGas).lerp(new THREE.Color(FLOW.refLiquid), 0.5).getHex();
+  // the tube is drawn everywhere except across the front, where the tank is cut away
+  coilSpans(0, COIL_TURNS, [[CUT_TANK, 360 - CUT_TANK]]).forEach(([s0, s1]) => condenser.add(tube(coilRun(s0, s1), 0.026, "clayLight", { metalness: 0.15, roughness: 0.5 })));
+  // the refrigerant gives up its heat on the way round: hot gas in the upper turns, liquid in the lower turns.
+  // The ribbons run just outside the tube on the two bare bands of tank, where the camera sees them.
+  const R_RIB = R_COIL + 0.036;
+  const BANDS = [[CUT_TANK, CUT_JACKET], [360 - CUT_JACKET, 360 - CUT_TANK]];
+  const SPLIT = 6;
+  const bandCurves = (s0, s1) => coilSpans(s0, s1, BANDS).map(([a, b]) => coilRun(a, b, R_RIB));
   const coilFlows = [
-    flowRibbon({ curves: bandRuns(0, 3), radius: 0.026, color: FLOW.refHotGas, speed: 0.9, particleCount: 21, opacity: 0.9 }),
-    flowRibbon({ curves: bandRuns(4, 7), radius: 0.026, color: MIX, speed: 0.9, particleCount: 24, opacity: 0.9 }),
-    flowRibbon({ curves: bandRuns(8, 11), radius: 0.026, color: FLOW.refLiquid, speed: 0.9, particleCount: 24, opacity: 0.9 }),
+    flowRibbon({ curves: bandCurves(0, SPLIT), radius: 0.018, color: COL.refHot, speed: 0.9, particleCount: 22, opacity: 0.85 }),
+    flowRibbon({ curves: bandCurves(SPLIT, COIL_TURNS), radius: 0.018, color: COL.refLiquid, speed: 0.9, particleCount: 22, opacity: 0.85 }),
   ];
   coilFlows.forEach((f) => condenser.add(f.group));
-  stage.registerPart("condenser", condenser, { anchor: coilAt(5 - 22 / 360, R_COIL + 0.024), accent: "ember" });
+  stage.registerPart("condenser", condenser, { anchor: coilAt(5 + 36 / 360, R_COIL + 0.026), accent: "ember" });
 
   /* ---------------------------------------------------------------- refrigerant: liquid line, condenser to expansion valve */
   const VALVE = pol(VALVE_AZ, R_LINE, 1.13);
@@ -373,7 +436,7 @@ export function mount(canvas, ctx = {}) {
   const refLiquid = new THREE.Group(); refLiquid.name = "part_ref_liquid";
   refLiquid.add(tube(LIQUID_LINE));
   refLiquid.add(rod(0.05, 0.04, pol(VALVE_AZ, R_LINE, DECK + 0.005), "y", "clayDark"));                          // grommet in the deck
-  const liquid = flowRibbon({ curves: [LIQUID_LINE.map((p) => out(p, 0.045))], radius: 0.03, color: FLOW.refLiquid, speed: 0.6, particleCount: 14, opacity: 0.9 });
+  const liquid = flowRibbon({ curves: [LIQUID_LINE.map((p) => out(p, 0.045))], radius: 0.03, color: COL.refLiquid, speed: 0.6, particleCount: 14, opacity: 0.9 });
   refLiquid.add(liquid.group);
   stage.registerPart("ref_liquid", refLiquid, { anchor: pol(VALVE_AZ, R_LINE + 0.024, 0.45), accent: "teal" });
 
@@ -396,9 +459,9 @@ export function mount(canvas, ctx = {}) {
       evW(FX, EV_ROWS[1], 0.4), evW(FX, 1.46, 0.46), evW(FX, EV_ROWS[2], 0.4), evW(FX, EV_ROWS[2], -0.4), evW(FX, 1.68, -0.46), evW(FX, EV_ROWS[3], -0.4),
       evW(FX, EV_ROWS[3], 0.4), evW(FX, 1.9, 0.46), evW(FX, EV_ROWS[4], 0.4), evW(FX, EV_ROWS[4], -0.4),
     ]],
-    radius: 0.022, color: FLOW.refCoolGas, colorStops: { start: FLOW.refLiquid, mid: FLOW.refCoolGas, end: FLOW.refCoolGas, midAt: 0.3 }, speed: 0.5, particleCount: 26, opacity: 0.85,
+    radius: 0.022, color: COL.refCold, speed: 0.5, particleCount: 26, opacity: 0.85,
   });
-  const coolGas = flowRibbon({ curves: [SUCTION.map(([x, y, z]) => [x - 0.02, y + 0.02, z + 0.045])], radius: 0.03, color: FLOW.refCoolGas, speed: 0.8, particleCount: 8, opacity: 0.9 });
+  const coolGas = flowRibbon({ curves: [SUCTION.map(([x, y, z]) => [x - 0.02, y + 0.02, z + 0.045])], radius: 0.03, color: COL.refCold, speed: 0.8, particleCount: 8, opacity: 0.9 });
   refCool.add(boil.group, coolGas.group);
   stage.registerPart("ref_cool", refCool, { anchor: [0.3, 1.74, -0.53], accent: "cobalt" });
 
@@ -439,14 +502,14 @@ export function mount(canvas, ctx = {}) {
   );
   elBody.position.y = EL_Y;
   element.add(elBody);
-  stage.registerPart("element", element, { anchor: pol(EL_AZ, 0.3, EL_Y + 0.055), accent: "ember" });
+  stage.registerPart("element", element, { anchor: pol(EL_AZ - 4, R_TANK + 0.07, EL_Y), accent: "ember" });
 
   /* ---------------------------------------------------------------- room air: in through the louvres, across the evaporator, out past the fan */
   const airFlow = new THREE.Group(); airFlow.name = "part_air_flow";
-  const AIR = [[1.2, -0.2], [1.2, 0.22], [1.9, -0.2], [1.9, 0.22], [1.56, 0.0]];
+  const AIR = [[1.3, -0.2], [1.3, 0.22], [1.9, -0.2], [1.9, 0.22], [1.6, 0.0]];
   const airIn = flowRibbon({
-    curves: AIR.map(([y, lz]) => [evW(1.15, y + 0.12 * (y - 1.55), lz * 1.6 - 0.1), evW(0.75, y + 0.06 * (y - 1.55), lz * 1.3 - 0.06), evW(0.4, y, lz), evW(0.12, y, lz), evW(0, y, lz)]),
-    radius: 0.04, color: FLOW.returnAir, speed: 0.7, particleCount: 20, opacity: 0.6,
+    curves: AIR.map(([y, lz]) => [evW(1.15, y + 0.05 * (y - 1.6), lz * 1.6 - 0.1), evW(0.75, y + 0.03 * (y - 1.6), lz * 1.3 - 0.06), evW(0.4, y, lz), evW(0.12, y, lz), evW(0, y, lz)]),
+    radius: 0.04, color: COL.airIn, speed: 0.7, particleCount: 20, opacity: 0.7,
   });
   const fanIn = pol(FAN_AZ, 0.4, FAN_Y), fanOut = pol(FAN_AZ, 0.7, FAN_Y);
   const airOut = flowRibbon({
@@ -454,14 +517,13 @@ export function mount(canvas, ctx = {}) {
       const dy = (y - FAN_Y) * 0.4, side = lz * 0.5;
       const sideways = (p, k) => [p[0] + k * Math.cos(FAN_AZ * DEG), p[1], p[2] - k * Math.sin(FAN_AZ * DEG)];
       return [evW(0, y, lz), evW(-0.2, y, lz), [0.02 + lz * 0.2, FAN_Y + dy * 1.6, 0.12 + lz * 0.5], sideways([fanIn[0], FAN_Y + dy, fanIn[2]], side), sideways([fanOut[0], FAN_Y + dy, fanOut[2]], side),
-        sideways(pol(FAN_AZ, 1.15, FAN_Y + dy * 1.3 - 0.02), side * 1.6), sideways(pol(FAN_AZ + (i % 2 ? 3 : -3), 1.65, FAN_Y + dy * 1.7 - 0.08), side * 2.2)];
+        sideways(pol(FAN_AZ, 1.15, FAN_Y + dy * 1.15 - 0.02), side * 1.6), sideways(pol(FAN_AZ + (i % 2 ? 3 : -3), 1.65, FAN_Y + dy * 1.3 - 0.08), side * 2.2)];
     }),
-    radius: 0.04, color: FLOW.coolAir, colorStops: { start: FLOW.returnAir, mid: FLOW.coolAir, end: FLOW.coolAir, midAt: 0.12 }, speed: 0.7, particleCount: 26, opacity: 0.6,
+    radius: 0.04, color: COL.airOut, colorStops: { start: COL.airIn, mid: COL.airOut, end: COL.airOut, midAt: 0.18 }, speed: 0.7, particleCount: 26, opacity: 0.7,
   });
   airFlow.add(airIn.group, airOut.group);
   stage.registerPart("air_flow", airFlow, { anchor: pol(FAN_AZ, 1.2, FAN_Y - 0.02), accent: "cobalt" });
 
-  const tmp = new THREE.Color(), top = new THREE.Color();
   let spin = 1, heat = 0, band = 0.12;
   return sceneHandle(stage, (d, sim, t) => {
     const running = Number(sim.fanNorm ?? 1) > 0.5;          // the heat pump: compressor and fan
@@ -477,16 +539,10 @@ export function mount(canvas, ctx = {}) {
     heat += (elementLevel - heat) * Math.min(1, d * 3);
     hot.forEach((m) => { m.visible = heat > 0.03; m.material.opacity = Math.min(0.95, heat * (0.85 + 0.1 * Math.sin(t * 5))); });
 
-    // water layers: a cool layer at the bottom, hot above it, with a soft band between.
-    // When the heaters fall behind, the cold layer climbs up the tank.
+    // the water: cool at the bottom, hot above, with a soft band between.
+    // When the heaters fall behind, the cold water climbs up the tank.
     band += (0.12 + 0.6 * behind - band) * Math.min(1, d * 1.5);
-    top.copy(WATER_WARM).lerp(WATER_HOT, 0.75);
-    layers.forEach(({ slab, mid }) => {
-      const k = Math.min(1, Math.max(0, (mid - band) / 0.22));
-      const s = k * k * (3 - 2 * k);
-      if (s < 0.5) tmp.copy(WATER_COLD).lerp(WATER_WARM, s * 2); else tmp.copy(WATER_WARM).lerp(top, (s - 0.5) * 2 * (0.75 + 0.25 * mid));
-      slab.traverse((m) => { if (m.isMesh) { m.material.color.copy(tmp); m.material.emissive.copy(tmp); } });
-    });
+    waterU.uBand.value = band;
 
     const air = { speedScale: 0.25 + 0.95 * spin, opacityScale: 0.04 + 0.96 * spin };
     airIn.update(d, air); airOut.update(d, air);

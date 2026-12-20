@@ -118,6 +118,11 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
 
   const heatW = hpDuty * hpHeatW + elementDuty * elementW; // delivered to the water, hour average
   const elecW = hpDuty * hpElecW + elementDuty * elementW;
+  // The whole unit's COP over the hour. When the heat pump runs alone it is the heat pump's own COP, taken
+  // from the exact hundredths (235 -> 2.4), so it does not flicker as the use changes.
+  let cop = 0;
+  if (elementDuty === 0 && hpDuty > 0) cop = Math.round(hpCopX100 / 10) / 10;
+  else if (elecW > 0) cop = round1(heatW / elecW);
   const capacityW = spec.elementAllowed ? Math.max(hpHeatW, elementW) : hpHeatW;
   const keepsUp = loadW <= capacityW;
 
@@ -133,6 +138,8 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
 
   const toLph = (w) => (w * 3.6) / kJperL;
   const source = hpDuty > 0 && elementDuty > 0 ? "Heat pump and element" : elementDuty > 0 ? "Element only" : hpDuty > 0 ? "Heat pump" : "Off";
+  // short name for the readout
+  const heater = hpDuty > 0 && elementDuty > 0 ? "heat pump + element" : elementDuty > 0 ? "element" : hpDuty > 0 ? "heat pump" : "off";
 
   return {
     variant: name,
@@ -154,13 +161,14 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
     loadKW: round2(loadW / 1000),
     heatKW: round2(heatW / 1000),
     elecKW: round2(elecW / 1000),
-    cop: elecW > 0 ? round1(heatW / elecW) : 0, // the whole unit over the hour
+    cop, // the whole unit over the hour
     fromRoomKW: round2(fromRoomW / 1000),
     latentSharePct: latentX1000 / 10,
     airDropC: round1(airDropC),
     airOutC: round1(roomTempC - airDropC),
     waterLph: round2(waterLph),
     source,
+    heater,
     status: source + (keepsUp ? "" : ", falling behind"),
     // 0..1 values for the drawing
     fanNorm: hpDuty > 0 ? 1 : 0,

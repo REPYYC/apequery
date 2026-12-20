@@ -2,9 +2,9 @@
   "version": 2,
   "sources": [],
   "limits": [
-    "This is one common layout of an integrated heat pump water heater. Makers differ: some wrap the condenser on the tank and some put it in the water, some have two elements, and some can be ducted or put the heat pump in a separate box.",
+    "This is one common layout of an integrated heat pump water heater. Makers differ: some wrap the condenser on the tank and some put it in the water, many have two elements, an upper and a lower, where only one is drawn here, and some can be ducted or put the heat pump in a separate box.",
     "The numbers come from an illustrative, hour-averaged steady-state model. It does not predict the performance of any particular water heater. It treats the tank as keeping up or falling behind over an hour; a real tank stores a lot of hot water, so a short burst of use may not bring the element on, and real controls watch the tank temperature. It leaves out heat lost through the tank wall, defrost, warm-up and noise.",
-    "These values are assumptions made for the model: a heat pump input of 0.5 kW for the compressor and fan; a COP of 3.0 in a 20 C room that changes by 0.05 for each degree; a cut-out at 7 C room air; a 4.5 kW element; a 55 C tank setting; 5 C mains water; a fan moving 0.09 m3/s; room air at 50 % humidity, with a quarter of the heat from the room coming from condensing vapour at 20 C, rising 2.5 points per degree from none at 10 C, up to 35 %; heat pump and element that take turns rather than run together.",
+    "These values are assumptions made for the model: a heat pump input of 0.5 kW for the compressor and fan; a COP of 3.0 in a 20 C room that changes by 0.05 for each degree; a cut-out at 7 C room air; a 4.5 kW element; a 55 C tank setting, chosen for illustration (plumbing codes may call for storage tanks to be set to 60 C or more, with a mixing valve to limit the temperature at the taps; a technician should confirm what applies); 5 C mains water, a winter figure (in summer the mains water is warmer, so the same heat warms more litres); a fan moving 0.09 m3/s; room air at 50 % humidity, with a quarter of the heat from the room coming from condensing vapour at 20 C, rising 2.5 points per degree from none at 10 C, up to 35 %; heat pump and element that take turns rather than run together.",
     "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
     "Nothing here is a repair instruction. Refrigerant work belongs to licensed refrigeration mechanics, electrical work to licensed electricians, and the water connections and relief valve to licensed plumbers.",
     "Hot water at 55 C can scald in seconds. The temperature and pressure relief valve near the top of the tank must never be capped or plugged, and its pipe should end near the floor. If it drips or lets out water, call a licensed plumber."
@@ -17,7 +17,7 @@
         0
       ],
       "text": "A heat pump water heater is a tall, insulated storage tank of water with a small heat pump on top and an electric element in the tank as a backup heater. The heat pump moves heat out of the room air and into the water instead of making heat from fuel or from electricity alone.",
-      "basis": "General description of an integrated heat pump water heater; not pinned to a source text. Details vary by maker and installation. Some units have two elements, some have none, and some put the heat pump in a separate box."
+      "basis": "General description of an integrated heat pump water heater; not pinned to a source text. Details vary by maker and installation. Many units have two elements, an upper and a lower, and only one is drawn here; some have none, and some put the heat pump in a separate box."
     },
     {
       "id": "fridge",
@@ -40,7 +40,7 @@
         5
       ],
       "text": "The cutaway shows one common layout of an integrated heat pump water heater: the top unit with its cover off and the tank cut open on the near side. A coloured ribbon beside a pipe or in the air shows what flows there. Labels name the part each leader points at.",
-      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. The top unit is drawn a little taller than scale so its parts show. The condenser is drawn as a coil wrapped on the outside of the steel tank; some makers put it inside the water instead. The relief valve, drain valve, anode rod, controls and wiring are not drawn. The layered colours of the water show cold water at the bottom and hot water at the top; when the model falls behind, the cold layer is drawn climbing the tank. That is a picture, not a calculated temperature profile."
+      "basis": "Chosen for clarity. Part shapes, counts and proportions are schematic and are not any maker's product. The top unit is drawn a little taller than scale so its parts show. The condenser is drawn as a coil wrapped on the outside of the steel tank; some makers put it inside the water instead. Only one backup element is drawn, low in the tank; many units have an upper and a lower element. The relief valve, drain valve, anode rod, controls and wiring are not drawn. The colour of the water shows cold water at the bottom and hot water at the top; when the model falls behind, the cold layer is drawn climbing the tank. That is a picture, not a calculated temperature profile."
     },
     {
       "id": "evaporator",
@@ -58,7 +58,7 @@
         1
       ],
       "when": "preset",
-      "text": "In the model, in a 20 degree room, the air leaves the unit at about 13.1 degrees while the heat pump runs.",
+      "text": "In this model, in a 20 degree room, the air leaves the unit at about 13.1 degrees while the heat pump runs.",
       "basis": "While running, the heat pump takes 1.5 - 0.5 = 1.0 kW from the room. The model assumes a quarter of that (in a 20 C room at 50 % humidity) comes from condensing water vapour, so 0.75 kW cools the air. The fan moves 0.09 m3/s x 1.2 kg/m3 = 0.108 kg/s. 0.75 / (0.108 x 1.006) = 6.9 K, so 20 - 6.9 = 13.1 C. The airflow, the humidity and the share are assumptions.",
       "checks": [
         {
@@ -115,7 +115,7 @@
         5
       ],
       "when": "preset",
-      "text": "In the model, in a 20 degree room, 0.5 kilowatts of electricity puts 1.5 kilowatts of heat into the water: a COP, or coefficient of performance, of 3.0.",
+      "text": "In this model, in a 20 degree room, 0.5 kilowatts of electricity puts 1.5 kilowatts of heat into the water: a COP, or coefficient of performance, of 3.0.",
       "basis": "COP is heat delivered divided by electricity used. The model's COP is an assumed straight line: 3.0 + 0.05 x (room C - 20), so 3.0 at 20 C. 0.5 kW x 3.0 = 1.5 kW. The 0.5 kW input and the COP line are assumptions.",
       "checks": [
         {
@@ -153,8 +153,8 @@
         4,
         5
       ],
-      "text": "In the model, in a 20 degree room, the heat pump alone heats about 25.8 litres an hour from 5 to 55 degrees, and the 4.5 kilowatt element alone about 77.4 litres an hour.",
-      "basis": "One litre warmed by 50 K takes 4.186 x 50 = 209.3 kJ = 0.05814 kWh. Heat pump 1.5 kW / 0.05814 = 25.80 L/h. Element 4.5 kW / 0.05814 = 77.40 L/h. The model rounds these down to one decimal. The 5 C mains water, the 55 C setting, the element size and the heat pump output are assumptions."
+      "text": "In this model, in a 20 degree room, the heat pump alone heats about 25.8 litres an hour of winter mains water from 5 to 55 degrees, and the 4.5 kilowatt element alone about 77.4 litres an hour.",
+      "basis": "One litre warmed by 50 K takes 4.186 x 50 = 209.3 kJ = 0.05814 kWh. Heat pump 1.5 kW / 0.05814 = 25.80 L/h. Element 4.5 kW / 0.05814 = 77.40 L/h. The model rounds these down to one decimal. The 5 C mains water, the 55 C setting, the element size and the heat pump output are assumptions. The 5 C mains water is a Calgary winter figure; in summer the rise is smaller and the same heat warms more litres."
     },
     {
       "id": "element-cop",
@@ -183,7 +183,7 @@
         5
       ],
       "text": "In this model the heat pump stops when the room is colder than 7 degrees.",
-      "basis": "An assumed cut-out temperature. Real units stop somewhere in the range of a few degrees above freezing, set by the maker, so the coil does not ice up and the compressor stays in its working range."
+      "basis": "An assumed cut-out temperature. Real units stop somewhere a few degrees above freezing, set by the maker, to keep the compressor in its working range and limit frost on the coil. The model leaves out defrost. Near the cut-out, at 7 to 9 C, the model's leaving air is only 0.8 to 2.3 C, where a real coil could start to frost."
     },
     {
       "id": "mode-hybrid",
@@ -243,8 +243,8 @@
       "steps": [
         5
       ],
-      "text": "In the Heat pump only setting of the model the element never comes on. Above 25.8 litres an hour in a 20 degree room the Hot water readout shows the tank falling behind.",
-      "basis": "Model rule: in Heat pump only the element share is always zero, and keepsUp is false when the use is more than the heat pump's recovery, 25.8 L/h at 20 C. The readout adds falling behind whenever keepsUp is false."
+      "text": "In the Heat pump only setting of the model the element never comes on. In a 20 degree room, above 25.8 litres an hour, the Hot water readout shows the tank falling behind.",
+      "basis": "Model rule: in Heat pump only the element share is always zero, and keepsUp is false when the use is more than the heat pump's recovery, 25.8 L/h at 20 C. The Hot water readout shows falling behind whenever keepsUp is false. In a warmer room the recovery is higher (30.1 L/h at 30 C), which is why the narration names the 20 degree room."
     },
     {
       "id": "threshold",
@@ -253,7 +253,7 @@
         5
       ],
       "text": "In a 20 degree room the model's element first comes on at 26 litres an hour, one step past the heat pump's 25.8.",
-      "basis": "25 x 0.05814 = 1.454 kW, under the heat pump's 1.5 kW. 26 x 0.05814 = 1.512 kW, over it. The threshold rests on the assumed COP, heat pump input, set point and mains temperature. In a warmer room it is higher: at 30 C the heat pump gives 1.75 kW and the element first comes on at 31 L/h."
+      "basis": "25 x 0.05814 = 1.454 kW, under the heat pump's 1.5 kW. 26 x 0.05814 = 1.512 kW, over it. The threshold rests on the assumed COP, heat pump input, set point and mains temperature. In a warmer room it is higher: at 30 C the heat pump gives 1.75 kW and the element first comes on at 31 L/h. At the top of the range the element runs the whole hour: from 78 L/h at any room from 7 to 30 C the heat pump no longer runs."
     },
     {
       "id": "challenge",
@@ -262,15 +262,15 @@
         5
       ],
       "when": "success",
-      "text": "In this model the hot water use is more than the heat pump can heat in an hour, so the element takes over part of each hour while the room is still warm enough for the heat pump.",
-      "basis": "Model rule, Hybrid: the element runs exactly when the heat needed (use x 0.05814 kWh/L) is more than the heat pump's output, or when the room is under the cut-out. hpCanRun is true exactly when the room is at or above the 7 C cut-out. So elementOn and hpCanRun are both true exactly when the use is more than the heat pump's hourly recovery and the room is warm enough for it to run. In Heat pump only the element never runs.",
+      "text": "In this model the hot water use is more than the heat pump can heat in an hour, so the element takes over part of each hour and the heat pump runs the rest.",
+      "basis": "Model rule, Hybrid: with the room at or above the 7 C cut-out, the element runs exactly when the heat needed (use x 0.05814 kWh/L) is more than the heat pump's output, for a share f = (heat needed - heat pump output) / (4.5 kW - heat pump output) of the hour, held at 1, and the heat pump runs the rest. Under the cut-out the heat pump does not run at all. So elementOn and hpRunning are both true exactly when the use is more than the heat pump's hourly recovery, the room is warm enough for the heat pump, and f is under 1. From 78 L/h up f reaches 1, the element runs all hour and the heat pump does not, so the challenge is not met there. In Heat pump only the element never runs.",
       "checks": [
         {
           "field": "elementOn",
           "eq": true
         },
         {
-          "field": "hpCanRun",
+          "field": "hpRunning",
           "eq": true
         }
       ]
@@ -526,6 +526,10 @@
         {
           "field": "hpDuty",
           "eq": 0.969
+        },
+        {
+          "field": "hpRunning",
+          "eq": true
         }
       ]
     },
@@ -552,6 +556,10 @@
         {
           "field": "elementDuty",
           "eq": 0.004
+        },
+        {
+          "field": "hpRunning",
+          "eq": true
         }
       ]
     },
@@ -599,7 +607,7 @@
         "drawLph": 15
       },
       "accepted": false,
-      "basis": "6 C is under the 7 C cut-out, so the heat pump cannot run. The element heats alone, 0.872 / 4.5 = 0.194 of the hour, but because of the cold room, not the hot water use, so the challenge is not met.",
+      "basis": "6 C is under the 7 C cut-out, so the heat pump cannot run. The element heats alone, 0.872 / 4.5 = 0.194 of the hour, but the heat pump is not running, so the challenge is not met.",
       "checks": [
         {
           "field": "elementOn",
@@ -612,6 +620,10 @@
         {
           "field": "cop",
           "eq": 1
+        },
+        {
+          "field": "hpRunning",
+          "eq": false
         }
       ]
     },
@@ -638,6 +650,62 @@
         {
           "field": "heatKW",
           "eq": 1.5
+        }
+      ]
+    },
+    {
+      "id": "element-all-hour",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "hybrid",
+      "params": {
+        "roomTempC": 20,
+        "drawLph": 78
+      },
+      "accepted": false,
+      "basis": "78 x 0.05814 = 4.535 kW, more than even the element's 4.5 kW. The element share (4.535 - 1.5) / 3 = 1.012 is held at 1: the element runs all hour, the heat pump not at all, and the tank falls behind. The element is not taking over part of the hour, so the challenge is not met.",
+      "checks": [
+        {
+          "field": "elementOn",
+          "eq": true
+        },
+        {
+          "field": "hpRunning",
+          "eq": false
+        },
+        {
+          "field": "elementDuty",
+          "eq": 1
+        },
+        {
+          "field": "keepsUp",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "element-almost-all-hour",
+      "claim": "challenge",
+      "step": 5,
+      "variant": "hybrid",
+      "params": {
+        "roomTempC": 20,
+        "drawLph": 77
+      },
+      "accepted": true,
+      "basis": "77 x 0.05814 = 4.477 kW. Element share (4.477 - 1.5) / 3 = 0.992 of the hour; the heat pump runs the other 0.008, so the challenge is met one step below the point where the element runs all hour.",
+      "checks": [
+        {
+          "field": "elementOn",
+          "eq": true
+        },
+        {
+          "field": "hpRunning",
+          "eq": true
+        },
+        {
+          "field": "elementDuty",
+          "eq": 0.992
         }
       ]
     }

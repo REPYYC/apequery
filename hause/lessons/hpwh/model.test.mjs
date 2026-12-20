@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { SPEC, VARIANTS, simModel } from "./model.mjs";
 
-// the challenge on the last step: the heat pump could run, but the element has to take over part of the hour
-const challenge = (sim) => sim.elementOn === true && sim.hpCanRun === true;
+// the challenge on the last step: the element has to take over part of the hour, and the heat pump still runs the rest
+const challenge = (sim) => sim.elementOn === true && sim.hpRunning === true;
 
 // heat for one litre warmed from 5 C to 55 C, in kWh: 4.186 x 50 / 3600
 const KWH_PER_L = (4.186 * 50) / 3600;
@@ -167,6 +167,54 @@ describe("heat pump water heater model", () => {
     assert.equal(s.keepsUp, false);
     assert.equal(s.elementDuty, 1);
     assert.equal(s.heatKW, 4.5);
+  });
+
+  it("the challenge needs the element for part of the hour only, so it fails once the element runs all hour", () => {
+    // 77 x 0.058139 = 4.4767 kW: element share (4.4767 - 1.5) / 3 = 0.992, the heat pump still runs 0.008 of the hour
+    const at77 = simModel({ drawLph: 77 }, "hybrid");
+    assert.equal(at77.elementDuty, 0.992);
+    assert.equal(at77.hpRunning, true);
+    assert.equal(challenge(at77), true);
+    // 78 x 0.058139 = 4.5349 kW: the share would be 1.012, held at 1, so the element runs all hour and the heat pump not at all
+    for (let room = SPEC.cutOutC; room <= 30; room++) {
+      for (const draw of [78, 79, 80]) {
+        const s = simModel({ roomTempC: room, drawLph: draw }, "hybrid");
+        assert.equal(s.elementDuty, 1, `${room} ${draw}`);
+        assert.equal(s.hpRunning, false);
+        assert.equal(s.hpCanRun, true);
+        assert.equal(challenge(s), false);
+      }
+    }
+    // whenever the challenge passes, the element runs part of the hour and the heat pump the rest
+    for (let room = 0; room <= 30; room++) {
+      for (let draw = 5; draw <= 80; draw++) {
+        const s = simModel({ roomTempC: room, drawLph: draw }, "hybrid");
+        if (challenge(s)) assert.ok(s.elementDuty > 0 && s.elementDuty < 1 && s.hpDuty > 0, `${room} ${draw}`);
+      }
+    }
+  });
+
+  it("the COP shown does not flicker while the heat pump runs alone", () => {
+    for (const variant of Object.keys(VARIANTS)) {
+      for (let room = SPEC.cutOutC; room <= 30; room++) {
+        const want = Math.round(simModel({ roomTempC: room }, variant).hpCop * 10 + 1e-9) / 10;
+        for (let draw = 5; draw <= 80; draw++) {
+          const s = simModel({ roomTempC: room, drawLph: draw }, variant);
+          if (s.hpRunning && !s.elementOn) assert.equal(s.cop, want, `${variant} ${room} ${draw}`);
+        }
+      }
+    }
+    // 9 C: COP 3.0 - 0.05 x 11 = 2.45, shown as 2.5 at every use the heat pump handles alone
+    assert.equal(simModel({ roomTempC: 9, drawLph: 5 }, "heatpump").cop, 2.5);
+    assert.equal(simModel({ roomTempC: 9, drawLph: 21 }, "heatpump").cop, 2.5);
+    assert.equal(simModel({ roomTempC: 7 }, "heatpump").cop, 2.4); // 2.35
+  });
+
+  it("names the heaters in short for the readout", () => {
+    assert.equal(simModel({}, "hybrid").heater, "heat pump");
+    assert.equal(simModel({ drawLph: 40 }, "hybrid").heater, "heat pump + element");
+    assert.equal(simModel({ drawLph: 80 }, "hybrid").heater, "element");
+    assert.equal(simModel({ roomTempC: 6 }, "heatpump").heater, "off");
   });
 
   it("clamps bad input", () => {
