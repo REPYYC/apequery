@@ -7,7 +7,9 @@
 //     runs, across the whole switch range. Check that this is believable for a pump of about 0.75 kW:
 //     water level about 30 m down plus about 36 m of head for 350 kPa in the basement = about 66 m of lift.
 //     40 L/min = 0.000667 m3/s; 1000 kg/m3 x 9.81 x 66 m x 0.000667 m3/s = 432 W of useful work, about
-//     half of what such a motor draws.
+//     35 to 45 percent of the 1.0 to 1.2 kW that a motor rated 0.75 kW draws.
+//   The 120 L tank is on the small side for a 40 L/min pump: the healthy tank's drawdown of 31.7 L is under a
+//     minute of pump flow, so each run lasts under a minute. Said in the Evidence limits.
 //   Pressure switch: cut-in 280 kPa (the pump starts), cut-out 420 kPa (the pump stops). Gauge pressures.
 //   Relief valve: opens at 520 kPa if the switch ever fails to stop the pump.
 //   Tank: 120 L inside the steel shell. Air is trapped between the shell and a rubber bladder that holds the water.

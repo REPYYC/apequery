@@ -4,7 +4,7 @@
   "limits": [
     "This is one common layout of a private well system with a submersible pump, a pitless adapter and a bladder pressure tank. Wells, pumps, tanks and controls differ by maker, site and installer; some houses use a jet pump, a constant pressure controller or a cistern instead.",
     "The numbers come from an illustrative steady-state model of the pump's on and off cycle while the house draws water at a steady rate. They do not predict the behaviour of any particular well, pump or tank. Real water use comes in bursts.",
-    "These values are assumptions made for the model: a 120 L tank; a pump that moves a steady 40 L/min over the whole switch range; a switch that starts the pump at 280 kPa and stops it at 420 kPa; a relief valve set at 520 kPa; a healthy air charge of 265 kPa and a waterlogged one of 100 kPa; 89 kPa of outdoor air pressure for Calgary's height; air that stays at one temperature; and a limit of 20 starts an hour for short cycling. The well is drawn far shorter than a real one and the burial depth in the drawing is not a code requirement.",
+    "These values are assumptions made for the model: a 120 L tank; a pump that moves a steady 40 L/min over the whole switch range; a switch that starts the pump at 280 kPa and stops it at 420 kPa; a relief valve set at 520 kPa; a healthy air charge of 265 kPa and a waterlogged one of 100 kPa; 89 kPa of outdoor air pressure for Calgary's height; air that stays at one temperature; and a limit of 20 starts an hour for short cycling. The 120 L tank is on the small side for a 40 L/min pump: even the healthy tank's runs last under a minute, shorter than many installers aim for. The well is drawn far shorter than a real one, the tank is drawn larger than 120 L, and the burial depth in the drawing is not a code requirement.",
     "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
     "Nothing here is a repair instruction. Wells, pumps and pressure tanks are installed and serviced by licensed water well drilling and pump installation contractors, and the pump wiring by a licensed electrician. Owners are responsible for testing their own well water.",
     "The pressure switch has live electrical parts under its cover even while the pump is off. A pump that starts every minute or so, or a relief valve that lets out water, should be checked by a licensed pump contractor."
@@ -31,7 +31,7 @@
         5
       ],
       "text": "The cutaway shows one common layout: the yard and the basement wall cut open, a drilled well with a submersible pump, a pitless adapter, a buried water line and a bladder pressure tank drawn cut open, with its tank tee, pressure switch, gauge and relief valve. The labels name the part each leader points at.",
-      "basis": "Chosen for clarity. The well is drawn far shorter than a real one, pipe and casing sizes are enlarged, and the distance from the well to the house is shortened. Part shapes are schematic and are not any maker's product. Close-up steps hide the yard so the tank can be seen."
+      "basis": "Chosen for clarity. The well is drawn far shorter than a real one, pipe and casing sizes are enlarged, the pressure tank is drawn larger than a 120 L tank, and the distance from the well to the house is shortened. Part shapes are schematic and are not any maker's product. Close-up steps hide the yard so the tank can be seen, and cut the basement walls, the house supply pipe and the panel cable at one height."
     },
     {
       "id": "air-cushion",
@@ -50,8 +50,8 @@
         0
       ],
       "when": "preset",
-      "text": "At both presets, with 6 litres a minute in use, the model's pump runs about 15 percent of each cycle, so most of the time the tank alone supplies the house.",
-      "basis": "Model: run share = run time / (run time + rest time) = (D / 34) / (D / 6 + D / 34) = 6 / 40 = 0.15 for any drawdown D at 6 L/min, because the tank must be refilled at 34 L/min and is emptied at 6 L/min.",
+      "text": "At both presets, with 6 litres a minute in use, the model's pump runs about 15 percent of each cycle, so for everyday use like this, most of the time the tank alone supplies the house.",
+      "basis": "Model: run share = run time / (run time + rest time) = (D / 34) / (D / 6 + D / 34) = 6 / 40 = 0.15 for any drawdown D at 6 L/min, because the tank must be refilled at 34 L/min and is emptied at 6 L/min. In the model the run share is the water use divided by 40 L/min, so it passes one half only above 20 L/min of steady use.",
       "checks": [
         {
           "field": "runShare",
@@ -65,8 +65,8 @@
       "steps": [
         1
       ],
-      "text": "A drilled well is a narrow hole lined with steel pipe called casing. It reaches a water-bearing layer, called an aquifer, and water enters through a slotted screen or open hole at the bottom.",
-      "basis": "General description of a drilled water well; not pinned to a source text. Many wells are finished in bedrock with an open hole below the casing instead of a screen. Casing material and depth follow provincial water well rules."
+      "text": "A drilled well is a narrow hole lined with steel pipe called casing. It reaches a layer of sand, gravel or rock that holds water, called an aquifer. Water enters through a slotted screen at the bottom, as drawn here, or through an open hole in many wells finished in rock.",
+      "basis": "General description of a drilled water well; not pinned to a source text. Many wells, including many on acreages near Calgary, are finished in bedrock with an open hole or a perforated liner below the casing instead of a screen. Casing material and depth follow provincial water well rules."
     },
     {
       "id": "submersible",
@@ -74,8 +74,8 @@
       "steps": [
         1
       ],
-      "text": "A submersible pump hangs in the water near the bottom of the well, with its sealed electric motor below the pump stages, and pushes water up a drop pipe while it runs.",
-      "basis": "General description of a submersible well pump; not pinned to a source text. Some wells use a jet pump in the house instead; shallow wells and older systems often do."
+      "text": "A submersible pump hangs in the water near the bottom of the well, just above the screen, with its sealed electric motor below the pump stages. Water flowing up past the motor to the intake keeps the motor cool. The pump pushes water up a drop pipe while it runs.",
+      "basis": "General description of a submersible well pump; not pinned to a source text. Where a pump must sit in or below the screen, installers fit a flow sleeve around it so the water still passes the motor. Some wells use a jet pump in the house instead; shallow wells and older systems often do."
     },
     {
       "id": "pump-flow",
@@ -84,7 +84,7 @@
         1
       ],
       "text": "The model's pump moves 40 litres a minute while it runs.",
-      "basis": "An assumed steady flow across the whole switch range. A real pump delivers somewhat more at cut-in than at cut-out. A rough check: about 66 m of total lift at 40 L/min is 9.81 x 66 x 0.000667 = 0.43 kW of useful work, about half of what a pump motor of 0.75 kW draws.",
+      "basis": "An assumed steady flow across the whole switch range. A real pump delivers somewhat more at cut-in than at cut-out. A rough check: about 66 m of total lift at 40 L/min is 9.81 x 66 x 0.000667 = 0.43 kW of useful work, about 35 to 45 percent of the 1.0 to 1.2 kW that a pump motor rated 0.75 kW draws.",
       "checks": [
         {
           "field": "pumpLpm",
@@ -102,12 +102,21 @@
       "basis": "Domestic drilled wells in the prairies range from under 15 m to well over 100 m deep. Not pinned to a source text."
     },
     {
+      "id": "check-valve",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "A check valve, often built into the top of a submersible pump, stops the water in the drop pipe running back down the well when the pump stops. The drop pipe is the pipe the pump hangs from.",
+      "basis": "General description; not pinned to a source text. Many installations add more check valves in the drop pipe or the line; their number and place are set by the installer."
+    },
+    {
       "id": "frost",
       "kind": "estimated",
       "steps": [
         2
       ],
-      "text": "Water in a pipe near the surface can freeze in a Calgary winter, so the water line is buried below the depth frost usually reaches.",
+      "text": "Water in a pipe near the surface could freeze in a Calgary winter, so the water line is buried below the depth frost usually reaches.",
       "basis": "General description; not pinned to a source text. Frost depth depends on soil, snow cover and the winter. The burial depth is set by local rules and the installer, not by this lesson."
     },
     {
@@ -175,8 +184,8 @@
         3,
         5
       ],
-      "text": "The waterlogged preset is a tank that has lost much of its air: its air charge has fallen from 265 to 100 kPa, so its bladder stays mostly full.",
-      "basis": "A value chosen for the lesson so that the waterlogged tank works poorly but does not yet short cycle with one tap running. Real tanks lose air at very different rates, and a burst bladder can leave almost no air at all."
+      "text": "The waterlogged preset is a tank that has lost much of its air: its air charge has fallen from 265 to 100 kPa, so about half of the tank stays full of water.",
+      "basis": "A value chosen for the lesson so that the waterlogged tank works poorly but does not yet short cycle with one tap running. Real tanks lose air at very different rates, and a burst bladder can leave almost no air at all. In the model the 120 L tank holds 58.5 L of water at cut-in and 75.4 L at cut-out with this charge."
     },
     {
       "id": "drawdown-waterlogged",
@@ -205,7 +214,7 @@
       "steps": [
         4
       ],
-      "text": "A pressure switch senses the water pressure. It starts the pump when the pressure falls to the cut-in pressure and stops it at the cut-out pressure. A gauge shows the pressure. A relief valve opens if the pressure climbs too high, for example if the switch fails to stop the pump.",
+      "text": "A pressure switch senses the water pressure. It starts the pump when the pressure falls to the cut-in pressure and stops it at the cut-out pressure. A gauge shows the pressure, and many gauges are marked in psi. A relief valve opens if the pressure climbs too high, for example if the switch fails to stop the pump.",
       "basis": "General description of a well pressure switch, gauge and relief valve; not pinned to a source text. Some systems use a constant pressure controller instead of a plain switch."
     },
     {
@@ -230,6 +239,15 @@
           "eq": 520
         }
       ]
+    },
+    {
+      "id": "psi",
+      "kind": "derived",
+      "steps": [
+        4
+      ],
+      "text": "280 kPa is about 40 pounds per square inch (psi) and 420 kPa is about 60 psi.",
+      "basis": "Unit conversion: 1 psi = 6.895 kPa. 280 / 6.895 = 40.6 psi; 420 / 6.895 = 60.9 psi."
     },
     {
       "id": "one-tap",
@@ -393,6 +411,7 @@
         "well-casing",
         "submersible",
         "pump-flow",
+        "check-valve",
         "depth",
         "drawing"
       ],
@@ -452,12 +471,14 @@
       "narration": [
         "switch",
         "settings",
+        "psi",
         "one-tap",
         "cycle-healthy"
       ],
       "variant.waterlogged": [
         "switch",
         "settings",
+        "psi",
         "one-tap",
         "cycle-waterlogged"
       ],
@@ -471,7 +492,8 @@
     {
       "title": [
         "short-cycling",
-        "air-loss"
+        "air-loss",
+        "waterlogged-preset"
       ],
       "narration": [
         "short-cycling",
