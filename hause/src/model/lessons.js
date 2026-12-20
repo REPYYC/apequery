@@ -163,6 +163,13 @@ export const LESSONS = [
     guides: ["go-electric", "storm"], hazards: ["battery-fire", "power"],
     words: "solar panels solar pv photovoltaic rooftop solar inverter home battery battery backup net metering export grid tied power outage rapid shutdown kilowatt kWh backup switch microgeneration lithium battery essential loads winter night",
   },
+  {
+    id: "ice-dam", name: "Inside an ice dam", kind: "Roof", steps: 8,
+    blurb: "See how heat and air leaking from the house warm the roof, melt the snow and build a ridge of ice at the eave, then find how much attic insulation keeps the shingles frozen.",
+    for: ["roof--ice-dam", "roof--vented"],
+    guides: ["ice-on-roof", "before-winter"], hazards: ["ice-dams", "attic-rain"],
+    words: "ice dam ice dams icicles eaves eave gutter roof leak attic insulation air leaks air sealing pot light recessed light attic hatch soffit vent roof vent baffle ice and water membrane shingles snow melt attic frost attic rain",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {

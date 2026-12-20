@@ -111,7 +111,7 @@ it) and rebuild the model bundle with `node scripts/build.mjs --model`.
 The numbers in a lesson are an illustrative steady-state model, and `evidence.json` says which values are assumptions.
 Have a licensed technician read a lesson before it is relied on.
 
-There are 22 lessons, one for each major mechanical part of a house:
+There are 23 lessons, one for each major mechanical part of a house:
 
 | Lesson | Opens from |
 |---|---|
@@ -136,6 +136,7 @@ There are 22 lessons, one for each major mechanical part of a house:
 | `drain-vent` house drain and vent | Drains: gravity |
 | `generator` standby generator | Electrical: backup generator |
 | `solar-battery` rooftop solar and battery | Electrical: solar grid-tied, solar and battery |
+| `ice-dam` ice dam at the eave | Roof and attic: ice dams and attic frost, working as designed |
 | `gas-fireplace` direct-vent gas fireplace | Luxury: fireplace |
 
 Each lesson was checked by two independent reviewers, one for the physics and wording, one for the drawing, and

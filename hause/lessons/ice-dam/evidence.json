@@ -1,0 +1,1119 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout of the eave of a house with a heated room below an attic, in a cold Canadian climate. Houses, builders and makers differ: many attics have rafters instead of trusses, other insulation or vents, or a wider or narrower ice and water membrane, and the pot light and hatch shown here are only two of many places air can leak. The drawing leaves out parts a real roof has, such as the drip edge, most of the wiring and the rest of the roof above the cut.",
+    "The numbers come from an illustrative steady-state heat balance for one attic. It does not predict whether ice dams will form on any particular house. It gives the whole attic one temperature, ignores sun, wind and the heat stored in the snow and the roof, keeps the snow depth and the air flows fixed, leaves out the heat taken up while snow melts, and treats the insulation as even across the ceiling, although it is thinner at the eave. It does not work out how big an ice dam grows or how much water leaks.",
+    "These values are assumptions made for the model: rooms at 21 C; 100 m2 of ceiling and 115 m2 of roof; RSI 1.63 for the roof with 200 mm of snow (inside air film 0.12, deck and shingles 0.15, snow 1.33, outside air film 0.03); 30 L/s of outdoor air through the attic vents; 40 L/s of house air leaking into the attic through the leaky ceiling and 5 L/s through the sealed one; 1.21 W/K for each L/s of air; the overhang at the outdoor temperature; and, for the drawing only, 40 mm of insulation for each RSI 1.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. This lesson suggests qualified roofers for roofing work and insulation contractors for air sealing and insulation in the attic.",
+    "Do not climb onto an icy roof or chip ice off shingles; falls and roof damage are common."
+  ],
+  "claims": [
+    {
+      "id": "c-setting",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        7
+      ],
+      "text": "This lesson shows one common layout: the eave of a house, where the roof meets the outside wall, with a heated room below, an attic with insulation on the ceiling, roof trusses and snow on the roof. In this model the rooms below are at 21 °C and about 200 mm of snow lies on the roof.",
+      "basis": "Chosen as a typical detached house in a cold Canadian climate; not any particular house or maker's product. The 21 C rooms and the 200 mm of snow are assumptions of the model (SPEC.indoorC and SPEC.snowMm in model.mjs)."
+    },
+    {
+      "id": "c-drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        3
+      ],
+      "text": "The drawing is a section, like a builder's cut drawing. The room is drawn shorter than real, the roof layers a little thicker than real, and only the lower part of the roof is shown. The pot light, the attic hatch and the roof vent are drawn cut in half by the section.",
+      "basis": "Chosen for clarity. The room below is drawn 0.45 m tall; the membrane is drawn 15 mm and the shingles 24 mm thick; the roof is cut off about 3.85 m in from the wall, and the slice is 1.24 m deep. Shapes and sizes are schematic."
+    },
+    {
+      "id": "c-icedam",
+      "kind": "estimated",
+      "steps": [
+        0,
+        4
+      ],
+      "text": "An ice dam is a ridge of ice that forms along the eave of a roof, often with icicles hanging from the gutter.",
+      "basis": "General description of ice dams on sloped roofs in cold climates; not pinned to a source text."
+    },
+    {
+      "id": "c-dam-drawn",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        4,
+        5
+      ],
+      "text": "The ice dam, the icicles and the pond behind the dam are drawn at one fixed size whenever the model says the snow melts from below. The model does not work out how big a dam grows or how fast.",
+      "basis": "Chosen for clarity: the scene shows the dam when simModel returns iceDam true (shingles under the snow read above 0.0 C while the eave is below freezing)."
+    },
+    {
+      "id": "c-variants",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        2,
+        7
+      ],
+      "text": "The two versions differ only in how much warm house air leaks into the attic: in this model 40 L/s through the leaky ceiling and 5 L/s through the sealed one. In the sealed version an airtight cover sits over the pot light and weatherstrip closes the gaps round the hatch panel.",
+      "basis": "Assumed leak rates (LEAK_LPS in model.mjs), chosen to give a clear contrast. Real leakage varies widely from house to house and with the weather."
+    },
+    {
+      "id": "c-sealed-overview",
+      "kind": "simulated",
+      "steps": [
+        0
+      ],
+      "when": "preset",
+      "variant": "sealed",
+      "text": "In this model, with the ceiling sealed against air leaks and -10 °C outdoors, the shingles under the snow stay below 0 °C, so no ice dam forms.",
+      "basis": "Sealed ceiling at RSI 3.5 and -10 C: a = 100 / 3.5 + 1.21 x 5 = 34.621 W/K, b = 115 / 1.63 + 1.21 x 30 = 106.852 W/K; attic = (21 x 34.621 - 10 x 106.852) / 141.473 = -2.414 C; shingles = -10 + 7.586 x 0.8344 = -3.670 C.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -10
+        },
+        {
+          "field": "shingleC",
+          "eq": -3.7
+        },
+        {
+          "field": "melting",
+          "eq": false
+        },
+        {
+          "field": "iceDam",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "c-heat-flow",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "Heat moves from warm to cold. In winter heat passes up through the ceiling and its insulation into the attic, and warm house air that leaks into the attic carries more heat with it.",
+      "basis": "General description of heat loss through an insulated ceiling; not pinned to a source text."
+    },
+    {
+      "id": "c-heatmap",
+      "kind": "illustrative",
+      "steps": [
+        1,
+        7
+      ],
+      "text": "The heat map colours the cut faces by the temperatures in the model: orange at the warm ceiling, fading through the insulation, pale near 0 °C and violet below freezing.",
+      "basis": "Chosen for clarity. Only the cut faces of the insulation, the roof deck and the snow are coloured, not the room. The colours assume a straight-line temperature drop through each layer and a short blend at the wall from the roof over the attic to the overhang, which is at the outdoor temperature. The snow is never coloured above 0 C, because snow that is melting stays at 0 C. Violet is used for below freezing so it is not mistaken for the blue meltwater."
+    },
+    {
+      "id": "c-heat-leaky",
+      "kind": "simulated",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "leaky",
+      "text": "In this model, with RSI 3.5 of insulation, about 140 mm, 1390 W reaches the attic and the attic air sits at 3.0 °C while it is -10 °C outdoors. The roof deck under the snow stays above freezing.",
+      "basis": "Leaky ceiling: a = 100 / 3.5 + 1.21 x 40 = 76.971 W/K; b = 106.852 W/K; attic = (21 x 76.971 - 10 x 106.852) / 183.823 = 2.980 C; heat = (21 - 2.980) x 76.971 = 1387 W, shown to the nearest 10 W. The drawing takes 40 mm of insulation for each RSI 1: 3.5 x 40 = 140 mm. Underside of the deck = attic - (attic - outdoors) x 0.12 / 1.63 = 2.980 - 12.980 x 0.0736 = 2.025 C, shown as 2.0; the shingles on top of it are at 0.830 C.",
+      "checks": [
+        {
+          "field": "rsi",
+          "eq": 3.5
+        },
+        {
+          "field": "outdoorC",
+          "eq": -10
+        },
+        {
+          "field": "insulationMm",
+          "eq": 140
+        },
+        {
+          "field": "heatW",
+          "eq": 1390
+        },
+        {
+          "field": "atticC",
+          "eq": 3
+        },
+        {
+          "field": "sheathingC",
+          "eq": 2
+        },
+        {
+          "field": "shingleC",
+          "eq": 0.8
+        }
+      ]
+    },
+    {
+      "id": "c-heat-sealed",
+      "kind": "simulated",
+      "steps": [
+        1
+      ],
+      "when": "preset",
+      "variant": "sealed",
+      "text": "In this model, with the ceiling sealed and RSI 3.5 of insulation, about 140 mm, 810 W reaches the attic and the attic air sits at -2.4 °C while it is -10 °C outdoors. The roof deck under the snow stays below freezing.",
+      "basis": "Sealed ceiling: a = 34.621 W/K; attic = -2.414 C; heat = 23.414 x 34.621 = 810.6 W, shown as 810. Underside of the deck = attic - (attic - outdoors) x 0.12 / 1.63 = -2.414 - 7.586 x 0.0736 = -2.97 C.",
+      "checks": [
+        {
+          "field": "rsi",
+          "eq": 3.5
+        },
+        {
+          "field": "outdoorC",
+          "eq": -10
+        },
+        {
+          "field": "insulationMm",
+          "eq": 140
+        },
+        {
+          "field": "heatW",
+          "eq": 810
+        },
+        {
+          "field": "atticC",
+          "eq": -2.4
+        },
+        {
+          "field": "sheathingC",
+          "eq": -3
+        },
+        {
+          "field": "shingleC",
+          "eq": -3.7
+        }
+      ]
+    },
+    {
+      "id": "c-rsi-older",
+      "steps": [
+        1
+      ],
+      "kind": "estimated",
+      "text": "RSI 3.5 of attic insulation, about 140 mm, is about what many older houses have. New houses in cold Canadian climates are built with much more.",
+      "basis": "General statement about attic insulation levels; not pinned to a source text. As recalled, current energy rules for new houses in Alberta ask for roughly RSI 8 or more in an attic."
+    },
+    {
+      "id": "c-snow-blanket",
+      "kind": "estimated",
+      "steps": [
+        1,
+        4
+      ],
+      "text": "Snow is a good insulator. A layer of snow on a roof holds in the heat coming up through the roof deck, so the shingles under the snow can be well above the outdoor temperature.",
+      "basis": "General description of snow as insulation; not pinned to a source text. In this model 200 mm of snow is taken at 0.15 W/(m K), RSI 1.33, most of the roof's RSI 1.63."
+    },
+    {
+      "id": "c-leaks",
+      "kind": "estimated",
+      "steps": [
+        2,
+        6
+      ],
+      "text": "Warm air rises, and in winter house air presses up against the ceiling, so it leaks into the attic through gaps such as recessed pot lights and loose attic hatch panels.",
+      "basis": "General description of air leakage into attics (the stack effect); not pinned to a source text."
+    },
+    {
+      "id": "c-leak-leaky",
+      "kind": "simulated",
+      "steps": [
+        2
+      ],
+      "when": "preset",
+      "variant": "leaky",
+      "text": "In this model 40 L/s of house air leaks up, and it carries 63 % of the heat that reaches the attic.",
+      "basis": "Share carried by the leak = 1.21 x 40 / (100 / 3.5 + 1.21 x 40) = 48.4 / 76.971 = 62.9 %, shown as 63. It does not depend on the temperatures.",
+      "checks": [
+        {
+          "field": "leakLps",
+          "eq": 40
+        },
+        {
+          "field": "leakSharePct",
+          "eq": 63
+        }
+      ]
+    },
+    {
+      "id": "c-leak-sealed",
+      "kind": "simulated",
+      "steps": [
+        2
+      ],
+      "when": "preset",
+      "variant": "sealed",
+      "text": "In this model only 5 L/s of house air leaks up, and it carries 17 % of the heat that reaches the attic.",
+      "basis": "Share = 1.21 x 5 / (28.571 + 6.05) = 6.05 / 34.621 = 17.5 %, which rounds to 17 (17.47).",
+      "checks": [
+        {
+          "field": "leakLps",
+          "eq": 5
+        },
+        {
+          "field": "leakSharePct",
+          "eq": 17
+        }
+      ]
+    },
+    {
+      "id": "c-seals",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "An airtight cover over a recessed light and weatherstrip round an attic hatch panel cut the air that leaks up through them. A cover over an older recessed pot light must be a kind rated for it, put in by a qualified contractor, because the light gets hot.",
+      "basis": "General description of air sealing at ceiling penetrations; not pinned to a source text. Older recessed lights that are not rated for contact with insulation can overheat under a cover that is too small or not made for them; the fixture may instead need to be replaced with an airtight one rated for insulation contact."
+    },
+    {
+      "id": "c-ventilation",
+      "kind": "estimated",
+      "steps": [
+        2,
+        3
+      ],
+      "text": "Outdoor air comes into the attic through vents in the soffit under the overhang, runs up past the insulation in the channel a baffle keeps open, and leaves through vents high on the roof. It carries heat and moisture out of the attic.",
+      "basis": "General description of soffit-to-roof attic ventilation; not pinned to a source text. The model takes 30 L/s of outdoor air through the attic in both versions."
+    },
+    {
+      "id": "c-layers",
+      "kind": "estimated",
+      "steps": [
+        3,
+        7
+      ],
+      "text": "A typical roof has trusses or rafters carrying a deck of OSB or plywood sheets, an underlay on the deck and shingles on top. Along the eave a sticky ice and water membrane goes on the deck under the shingles. It seals round the nails and keeps out water that backs up, but only as far up the roof as it goes.",
+      "basis": "General description of asphalt shingle roofs with eave protection; not pinned to a source text."
+    },
+    {
+      "id": "c-membrane-drawn",
+      "kind": "estimated",
+      "steps": [
+        3,
+        5
+      ],
+      "text": "In this drawing the membrane runs from the edge of the roof to a little past the inside face of the wall, about 120 mm, and the water ponded behind the dam reaches past its top edge. Here the membrane is narrower than the building code now asks for, as on many older roofs.",
+      "basis": "The drawn membrane ends at X 0.28 m; the inside face of the drywall is at X 0.156 m, so it reaches about 0.12 m past it. As recalled (not checked against the code text here), the National Building Code of Canada and the Alberta code ask for eave protection to reach at least 300 mm inside the inner face of the outside wall. Many older roofs were built with narrower eave protection or none. Chosen to show what happens when backed-up water rises higher than the membrane."
+    },
+    {
+      "id": "c-baffle",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "A baffle under the roof deck at the eave keeps the insulation from blocking the soffit vents, so outdoor air can flow under the roof. The insulation is thinner where the roof comes down to the wall.",
+      "basis": "General description of insulation baffles (vent chutes); not pinned to a source text."
+    },
+    {
+      "id": "c-melt-leaky",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "leaky",
+      "text": "In this model, with the leaky ceiling at -10 °C outdoors, the shingles under the snow are at 0.8 °C, so the snow melts from below.",
+      "basis": "Shingles = outdoors + (attic - outdoors) x (1.33 + 0.03) / 1.63 = -10 + 12.980 x 0.8344 = 0.830 C, shown as 0.8, above 0.0.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -10
+        },
+        {
+          "field": "shingleC",
+          "eq": 0.8
+        },
+        {
+          "field": "melting",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "c-melt-sealed",
+      "kind": "simulated",
+      "steps": [
+        4,
+        5
+      ],
+      "when": "preset",
+      "variant": "sealed",
+      "text": "In this model, with the ceiling sealed, at -10 °C outdoors the shingles under the snow stay at -3.7 °C, below 0 °C, so the snow does not melt from below and no ice dam forms.",
+      "basis": "Shingles = -10 + (-2.414 + 10) x 0.8344 = -3.670 C, shown as -3.7.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -10
+        },
+        {
+          "field": "shingleC",
+          "eq": -3.7
+        },
+        {
+          "field": "melting",
+          "eq": false
+        },
+        {
+          "field": "iceDam",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "c-eave-cold",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "text": "In this model the overhang, with outdoor air above and below it, is at the outdoor temperature: -10 °C at the preset.",
+      "basis": "eaveC = outdoorC. The Outdoors control stops at -1 C, so the eave is always below freezing in this lesson. This is an assumption: a real overhang can be warmed a little by sun and by air from the soffit.",
+      "checks": [
+        {
+          "field": "outdoorC",
+          "eq": -10
+        },
+        {
+          "field": "eaveC",
+          "eq": -10
+        }
+      ]
+    },
+    {
+      "id": "c-dam-forms",
+      "kind": "estimated",
+      "steps": [
+        4,
+        0
+      ],
+      "text": "Meltwater runs down the roof under the snow. Where it reaches the cold overhang it freezes, and over days the ice builds up into a ridge along the edge: an ice dam.",
+      "basis": "General description of how ice dams form; not pinned to a source text."
+    },
+    {
+      "id": "c-backup",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "An ice dam holds back meltwater, so water ponds behind it. Shingles shed water that runs down over them but are not watertight against standing water, which can creep up under them. Above the membrane it can get through the underlay and the joints in the roof deck, wet the insulation and the top of the wall, and stain the walls and ceilings inside.",
+      "basis": "General description of ice dam leaks; not pinned to a source text."
+    },
+    {
+      "id": "c-leak-drawn",
+      "kind": "illustrative",
+      "steps": [
+        5,
+        6
+      ],
+      "text": "The water under the shingles, the drip through the joint in the deck, which runs down the baffle onto the top of the wall, and the stain on the wall are drawn on the backup and problems steps whenever the model says an ice dam grows. Their size is not worked out by the model.",
+      "basis": "Chosen for clarity."
+    },
+    {
+      "id": "c-signs",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Icicles along the gutter are a common first sign of an ice dam. Inside, water stains on ceilings and walls near the outside walls are another.",
+      "basis": "General description of the signs of ice dams; not pinned to a source text."
+    },
+    {
+      "id": "c-frost",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Moist house air that leaks into a cold attic leaves frost on the cold nail tips that poke through the roof deck. In a chinook, a warm wind that can raise the temperature quickly, the frost melts all at once and drips like rain.",
+      "basis": "General description of attic frost and attic rain, common on the Canadian Prairies; not pinned to a source text."
+    },
+    {
+      "id": "c-frost-model",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "In this model, with the leaky ceiling and RSI 3.5, frost on the nail tips starts at about -14 °C outdoors.",
+      "basis": "Underside of the deck = attic - (attic - outdoors) x 0.12 / 1.63. Leaky, RSI 3.5: at -13 C the attic is 1.237 C and the deck underside 0.189 C (no frost); at -14 C the attic is 0.655 C and the deck underside -0.424 C (frost). The model draws frost only with the leaky ceiling."
+    },
+    {
+      "id": "c-sealed-frost",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "With the ceiling sealed, little moist house air reaches the attic, so frost on the nail tips is far less likely.",
+      "basis": "General statement; the model draws frost only with the leaky ceiling."
+    },
+    {
+      "id": "c-symptom-cause",
+      "kind": "estimated",
+      "steps": [
+        6,
+        7
+      ],
+      "text": "Heating cables along the eave and raking snow off the roof deal with the ice and snow but not with the heat that melts it. Sealing the air leaks in the ceiling first, then enough insulation and good attic ventilation, keeps the roof cold so the snow does not melt from below. In a real attic, sealing the air leaks comes first.",
+      "basis": "General description of ice dam prevention; not pinned to a source text."
+    },
+    {
+      "id": "c-safety",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Do not climb onto an icy roof or chip ice off shingles; falls and roof damage are common. Roofing and attic work belongs to qualified roofers and insulation contractors.",
+      "basis": "General safety statement; not pinned to a source text."
+    },
+    {
+      "id": "c-insulation-effect",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "More insulation slows the heat that passes through the ceiling, but not the heat carried by house air that leaks past it.",
+      "basis": "General description; in this model the leak's heat is 1.21 x leak x (21 - attic) W whatever the RSI."
+    },
+    {
+      "id": "c-try-sealed",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model, at -10 °C outdoors, the sealed ceiling needs only RSI 2.0 to keep the shingles under the snow below 0 °C, because so little warm air leaks past the insulation.",
+      "basis": "Sealed, -10 C: RSI 1.5 gives a = 72.717 W/K, attic 2.554 C, shingles 0.475 C (shown 0.5, melts); RSI 2.0 gives a = 56.05 W/K, attic 0.666 C, shingles -1.100 C (shown -1.1)."
+    },
+    {
+      "id": "c-challenge",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "The challenge asks for the least attic insulation, in steps of RSI 0.5, that keeps the shingles under the snow below 0 °C, with the leaky ceiling and -10 °C outdoors. The model counts the snow as melting only when the shingles read above 0.0 °C.",
+      "basis": "Chosen as the threshold for the challenge. leastRsiOk is true when the shingles do not melt at the chosen RSI and would melt one step of RSI 0.5 lower."
+    },
+    {
+      "id": "c-success",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model, with the leaky ceiling at -10 °C, RSI 5.5 is the least attic insulation that keeps the shingles under the snow below 0 °C. At RSI 5.0 they are at 0.1 °C and the snow melts.",
+      "basis": "Leaky, -10 C. RSI 5.0: a = 20 + 48.4 = 68.4; attic = (1436.40 - 1068.52) / 175.252 = 2.099 C; shingles = -10 + 12.099 x 0.8344 = 0.095 C, shown 0.1 (melts). RSI 5.5: a = 66.582; attic = 1.901 C; shingles = -10 + 11.901 x 0.8344 = -0.070 C, shown -0.1 (frozen). The challenge also asks for the leaky ceiling and -10 C.",
+      "checks": [
+        {
+          "field": "variant",
+          "eq": "leaky"
+        },
+        {
+          "field": "outdoorC",
+          "eq": -10
+        },
+        {
+          "field": "leastRsiOk",
+          "eq": true
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "c-setting",
+        "c-icedam"
+      ],
+      "narration": [
+        "c-setting",
+        "c-icedam",
+        "c-dam-forms",
+        "c-dam-drawn",
+        "c-drawing"
+      ],
+      "variant.sealed": [
+        "c-setting",
+        "c-variants",
+        "c-sealed-overview",
+        "c-drawing"
+      ],
+      "callout.0": [
+        "c-setting"
+      ],
+      "callout.1": [
+        "c-setting"
+      ]
+    },
+    {
+      "title": [
+        "c-heat-flow"
+      ],
+      "narration": [
+        "c-heat-flow",
+        "c-heatmap",
+        "c-heat-leaky",
+        "c-snow-blanket",
+        "c-rsi-older"
+      ],
+      "variant.sealed": [
+        "c-heat-flow",
+        "c-heatmap",
+        "c-heat-sealed",
+        "c-snow-blanket",
+        "c-rsi-older"
+      ],
+      "callout.0": [
+        "c-setting"
+      ],
+      "callout.1": [
+        "c-snow-blanket"
+      ]
+    },
+    {
+      "title": [
+        "c-leaks"
+      ],
+      "narration": [
+        "c-leaks",
+        "c-leak-leaky",
+        "c-ventilation"
+      ],
+      "variant.sealed": [
+        "c-leaks",
+        "c-seals",
+        "c-variants",
+        "c-leak-sealed",
+        "c-ventilation"
+      ],
+      "callout.0": [
+        "c-leaks"
+      ],
+      "callout.1": [
+        "c-leaks"
+      ]
+    },
+    {
+      "title": [
+        "c-layers"
+      ],
+      "narration": [
+        "c-drawing",
+        "c-layers",
+        "c-membrane-drawn",
+        "c-baffle",
+        "c-ventilation"
+      ],
+      "variant.sealed": [
+        "c-drawing",
+        "c-layers",
+        "c-membrane-drawn",
+        "c-baffle",
+        "c-ventilation"
+      ],
+      "callout.0": [
+        "c-layers"
+      ],
+      "callout.1": [
+        "c-baffle"
+      ]
+    },
+    {
+      "title": [
+        "c-dam-forms"
+      ],
+      "narration": [
+        "c-snow-blanket",
+        "c-melt-leaky",
+        "c-dam-forms",
+        "c-eave-cold",
+        "c-dam-drawn"
+      ],
+      "variant.sealed": [
+        "c-melt-sealed",
+        "c-eave-cold"
+      ],
+      "callout.0": [
+        "c-icedam"
+      ],
+      "callout.1": [
+        "c-dam-forms"
+      ]
+    },
+    {
+      "title": [
+        "c-backup"
+      ],
+      "narration": [
+        "c-backup",
+        "c-membrane-drawn",
+        "c-leak-drawn",
+        "c-dam-drawn"
+      ],
+      "variant.sealed": [
+        "c-melt-sealed",
+        "c-backup"
+      ],
+      "callout.0": [
+        "c-backup"
+      ],
+      "callout.1": [
+        "c-backup"
+      ]
+    },
+    {
+      "title": [
+        "c-signs",
+        "c-symptom-cause"
+      ],
+      "narration": [
+        "c-signs",
+        "c-frost",
+        "c-frost-model",
+        "c-symptom-cause",
+        "c-safety",
+        "c-leak-drawn"
+      ],
+      "variant.sealed": [
+        "c-signs",
+        "c-sealed-frost",
+        "c-frost",
+        "c-symptom-cause",
+        "c-safety"
+      ],
+      "callout.0": [
+        "c-signs"
+      ],
+      "callout.1": [
+        "c-signs"
+      ]
+    },
+    {
+      "title": [
+        "c-challenge",
+        "c-insulation-effect"
+      ],
+      "narration": [
+        "c-insulation-effect",
+        "c-challenge",
+        "c-variants",
+        "c-try-sealed",
+        "c-symptom-cause"
+      ],
+      "variant.sealed": [
+        "c-challenge",
+        "c-try-sealed"
+      ],
+      "callout.0": [
+        "c-insulation-effect"
+      ],
+      "callout.1": [
+        "c-layers"
+      ],
+      "prompt": [
+        "c-challenge"
+      ],
+      "success": [
+        "c-success"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "leaky-preset",
+      "claim": "c-heat-leaky",
+      "step": 1,
+      "variant": "leaky",
+      "params": {
+        "rsi": 3.5,
+        "outdoorC": -10
+      },
+      "basis": "Hand calculation: a = 28.571 + 48.4 = 76.971; attic 2.980 C; shingles 0.830 C; heat 1387 W; leak share 62.9 %.",
+      "checks": [
+        {
+          "field": "atticC",
+          "eq": 3
+        },
+        {
+          "field": "shingleC",
+          "eq": 0.8
+        },
+        {
+          "field": "heatW",
+          "eq": 1390
+        },
+        {
+          "field": "leakSharePct",
+          "eq": 63
+        },
+        {
+          "field": "insulationMm",
+          "eq": 140
+        }
+      ]
+    },
+    {
+      "id": "sealed-preset",
+      "claim": "c-heat-sealed",
+      "step": 1,
+      "variant": "sealed",
+      "params": {
+        "rsi": 3.5,
+        "outdoorC": -10
+      },
+      "basis": "Hand calculation: a = 34.621; attic -2.414 C; deck underside -2.97 C; shingles -3.670 C; heat 810.6 W.",
+      "checks": [
+        {
+          "field": "atticC",
+          "eq": -2.4
+        },
+        {
+          "field": "sheathingC",
+          "eq": -3
+        },
+        {
+          "field": "shingleC",
+          "eq": -3.7
+        },
+        {
+          "field": "heatW",
+          "eq": 810
+        }
+      ]
+    },
+    {
+      "id": "sealed-overview",
+      "claim": "c-sealed-overview",
+      "step": 0,
+      "variant": "sealed",
+      "params": {
+        "rsi": 3.5,
+        "outdoorC": -10
+      },
+      "basis": "Hand calculation: shingles -3.670 C, below 0, so no melting and no dam.",
+      "checks": [
+        {
+          "field": "shingleC",
+          "eq": -3.7
+        },
+        {
+          "field": "iceDam",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "leak-leaky",
+      "claim": "c-leak-leaky",
+      "step": 2,
+      "variant": "leaky",
+      "params": {
+        "rsi": 3.5,
+        "outdoorC": -10
+      },
+      "basis": "48.4 / 76.971 = 62.9 %.",
+      "checks": [
+        {
+          "field": "leakLps",
+          "eq": 40
+        },
+        {
+          "field": "leakSharePct",
+          "eq": 63
+        }
+      ]
+    },
+    {
+      "id": "leak-sealed",
+      "claim": "c-leak-sealed",
+      "step": 2,
+      "variant": "sealed",
+      "params": {
+        "rsi": 3.5,
+        "outdoorC": -10
+      },
+      "basis": "6.05 / 34.621 = 17.47 %.",
+      "checks": [
+        {
+          "field": "leakLps",
+          "eq": 5
+        },
+        {
+          "field": "leakSharePct",
+          "eq": 17
+        }
+      ]
+    },
+    {
+      "id": "melt-leaky",
+      "claim": "c-melt-leaky",
+      "step": 4,
+      "variant": "leaky",
+      "params": {
+        "rsi": 3.5,
+        "outdoorC": -10
+      },
+      "basis": "-10 + 12.980 x 0.8344 = 0.830 C.",
+      "checks": [
+        {
+          "field": "shingleC",
+          "eq": 0.8
+        },
+        {
+          "field": "melting",
+          "eq": true
+        },
+        {
+          "field": "iceDam",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "melt-sealed",
+      "claim": "c-melt-sealed",
+      "step": 4,
+      "variant": "sealed",
+      "params": {
+        "rsi": 3.5,
+        "outdoorC": -10
+      },
+      "basis": "-10 + 7.586 x 0.8344 = -3.670 C.",
+      "checks": [
+        {
+          "field": "shingleC",
+          "eq": -3.7
+        },
+        {
+          "field": "melting",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "eave-preset",
+      "claim": "c-eave-cold",
+      "step": 4,
+      "variant": "leaky",
+      "params": {
+        "rsi": 3.5,
+        "outdoorC": -10
+      },
+      "basis": "The eave is taken at the outdoor temperature.",
+      "checks": [
+        {
+          "field": "eaveC",
+          "eq": -10
+        }
+      ]
+    },
+    {
+      "id": "frost-13",
+      "claim": "c-frost-model",
+      "step": 6,
+      "variant": "leaky",
+      "params": {
+        "rsi": 3.5,
+        "outdoorC": -13
+      },
+      "basis": "a = 76.971; attic = (1616.40 - 13 x 106.852) / 183.823 = 1.237 C; deck underside 1.237 - 14.237 x 0.07362 = 0.189 C, above 0: no frost.",
+      "checks": [
+        {
+          "field": "sheathingC",
+          "eq": 0.2
+        },
+        {
+          "field": "frost",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "frost-14",
+      "claim": "c-frost-model",
+      "step": 6,
+      "variant": "leaky",
+      "params": {
+        "rsi": 3.5,
+        "outdoorC": -14
+      },
+      "basis": "attic = (1616.40 - 14 x 106.852) / 183.823 = 0.655 C; deck underside 0.655 - 14.655 x 0.07362 = -0.424 C: frost.",
+      "checks": [
+        {
+          "field": "sheathingC",
+          "eq": -0.4
+        },
+        {
+          "field": "frost",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "sealed-1-5",
+      "claim": "c-try-sealed",
+      "step": 7,
+      "variant": "sealed",
+      "params": {
+        "rsi": 1.5,
+        "outdoorC": -10
+      },
+      "accepted": false,
+      "basis": "a = 66.667 + 6.05 = 72.717; attic = (1527.06 - 1068.52) / 179.569 = 2.554 C; shingles = -10 + 12.554 x 0.8344 = 0.475 C, shown 0.5: melts. Not accepted: the challenge needs the leaky ceiling.",
+      "checks": [
+        {
+          "field": "shingleC",
+          "eq": 0.5
+        },
+        {
+          "field": "melting",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "sealed-2-0",
+      "claim": "c-try-sealed",
+      "step": 7,
+      "variant": "sealed",
+      "params": {
+        "rsi": 2,
+        "outdoorC": -10
+      },
+      "accepted": false,
+      "basis": "a = 50 + 6.05 = 56.05; attic = (1177.05 - 1068.52) / 162.902 = 0.666 C; shingles = -10 + 10.666 x 0.8344 = -1.10 C. RSI 2.0 is the least for the sealed ceiling, but the challenge needs the leaky ceiling, so it is not accepted.",
+      "checks": [
+        {
+          "field": "shingleC",
+          "eq": -1.1
+        },
+        {
+          "field": "leastRsiOk",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "threshold-pass",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "leaky",
+      "params": {
+        "rsi": 5.5,
+        "outdoorC": -10
+      },
+      "accepted": true,
+      "basis": "a = 18.182 + 48.4 = 66.582; attic = (1398.22 - 1068.52) / 173.434 = 1.901 C; shingles -0.070 C, shown -0.1. At RSI 5.0 they would be 0.095 C, shown 0.1.",
+      "checks": [
+        {
+          "field": "shingleC",
+          "eq": -0.1
+        },
+        {
+          "field": "melting",
+          "eq": false
+        },
+        {
+          "field": "leastRsiOk",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "threshold-under",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "leaky",
+      "params": {
+        "rsi": 5,
+        "outdoorC": -10
+      },
+      "accepted": false,
+      "basis": "a = 68.4; attic = (1436.40 - 1068.52) / 175.252 = 2.099 C; shingles = -10 + 12.099 x 0.8344 = 0.095 C, shown 0.1: melts.",
+      "checks": [
+        {
+          "field": "shingleC",
+          "eq": 0.1
+        },
+        {
+          "field": "melting",
+          "eq": true
+        },
+        {
+          "field": "leastRsiOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "threshold-over",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "leaky",
+      "params": {
+        "rsi": 6,
+        "outdoorC": -10
+      },
+      "accepted": false,
+      "basis": "a = 16.667 + 48.4 = 65.067; attic = (1366.40 - 1068.52) / 171.919 = 1.733 C; shingles -0.21 C. Frozen, but RSI 5.5 also is, so 6.0 is not the least.",
+      "checks": [
+        {
+          "field": "shingleC",
+          "eq": -0.2
+        },
+        {
+          "field": "leastRsiOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "colder-day",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "leaky",
+      "params": {
+        "rsi": 5.5,
+        "outdoorC": -11
+      },
+      "accepted": false,
+      "basis": "At -11 C: attic = (1398.22 - 1175.37) / 173.434 = 1.285 C; shingles = -11 + 12.285 x 0.8344 = -0.75 C. Frozen, but the challenge asks for -10 C, and less insulation would also do at -11 C.",
+      "checks": [
+        {
+          "field": "shingleC",
+          "eq": -0.8
+        },
+        {
+          "field": "leastRsiOk",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "try-preset",
+      "claim": "c-success",
+      "step": 7,
+      "variant": "leaky",
+      "params": {
+        "rsi": 3.5,
+        "outdoorC": -10
+      },
+      "accepted": false,
+      "basis": "The preset: shingles 0.830 C, shown 0.8, so the snow melts.",
+      "checks": [
+        {
+          "field": "shingleC",
+          "eq": 0.8
+        },
+        {
+          "field": "leastRsiOk",
+          "eq": false
+        }
+      ]
+    }
+  ]
+}
