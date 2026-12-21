@@ -1,7 +1,7 @@
 /* Browser copy of the HAUSE search engine. Keep in sync with src/search/engine.mjs and index.mjs. */
 (function (root) {
   "use strict";
-  const STOP = new Set(["a","an","the","my","our","your","is","are","was","were","be","been","i","me","we","you","it","its","of","to","for","in","on","at","from","and","or","but","with","this","that","there","here","do","does","did","can","could","should","would","will","just","now","please","help","going","what","when","where","why","how","who","which"]);
+  const STOP = new Set(["a","an","the","my","our","your","is","are","was","were","be","been","i","me","we","you","it","its","of","to","for","in","on","at","from","and","or","but","with","this","that","there","here","do","does","did","can","could","should","would","will","just","now","please","help","going","what","when","where","why","how","who","which","off","keeps","like"]);
   const SYNONYMS = { co:["carbon","monoxide","alarm"], "carbon monoxide":["co","alarm","detector"], monoxide:["carbon","co"], alarm:["detector","warning"], gas:["natural","leak","smell","furnace"], smell:["odour","odor","gas","burning"], leak:["leaking","drip","flood"], furnace:["heater","heat","heating"], smoke:["smoking","burning","fire"], sparking:["sparks","spark","arcing"], outlet:["receptacle","plug","socket"], burning:["smoke","scorch","electrical"], homeowner:["owner","moved","new"], "first time":["new","homeowner","moved"], start:["begin","first","moved"], basement:["cellar","foundation"], water:["wet","flood","leak","damp"], flood:["flooding","flooded","water"], flooding:["flood","water","basement"], burst:["broken","split","pipe"], pipe:["pipes","plumbing","water"], heat:["heating","furnace","warm"], winter:["cold","freeze"], breaker:["breakers","panel","trip"], tripping:["trips","trip","breaker"], sump:["pump","pit"], hail:["storm","roof"], ice:["dam","icicle","roof"], dam:["ice","eave"], grading:["grade","slope","downspout"], downspout:["eavestrough","gutter","extension"] };
   const EMERGENCIES = [
     { id:"gas", test:(q)=>/\b(gas leak|smell(?:s|ing)? gas|gas smell|furnace smells? like gas|rotten egg|sulphur|sulfur)\b/.test(q)||(/\bgas\b/.test(q)&&/\b(smell|leak|furnace)\b/.test(q)), title:"Possible gas leak — leave now", steps:["Get everyone, including pets, out of the house. Leave the door open behind you.","Do not use light switches, phones, appliances, or anything that could spark while you are still inside.","Call 911 from outside, then the gas utility emergency line.","Do not go back in until emergency responders say it is safe."], utility:"Alberta: call 911 first. From outside, ATCO Gas 24-hour emergency is 1-800-511-3447 in most of the province." },
@@ -29,7 +29,8 @@
       if (hasTerm(title, w)) score += 3; else if (hasTerm(hay, w)) score += 1.2;
     }
     if (item.tags) for (const tag of item.tags) { if (expanded.includes(normalize(tag)) || words.includes(normalize(tag))) score += 4; }
-    if (matched === 0 && !(emergency && item.emergency === emergency.id)) return 0;
+    const need = words.length >= 2 ? 2 : 1;
+    if (matched < need && !(emergency && item.emergency === emergency.id)) return 0;
     if (emergency && item.emergency === emergency.id) score += 20;
     if (item.boost) score += item.boost;
     return score;

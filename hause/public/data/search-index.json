@@ -5,12 +5,13 @@
     "title": "Basement water and foundation grading",
     "sub": "Nine-step path: triage, 3D, photos, grading simulator, narration, costs, quiz, action plan.",
     "href": "learn/basement-water.html",
-    "text": "basement water wet basement grading downspout foundation flood sump slope drainage",
+    "text": "basement water wet basement grading downspout foundation flood flooding sump slope drainage",
     "tags": [
       "basement",
       "water",
       "grading",
       "flood",
+      "flooding",
       "downspout"
     ],
     "boost": 6
@@ -384,9 +385,10 @@
     "title": "Gas meter and house piping",
     "sub": "Where gas enters and where the shut-off sits.",
     "href": "model.html#gas--gas",
-    "text": "gas meter shut off smell gas",
+    "text": "gas meter shut off smell gas gas leak",
     "tags": [
-      "gas"
+      "gas",
+      "leak"
     ],
     "boost": 3
   },

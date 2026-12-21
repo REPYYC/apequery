@@ -6,7 +6,7 @@ export const STOP = new Set([
   "i", "me", "we", "you", "it", "its", "of", "to", "for", "in", "on", "at", "from",
   "and", "or", "but", "with", "this", "that", "there", "here", "do", "does", "did",
   "can", "could", "should", "would", "will", "just", "now", "please", "help", "going",
-  "what", "when", "where", "why", "how", "who", "which"
+  "what", "when", "where", "why", "how", "who", "which", "off", "keeps", "like"
 ]);
 
 export const SYNONYMS = {
@@ -153,7 +153,8 @@ function scoreItem(item, words, expanded, emergency) {
       if (expanded.includes(normalize(tag)) || words.includes(normalize(tag))) score += 4;
     }
   }
-  if (matched === 0 && !(emergency && item.emergency === emergency.id)) return 0;
+  const need = words.length >= 2 ? 2 : 1;
+  if (matched < need && !(emergency && item.emergency === emergency.id)) return 0;
   if (emergency && item.emergency === emergency.id) score += 20;
   if (item.boost) score += item.boost;
   return score;

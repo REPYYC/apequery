@@ -25,6 +25,7 @@ html, body { overflow-x: hidden; }
   text-decoration: none; font-size: 14px; min-height: 44px;
 }
 .p1-chip:hover { border-color: var(--ember); color: var(--ember); }
+.scene--hero .jrow { display: none; }
 .intentions { padding: 48px var(--gutter) 24px; position: relative; z-index: 2; pointer-events: auto; background: rgba(var(--bg-rgb), 0.94); }
 .intentions h2 { font-size: clamp(28px, 4vw, 44px); margin: 8px 0 12px; }
 .intent-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
@@ -87,7 +88,9 @@ html, body { overflow-x: hidden; }
 .foot nav a { min-height: 44px; display: inline-flex; align-items: center; }
 .bar .btn--sm { white-space: nowrap; }
 .hero__title--learn { max-width: 14ch; font-size: clamp(40px, 6.4vw, 88px); }
-.nav a, .menu, .bar__search { min-height: 44px; display: inline-flex; align-items: center; }
+.nav a, .bar__search { min-height: 44px; display: inline-flex; align-items: center; }
+.menu { min-height: 44px; align-items: center; }
+.skip:focus { min-height: 44px; display: inline-flex; align-items: center; }
 .bar .btn--sm { min-height: 44px; align-items: center; }
 .menu-panel a { min-height: 44px; display: flex; align-items: center; }
 @media (max-width: 1100px) {

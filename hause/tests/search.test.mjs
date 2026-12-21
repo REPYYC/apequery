@@ -54,4 +54,14 @@ describe("HAUSE safety search", () => {
     assert.ok(out.results.length > 0);
     assert.equal(out.fallback, true);
   });
+
+  it("keeps urgent queries safety-first and free of unrelated hits", () => {
+    const co = search("CO alarm going off", SEARCH_INDEX).results.slice(0, 3);
+    assert.ok(co.every((r) => /carbon monoxide|co alarm/i.test(`${r.title} ${r.sub}`)));
+    const breaker = search("breaker keeps tripping", SEARCH_INDEX).results;
+    assert.match(breaker[0].title, /breaker/i);
+    assert.ok(!breaker.slice(0, 3).some((r) => /sump/i.test(r.title)));
+    const start = search("first time homeowner", SEARCH_INDEX).results.slice(0, 3);
+    assert.ok(!start.some((r) => /co alarm|carbon monoxide/i.test(r.title)));
+  });
 });

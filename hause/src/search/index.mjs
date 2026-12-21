@@ -12,7 +12,7 @@ const lesson = (id, title, text) => ({
 });
 
 export const SEARCH_INDEX = [
-  { id: "learn-basement", kind: "Learning path", title: "Basement water and foundation grading", sub: "Nine-step path: triage, 3D, photos, grading simulator, narration, costs, quiz, action plan.", href: "learn/basement-water.html", text: "basement water wet basement grading downspout foundation flood sump slope drainage", tags: ["basement", "water", "grading", "flood", "downspout"], boost: 6 },
+  { id: "learn-basement", kind: "Learning path", title: "Basement water and foundation grading", sub: "Nine-step path: triage, 3D, photos, grading simulator, narration, costs, quiz, action plan.", href: "learn/basement-water.html", text: "basement water wet basement grading downspout foundation flood flooding sump slope drainage", tags: ["basement", "water", "grading", "flood", "flooding", "downspout"], boost: 6 },
   { id: "start-here", kind: "Start here", title: "Where do I start?", sub: "New owners: find shut-offs, then choose a path.", href: "learn.html", text: "start here where do i start new homeowner first time homeowner just moved in", tags: ["start", "homeowner", "new"], boost: 5 },
   { id: "moved-in", kind: "Guide", title: "Just moved in: eight things to find", sub: "Shut-offs, panel, filter, sump, attic hatch, radon test.", href: "model.html#guide-moved-in", text: "new homeowner first time homeowner just moved in start here shut off", tags: ["homeowner", "start"], boost: 4 },
   { id: "emergency-guide", kind: "Guide", title: "In an emergency: what to shut off", sub: "Water, gas, electricity and sewage.", href: "model.html#guide-emergency", text: "emergency shut off gas water electrical sewage", tags: ["emergency", "shutoff"], boost: 4 },
@@ -45,7 +45,7 @@ export const SEARCH_INDEX = [
 
   { id: "m-wet", kind: "3D model", title: "Wet basement in the 3D house", sub: "See surface water, cracks and the floor-wall joint.", href: "model.html#drainage--wet-basement", text: "basement water 3d model wet basement grading", tags: ["basement", "3d"], boost: 4 },
   { id: "m-sump", kind: "3D model", title: "Sump pump and drainage", sub: "How groundwater is collected and pumped out.", href: "model.html#drainage--rain", text: "sump pump failed drainage rain", tags: ["sump"], boost: 5 },
-  { id: "m-gas", kind: "3D model", title: "Gas meter and house piping", sub: "Where gas enters and where the shut-off sits.", href: "model.html#gas--gas", text: "gas meter shut off smell gas", tags: ["gas"], boost: 3 },
+  { id: "m-gas", kind: "3D model", title: "Gas meter and house piping", sub: "Where gas enters and where the shut-off sits.", href: "model.html#gas--gas", text: "gas meter shut off smell gas gas leak", tags: ["gas", "leak"], boost: 3 },
   { id: "m-panel", kind: "3D model", title: "Electrical panel", sub: "Main breaker, circuits, tripping.", href: "model.html#electrical--grid", text: "breaker panel outlet smoke", tags: ["electrical"], boost: 3 },
   { id: "m-furnace", kind: "3D model", title: "High-efficiency furnace", sub: "How the furnace heats the house.", href: "model.html#heating--furnace-he", text: "furnace heat winter no heat", tags: ["furnace"], boost: 3 },
   { id: "lesson-sump", kind: "3D lesson", title: "How a sump pump keeps a basement dry", sub: "Cutaway lesson with a live water-balance model.", href: "lessons/sump-pump.html", text: "sump pump failed basement water flood", tags: ["sump"], boost: 5 },
