@@ -1,7 +1,8 @@
 # HAUSE.ca
 
-The front door of the HAUSE home-service network: one scrolling story over a real-time 3D house that leads to one request
-form. Static site, deployed as Cloudflare Workers static assets (`wrangler.jsonc`, worker name `hause-ca`).
+The front door of the HAUSE home-service network: a calm learning home page, forgiving search, five intention paths, and a real-time 3D house that still leads to one request form. Static site, deployed as Cloudflare Workers static assets (`wrangler.jsonc`, worker name `hause-ca`).
+
+Phase 1 adds safety search (`search.html`), intention pages, and the Basement Water & Grading learning path (`learn/basement-water.html`). Narration plays a browser voice until an ElevenLabs clip is dropped at `public/media/audio/basement-water.mp3`.
 
 ## Layout
 
@@ -75,7 +76,9 @@ data/network.json           the 272 sites by category, live or in build
 
 ```
 npm install
-npm run build                 # stage bundle → public/assets/stage.js
+npm run build                 # stage + model bundles, then search-index.json
+npm test                      # safety search queries never return zero results
+npm run lint                  # syntax check for Phase 1 scripts
 npm run watch                 # rebuild on change
 node scripts/build.mjs --only panel --out /tmp/stage.js   # one close-up set only, to a scratch file
 npm run network               # refresh the directory block after editing data/network.json

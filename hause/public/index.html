@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HAUSE · One request for every job in your home</title>
-<meta name="description" content="HAUSE is the Canadian home-service network. One request for any job in your home, reviewed and matched with a vetted, licensed and insured local pro.">
+<title>HAUSE · Understand your home</title>
+<meta name="description" content="See how your home works, what to look for and when to get help. Search a symptom, follow a path, or send one request for a vetted local pro.">
 <meta name="theme-color" content="#111316">
 <link rel="canonical" href="https://hause.ca/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HAUSE">
-<meta property="og:title" content="HAUSE · The whole house. One request.">
-<meta property="og:description" content="One request for every job in your home, matched with a vetted, licensed and insured local pro.">
+<meta property="og:title" content="HAUSE · Understand your home">
+<meta property="og:description" content="See how it works, what to look for and when to get help.">
 <meta property="og:url" content="https://hause.ca/">
 <meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3GKdtz84rApb8pSj7m9qwTvbq6O/81925520-808e-4908-8f54-4a8dbfc0912b.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="assets/zoom.css">
 <link rel="stylesheet" href="assets/platform.css">
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/phase1.css">
 <script src="assets/theme.js"></script>
 </head>
 <body>
@@ -46,21 +47,19 @@
       <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 50 32 13l19 37" fill="none" stroke="#ece6da" stroke-width="7"/><rect x="28" y="34" width="8" height="8" fill="#f4bd7e"/></svg>
       <span class="word" aria-hidden="true">H<b>A</b>USE</span>
     </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#explode">The house</a>
-      <a href="#systems">Systems</a>
-      <a href="model.html">How it works</a>
-      <a href="calgary.html">Calgary</a>
-      <a href="#z-panel">Zoom in</a>
-      <a href="#standard">Our standard</a>
-      <a href="#xray">X-ray</a>
-      <a href="#services">Services</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="search.html">Search</a>
+      <a href="wrong.html">Something is wrong</a>
+      <a href="buying.html">Buying</a>
+      <a href="building.html">Building</a>
+      <a href="own.html">Owning</a>
+      <a href="learn.html">Learn</a>
     </nav>
-    <a class="btn btn--sm" href="#request" data-magnet>Get matched <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--sm" href="#request">Get Pro Help <span aria-hidden="true">↗</span></a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">Menu</button>
   </div>
   <div class="menu-panel" id="menuPanel" hidden>
-    <a href="#explode">The house</a><a href="#standard">Our standard</a><a href="#levels">Levels</a><a href="#tour">Tour</a><a href="#systems">Inside the walls</a><a href="#how">How a house works</a><a href="#underground">Below grade</a><a href="#z-panel">Zoom: the panel</a><a href="#z-attic">Zoom: roof &amp; attic</a><a href="#z-sewer">Zoom: sewer</a><a href="#z-radon">Zoom: radon</a><a href="#z-restore">Zoom: after a disaster</a><a href="#z-cycle">Zoom: 25 years</a><a href="#day">24 hours</a><a href="#seasons">Seasons</a><a href="#xray">X-ray</a><a href="#age">Home age</a><a href="#services">Services</a><a href="#network">Network</a><a href="#request">Get matched with a pro</a>
+    <a href="search.html">Search</a><a href="wrong.html">Something is wrong</a><a href="buying.html">I'm buying a home</a><a href="building.html">I'm building a home</a><a href="own.html">I own a home</a><a href="learn.html">Teach me about homes</a><a href="model.html">3D model</a><a href="#request">Get Pro Help</a>
   </div>
 </header>
 
@@ -92,24 +91,41 @@
   <section class="scene scene--hero" id="top" data-scene="hero" aria-labelledby="hero-title">
     <div class="scene__pin">
       <div class="wrap hero">
-        <p class="eyebrow rise" style="--d:0"><span class="code">Introducing</span> HAUSE · Canadian home-service network</p>
-        <h1 class="hero__title rise" id="hero-title" style="--d:1">The whole house.<br><em>One request.</em></h1>
-        <p class="hero__lede rise" style="--d:2">One request for every job in your home. HAUSE reviews it and matches you with a vetted, licensed and insured local pro. No calling around. No guesswork.</p>
-        <div class="hero__cta rise" style="--d:3">
-          <a class="btn btn--lg" href="#request" data-magnet>Get matched with a vetted pro <span aria-hidden="true">↗</span></a>
-          <a class="btn btn--ghost" href="#standard">How we vet pros <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow rise" style="--d:0"><span class="code">HAUSE</span> Calgary homes, in plain English</p>
+        <h1 class="hero__title hero__title--learn rise" id="hero-title" style="--d:1">Understand your home.</h1>
+        <p class="hero__lede rise" style="--d:2">See how it works, what to look for and when to get help.</p>
+        <form class="p1-hero-search rise" style="--d:3" data-hause-search role="search">
+          <div class="p1-search">
+            <label class="sr" for="homeQ">Search HAUSE</label>
+            <input id="homeQ" type="search" placeholder="CO alarm, smell gas, basement water…" autocomplete="off">
+            <button type="submit">Search</button>
+          </div>
+          <div class="p1-chips">
+            <a class="p1-chip" href="search.html?q=CO%20alarm%20going%20off">CO alarm going off</a>
+            <a class="p1-chip" href="search.html?q=smell%20gas">Smell gas</a>
+            <a class="p1-chip" href="search.html?q=basement%20water">Basement water</a>
+            <a class="p1-chip" href="search.html?q=Where%20do%20I%20start%3F">Where do I start?</a>
+          </div>
+        </form>
+        <div class="hero__cta rise" style="--d:4">
+          <a class="btn btn--ghost" href="#intentions">Choose a path <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="#request">Get Pro Help</a>
         </div>
-        <ul class="trust rise" style="--d:4" aria-label="Every HAUSE pro is">
-          <li>Licensed</li><li>Insured to $2M</li><li>Rated 4.5★ and up</li><li>Free, no obligation</li>
-        </ul>
-        <dl class="readout rise" style="--d:5">
-          <div><dt>Trades</dt><dd>Every</dd></div>
-          <div><dt>Pros</dt><dd>Vetted</dd></div>
-          <div><dt>Sites</dt><dd>142 live</dd></div>
-          <div class="readout__live"><dt>Rooms lit</dt><dd><span id="roomsLit">0</span>/7</dd></div>
-        </dl>
       </div>
       <p class="scroll-cue" aria-hidden="true"><span></span>Scroll to open the house</p>
+    </div>
+  </section>
+
+  <section class="intentions wrap" id="intentions" aria-labelledby="intent-title">
+    <p class="eyebrow"><span class="code">Start</span> Five ways in</p>
+    <h2 id="intent-title">What brings you here?</h2>
+    <p class="p1-lead">Pick the path that matches why you opened HAUSE. Search stays available on every page.</p>
+    <div class="intent-grid">
+      <a class="intent-card" href="wrong.html"><b>Something is wrong</b><span>Urgent triage, symptom search, safety checks and shut-offs.</span></a>
+      <a class="intent-card" href="buying.html"><b>I'm buying a home</b><span>Pre-purchase walkthroughs, inspection stops, red flags and Ask Dusko.</span></a>
+      <a class="intent-card" href="building.html"><b>I'm building a home</b><span>New-build craft, foundations, framing, grading and the 3D house story.</span></a>
+      <a class="intent-card" href="own.html"><b>I own a home</b><span>Seasonal Calgary maintenance, systems, the 3D tour and repair guides.</span></a>
+      <a class="intent-card" href="learn.html"><b>Teach me about homes</b><span>Lessons, interactive experiments, 3D anatomy and the glossary.</span></a>
     </div>
   </section>
 
@@ -824,13 +840,13 @@
       <span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span>
       <p>A home and property-services network within AINT. The work doesn't end at the door.</p>
     </div>
-    <nav aria-label="Footer"><h2>Services</h2><a href="#services">Every service</a><a href="model.html">How a house works</a><a href="calgary.html">Calgary houses</a><a href="#urgency">Urgency guide</a><a href="#age">Home age check</a><a href="#standard">Our standard</a><a href="#request">Get matched with a pro</a></nav>
+    <nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="wrong.html">Something is wrong</a><a href="buying.html">I'm buying a home</a><a href="building.html">I'm building a home</a><a href="own.html">I own a home</a><a href="learn.html">Teach me about homes</a><a href="learn/basement-water.html">Basement water path</a><a href="#request">Get Pro Help</a></nav>
     <nav aria-label="Group"><h2>Group</h2><a href="https://aint.app/" rel="noopener">AINT ↗</a><a href="https://calgaryelectricians.ca/" rel="noopener">CalgaryElectricians.ca ↗</a><a href="mailto:info@hause.ca">info@hause.ca</a></nav>
   </div>
   <div class="wrap foot__base"><span>© <span id="yr">2026</span> HAUSE. All rights reserved.</span><span>The 3D house and the six section drawings on this page are built entirely in code. Service availability and provider credentials are confirmed for each request.</span></div>
 </footer>
 
-<a class="dock" href="#request">Get matched with a vetted pro <span aria-hidden="true">↗</span></a>
+<a class="dock" href="#request">Get Pro Help <span aria-hidden="true">↗</span></a>
 
 <script type="application/json" id="liveData">["200amppanel.ca","aluminumwiring.ca","aluminumwiring.com","asbestosis.ca","asbestossampling.ca","asbestostest.ca","atticfrost.com","basementradon.ca","basementwiring.ca","bathroomrenovationcost.ca","breakerpanel.ca","burstpipe.ca","burstpipes.ca","calgaryasbestos.ca","calgarycommercialelectrician.ca","calgaryductcleaning.ca","calgaryelectricians.ca","calgaryexcavators.com","calgaryfirewood.ca","calgaryhomeinspector.ca","calgaryhomepainting.ca","calgarylawncare.ca","calgarymaids.ca","calgarymovingguide.ca","calgaryplumbinginstallation.com","calgaryradon.ca","calgaryradoninspection.ca","calgaryroofers.ca","calgarysewer.ca","calgarysewer.com","calgarysewerline.ca","calgarysewerreplacement.ca","calgarysewerreplacement.com","calgarysewers.ca","calgarysewers.com","commercialsewer.ca","compositedecking.ca","condoinspections.ca","condosinspections.com","controlpanels.ca","crackedfoundations.ca","demolishing.ca","disastercleanup.ca","drainaugering.ca","edmontonradon.com","electricalbillcalculator.com","electricalinspections.ca","electricalpanelreplacement.ca","electricalpanels.ca","electricalpanelupgrade.ca","electricalrepair.ca","electricalwiring.ca","electricbill.ca","electricitybill.ca","evchargerinstallation.ca","firerestoration.ca","firesprinklers.ca","hazmatcleaning.ca","hoas.ca","homeai.ca","homecheckup.ca","homecosts.ca","hottubwiring.ca","hotwatertank.ca","housewiring.ca","houstonpanelupgrade.com","hydrojetting.ca","hydroseeders.ca","hydroseedingalberta.ca","hydroseedingalberta.com","hydroseedingcalgary.ca","hydroseedingcalgary.com","industrialelectrician.ca","industrialrefrigeration.ca","installing.ca","installwaterheaters.com","junkhaulers.ca","kelownaplumbers.ca","kelownaplumbing.ca","langleyplumber.ca","luxurycleaners.ca","maintaining.ca","movingquote.ca","newsewerline.ca","newsewerlines.com","oldhouses.ca","pipebursting.ca","pipecleaning.ca","plumbersnearme.ca","polybutylene.ca","polyjacking.ca","propanetanks.ca","radonabatement.ca","radondetectors.ca","radonfan.ca","radoninspectors.ca","radonlab.ca","radonmap.ca","radonrisk.ca","radonspecialists.ca","radonsystem.ca","radonventilation.ca","removing.ca","replacefurnace.ca","replacewindows.ca","replaceyourfurnace.com","replacing.ca","residentialpermitting.com","roofingcostcalculator.ca","roofinsulation.ca","roofventilation.ca","rootremoval.ca","sewagecleanup.ca","sewercleaners.ca","sewerexperts.ca","sewerinspector.ca","sewerinspectors.ca","sewerinstall.com","sewerjetting.ca","sewerquotes.com","sewerrelining.ca","sewerreplacement.ca","sewerreplacements.ca","sewerroots.ca","sewers.ca","sewerscope.ca","smokedamage.ca","solarinstaller.ca","structuralrepair.ca","tanklessinstallation.ca","trenchlesssewer.ca","trenchlesssewerrepair.ca","trimwork.ca","upgrading.ca","vinylfloors.ca","washeranddryersets.ca","watermainreplacement.ca","watertanks.ca","weepingtilerepair.ca","whatisasbestos.ca","whatisradon.ca","yycplumber.com"]</script>
 <script src="assets/stage.js" defer></script>
@@ -842,5 +858,10 @@
 <script src="assets/journeys.js" defer></script>
 <script src="assets/lifespan.js" defer></script>
 <script src="assets/form-steps.js" defer></script>
+<script src="assets/search-engine.js" defer></script>
+<script>
+  fetch("data/search-index.json").then((r) => r.json()).then((idx) => { window.HAUSE_SEARCH_INDEX = idx; }).catch(() => {});
+</script>
+<script src="assets/site-chrome.js" defer></script>
 
 </body></html>

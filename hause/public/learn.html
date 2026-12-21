@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-CA" data-palette="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teach me about homes · HAUSE</title>
+<meta name="description" content="Structured HAUSE lessons, interactive 3D experiments, house anatomy and a plain-language glossary.">
+<link rel="canonical" href="https://hause.ca/learn">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/hause.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/phase1.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="p1-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar is-solid">
+  <div class="bar__in">
+    <a class="brand" href="./" aria-label="HAUSE home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 50 32 13l19 37" fill="none" stroke="#ece6da" stroke-width="7"/><rect x="28" y="34" width="8" height="8" fill="var(--ember)"/></svg><span class="word" aria-hidden="true">H<b>A</b>USE</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="search.html">Search</a>
+      <a href="wrong.html">Something is wrong</a>
+      <a href="buying.html">Buying</a>
+      <a href="building.html">Building</a>
+      <a href="own.html">Owning</a>
+      <a href="learn.html" class="is-here" aria-current="page">Learn</a>
+    </nav>
+    <a class="btn btn--sm" href="./#request">Get Pro Help <span aria-hidden="true">↗</span></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+  </div>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <a href="search.html">Search</a><a href="wrong.html">Something is wrong</a><a href="buying.html">I'm buying a home</a><a href="building.html">I'm building a home</a><a href="own.html">I own a home</a><a href="learn.html">Teach me about homes</a><a href="./#request">Get Pro Help</a>
+  </div>
+</header>
+<main id="main" class="p1-main wrap">
+  <p class="eyebrow"><span class="code">05</span> Teach me about homes</p>
+  <h1>Where do I start?</h1>
+  <p class="p1-lead">New owners and curious owners can start with shut-offs, then the 3D model, then a lesson on one machine.</p>
+  <div class="p1-list">
+    <a href="model.html#guide-moved-in"><span class="p1-k">Start here</span><b>Just moved in: eight things to find</b><small>The first lesson for a new homeowner.</small></a>
+    <a href="learn/basement-water.html"><span class="p1-k">Learning path</span><b>Basement water and grading</b><small>The nine-step unified flow.</small></a>
+    <a href="model.html"><span class="p1-k">3D anatomy</span><b>How a house works</b><small>Sixteen systems, guides, hazards and glossary.</small></a>
+    <a href="lessons/furnace-he.html"><span class="p1-k">Lesson</span><b>High-efficiency furnace</b><small>Interactive cutaway with a live model.</small></a>
+    <a href="lessons/sump-pump.html"><span class="p1-k">Experiment</span><b>Sump pump</b><small>Change inflow and a blocked line, then watch the pit.</small></a>
+    <a href="lessons/electrical-panel.html"><span class="p1-k">Lesson</span><b>Electrical panel</b><small>How power splits into circuits.</small></a>
+    <a href="model.html#mdlGlossIn"><span class="p1-k">Glossary</span><b>What the trades mean</b><small>Plain-language terms on the model page.</small></a>
+    <a href="./#systems"><span class="p1-k">Story</span><b>Every system, traced</b><small>Power, water, air, radon and heat loss on the home page.</small></a>
+  </div>
+</main>
+<footer class="foot"><div class="wrap foot__in"><div class="foot__brand"><span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span><p>Understand the house first. Get a pro when the job needs one.</p></div><nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="learn/basement-water.html">Basement water path</a><a href="./#request">Get Pro Help</a></nav></div></footer>
+<script src="assets/site-chrome.js"></script>
+<script>
+  const btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
+  if (btn && panel) btn.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+</script>
+</body>
+</html>

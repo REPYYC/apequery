@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-CA" data-palette="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I'm building a home · HAUSE</title>
+<meta name="description" content="New-build craft: foundations, framing, grading and how a Calgary house goes together.">
+<link rel="canonical" href="https://hause.ca/building">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/hause.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/phase1.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="p1-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar is-solid">
+  <div class="bar__in">
+    <a class="brand" href="./" aria-label="HAUSE home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 50 32 13l19 37" fill="none" stroke="#ece6da" stroke-width="7"/><rect x="28" y="34" width="8" height="8" fill="var(--ember)"/></svg><span class="word" aria-hidden="true">H<b>A</b>USE</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="search.html">Search</a>
+      <a href="wrong.html">Something is wrong</a>
+      <a href="buying.html">Buying</a>
+      <a href="building.html" class="is-here" aria-current="page">Building</a>
+      <a href="own.html">Owning</a>
+      <a href="learn.html">Learn</a>
+    </nav>
+    <a class="btn btn--sm" href="./#request">Get Pro Help <span aria-hidden="true">↗</span></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+  </div>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <a href="search.html">Search</a><a href="wrong.html">Something is wrong</a><a href="buying.html">I'm buying a home</a><a href="building.html">I'm building a home</a><a href="own.html">I own a home</a><a href="learn.html">Teach me about homes</a><a href="./#request">Get Pro Help</a>
+  </div>
+</header>
+<main id="main" class="p1-main wrap">
+  <p class="eyebrow"><span class="code">03</span> I'm building a home</p>
+  <h1>See the layers before they are covered.</h1>
+  <p class="p1-lead">Foundations, framing, grading and the 3D house story show how a new Calgary home is put together.</p>
+  <div class="p1-list">
+    <a href="./#explode"><span class="p1-k">3D story</span><b>Section through a Calgary home</b><small>Roof to slab, five layers of systems.</small></a>
+    <a href="model.html#structure"><span class="p1-k">3D model</span><b>Structure and framing</b><small>Beams, posts, and what not to cut.</small></a>
+    <a href="learn/basement-water.html"><span class="p1-k">Learning path</span><b>Grading and downspouts</b><small>The slope that keeps a new basement dry.</small></a>
+    <a href="model.html#guide-diy-grading"><span class="p1-k">Guide</span><b>Check the grading and downspouts</b><small>Calgary slope and 2 m discharge notes.</small></a>
+    <a href="lessons/wall-insulation.html"><span class="p1-k">3D lesson</span><b>Outside wall layers</b><small>What sits behind the siding.</small></a>
+    <a href="calgary.html"><span class="p1-k">Calgary</span><b>Permits and city rules</b><small>Who looks after water, sewer and paperwork.</small></a>
+  </div>
+</main>
+<footer class="foot"><div class="wrap foot__in"><div class="foot__brand"><span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span><p>Understand the house first. Get a pro when the job needs one.</p></div><nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="learn/basement-water.html">Grading path</a><a href="./#request">Get Pro Help</a></nav></div></footer>
+<script src="assets/site-chrome.js"></script>
+<script>
+  const btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
+  if (btn && panel) btn.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+</script>
+</body>
+</html>

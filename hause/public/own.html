@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-CA" data-palette="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I own a home · HAUSE</title>
+<meta name="description" content="Seasonal Calgary maintenance, systems overview, 3D house tour and repair guides for owners.">
+<link rel="canonical" href="https://hause.ca/own">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/hause.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/phase1.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="p1-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar is-solid">
+  <div class="bar__in">
+    <a class="brand" href="./" aria-label="HAUSE home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 50 32 13l19 37" fill="none" stroke="#ece6da" stroke-width="7"/><rect x="28" y="34" width="8" height="8" fill="var(--ember)"/></svg><span class="word" aria-hidden="true">H<b>A</b>USE</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="search.html">Search</a>
+      <a href="wrong.html">Something is wrong</a>
+      <a href="buying.html">Buying</a>
+      <a href="building.html">Building</a>
+      <a href="own.html" class="is-here" aria-current="page">Owning</a>
+      <a href="learn.html">Learn</a>
+    </nav>
+    <a class="btn btn--sm" href="./#request">Get Pro Help <span aria-hidden="true">↗</span></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+  </div>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <a href="search.html">Search</a><a href="wrong.html">Something is wrong</a><a href="buying.html">I'm buying a home</a><a href="building.html">I'm building a home</a><a href="own.html">I own a home</a><a href="learn.html">Teach me about homes</a><a href="./#request">Get Pro Help</a>
+  </div>
+</header>
+<main id="main" class="p1-main wrap">
+  <p class="eyebrow"><span class="code">04</span> I own a home</p>
+  <h1>Look after the house a season at a time.</h1>
+  <p class="p1-lead">Calgary weather is hard on roofs, grading and mechanical rooms. Start with the 3D tour or a repair guide.</p>
+  <div class="p1-list">
+    <a href="learn/basement-water.html"><span class="p1-k">Learning path</span><b>Basement water and grading</b><small>The flagship owner path, including a printable action plan.</small></a>
+    <a href="model.html"><span class="p1-k">3D tour</span><b>How a house works</b><small>Switch systems and follow a guide through the model.</small></a>
+    <a href="./"><span class="p1-k">Story</span><b>3D house tour on the home page</b><small>Scroll the Calgary house from street to below grade.</small></a>
+    <a href="model.html#guide-before-winter"><span class="p1-k">Seasonal</span><b>Before winter: an autumn check</b><small>Filter, vents, hoses, eavestroughs, CO alarms.</small></a>
+    <a href="model.html#guide-storm"><span class="p1-k">Seasonal</span><b>Before a storm or spring melt</b><small>Downspouts, grading, sump, backwater valve.</small></a>
+    <a href="calgary.html"><span class="p1-k">Calgary</span><b>What this climate does to a house</b><small>Chinooks, hail, deep cold and melt.</small></a>
+    <a href="model.html#guide-diy-grading"><span class="p1-k">Repair guide</span><b>Grading and downspouts</b><small>A one-hour spring check.</small></a>
+  </div>
+</main>
+<footer class="foot"><div class="wrap foot__in"><div class="foot__brand"><span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span><p>Understand the house first. Get a pro when the job needs one.</p></div><nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="learn/basement-water.html">Basement water path</a><a href="./#request">Get Pro Help</a></nav></div></footer>
+<script src="assets/site-chrome.js"></script>
+<script>
+  const btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
+  if (btn && panel) btn.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+</script>
+</body>
+</html>

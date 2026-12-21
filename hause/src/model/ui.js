@@ -340,11 +340,22 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     if (!words.length) { hits = index.filter((x) => x.kind === "Guide").slice(0, 5).concat(index.filter((x) => x.kind === "Hazard").slice(0, 4), index.filter((x) => x.kind === "System").slice(1, 4), index.filter((x) => x.kind === "Lesson").slice(0, 3)); }
     else {
       const rank = { Guide: 3, System: 4, Type: 3, Step: 1, Term: 2, Hazard: 4, Lesson: 5 }, seen = new Set();
-      hits = index.map((x) => { let s = 0; for (const w of words) { if (x.lt.startsWith(w)) s += 9; else if (x.lt.includes(w)) s += 6; else if (x.lx.includes(w)) s += 2; else return null; } return { x, s: s + rank[x.kind] }; })
-        .filter(Boolean).sort((a, b) => b.s - a.s).map((h) => h.x).filter((x) => { const k = x.kind + x.title; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 14);
+      const score = (x, needAll) => {
+        let s = 0, matched = 0;
+        for (const w of words) {
+          if (x.lt.startsWith(w)) { s += 9; matched++; }
+          else if (x.lt.includes(w)) { s += 6; matched++; }
+          else if (x.lx.includes(w)) { s += 2; matched++; }
+          else if (needAll) return null;
+        }
+        return matched ? { x, s: s + rank[x.kind] } : null;
+      };
+      hits = index.map((x) => score(x, true)).filter(Boolean);
+      if (!hits.length) hits = index.map((x) => score(x, false)).filter(Boolean);
+      hits = hits.sort((a, b) => b.s - a.s).map((h) => h.x).filter((x) => { const k = x.kind + x.title; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 14);
     }
     sel = 0;
-    palOut.innerHTML = hits.length ? hits.map((x, i) => `<li role="option" id="mdlHit${i}" data-i="${i}" aria-selected="${i === 0}"><b>${esc(x.kind)}</b><span><strong>${esc(x.title)}</strong><em>${esc(x.sub.length > 110 ? x.sub.slice(0, 108) + "…" : x.sub)}</em></span></li>`).join("") : `<li class="mdl-pal__none">Nothing matches “${esc(q)}”. Try a part, a symptom or a term, such as filter, sump or R-value.</li>`;
+    palOut.innerHTML = hits.length ? hits.map((x, i) => `<li role="option" id="mdlHit${i}" data-i="${i}" aria-selected="${i === 0}"><b>${esc(x.kind)}</b><span><strong>${esc(x.title)}</strong><em>${esc(x.sub.length > 110 ? x.sub.slice(0, 108) + "…" : x.sub)}</em></span></li>`).join("") : `<li class="mdl-pal__none">No model part matches “${esc(q)}”. <a href="search.html?q=${encodeURIComponent(q)}">Search the whole HAUSE site</a>.</li>`;
     palIn.setAttribute("aria-activedescendant", hits.length ? "mdlHit0" : "");
   }
   function pick(i) { const h = hits[i]; if (!h) return; closeSearch(); h.run(); }

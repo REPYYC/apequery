@@ -1,0 +1,634 @@
+[
+  {
+    "id": "learn-basement",
+    "kind": "Learning path",
+    "title": "Basement water and foundation grading",
+    "sub": "Nine-step path: triage, 3D, photos, grading simulator, narration, costs, quiz, action plan.",
+    "href": "learn/basement-water.html",
+    "text": "basement water wet basement grading downspout foundation flood sump slope drainage",
+    "tags": [
+      "basement",
+      "water",
+      "grading",
+      "flood",
+      "downspout"
+    ],
+    "boost": 6
+  },
+  {
+    "id": "start-here",
+    "kind": "Start here",
+    "title": "Where do I start?",
+    "sub": "New owners: find shut-offs, then choose a path.",
+    "href": "learn.html",
+    "text": "start here where do i start new homeowner first time homeowner just moved in",
+    "tags": [
+      "start",
+      "homeowner",
+      "new"
+    ],
+    "boost": 5
+  },
+  {
+    "id": "moved-in",
+    "kind": "Guide",
+    "title": "Just moved in: eight things to find",
+    "sub": "Shut-offs, panel, filter, sump, attic hatch, radon test.",
+    "href": "model.html#guide-moved-in",
+    "text": "new homeowner first time homeowner just moved in start here shut off",
+    "tags": [
+      "homeowner",
+      "start"
+    ],
+    "boost": 4
+  },
+  {
+    "id": "emergency-guide",
+    "kind": "Guide",
+    "title": "In an emergency: what to shut off",
+    "sub": "Water, gas, electricity and sewage.",
+    "href": "model.html#guide-emergency",
+    "text": "emergency shut off gas water electrical sewage",
+    "tags": [
+      "emergency",
+      "shutoff"
+    ],
+    "boost": 4
+  },
+  {
+    "id": "wrong-page",
+    "kind": "Intention",
+    "title": "Something is wrong",
+    "sub": "Urgent triage, symptom search, safety checks and shut-offs.",
+    "href": "wrong.html",
+    "text": "something is wrong emergency urgent symptom",
+    "boost": 3
+  },
+  {
+    "id": "buying-page",
+    "kind": "Intention",
+    "title": "I'm buying a home",
+    "sub": "Pre-purchase walkthroughs, inspection stops, red flags.",
+    "href": "buying.html",
+    "text": "buying home inspection older home",
+    "boost": 2
+  },
+  {
+    "id": "building-page",
+    "kind": "Intention",
+    "title": "I'm building a home",
+    "sub": "Foundations, framing, grading and new-build craft.",
+    "href": "building.html",
+    "text": "building new home construction foundation framing grading",
+    "boost": 2
+  },
+  {
+    "id": "own-page",
+    "kind": "Intention",
+    "title": "I own a home",
+    "sub": "Seasonal Calgary maintenance, systems, 3D tour, repairs.",
+    "href": "own.html",
+    "text": "own homeowner maintenance calgary seasonal",
+    "boost": 2
+  },
+  {
+    "id": "learn-page",
+    "kind": "Intention",
+    "title": "Teach me about homes",
+    "sub": "Lessons, 3D anatomy, glossary.",
+    "href": "learn.html",
+    "text": "teach learn courses lessons glossary experiments",
+    "boost": 2
+  },
+  {
+    "id": "hz-co",
+    "kind": "Hazard",
+    "title": "Carbon monoxide",
+    "sub": "A CO alarm, headaches that ease outside, or a lazy yellow flame.",
+    "href": "model.html#hazard-carbon-monoxide",
+    "text": "carbon monoxide co alarm detector going off furnace",
+    "tags": [
+      "co",
+      "carbon",
+      "monoxide",
+      "alarm"
+    ],
+    "emergency": "co",
+    "boost": 8
+  },
+  {
+    "id": "hz-gas",
+    "kind": "Hazard",
+    "title": "Gas leaks",
+    "sub": "Rotten-egg smell, hissing, or a furnace that smells like gas.",
+    "href": "model.html#hazard-gas-leak",
+    "text": "gas leak smell gas furnace smells like gas rotten egg",
+    "tags": [
+      "gas",
+      "leak",
+      "smell"
+    ],
+    "emergency": "gas",
+    "boost": 8
+  },
+  {
+    "id": "hz-fire",
+    "kind": "Hazard",
+    "title": "House fires",
+    "sub": "Smoke, sparks, warm outlets, burning smell.",
+    "href": "model.html#hazard-house-fire",
+    "text": "smoke outlet sparking outlet burning smell electrical fire",
+    "tags": [
+      "smoke",
+      "spark",
+      "outlet",
+      "burning"
+    ],
+    "emergency": "electrical",
+    "boost": 7
+  },
+  {
+    "id": "hz-flood",
+    "kind": "Hazard",
+    "title": "Basement flooding",
+    "sub": "Water through the foundation, window wells or floor-wall joint.",
+    "href": "model.html#hazard-basement-flood",
+    "text": "basement flooding flood water basement wet",
+    "tags": [
+      "basement",
+      "flood",
+      "water"
+    ],
+    "emergency": "flood",
+    "boost": 6
+  },
+  {
+    "id": "hz-leaks",
+    "kind": "Hazard",
+    "title": "Leaks and burst hoses",
+    "sub": "Washer hose, water heater, supply line.",
+    "href": "model.html#hazard-leaks",
+    "text": "burst pipe leak leaking water major leak",
+    "tags": [
+      "leak",
+      "burst",
+      "pipe"
+    ],
+    "emergency": "flood",
+    "boost": 5
+  },
+  {
+    "id": "hz-frozen",
+    "kind": "Hazard",
+    "title": "Frozen and burst pipes",
+    "sub": "A pipe freezes, then splits when it thaws.",
+    "href": "model.html#hazard-frozen-pipes",
+    "text": "burst pipe frozen pipe no water winter",
+    "tags": [
+      "burst",
+      "pipe",
+      "frozen"
+    ],
+    "boost": 5
+  },
+  {
+    "id": "hz-ice",
+    "kind": "Hazard",
+    "title": "Ice dams",
+    "sub": "Ice at the roof edge that backs meltwater under the shingles.",
+    "href": "model.html#hazard-ice-dams",
+    "text": "ice dam icicles roof edge",
+    "tags": [
+      "ice",
+      "dam"
+    ],
+    "boost": 6
+  },
+  {
+    "id": "hz-hail",
+    "kind": "Hazard",
+    "title": "Hail damage",
+    "sub": "Dented vents, granules at the downspouts, bruised shingles.",
+    "href": "model.html#hazard-hail",
+    "text": "hail damage storm roof",
+    "tags": [
+      "hail"
+    ],
+    "boost": 6
+  },
+  {
+    "id": "hz-overland",
+    "kind": "Hazard",
+    "title": "Overland flooding",
+    "sub": "Surface water from melt or storms entering the house.",
+    "href": "model.html#hazard-overland-flood",
+    "text": "flooding overland flood basement water",
+    "tags": [
+      "flood"
+    ],
+    "boost": 4
+  },
+  {
+    "id": "hz-foundation",
+    "kind": "Hazard",
+    "title": "Foundation cracks and movement",
+    "sub": "Cracks, bowing walls, water at the foundation.",
+    "href": "model.html#hazard-foundation",
+    "text": "foundation crack grading basement water",
+    "tags": [
+      "foundation"
+    ],
+    "boost": 3
+  },
+  {
+    "id": "g-water",
+    "kind": "Guide",
+    "title": "Water on the basement floor",
+    "sub": "Six checks: drain, plumbing, surface water, crack, joint, condensation.",
+    "href": "model.html#guide-water-on-floor",
+    "text": "basement water wet basement flood sump",
+    "tags": [
+      "basement",
+      "water"
+    ],
+    "boost": 6
+  },
+  {
+    "id": "g-noheat",
+    "kind": "Guide",
+    "title": "The furnace is not heating",
+    "sub": "Seven checks when the house has no heat.",
+    "href": "model.html#guide-no-heat",
+    "text": "no heat winter furnace not heating cold house",
+    "tags": [
+      "heat",
+      "furnace",
+      "winter"
+    ],
+    "boost": 6
+  },
+  {
+    "id": "g-breaker",
+    "kind": "Guide",
+    "title": "A breaker keeps tripping",
+    "sub": "Overload, GFCI, old wiring, burning smell.",
+    "href": "model.html#guide-breaker-trips",
+    "text": "breaker keeps tripping trip panel electrical",
+    "tags": [
+      "breaker",
+      "trip"
+    ],
+    "boost": 6
+  },
+  {
+    "id": "g-ice",
+    "kind": "Guide",
+    "title": "Icicles and ice at the roof edge",
+    "sub": "Ice dams and attic heat loss.",
+    "href": "model.html#guide-ice-on-roof",
+    "text": "ice dam icicles roof",
+    "tags": [
+      "ice"
+    ],
+    "boost": 4
+  },
+  {
+    "id": "g-smell",
+    "kind": "Guide",
+    "title": "A smell you cannot place",
+    "sub": "Gas, sewer, mould, electrical burning.",
+    "href": "model.html#guide-strange-smell",
+    "text": "smell gas burning smell outlet",
+    "tags": [
+      "smell"
+    ],
+    "boost": 4
+  },
+  {
+    "id": "g-storm",
+    "kind": "Guide",
+    "title": "Before a big storm or the spring melt",
+    "sub": "Downspouts, grading, sump, backwater valve.",
+    "href": "model.html#guide-storm",
+    "text": "storm melt basement water grading downspout sump",
+    "tags": [
+      "storm"
+    ],
+    "boost": 3
+  },
+  {
+    "id": "g-grading",
+    "kind": "Guide",
+    "title": "Check the grading and downspouts",
+    "sub": "DIY: extend downspouts 2 m, slope soil away from the wall.",
+    "href": "model.html#guide-diy-grading",
+    "text": "grading downspout slope foundation basement water",
+    "tags": [
+      "grading",
+      "downspout"
+    ],
+    "boost": 5
+  },
+  {
+    "id": "g-older",
+    "kind": "Guide",
+    "title": "Buying an older home: what to look at",
+    "sub": "Inspection stops and red flags on houses built before about 1990.",
+    "href": "model.html#guide-older-home",
+    "text": "buying inspection older home first time homeowner",
+    "tags": [
+      "buying"
+    ],
+    "boost": 3
+  },
+  {
+    "id": "g-winter",
+    "kind": "Guide",
+    "title": "Before winter: an autumn check",
+    "sub": "Filter, vents, hoses, eavestroughs, CO alarms.",
+    "href": "model.html#guide-before-winter",
+    "text": "winter no heat maintenance calgary",
+    "tags": [
+      "winter"
+    ],
+    "boost": 2
+  },
+  {
+    "id": "m-wet",
+    "kind": "3D model",
+    "title": "Wet basement in the 3D house",
+    "sub": "See surface water, cracks and the floor-wall joint.",
+    "href": "model.html#drainage--wet-basement",
+    "text": "basement water 3d model wet basement grading",
+    "tags": [
+      "basement",
+      "3d"
+    ],
+    "boost": 4
+  },
+  {
+    "id": "m-sump",
+    "kind": "3D model",
+    "title": "Sump pump and drainage",
+    "sub": "How groundwater is collected and pumped out.",
+    "href": "model.html#drainage--rain",
+    "text": "sump pump failed drainage rain",
+    "tags": [
+      "sump"
+    ],
+    "boost": 5
+  },
+  {
+    "id": "m-gas",
+    "kind": "3D model",
+    "title": "Gas meter and house piping",
+    "sub": "Where gas enters and where the shut-off sits.",
+    "href": "model.html#gas--gas",
+    "text": "gas meter shut off smell gas",
+    "tags": [
+      "gas"
+    ],
+    "boost": 3
+  },
+  {
+    "id": "m-panel",
+    "kind": "3D model",
+    "title": "Electrical panel",
+    "sub": "Main breaker, circuits, tripping.",
+    "href": "model.html#electrical--grid",
+    "text": "breaker panel outlet smoke",
+    "tags": [
+      "electrical"
+    ],
+    "boost": 3
+  },
+  {
+    "id": "m-furnace",
+    "kind": "3D model",
+    "title": "High-efficiency furnace",
+    "sub": "How the furnace heats the house.",
+    "href": "model.html#heating--furnace-he",
+    "text": "furnace heat winter no heat",
+    "tags": [
+      "furnace"
+    ],
+    "boost": 3
+  },
+  {
+    "id": "lesson-sump",
+    "kind": "3D lesson",
+    "title": "How a sump pump keeps a basement dry",
+    "sub": "Cutaway lesson with a live water-balance model.",
+    "href": "lessons/sump-pump.html",
+    "text": "sump pump failed basement water flood",
+    "tags": [
+      "sump"
+    ],
+    "boost": 5
+  },
+  {
+    "id": "lesson-furnace-he",
+    "kind": "3D lesson",
+    "title": "High-efficiency furnace",
+    "sub": "Interactive cutaway lesson",
+    "href": "lessons/furnace-he.html",
+    "text": "furnace heat no heat winter gas",
+    "tags": [
+      "furnace he"
+    ]
+  },
+  {
+    "id": "lesson-gas-meter",
+    "kind": "3D lesson",
+    "title": "Gas meter and house gas piping",
+    "sub": "Interactive cutaway lesson",
+    "href": "lessons/gas-meter.html",
+    "text": "gas leak smell gas meter",
+    "tags": [
+      "gas meter"
+    ]
+  },
+  {
+    "id": "lesson-electrical-panel",
+    "kind": "3D lesson",
+    "title": "Electrical panel",
+    "sub": "Interactive cutaway lesson",
+    "href": "lessons/electrical-panel.html",
+    "text": "breaker tripping outlet smoke panel",
+    "tags": [
+      "electrical panel"
+    ]
+  },
+  {
+    "id": "lesson-frozen-pipe",
+    "kind": "3D lesson",
+    "title": "Frozen water pipe",
+    "sub": "Interactive cutaway lesson",
+    "href": "lessons/frozen-pipe.html",
+    "text": "burst pipe frozen winter",
+    "tags": [
+      "frozen pipe"
+    ]
+  },
+  {
+    "id": "lesson-ice-dam",
+    "kind": "3D lesson",
+    "title": "Ice dam at the eave",
+    "sub": "Interactive cutaway lesson",
+    "href": "lessons/ice-dam.html",
+    "text": "ice dam icicles",
+    "tags": [
+      "ice dam"
+    ]
+  },
+  {
+    "id": "lesson-leak-shutoff",
+    "kind": "3D lesson",
+    "title": "Leak sensors and automatic shutoff",
+    "sub": "Interactive cutaway lesson",
+    "href": "lessons/leak-shutoff.html",
+    "text": "burst pipe leak shutoff",
+    "tags": [
+      "leak shutoff"
+    ]
+  },
+  {
+    "id": "lesson-backwater-valve",
+    "kind": "3D lesson",
+    "title": "Backwater valve",
+    "sub": "Interactive cutaway lesson",
+    "href": "lessons/backwater-valve.html",
+    "text": "basement flood sewer backup",
+    "tags": [
+      "backwater valve"
+    ]
+  },
+  {
+    "id": "ask-co",
+    "kind": "Ask Dusko",
+    "title": "The CO alarm is going off. What do I do first?",
+    "sub": "Get out, call 911 from outside, do not go back in.",
+    "href": "model.html#hazard-carbon-monoxide",
+    "text": "co alarm going off carbon monoxide ask dusko",
+    "tags": [
+      "co",
+      "alarm"
+    ],
+    "emergency": "co",
+    "boost": 7
+  },
+  {
+    "id": "ask-gas",
+    "kind": "Ask Dusko",
+    "title": "The furnace smells like gas. Should I look for the leak?",
+    "sub": "No. Leave, do not spark anything, call from outside.",
+    "href": "model.html#hazard-gas-leak",
+    "text": "furnace smells like gas smell gas gas leak ask dusko",
+    "tags": [
+      "gas"
+    ],
+    "emergency": "gas",
+    "boost": 7
+  },
+  {
+    "id": "ask-outlet",
+    "kind": "Ask Dusko",
+    "title": "There is smoke or a burning smell at an outlet.",
+    "sub": "Keep away, cut power from a dry place if you can, call for help if there is smoke or fire.",
+    "href": "model.html#guide-breaker-trips",
+    "text": "smoke outlet sparking burning smell ask dusko",
+    "tags": [
+      "outlet"
+    ],
+    "emergency": "electrical",
+    "boost": 6
+  },
+  {
+    "id": "ask-start",
+    "kind": "Ask Dusko",
+    "title": "I just bought my first house. Where do I start?",
+    "sub": "Find the water, gas and electrical shut-offs this week.",
+    "href": "model.html#guide-moved-in",
+    "text": "new homeowner first time start here ask dusko",
+    "tags": [
+      "homeowner",
+      "start"
+    ],
+    "boost": 5
+  },
+  {
+    "id": "ask-basement",
+    "kind": "Ask Dusko",
+    "title": "Why does water show up in the basement after rain?",
+    "sub": "Most of it is roof and surface water that was never led away from the wall.",
+    "href": "learn/basement-water.html",
+    "text": "basement water grading downspout ask dusko",
+    "tags": [
+      "basement"
+    ],
+    "boost": 5
+  },
+  {
+    "id": "ask-sump",
+    "kind": "Ask Dusko",
+    "title": "The sump pump failed in a storm. What now?",
+    "sub": "Stay out of water near electricity, then check power, float and discharge.",
+    "href": "lessons/sump-pump.html",
+    "text": "sump pump failed ask dusko",
+    "tags": [
+      "sump"
+    ],
+    "boost": 4
+  },
+  {
+    "id": "ask-heat",
+    "kind": "Ask Dusko",
+    "title": "There is no heat and it is winter.",
+    "sub": "Check the thermostat, filter, switch and breaker before calling.",
+    "href": "model.html#guide-no-heat",
+    "text": "no heat winter furnace ask dusko",
+    "tags": [
+      "heat"
+    ],
+    "boost": 4
+  },
+  {
+    "id": "ask-hail",
+    "kind": "Ask Dusko",
+    "title": "Hail hit the roof. Do I climb up to look?",
+    "sub": "No. Photograph from the ground and call the insurer before a contractor.",
+    "href": "model.html#hazard-hail",
+    "text": "hail damage ask dusko",
+    "tags": [
+      "hail"
+    ],
+    "boost": 4
+  },
+  {
+    "id": "calgary",
+    "kind": "Calgary",
+    "title": "Calgary houses, decade by decade",
+    "sub": "What the year built, chinooks, hail and melt mean for this house.",
+    "href": "calgary.html",
+    "text": "calgary maintenance hail chinook new homeowner",
+    "boost": 1
+  },
+  {
+    "id": "model",
+    "kind": "3D model",
+    "title": "How a house works",
+    "sub": "Interactive 3D model, guides, hazards, glossary.",
+    "href": "model.html",
+    "text": "3d model house tour anatomy glossary",
+    "boost": 1
+  },
+  {
+    "id": "help",
+    "kind": "Pro help",
+    "title": "Get Pro Help",
+    "sub": "One request, matched with a vetted local pro.",
+    "href": "./#request",
+    "text": "get pro help service request matched",
+    "boost": 0
+  }
+]

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-CA" data-palette="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I'm buying a home · HAUSE</title>
+<meta name="description" content="Pre-purchase walkthroughs, inspection stops, red flags and Ask Dusko questions for Calgary buyers.">
+<link rel="canonical" href="https://hause.ca/buying">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/hause.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/phase1.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="p1-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar is-solid">
+  <div class="bar__in">
+    <a class="brand" href="./" aria-label="HAUSE home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 50 32 13l19 37" fill="none" stroke="#ece6da" stroke-width="7"/><rect x="28" y="34" width="8" height="8" fill="var(--ember)"/></svg><span class="word" aria-hidden="true">H<b>A</b>USE</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="search.html">Search</a>
+      <a href="wrong.html">Something is wrong</a>
+      <a href="buying.html" class="is-here" aria-current="page">Buying</a>
+      <a href="building.html">Building</a>
+      <a href="own.html">Owning</a>
+      <a href="learn.html">Learn</a>
+    </nav>
+    <a class="btn btn--sm" href="./#request">Get Pro Help <span aria-hidden="true">↗</span></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+  </div>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <a href="search.html">Search</a><a href="wrong.html">Something is wrong</a><a href="buying.html">I'm buying a home</a><a href="building.html">I'm building a home</a><a href="own.html">I own a home</a><a href="learn.html">Teach me about homes</a><a href="./#request">Get Pro Help</a>
+  </div>
+</header>
+<main id="main" class="p1-main wrap">
+  <p class="eyebrow"><span class="code">02</span> I'm buying a home</p>
+  <h1>Walk the house with a list, not a guess.</h1>
+  <p class="p1-lead">Use the older-home guide, Calgary decade notes, and the 3D model to see what an inspector is looking at.</p>
+  <div class="p1-list">
+    <a href="model.html#guide-older-home"><span class="p1-k">Guide</span><b>Buying an older home</b><small>Nine stops on houses built before about 1990.</small></a>
+    <a href="model.html#guide-moved-in"><span class="p1-k">Guide</span><b>Just moved in: eight things to find</b><small>The shut-offs every later repair starts from.</small></a>
+    <a href="calgary.html"><span class="p1-k">Calgary</span><b>Houses, decade by decade</b><small>Pipes, wiring and weather by the year built.</small></a>
+    <a href="model.html#hazard-foundation"><span class="p1-k">Red flag</span><b>Foundation cracks and movement</b><small>What to photograph and when to call an engineer.</small></a>
+    <a href="model.html#hazard-hidden-materials"><span class="p1-k">Red flag</span><b>Asbestos and lead</b><small>Common in houses built before about 1990.</small></a>
+    <a href="search.html?q=first%20time%20homeowner"><span class="p1-k">Ask Dusko</span><b>First-time homeowner questions</b><small>Plain-English answers that open the matching guide.</small></a>
+    <a href="./#request"><span class="p1-k">Pro help</span><b>Book an inspection-related request</b><small>HAUSE matches a vetted local pro after you send one request.</small></a>
+  </div>
+</main>
+<footer class="foot"><div class="wrap foot__in"><div class="foot__brand"><span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span><p>Understand the house first. Get a pro when the job needs one.</p></div><nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="model.html#guide-older-home">Buying an older home</a><a href="./#request">Get Pro Help</a></nav></div></footer>
+<script src="assets/site-chrome.js"></script>
+<script>
+  const btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
+  if (btn && panel) btn.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-CA" data-palette="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Something is wrong · HAUSE</title>
+<meta name="description" content="Urgent home triage: gas, carbon monoxide, electrical smoke, water, no heat, and the shut-offs that stop a problem getting worse.">
+<link rel="canonical" href="https://hause.ca/wrong">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/hause.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/phase1.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="p1-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar is-solid">
+  <div class="bar__in">
+    <a class="brand" href="./" aria-label="HAUSE home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 50 32 13l19 37" fill="none" stroke="#ece6da" stroke-width="7"/><rect x="28" y="34" width="8" height="8" fill="var(--ember)"/></svg><span class="word" aria-hidden="true">H<b>A</b>USE</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="search.html">Search</a>
+      <a href="wrong.html" class="is-here" aria-current="page">Something is wrong</a>
+      <a href="buying.html">Buying</a>
+      <a href="building.html">Building</a>
+      <a href="own.html">Owning</a>
+      <a href="learn.html">Learn</a>
+    </nav>
+    <a class="btn btn--sm" href="./#request">Get Pro Help <span aria-hidden="true">↗</span></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+  </div>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <a href="search.html">Search</a><a href="wrong.html">Something is wrong</a><a href="buying.html">I'm buying a home</a><a href="building.html">I'm building a home</a><a href="own.html">I own a home</a><a href="learn.html">Teach me about homes</a><a href="./#request">Get Pro Help</a>
+  </div>
+</header>
+<main id="main" class="p1-main wrap">
+  <p class="eyebrow"><span class="code">01</span> Something is wrong</p>
+  <h1>Start with safety, then the symptom.</h1>
+  <p class="p1-lead">If anyone is in danger, call 911. For everything else, search in plain English or open the matching HAUSE guide.</p>
+  <form class="p1-hero-search" data-hause-search role="search">
+    <div class="p1-search">
+      <label class="sr" for="wrongQ">Search a symptom</label>
+      <input id="wrongQ" type="search" placeholder="No heat, breaker tripping, sump pump failed…">
+      <button type="submit">Search</button>
+    </div>
+  </form>
+  <div class="p1-list">
+    <a href="search.html?q=CO%20alarm%20going%20off"><span class="p1-k">Emergency</span><b>CO alarm going off</b><small>Get out, call 911 from outside.</small></a>
+    <a href="search.html?q=smell%20gas"><span class="p1-k">Emergency</span><b>Smell gas</b><small>Leave, do not spark anything, call from outside.</small></a>
+    <a href="search.html?q=sparking%20outlet"><span class="p1-k">Emergency</span><b>Smoke or sparks at an outlet</b><small>Keep away. Treat smoke or fire as 911.</small></a>
+    <a href="learn/basement-water.html"><span class="p1-k">Learning path</span><b>Basement water and grading</b><small>Triage, 3D, photos, simulator, costs, quiz, action plan.</small></a>
+    <a href="model.html#guide-emergency"><span class="p1-k">Guide</span><b>What to shut off</b><small>Water, gas, electricity, sewage.</small></a>
+    <a href="model.html#guide-no-heat"><span class="p1-k">Guide</span><b>The furnace is not heating</b><small>Seven checks before a winter service call.</small></a>
+    <a href="model.html#guide-breaker-trips"><span class="p1-k">Guide</span><b>A breaker keeps tripping</b><small>Overload, GFCI, and when to leave it off.</small></a>
+    <a href="lessons/sump-pump.html"><span class="p1-k">3D lesson</span><b>Sump pump failed</b><small>See the pit, float and discharge.</small></a>
+    <a href="model.html#hazard-hail"><span class="p1-k">Hazard</span><b>Hail damage</b><small>Photograph from the ground. Call the insurer first.</small></a>
+    <a href="model.html#hazard-ice-dams"><span class="p1-k">Hazard</span><b>Ice dam</b><small>Ice at the eaves backing water under the roof.</small></a>
+  </div>
+</main>
+<footer class="foot"><div class="wrap foot__in"><div class="foot__brand"><span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span><p>Understand the house first. Get a pro when the job needs one.</p></div><nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="learn/basement-water.html">Basement water path</a><a href="./#request">Get Pro Help</a></nav></div></footer>
+<script src="assets/site-chrome.js"></script>
+<script>
+  const btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
+  if (btn && panel) btn.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+</script>
+</body>
+</html>

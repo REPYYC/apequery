@@ -91,13 +91,41 @@
     if (!words.length) return null;
     const out = [];
     all.forEach((it) => {
-      const t = norm(it.title); let s = 0;
+      const t = norm(it.title); let s = 0, matched = 0;
       for (const w of words) {
-        if (t === w) s += 12; else if (t.startsWith(w)) s += 8; else if (t.includes(" " + w)) s += 6; else if (t.includes(w)) s += 4; else if (it.q.includes(w)) s += 1.5; else { s = 0; break; }
+        if (t === w) { s += 12; matched++; }
+        else if (t.startsWith(w)) { s += 8; matched++; }
+        else if (t.includes(" " + w)) { s += 6; matched++; }
+        else if (t.includes(w)) { s += 4; matched++; }
+        else if (it.q.includes(w)) { s += 1.5; matched++; }
       }
-      if (s > 0) out.push([s + it.boost * 0.6, it]);
+      if (matched) out.push([s + it.boost * 0.6, it]);
     });
-    return out.sort((a, b) => b[0] - a[0]).slice(0, 40).map((x) => x[1]);
+    const ranked = out.sort((a, b) => b[0] - a[0]).slice(0, 40).map((x) => x[1]);
+    const engine = window.HAUSE_SEARCH;
+    const index = window.HAUSE_SEARCH_INDEX;
+    if (engine && index) {
+      const site = engine.search(qs, index);
+      const extra = (site.results || []).map((it) => ({
+        kind: it.kind, title: it.title, sub: it.sub, href: it.href,
+        run: () => { location.href = it.href; }
+      }));
+      const seen = new Set(ranked.map((it) => it.title));
+      extra.forEach((it) => { if (!seen.has(it.title)) ranked.unshift(it); });
+      if (site.emergency) {
+        ranked.unshift({
+          kind: "Immediate safety",
+          title: site.emergency.title,
+          sub: "Open the safety steps first",
+          href: "search.html?q=" + encodeURIComponent(qs),
+          run: () => { location.href = "search.html?q=" + encodeURIComponent(qs); }
+        });
+      }
+    }
+    if (!ranked.length) {
+      ranked.push({ kind: "Search", title: "Search HAUSE", sub: "Open forgiving site search", run: () => { location.href = "search.html?q=" + encodeURIComponent(qs); } });
+    }
+    return ranked.slice(0, 40);
   }
 
   /* --------------------------------------------------------------- palette */
@@ -128,7 +156,7 @@
     shown = res === null ? START : res;
     sel = clamp(sel, 0, Math.max(0, shown.length - 1));
     list.innerHTML = shown.length ? shown.map((it, i) => `<li role="option" id="pal-${i}" aria-selected="${i === sel}" data-i="${i}"><span class="pal__k">${esc(it.kind)}</span><b>${esc(it.title)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : ""}${it.href ? '<em aria-hidden="true">↗</em>' : ""}</li>`).join("")
-      : `<li class="pal__none">Nothing matches “${esc(qIn.value)}” yet. Describe it on the request form and the intake team will route it. <button type="button" data-req>Request ↗</button></li>`;
+      : `<li class="pal__none">Nothing matched those exact words. <a href="search.html?q=${encodeURIComponent(qIn.value)}">Open site search</a> or describe it on the request form. <button type="button" data-req>Request ↗</button></li>`;
     qIn.setAttribute("aria-activedescendant", shown.length ? "pal-" + sel : "");
   }
   function move(d) { sel = clamp(sel + d, 0, shown.length - 1); $$("li", list).forEach((li, i) => li.setAttribute("aria-selected", String(i === sel))); const li = $(`#pal-${sel}`, list); if (li) li.scrollIntoView({ block: "nearest" }); qIn.setAttribute("aria-activedescendant", "pal-" + sel); }

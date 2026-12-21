@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-CA" data-palette="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basement water and foundation grading · HAUSE</title>
+<meta name="description" content="A nine-step HAUSE path for basement water: safety, 3D model, photos, grading simulator, narration, typical Calgary costs, quiz and a printable action plan.">
+<link rel="canonical" href="https://hause.ca/learn/basement-water">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/hause.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/phase1.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body class="p1-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar is-solid">
+  <div class="bar__in">
+    <a class="brand" href="../" aria-label="HAUSE home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 50 32 13l19 37" fill="none" stroke="#ece6da" stroke-width="7"/><rect x="28" y="34" width="8" height="8" fill="var(--ember)"/></svg><span class="word" aria-hidden="true">H<b>A</b>USE</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../search.html">Search</a>
+      <a href="../wrong.html">Something is wrong</a>
+      <a href="../buying.html">Buying</a>
+      <a href="../building.html">Building</a>
+      <a href="../own.html" class="is-here">Owning</a>
+      <a href="../learn.html">Learn</a>
+    </nav>
+    <a class="btn btn--sm" href="../#request">Get Pro Help <span aria-hidden="true">↗</span></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+  </div>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <a href="../search.html">Search</a><a href="../wrong.html">Something is wrong</a><a href="../buying.html">I'm buying a home</a><a href="../building.html">I'm building a home</a><a href="../own.html">I own a home</a><a href="../learn.html">Teach me about homes</a><a href="../#request">Get Pro Help</a>
+  </div>
+</header>
+<main id="main" class="p1-main wrap learn-flow" data-learn-flow="basement-water">
+  <p class="eyebrow"><span class="code">Path</span> Unified learning · Basement water &amp; grading</p>
+  <h1>Why water reaches the basement, and how to send it away.</h1>
+  <p class="p1-lead">Nine steps. Use what you need. The action plan stays on this device.</p>
+  <nav class="learn-nav" aria-label="Learning steps">
+    <a href="#step-1">1 Triage</a><a href="#step-2">2 3D</a><a href="#step-3">3 Photos</a><a href="#step-4">4 Cutaway</a><a href="#step-5">5 Simulator</a><a href="#step-6">6 Narration</a><a href="#step-7">7 Costs</a><a href="#step-8">8 Check</a><a href="#step-9">9 Plan</a>
+  </nav>
+
+  <section class="learn-step" id="step-1">
+    <p class="p1-k">Step 1 · Triage</p>
+    <h2>Is anyone in danger right now?</h2>
+    <p>If water is touching outlets, the panel or appliances, stay out of it. Cut power only from a dry spot. If a pipe has burst, close the main shut-off if you can reach it safely. Call 911 if people are in danger or water is in contact with electricity.</p>
+    <p><a class="btn" href="../search.html?q=basement%20flooding">Open the emergency search</a></p>
+  </section>
+
+  <section class="learn-step" id="step-2">
+    <p class="p1-k">Step 2 · 3D house</p>
+    <h2>See the wet-basement view</h2>
+    <p>The HAUSE model can show surface water, a wall crack, and the floor-wall joint. Open the wet-basement type, then come back here.</p>
+    <p><a class="btn" href="../model.html#drainage--wet-basement">Open the 3D model</a> <a class="btn btn--ghost" href="../lessons/sump-pump.html">Open the sump lesson</a></p>
+  </section>
+
+  <section class="learn-step" id="step-3">
+    <p class="p1-k">Step 3 · Photos</p>
+    <h2>What this looks like on a real house</h2>
+    <div class="learn-photos">
+      <figure><img src="../media/lqip/basement.webp" alt="Basement mechanical space"><figcaption>Basement: where water shows up first.</figcaption></figure>
+      <figure><img src="../media/lessons/sump-pump.webp" alt="Sump pump lesson render"><figcaption>Sump pit and discharge, from the HAUSE lesson.</figcaption></figure>
+      <figure><img src="../media/lessons/leak-shutoff.webp" alt="Leak shutoff lesson render"><figcaption>Leak protection near water lines.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="learn-step" id="step-4">
+    <p class="p1-k">Step 4 · Cutaway</p>
+    <h2>Roof water should never sit against the wall</h2>
+    <p>Rain hits the roof, runs to the eavestrough, and leaves through the downspout. If the downspout dumps beside the foundation, or the soil slopes toward the house, that water soaks the wall. Weeping tile and a sump are the backup, not the first defence.</p>
+    <p><a href="../model.html#guide-water-on-floor">Walk the six sources of basement water</a></p>
+  </section>
+
+  <section class="learn-step" id="step-5">
+    <p class="p1-k">Step 5 · Simulator</p>
+    <h2>Grading and downspout runoff</h2>
+    <div class="grade-sim">
+      <label>Soil slope away from the wall <input id="slope" type="range" min="-8" max="12" value="2"> <output id="slopeOut">2%</output></label>
+      <label>Downspout extension <input id="extend" type="range" min="0" max="3" step="0.5" value="0.5"> <output id="extendOut">0.5 m</output></label>
+      <div class="grade-stage" id="gradeStage" aria-hidden="true">
+        <div class="grade-house"></div>
+        <div class="grade-soil" id="gradeSoil"></div>
+        <i class="grade-water" id="gradeDrop"></i>
+      </div>
+      <p class="grade-readout" id="gradeReadout">Water is running toward the wall.</p>
+    </div>
+  </section>
+
+  <section class="learn-step" id="step-6">
+    <p class="p1-k">Step 6 · Narration</p>
+    <h2>Dusko explains the first checks</h2>
+    <p>This player uses the narration text from the HAUSE sump and grading material. Drop an ElevenLabs clip at <code>media/audio/basement-water.mp3</code> and the player will use that file instead of the browser voice.</p>
+    <div class="audio-player" data-audio-src="../media/audio/basement-water.mp3" data-audio-ready="false" data-voice="elevenlabs-ready">
+      <button type="button" id="narrateBtn">Play narration</button>
+      <span id="narrateStatus">Ready</span>
+    </div>
+    <p id="narrateText">Much of the water that reaches a basement starts as rain or snowmelt landing beside the wall. Extend every downspout about two metres from the foundation, onto ground that slopes away. Calgary prefers a drop of ten to twenty centimetres over those two metres. If water is near electricity, stay out of it.</p>
+  </section>
+
+  <section class="learn-step" id="step-7">
+    <p class="p1-k">Step 7 · Repair options</p>
+    <h2>Typical Calgary cost ranges</h2>
+    <p>These are typical ranges for education, not quotes. Access, soil, and how far water has already travelled change the price.</p>
+    <table class="cost-table">
+      <thead><tr><th>Option</th><th>Typical range</th></tr></thead>
+      <tbody>
+        <tr><td>Downspout extensions</td><td>$20–$80 DIY, or about $150–$400 installed</td></tr>
+        <tr><td>Regrade settled soil beside the wall</td><td>About $1,500–$6,000</td></tr>
+        <tr><td>Sump pump, with or without backup</td><td>About $800–$2,500</td></tr>
+        <tr><td>Interior crack injection or drain tile work</td><td>About $5,000–$15,000</td></tr>
+        <tr><td>Exterior excavation and waterproofing</td><td>About $15,000–$40,000+</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="learn-step" id="step-8">
+    <p class="p1-k">Step 8 · Check</p>
+    <h2>Three questions</h2>
+    <form class="quiz" id="quizForm">
+      <fieldset>
+        <legend>1. Which way should soil slope beside the foundation?</legend>
+        <label><input type="radio" name="q1" value="away"> Away from the house</label>
+        <label><input type="radio" name="q1" value="toward"> Toward the house</label>
+      </fieldset>
+      <fieldset>
+        <legend>2. How far should a downspout discharge from the wall?</legend>
+        <label><input type="radio" name="q2" value="2m"> About 2 m</label>
+        <label><input type="radio" name="q2" value="wall"> Right at the wall</label>
+      </fieldset>
+      <fieldset>
+        <legend>3. Water is near basement outlets. What first?</legend>
+        <label><input type="radio" name="q3" value="safe"> Stay out of the water; cut power only from a dry spot</label>
+        <label><input type="radio" name="q3" value="wade"> Walk in and unplug things</label>
+      </fieldset>
+      <button type="submit">Check answers</button>
+      <p id="quizOut" role="status"></p>
+    </form>
+  </section>
+
+  <section class="learn-step" id="step-9">
+    <p class="p1-k">Step 9 · Action plan</p>
+    <h2>Saved on this device</h2>
+    <ul id="planList">
+      <li>Find the main water shut-off and confirm it turns.</li>
+      <li>Walk every downspout and add an extension if it dumps at the wall.</li>
+      <li>Measure the slope over 2 m beside the foundation.</li>
+      <li>Test the sump with a bucket of water.</li>
+      <li>Photograph any damp line, crack or window well after rain.</li>
+    </ul>
+    <div class="plan-actions">
+      <button type="button" id="savePlan">Save action plan</button>
+      <button type="button" id="printPlan">Print action plan</button>
+    </div>
+    <p id="planStatus" role="status"></p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand"><span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span><p>Understand the house first. Get a pro when the job needs one.</p></div>
+    <nav aria-label="Footer"><h2>HAUSE</h2><a href="../search.html">Search</a><a href="../wrong.html">Something is wrong</a><a href="../own.html">I own a home</a><a href="../#request">Get Pro Help</a></nav>
+  </div>
+</footer>
+<script src="../assets/site-chrome.js"></script>
+<script src="../assets/learn-flow.js"></script>
+<script>
+  const btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
+  if (btn && panel) btn.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+</script>
+</body>
+</html>
