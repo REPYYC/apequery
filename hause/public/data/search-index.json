@@ -1471,6 +1471,15 @@
   "boost": 0
  },
  {
+  "id": "view-cooling-zoned",
+  "kind": "3D model",
+  "title": "Zoned ducts · a cooler upstairs",
+  "sub": "In a two-storey house the upstairs is often several degrees warmer than the main floor in summer. Zoning splits the…",
+  "href": "model.html#cooling--zoned",
+  "text": "Cooling Comfort",
+  "boost": 0
+ },
+ {
   "id": "view-ventilation-hrv",
   "kind": "3D model",
   "title": "HRV · heat recovery ventilator",
@@ -1503,6 +1512,15 @@
   "title": "Filters and humidity",
   "sub": "Two small parts on the furnace decide much of how the air in the house feels: the filter, which every bit of air…",
   "href": "model.html#ventilation--air-quality",
+  "text": "Ventilation Comfort",
+  "boost": 0
+ },
+ {
+  "id": "view-ventilation-kitchen-laundry",
+  "kind": "3D model",
+  "title": "Range hood, dryer and make-up air",
+  "sub": "The range hood and the clothes dryer are the two strongest fans in most houses. Each one throws indoor air outside,…",
+  "href": "model.html#ventilation--kitchen-laundry",
   "text": "Ventilation Comfort",
   "boost": 0
  },
@@ -1584,6 +1602,15 @@
   "title": "A frozen pipe",
   "sub": "Water expands when it freezes. A pipe does not split where the ice is: the ice forms a plug, the water trapped between…",
   "href": "model.html#water-supply--frozen",
+  "text": "Water supply Water",
+  "boost": 0
+ },
+ {
+  "id": "view-water-supply-treatment",
+  "kind": "3D model",
+  "title": "Softener and filters",
+  "sub": "Many houses treat the water where it comes in. A cartridge catches grit, a softener takes out the minerals that make…",
+  "href": "model.html#water-supply--treatment",
   "text": "Water supply Water",
   "boost": 0
  },
@@ -1782,6 +1809,15 @@
   "title": "Warning and a way out",
   "sub": "Alarms buy the minutes it takes to get out, and they only work if there are enough of them, they are linked, and they…",
   "href": "model.html#fire-safety--alarms",
+  "text": "Fire and CO safety Shell",
+  "boost": 0
+ },
+ {
+  "id": "view-fire-safety-garage",
+  "kind": "3D model",
+  "title": "The attached garage",
+  "sub": "An attached garage holds a car, fuel and often a workshop, right beside the rooms people sleep in. The wall, the…",
+  "href": "model.html#fire-safety--garage",
   "text": "Fire and CO safety Shell",
   "boost": 0
  },

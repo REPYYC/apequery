@@ -40,6 +40,8 @@ export const KIND = {
   pvc: { c: 0xc8ccd2, n: "Cool exhaust / intake air" },
   hot: { c: 0xff5a3c, n: "Hot water" },
   cold: { c: 0x3fa9ff, n: "Cold water" },
+  hard: { c: 0x9fb8a8, n: "Hard water, untreated" },
+  brine: { c: 0xf2ead0, n: "Salt brine" },
   warm: { c: 0xffa040, n: "Warm return water" },
   drain: { c: 0x9fb48a, n: "Drain / waste" },
   vent: { c: 0xb9bccd, n: "Plumbing vent (air)" },
