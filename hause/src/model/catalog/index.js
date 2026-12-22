@@ -13,6 +13,7 @@ import "./x-appliance-exhaust.js";
 import "./x-zoned.js";
 import "./x-garage.js";
 import { LUXURY } from "./luxury.js";
+import { SPOT } from "./spot.js";
 import { heatMap } from "./envelope.js";
 export { HAZARDS, HAZARD_RISKS } from "./hazards.js";
 import { HAZARDS } from "./hazards.js";
@@ -50,7 +51,7 @@ const HOUSE = {
   ]
 };
 
-export const SYSTEMS = [HOUSE, HEATING, COOLING, VENTILATION, HOTWATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY, LUXURY];
+export const SYSTEMS = [HOUSE, SPOT, HEATING, COOLING, VENTILATION, HOTWATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY, LUXURY];
 // side-by-side tables below the model: the facts each type of these systems has in common
 HOTWATER.compare = ["Fuel", "Efficiency", "Stores", "Venting", "Typical life"];
 COOLING.compare = ["Uses", "Efficiency", "Shares", "Also heats", "Typical life"];

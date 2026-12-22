@@ -1445,6 +1445,24 @@
   "boost": 1
  },
  {
+  "id": "view-spot-roof",
+  "kind": "3D model",
+  "title": "On the roof",
+  "sub": "Most roofs have four kinds of things poking through them, and from the ground they look alike. Each one does a…",
+  "href": "model.html#spot--roof",
+  "text": "What is that? Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-spot-walls",
+  "kind": "3D model",
+  "title": "On the walls",
+  "sub": "Walk around the outside of a house and you pass a row of hoods, pipes and boxes. Each one belongs to something…",
+  "href": "model.html#spot--walls",
+  "text": "What is that? Overview",
+  "boost": 0
+ },
+ {
   "id": "view-heating-furnace-mid",
   "kind": "3D model",
   "title": "Gas furnace · mid-efficiency",

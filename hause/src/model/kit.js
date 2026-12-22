@@ -60,6 +60,7 @@ export const KIND = {
   sun: { c: 0xffe08a, n: "Sunlight", d: "Sunlight landing on the roof or the solar panels." },
   ground: { c: 0x5fe07a, n: "Grounding and bonding", d: "A safety path that carries stray electricity into the earth." },
   snow: { c: 0xdfe9f2, n: "Snow and ice", d: "Snow and ice sitting on the house." },
+  attic: { c: 0xe8c48a, n: "Attic air", d: "Outdoor air that came in at the eaves, leaving near the peak and taking heat and moisture with it." },
   leak: { c: 0xffb38a, n: "Warm, moist house air", d: "Warm, damp indoor air slipping into a cold space, where its moisture can freeze or condense." },
   load: { c: 0xffb347, n: "Weight on the structure", d: "The weight of the house and everything on it, on its way down to the ground." },
   smoke: { c: 0xa8b0ba, n: "Smoke", d: "Smoke, which rises and spreads along ceilings first." },
