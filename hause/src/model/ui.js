@@ -1,3 +1,4 @@
+import { mountSim } from "./sim.js";
 // The page around the 3D view: the lists of systems and guides, the type switcher, the "how it works" steps, the
 // layers card, search, the legend, the comparison table and the glossary. It is plain DOM built from the catalog,
 // so it reads the same with or without WebGL.
@@ -75,8 +76,11 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     shown = key; let kinds = [];
     if (engine) kinds = engine.select(variant).kinds;
     paintLegend(kinds);
+    if (variant.sim && state.mode === "system") sim.ready(variant); else sim.off();
   }
   // the colour key is also a filter: point at or tap a colour and everything else in the drawing dims
+  const simFor = {}; systems.forEach((s) => s.variants.forEach((x, k) => { if (x.sim) (x.sim.hazards || []).forEach((id) => { simFor[id] = [s.id + (k ? "--" + x.id : ""), x.name]; }); }));
+  const sim = mountSim({ engine, panel, stage: $("mdlStage") });
   const say = document.createElement("p"); say.className = "mdl__say"; say.setAttribute("aria-live", "polite"); say.hidden = true; legend.parentNode.insertBefore(say, legend);
   let keyKinds = [], keyPick = null;
   const IDLE = "Tap a colour here, or a pipe in the drawing, to see only that.";
@@ -175,21 +179,23 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       <p class="eyebrow"><span class="code">${pad(state.sys + 1)} / ${pad(systems.length)}</span> ${esc(s.group || "System")}</p>
       <h2 class="mdl-title"><span class="mdl-ico is-g-${esc((s.group || "overview").toLowerCase())}">${icon(s.icon)}</span>${esc(s.name)}</h2>
       <p class="mdl-meta">${many ? `<span><b>${s.variants.length}</b> types</span>` : ""}<span><b>${v.steps.length}</b> steps</span></p>
-      <p class="mdl-sum">${esc(s.summary)}</p>
+      ${v.sim ? "" : `<p class="mdl-sum">${esc(s.summary)}</p>`}
       ${many ? `<h3 class="mdl-h">${esc(s.pick || "Type")}</h3>
       <div class="mdl-variants" role="group" aria-label="${esc(s.pick || "Type")}">${s.variants.map((x, i) => `<button type="button" class="mdl-var" data-i="${i}" aria-pressed="${i === state.variant}">${esc(x.name)}</button>`).join("")}</div>` : ""}
       <div class="mdl-card">
         ${many ? `<h3>${esc(v.name)}</h3>` : ""}
         <p>${esc(v.blurb)}</p>
-        ${v.facts && v.facts.length ? `<dl class="mdl-facts">${v.facts.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("")}</dl>` : ""}
+        ${v.facts && v.facts.length && !v.sim ? `<dl class="mdl-facts">${v.facts.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("")}</dl>` : ""}
       </div>
       ${state.sys === 0 ? `<h3 class="mdl-h">Not sure where to start? Follow a guide</h3><div class="mdl-quick">${guides.slice(0, 5).map((g, i) => `<button type="button" data-g="${i}">${icon(g.icon)}<span>${esc(g.name)}</span></button>`).join("")}<button type="button" data-tab="guides">${icon(GUIDE)}<span>All ${guides.length} guides</span></button></div>` : ""}
-      ${stepsHead("How it works")}
+      ${v.sim ? sim.html(v) : ""}
+      ${stepsHead(v.sim ? "The parts in play" : "How it works")}
       <ol class="mdl-steps">${v.steps.map((x, i) => `<li class="mdl-step"><button type="button" data-i="${i}" aria-expanded="false"><b>${pad(i + 1)}</b><span><strong>${esc(x.t)}</strong><span class="mdl-step__d">${x.img ? `<img class="mdl-step__img" src="${esc(x.img)}" alt="${esc(x.alt || "")}" width="880" height="660" loading="lazy" decoding="async"><i class="mdl-step__cap">Illustration of a typical one. Yours may look different.</i>` : ""}${esc(x.d)}${x.tell ? `<span class="mdl-step__tell"><span class="mdl-step__tellh">How to tell</span>${esc(x.tell)}</span>` : ""}${x.inside ? `<i class="mdl-step__tag">Shown from the inside</i>` : ""}</span></span></button></li>`).join("")}</ol>
       ${v.watch && v.watch.length ? `<h3 class="mdl-h">Watch for</h3><ul class="mdl-watch">${v.watch.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
       <div class="mdl-mores">${list("Looking after it", s.care, "mdl-care")}${list("Questions to ask a pro", s.ask, "mdl-ask")}</div>
       ${cta}`;
     panel.scrollTop = 0;
+    if (v.sim) sim.bind(v); else sim.off();
   }
   function go(si, vi, quiet) {
     stop(); state.mode = "system"; state.sys = si; state.variant = vi; state.step = null; state.stop = null;
@@ -219,6 +225,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       <h2 class="mdl-title"><span class="mdl-ico is-${h.risk}">${icon(h.icon)}</span>${esc(h.name)}</h2>
       <p class="mdl-meta"><span><b>${h.signs.length}</b> warning signs</span><span><b>${h.prevent.length}</b> ways to prevent it</span><span><b>${v.steps.length}</b> steps</span></p>
       <p class="mdl-sum">${esc(h.blurb)}</p>
+      ${simFor[h.id] ? `<button type="button" class="mdl-trysim" data-go="${esc(simFor[h.id][0])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span><b>Run it as a simulation</b>${esc(simFor[h.id][1])}</span></button>` : ""}
       <h3 class="mdl-h">Warning signs</h3>
       <ul class="mdl-watch">${h.signs.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
       ${stepsHead("How it happens")}
@@ -510,5 +517,5 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   }
   // tab counts in the rail head
   document.querySelectorAll("#mdlTabs button").forEach((b) => { const n = { systems: systems.length, guides: guides.length, hazards: hazards.length }[b.dataset.tab]; if (n && !b.querySelector("em")) b.insertAdjacentHTML("beforeend", `<em>${n}</em>`); });
-  return { paintLegend, go, jumpTo, addSearch, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
+  return { sim, paintLegend, go, jumpTo, addSearch, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
 }

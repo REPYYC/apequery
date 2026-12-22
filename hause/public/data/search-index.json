@@ -1463,6 +1463,33 @@
   "boost": 0
  },
  {
+  "id": "view-whatif-storm",
+  "kind": "3D model",
+  "title": "A storm against the basement",
+  "sub": "Twelve hours of rain. Set up the house, then run the storm and watch the basement. Change one thing at a time to see…",
+  "href": "model.html#whatif--storm",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-whatif-co",
+  "kind": "3D model",
+  "title": "Carbon monoxide overnight",
+  "sub": "It is ten at night and everyone is going to bed upstairs. Something in the basement has started putting carbon…",
+  "href": "model.html#whatif--co",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-whatif-no-heat",
+  "kind": "3D model",
+  "title": "A winter weekend with no heat",
+  "sub": "The family leaves on Friday evening. An hour later the furnace quits. Choose how cold it is, what kind of house it is…",
+  "href": "model.html#whatif--no-heat",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
   "id": "view-heating-furnace-mid",
   "kind": "3D model",
   "title": "Gas furnace · mid-efficiency",

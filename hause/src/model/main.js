@@ -87,7 +87,7 @@ function createEngine(host, canvas, labelBox) {
 
   // ---- one system view, built from a variant's build(b)
   function build(variant, uni, quiet) {
-    const solid = new Solid(), flows = new Flows(), emit = new Emit(), panels = new Panels(), fans = [], labs = [], kinds = [], runs = [];
+    const solid = new Solid(), flows = new Flows(), emit = new Emit(), panels = new Panels(), fans = [], labs = [], kinds = [], runs = [], slabs = [];
     const note = (k, o) => { if (o && o.legend === false) return; if (!kinds.includes(k)) kinds.push(k); };
     let maxSt = 0; const seen = (st) => { if (st > maxSt) maxSt = st; return st || 0; };
     const b = {
@@ -102,6 +102,8 @@ function createEngine(host, canvas, labelBox) {
       heat(a, bb, c, d, v, o) { panels.quad(a, bb, c, d, v, o); },
       fan(at, r, axis = "y", speed = 9) { if (!quiet) fans.push({ at, r, axis, speed }); },
       label(text, at, st = 0, o = {}) { labs.push({ text, at, st, key: !!o.key }); },
+      // a see-through block a simulation can resize, recolour and fade while it runs: at is the centre of its base
+      slab(id, at, s, color, o = {}) { slabs.push({ id, at, s, color, o }); },
       note
     };
     variant.build(b);
@@ -119,7 +121,12 @@ function createEngine(host, canvas, labelBox) {
       if (f.axis === "x") holder.rotation.z = Math.PI / 2; if (f.axis === "z") holder.rotation.x = Math.PI / 2;
       holder.add(g); group.add(holder); return { g, speed: f.speed, holder, f };
     });
-    return { group, body: body.userData.body || null, labels: labs, kinds, maxSt, spinners, runs };
+    const dyn = {};
+    slabs.forEach((d) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: d.color, transparent: true, opacity: d.o.opacity == null ? 0.3 : d.o.opacity, depthWrite: false, toneMapped: false }));
+      const h = Math.max(0.001, d.s[1]); m.scale.set(d.s[0], h, d.s[2]); m.position.set(d.at[0], d.at[1] + h / 2, d.at[2]); m.renderOrder = 3; m.visible = m.material.opacity > 0.002; group.add(m); dyn[d.id] = { m, d };
+    });
+    return { group, body: body.userData.body || null, labels: labs, kinds, maxSt, spinners, runs, dyn };
   }
   function dispose(group) { group.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); scene.remove(group); }
 
@@ -252,7 +259,7 @@ function createEngine(host, canvas, labelBox) {
   }
 
   // ---- public actions
-  function select(variant) {
+  function select(variant, quick) {
     if (current) dispose(current.group);
     try { current = build(variant, uniforms, false); }
     catch (err) { console.error("[model] view failed to build:", variant && variant.id, err); current = build({ id: "empty", steps: [], build() {} }, uniforms, false); host.dispatchEvent(new CustomEvent("mdl:buildfail", { bubbles: true, detail: { id: variant && variant.id } })); }
@@ -262,9 +269,9 @@ function createEngine(host, canvas, labelBox) {
     shell.setStrength(variant.shell == null ? 1 : variant.shell);
     uniforms.uPick.value = -1; pinned = null; showTag(null); frameState.view = variant.frame == null ? 1 : variant.frame; paintFrame();
     uniforms.uFocus.value = -1; state.step = null; state.glassStep = false; paintGlass();
-    if (reduce) { uniforms.uReveal.value = 99; reveal = null; }
+    if (reduce || quick) { uniforms.uReveal.value = 99; reveal = null; }
     else { uniforms.uReveal.value = 0; reveal = { from: 0, to: current.maxSt + 1, t0: performance.now(), ms: Math.min(3200, 900 + (current.maxSt + 1) * 420), done: 99 }; }
-    setLabels(null); focus(null); paintRooms();
+    setLabels(null); if (!quick) focus(null); paintRooms();
     return { kinds: current.kinds.map((k) => ({ id: k, name: KIND[k].n, say: KIND[k].d || "", color: "#" + KIND[k].c.toString(16).padStart(6, "0") })) };
   }
   function step(i) {
@@ -371,6 +378,16 @@ function createEngine(host, canvas, labelBox) {
 
   return {
     select, step, stepForLabel, setOverlay,
+    // simulations: build the same view again in place, move the camera, and change a slab while the clock runs
+    rebuild() { return current ? select(current.variant, true) : null; },
+    look(p) { focus(p); },
+    dyn(id, o) {
+      const e = current && current.dyn[id]; if (!e) return;
+      if (o.h != null) { const h = Math.max(0.001, o.h); e.m.scale.y = h; e.m.position.y = e.d.at[1] + h / 2; }
+      if (o.opacity != null) e.m.material.opacity = o.opacity;
+      if (o.color != null) e.m.material.color.setHex(o.color);
+      e.m.visible = o.show !== false && e.m.material.opacity > 0.002;
+    },
     home() { flyTo(homePose()); },
     setPaused(on) { paused = !!on; },
     spin(on) { controls.autoRotate = !!on && !reduce; },

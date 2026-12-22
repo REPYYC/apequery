@@ -91,3 +91,24 @@ test("every colour in the whole-house view has a plain sentence to go with it", 
   for (const k of seen) assert.ok(KIND[k] && KIND[k].d, `kind ${k} has no description`);
   for (const [k, v] of Object.entries(KIND)) if (v.d) { assert.ok(/[.]$/.test(v.d), `${k}: description should end with a period`); assert.ok(!/["!]/.test(v.d) && !v.d.includes("—"), `${k}: plain punctuation only`); }
 });
+
+test("every simulation runs, ends well with every protection and badly without", () => {
+  const sims = views.filter(({ v }) => v.sim);
+  assert.ok(sims.length >= 3, "three simulations");
+  for (const { v } of sims) {
+    const s = v.sim, base = Object.fromEntries(s.levers.map((l) => [l.id, l.def]));
+    for (const l of s.levers) assert.ok(l.opts.some((o) => o[0] === l.def), `${v.id}: ${l.id} default is one of its options`);
+    const worst = s.run(base), best = s.run({ ...base, ...s.best });
+    assert.equal(best.out.tone, "ok", `${v.id}: every protection ends well`);
+    assert.notEqual(worst.out.tone, "ok", `${v.id}: the default set-up goes wrong`);
+    // every combination of switches gives finite readouts, events in order and an outcome
+    const combos = s.levers.reduce((acc, l) => acc.flatMap((c) => l.opts.map((o) => ({ ...c, [l.id]: o[0] }))), [{}]);
+    for (const c of combos) {
+      const r = s.run(c);
+      assert.ok(r.frames.length > 50 && r.out.title && r.out.text, `${v.id}: a full run`);
+      for (const f of r.frames) for (const g of s.gauges) { assert.ok(Number.isFinite(f.v[g.id]), `${v.id}: ${g.id} is a number`); assert.ok(typeof g.fmt(f.v[g.id], f) === "string"); }
+      for (const [k, e] of r.events.entries()) { assert.ok(e.i >= 0 && e.i < r.frames.length && e.text); if (k) assert.ok(e.i >= r.events[k - 1].i, `${v.id}: events in order`); assert.ok(!/["!]|—/.test(e.text), `${v.id}: plain punctuation`); }
+      assert.ok(typeof s.clock(r.frames[r.frames.length - 1].t) === "string");
+    }
+  }
+});
