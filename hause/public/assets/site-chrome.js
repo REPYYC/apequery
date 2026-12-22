@@ -10,4 +10,13 @@
       location.href = root + "search.html?q=" + encodeURIComponent(q);
     });
   });
+  // lesson library filter chips
+  document.querySelectorAll(".shelf__filter").forEach((bar) => {
+    const cards = bar.parentNode.querySelectorAll(".shelf__card");
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-kind]"); if (!b) return;
+      bar.querySelectorAll("button").forEach((x) => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
+      cards.forEach((c) => { c.hidden = !!b.dataset.kind && c.dataset.kind !== b.dataset.kind; });
+    });
+  });
 })();

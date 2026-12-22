@@ -40,26 +40,56 @@ export const SYNONYMS = {
   ice: ["dam", "icicle", "roof"],
   dam: ["ice", "eave"],
   grading: ["grade", "slope", "downspout"],
-  downspout: ["eavestrough", "gutter", "extension"]
+  downspout: ["eavestrough", "gutter", "extension"],
+  ac: ["air", "conditioner", "cooling"],
+  "air conditioner": ["ac", "cooling"],
+  cooling: ["ac", "conditioner"],
+  "heat pump": ["minisplit", "mini", "split"],
+  minisplit: ["mini", "split", "ductless"],
+  hrv: ["ventilator", "ventilation", "fresh"],
+  ventilator: ["hrv", "erv"],
+  radon: ["mitigation", "fan", "slab"],
+  septic: ["tank", "field", "sewage"],
+  sewer: ["sewage", "backup", "backwater", "drain"],
+  toilet: ["drain", "vent", "gurgle"],
+  gurgle: ["drain", "vent", "trap"],
+  mould: ["mold", "damp", "humidity"],
+  mold: ["mould", "damp", "humidity"],
+  condensation: ["window", "humidity", "damp"],
+  window: ["windows", "glass", "condensation"],
+  insulation: ["insulate", "wall", "attic"],
+  solar: ["panels", "battery", "inverter"],
+  generator: ["outage", "backup", "transfer"],
+  outage: ["generator", "battery", "power"],
+  fireplace: ["pilot", "glass", "gas"],
+  humidifier: ["humidity", "dry"],
+  boiler: ["radiator", "hydronic"],
+  tankless: ["water", "heater", "demand"],
+  "hot water": ["water", "heater", "tank", "tankless"],
+  well: ["pump", "pressure", "tank"],
+  fan: ["exhaust", "bathroom"],
+  geothermal: ["ground", "loop", "heat"],
+  meter: ["gas", "regulator"],
+  frozen: ["freeze", "pipe", "thaw"]
 };
 
 export const EMERGENCIES = [
   {
     id: "gas",
     test: (q) => /\b(gas leak|smell(?:s|ing)? gas|gas smell|furnace smells? like gas|rotten egg|sulphur|sulfur)\b/.test(q) || (/\bgas\b/.test(q) && /\b(smell|leak|furnace)\b/.test(q)),
-    title: "Possible gas leak — leave now",
+    title: "Possible gas leak. Leave now.",
     steps: [
       "Get everyone, including pets, out of the house. Leave the door open behind you.",
       "Do not use light switches, phones, appliances, or anything that could spark while you are still inside.",
       "Call 911 from outside, then the gas utility emergency line.",
       "Do not go back in until emergency responders say it is safe."
     ],
-    utility: "Alberta: call 911 first. From outside, ATCO Gas 24-hour emergency is 1-800-511-3447 in most of the province."
+    utility: "Alberta: call 911 first. Then, still outside, call the 24-hour emergency line of your gas utility. The number is printed on the gas bill."
   },
   {
     id: "co",
     test: (q) => /\b(carbon monoxide|co alarm|co detector|monoxide)\b/.test(q) || (/\bco\b/.test(q) && /\b(alarm|detector|going off)\b/.test(q)),
-    title: "Carbon monoxide alarm — get to fresh air",
+    title: "Carbon monoxide alarm. Get to fresh air.",
     steps: [
       "Get everyone, including pets, outside into fresh air at once.",
       "Call 911 from outside. Tell them a carbon monoxide alarm is sounding.",
@@ -71,7 +101,7 @@ export const EMERGENCIES = [
   {
     id: "electrical",
     test: (q) => /\b(smoke coming from outlet|sparking outlet|burning smell outlet|outlet.*(smoke|spark|burning)|smoke.*outlet|spark.*outlet)\b/.test(q) || (/\b(outlet|receptacle|plug)\b/.test(q) && /\b(smoke|spark|burning|fire)\b/.test(q)),
-    title: "Electrical smoke or sparks — treat as a fire risk",
+    title: "Electrical smoke or sparks. Treat it as a fire risk.",
     steps: [
       "Keep away from the outlet. Do not touch it or throw water on it.",
       "If there is smoke or fire, get everyone out and call 911.",
@@ -83,7 +113,7 @@ export const EMERGENCIES = [
   {
     id: "flood",
     test: (q) => /\b(burst pipe|pipe burst|major leak|actively flooding|basement flood(?:ing)?|water pouring|flooded basement)\b/.test(q) || (/\b(flood|flooding|burst)\b/.test(q) && /\b(basement|pipe|water)\b/.test(q)),
-    title: "Active water emergency — stop the water, stay safe",
+    title: "Active water emergency. Stop the water and stay safe.",
     steps: [
       "If water is near outlets, the panel, or appliances, stay out of the water. Cut power only from a dry spot.",
       "Close the main water shut-off if a pipe has burst and you can reach the valve safely.",
@@ -111,9 +141,9 @@ export function detectEmergency(query) {
 
 function expand(words) {
   const out = new Set(words);
-  const joined = words.join(" ");
+  const joined = " " + words.join(" ") + " ";
   for (const [key, syns] of Object.entries(SYNONYMS)) {
-    if (joined.includes(key) || words.includes(key)) syns.forEach((s) => out.add(s));
+    if (joined.includes(" " + key + " ")) syns.forEach((s) => out.add(s));
   }
   for (const w of words) {
     const syns = SYNONYMS[w];

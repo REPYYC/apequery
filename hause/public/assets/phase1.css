@@ -119,3 +119,37 @@ html, body { overflow-x: hidden; }
   .bar, .menu, .dock, .learn-nav, .audio-player, .grade-sim input { display: none !important; }
   body { background: #fff; color: #111; }
 }
+
+/* 3D lesson shelves, written into the pages by scripts/render-shelves.mjs */
+.shelf { margin-top: 56px; }
+.shelf h2 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 8px; }
+.shelf__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 20px; }
+.shelf__card {
+  display: grid; grid-template-rows: auto auto auto 1fr; gap: 6px; padding: 0 0 16px; border-radius: 16px; overflow: hidden;
+  text-decoration: none; border: 1px solid var(--line); background: rgba(var(--ink-2), 0.86); color: var(--cream);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.shelf__card:hover, .shelf__card:focus-visible { border-color: var(--ember); transform: translateY(-3px); }
+.shelf__card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #0c0f0d; margin-bottom: 8px; }
+.shelf__card > :not(img) { padding: 0 16px; }
+.shelf__card b { font-size: 17px; line-height: 1.25; }
+.shelf__card small { color: var(--cream-2); font-size: 13.5px; line-height: 1.45; }
+.shelf__card[hidden] { display: none; }
+.shelf__more { margin-top: 16px; }
+.shelf__more a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ember); text-decoration: none; font-weight: 600; }
+.shelf__more a:hover { text-decoration: underline; }
+.shelf__filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.shelf__filter .p1-chip { cursor: pointer; font: inherit; font-size: 14px; }
+.shelf__filter .p1-chip.is-on { border-color: var(--ember); color: var(--ember); }
+.intentions .shelf { margin-top: 40px; }
+.search-hit--img { grid-template-columns: 112px 1fr; column-gap: 14px; align-items: center; }
+.search-hit--img img { grid-row: 1 / span 3; width: 112px; height: 70px; object-fit: cover; border-radius: 10px; background: #0c0f0d; }
+@media (max-width: 520px) {
+  .shelf__grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .shelf__card small { display: none; }
+  .shelf__card b { font-size: 15px; }
+  .search-hit--img { grid-template-columns: 84px 1fr; }
+  .search-hit--img img { width: 84px; height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) { .shelf__card { transition: none; } .shelf__card:hover { transform: none; } }
+@media print { .shelf { display: none !important; } }

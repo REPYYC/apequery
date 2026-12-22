@@ -39,7 +39,7 @@
         : (q ? `${result.results.length} places to look for “${q}”.` : "Try a symptom, a part of the house, or a question.");
     }
     if (!out) return;
-    out.innerHTML = result.results.map((it) => `<a class="search-hit" href="${esc(href(it.href))}"><span class="p1-k">${esc(it.kind)}</span><b>${esc(it.title)}</b><small>${esc(it.sub || "")}</small></a>`).join("");
+    out.innerHTML = result.results.map((it) => `<a class="search-hit${it.img ? " search-hit--img" : ""}" href="${esc(href(it.href))}">${it.img ? `<img src="${esc(href(it.img))}" alt="" width="112" height="70" loading="lazy">` : ""}<span class="p1-k">${esc(it.kind)}</span><b>${esc(it.title)}</b><small>${esc(it.sub || "")}</small></a>`).join("");
   }
 
   fetch((prefix() || "") + "data/search-index.json")

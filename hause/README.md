@@ -2,6 +2,8 @@
 
 The front door of the HAUSE home-service network: a calm learning home page, forgiving search, five intention paths, and a real-time 3D house that still leads to one request form. Static site, deployed as Cloudflare Workers static assets (`wrangler.jsonc`, worker name `hause-ca`).
 
+The search catalogue (`src/search/index.mjs`) is built from the lesson registry and the model's guides, hazards and system views, so every lesson, guide and hazard is searchable without a hand-written row. `npm run build` also writes the browser copy of the search engine and the 3D lesson shelves on the intention pages, the learning path and the home page (`scripts/render-shelves.mjs`, between the `lessons:start` and `lessons:end` markers). `npm test` checks that every catalogue row and every link on those pages points at something that exists.
+
 Phase 1 adds safety search (`search.html`), intention pages, and the Basement Water & Grading learning path (`learn/basement-water.html`). Narration plays a browser voice until an ElevenLabs clip is dropped at `public/media/audio/basement-water.mp3`.
 
 ## Layout

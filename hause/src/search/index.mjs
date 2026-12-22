@@ -1,17 +1,43 @@
 // Search catalogue built from existing HAUSE guides, hazards, lessons, photos and journeys.
 // Ask Dusko entries are plain-language questions that open the matching HAUSE guide or hazard.
 
-const lesson = (id, title, text) => ({
-  id: "lesson-" + id,
-  kind: "3D lesson",
-  title,
-  sub: "Interactive cutaway lesson",
-  href: "lessons/" + id + ".html",
-  text,
-  tags: [id.replace(/-/g, " ")]
+import { LESSONS } from "../model/lessons.js";
+import { SYSTEMS, HAZARDS } from "../model/catalog/index.js";
+import { GUIDES } from "../model/catalog/guides.js";
+
+// Extra plain-language phrases for lessons that answer an urgent search.
+const LESSON_EXTRA = {
+  "sump-pump": { text: "sump pump failed basement water flood", boost: 5 },
+  "furnace-he": { text: "furnace heat no heat winter gas" },
+  "gas-meter": { text: "gas leak smell gas meter" },
+  "electrical-panel": { text: "breaker tripping outlet smoke panel" },
+  "frozen-pipe": { text: "burst pipe frozen winter" },
+  "ice-dam": { text: "ice dam icicles" },
+  "leak-shutoff": { text: "burst pipe leak shutoff" },
+  "backwater-valve": { text: "basement flood sewer backup" },
+  "drain-vent": { text: "toilet gurgles gurgling slow drain sewer smell sink bubbles" },
+  "central-ac": { text: "air conditioner not cooling ac warm air" },
+  "water-heater-tank": { text: "no hot water runs out cold shower" },
+  "window": { text: "window condensation fogged glass frost" },
+  "bath-fan": { text: "bathroom fan steam mirror mould" },
+  "generator": { text: "power outage backup power" },
+  "solar-battery": { text: "solar panels power outage battery" },
+  "humidifier": { text: "dry air static nosebleeds humidity" },
+  "radon-fan": { text: "radon test high radon gas basement" }
+};
+const clip = (s, n = 120) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s);
+
+// Every 3D lesson, straight from the lesson registry, so a new lesson is searchable the day it lands.
+const lessonItems = LESSONS.map((l) => {
+  const x = LESSON_EXTRA[l.id] || {};
+  return {
+    id: "lesson-" + l.id, kind: "3D lesson", title: l.name, sub: clip(l.blurb), href: "lessons/" + l.id + ".html",
+    img: "media/lessons/" + l.id + ".webp", text: [l.kind, l.words, x.text || ""].join(" "),
+    tags: [l.id.replace(/-/g, " ")], boost: x.boost || 2
+  };
 });
 
-export const SEARCH_INDEX = [
+const CURATED = [
   { id: "learn-basement", kind: "Learning path", title: "Basement water and foundation grading", sub: "Nine-step path: triage, 3D, photos, grading simulator, narration, costs, quiz, action plan.", href: "learn/basement-water.html", text: "basement water wet basement grading downspout foundation flood flooding sump slope drainage", tags: ["basement", "water", "grading", "flood", "flooding", "downspout"], boost: 6 },
   { id: "start-here", kind: "Start here", title: "Where do I start?", sub: "New owners: find shut-offs, then choose a path.", href: "learn.html", text: "start here where do i start new homeowner first time homeowner just moved in", tags: ["start", "homeowner", "new"], boost: 5 },
   { id: "moved-in", kind: "Guide", title: "Just moved in: eight things to find", sub: "Shut-offs, panel, filter, sump, attic hatch, radon test.", href: "model.html#guide-moved-in", text: "new homeowner first time homeowner just moved in start here shut off", tags: ["homeowner", "start"], boost: 4 },
@@ -48,14 +74,6 @@ export const SEARCH_INDEX = [
   { id: "m-gas", kind: "3D model", title: "Gas meter and house piping", sub: "Where gas enters and where the shut-off sits.", href: "model.html#gas--gas", text: "gas meter shut off smell gas gas leak", tags: ["gas", "leak"], boost: 3 },
   { id: "m-panel", kind: "3D model", title: "Electrical panel", sub: "Main breaker, circuits, tripping.", href: "model.html#electrical--grid", text: "breaker panel outlet smoke", tags: ["electrical"], boost: 3 },
   { id: "m-furnace", kind: "3D model", title: "High-efficiency furnace", sub: "How the furnace heats the house.", href: "model.html#heating--furnace-he", text: "furnace heat winter no heat", tags: ["furnace"], boost: 3 },
-  { id: "lesson-sump", kind: "3D lesson", title: "How a sump pump keeps a basement dry", sub: "Cutaway lesson with a live water-balance model.", href: "lessons/sump-pump.html", text: "sump pump failed basement water flood", tags: ["sump"], boost: 5 },
-  lesson("furnace-he", "High-efficiency furnace", "furnace heat no heat winter gas"),
-  lesson("gas-meter", "Gas meter and house gas piping", "gas leak smell gas meter"),
-  lesson("electrical-panel", "Electrical panel", "breaker tripping outlet smoke panel"),
-  lesson("frozen-pipe", "Frozen water pipe", "burst pipe frozen winter"),
-  lesson("ice-dam", "Ice dam at the eave", "ice dam icicles"),
-  lesson("leak-shutoff", "Leak sensors and automatic shutoff", "burst pipe leak shutoff"),
-  lesson("backwater-valve", "Backwater valve", "basement flood sewer backup"),
 
   { id: "ask-co", kind: "Ask Dusko", title: "The CO alarm is going off. What do I do first?", sub: "Get out, call 911 from outside, do not go back in.", href: "model.html#hazard-carbon-monoxide", text: "co alarm going off carbon monoxide ask dusko", tags: ["co", "alarm"], emergency: "co", boost: 7 },
   { id: "ask-gas", kind: "Ask Dusko", title: "The furnace smells like gas. Should I look for the leak?", sub: "No. Leave, do not spark anything, call from outside.", href: "model.html#hazard-gas-leak", text: "furnace smells like gas smell gas gas leak ask dusko", tags: ["gas"], emergency: "gas", boost: 7 },
@@ -70,3 +88,21 @@ export const SEARCH_INDEX = [
   { id: "model", kind: "3D model", title: "How a house works", sub: "Interactive 3D model, guides, hazards, glossary.", href: "model.html", text: "3d model house tour anatomy glossary", boost: 1 },
   { id: "help", kind: "Pro help", title: "Get Pro Help", sub: "One request, matched with a vetted local pro.", href: "./#request", text: "get pro help service request matched", boost: 0 }
 ];
+
+// Everything else in the model: each guide, hazard and system view that has no hand-written row above.
+const taken = new Set(CURATED.map((x) => x.href));
+const fresh = (x) => !taken.has(x.href) && taken.add(x.href);
+const guideItems = GUIDES.map((g) => ({
+  id: "guide-" + g.id, kind: g.group === "diy" ? "DIY guide" : "Guide", title: g.name, sub: clip(g.blurb),
+  href: "model.html#guide-" + g.id, text: [g.time || "", g.often || ""].join(" "), boost: 1
+})).filter(fresh);
+const hazardItems = HAZARDS.map((h) => ({
+  id: "hazard-" + h.id, kind: "Hazard", title: h.name, sub: clip(h.blurb),
+  href: "model.html#hazard-" + h.id, text: [h.when || "", (h.signs || []).join(" ")].join(" "), boost: 1
+})).filter(fresh);
+const viewItems = SYSTEMS.flatMap((s) => s.variants.length < 2 && s.id === "house" ? [] : s.variants.map((v) => ({
+  id: "view-" + s.id + "-" + v.id, kind: "3D model", title: v.name, sub: clip(v.blurb || s.summary || ""),
+  href: "model.html#" + s.id + "--" + v.id, text: s.name + " " + s.group, boost: 0
+}))).filter(fresh);
+
+export const SEARCH_INDEX = [...CURATED, ...lessonItems, ...guideItems, ...hazardItems, ...viewItems];

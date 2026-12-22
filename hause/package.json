@@ -4,10 +4,10 @@
   "version": "1.0.0",
   "description": "HAUSE.ca static site. The 3D stage is built from src/ into public/assets/stage.js.",
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/write-search-index.mjs",
+    "build": "node scripts/build.mjs && node scripts/write-search-index.mjs && node scripts/render-shelves.mjs",
     "watch": "node scripts/build.mjs --watch",
     "network": "node scripts/render-network.mjs",
-    "test": "node --test tests/search.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "lint": "node scripts/lint.mjs",
     "typecheck": "node scripts/lint.mjs"
   },
