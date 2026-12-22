@@ -307,6 +307,20 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     });
     slice.addEventListener("input", () => { const t = +slice.value / 100; engine.setSlice(t); sliceOut.textContent = t < 0.01 ? "Off" : Math.round(t * 100) + "%"; });
     glassBox.addEventListener("change", () => setGlass(glassBox.checked));
+    // framing detail: remembered between visits
+    const frameBox = $("mdlFrame");
+    if (frameBox) {
+      const saved = store.get("look").frame; frameBox.checked = saved !== false; engine.setFrame(frameBox.checked);
+      frameBox.addEventListener("change", () => { engine.setFrame(frameBox.checked); store.set("look", { ...store.get("look"), frame: frameBox.checked }); });
+    }
+  }
+  // phones and tablets: one button makes the drawing fill the screen, and gives it back
+  const maxBtn = $("mdlMax");
+  if (maxBtn && engine) {
+    const setMax = (on) => { document.documentElement.classList.toggle("mdl-is-max", on); maxBtn.setAttribute("aria-pressed", String(on)); maxBtn.setAttribute("aria-label", on ? "Shrink the drawing and show the text" : "Make the drawing fill the screen"); if (on) window.scrollTo({ top: 0 }); };
+    maxBtn.addEventListener("click", () => setMax(maxBtn.getAttribute("aria-pressed") !== "true"));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && maxBtn.getAttribute("aria-pressed") === "true") setMax(false); });
+    matchMedia("(max-width: 1000px)").addEventListener("change", (m) => { if (!m.matches) setMax(false); });
   }
 
   /* ------------------------------------------------------------------ search */

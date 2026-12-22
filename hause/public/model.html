@@ -73,6 +73,8 @@
       <div class="mdl__labels" id="mdlLabels" aria-hidden="true"></div>
       <nav class="mdl-crumbs" id="mdlCrumbs" aria-label="You are here"></nav>
       <button type="button" class="mdl-compass" id="mdlCompass" aria-label="Back to the front view" title="The street side of the house. Click to return to the front view."><i></i><b>Street</b></button>
+      <button type="button" class="mdl-max" id="mdlMax" aria-pressed="false" aria-label="Make the drawing fill the screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <p class="mdl__lost" role="status">The drawing paused to save memory. It will come back in a moment.</p>
       <div class="mdl__tools" id="mdlTools" role="group" aria-label="View">
         <button type="button" data-act="home">Reset</button>
         <button type="button" data-act="spin" aria-pressed="false">Spin</button>
@@ -91,6 +93,7 @@
         <p class="mdl__view-h" id="ovH">Also show, in the background</p>
         <div class="mdl__chips" id="mdlOverlays" role="group" aria-labelledby="ovH"></div>
         <label class="mdl__check" for="mdlGlass"><input type="checkbox" id="mdlGlass"><span>See inside the equipment</span></label>
+        <label class="mdl__check" for="mdlFrame"><input type="checkbox" id="mdlFrame" checked><span>Show the framing: studs, joists and trusses</span></label>
       </div>
       <div class="mdl__legend" id="mdlLegend" aria-label="Colour key" hidden></div>
       <div class="mdl__stepper" id="mdlStepper" role="group" aria-label="Tour steps">

@@ -185,7 +185,9 @@ function createEngine(host, canvas, labelBox) {
   // ---- public actions
   function select(variant) {
     if (current) dispose(current.group);
-    current = build(variant, uniforms, false); current.steps = variant.steps || []; current.variant = variant;
+    try { current = build(variant, uniforms, false); }
+    catch (err) { console.error("[model] view failed to build:", variant && variant.id, err); current = build({ id: "empty", steps: [], build() {} }, uniforms, false); host.dispatchEvent(new CustomEvent("mdl:buildfail", { bubbles: true, detail: { id: variant && variant.id } })); }
+    current.steps = variant.steps || []; current.variant = variant;
     if (cmp) { dispose(cmp.group); cmp = null; labelBox.hidden = false; }
     scene.add(current.group);
     shell.setStrength(variant.shell == null ? 1 : variant.shell);
@@ -240,8 +242,11 @@ function createEngine(host, canvas, labelBox) {
   resize(); apply(homePose());
   controls.addEventListener("start", () => { tween = null; controls.autoRotate = false; onUser(); });
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
-  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost = true; });
-  canvas.addEventListener("webglcontextrestored", () => { lost = false; resize(); });
+  // a phone can take the graphics context away when the tab is in the background; say so, then carry on when it returns
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost = true; host.classList.add("is-lost"); });
+  canvas.addEventListener("webglcontextrestored", () => { lost = false; host.classList.remove("is-lost"); resize(); paintClip(); });
+  window.addEventListener("orientationchange", () => setTimeout(resize, 250));
+  window.addEventListener("pageshow", (e) => { if (e.persisted) resize(); });
   // keyboard: with the drawing focused, arrows turn and tilt it, plus and minus zoom, Home resets
   canvas.addEventListener("keydown", (e) => {
     const p = pose(), k = e.key; let hit = true;
@@ -334,6 +339,9 @@ function createEngine(host, canvas, labelBox) {
     setSpeed(m) { speedMul = Math.max(0, Math.min(3, m)); },
     // the look: x-ray lines, the solid dollhouse, or both together
     setLook(look) { doll.setOn(look !== "xray"); shell.group.visible = look !== "doll"; },
+    // the framing detail (studs, joists, trusses, foundation) on or off
+    setFrame(on) { shell.setFrame(on, coarse ? 0.8 : 1); },
+    frameCount() { return shell.segments; },
     doll,
     // how strongly background layers (such as the thermal camera) are drawn
     setOverlayGain(g) { overlayUniforms.uGain.value = Math.max(0.1, Math.min(1, g)); },

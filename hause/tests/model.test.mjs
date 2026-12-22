@@ -1,0 +1,84 @@
+// Every view in the house model is built here against a recording stand-in for the drawing kit, so a bad
+// coordinate, an unknown flow kind or a label pointing past the last step fails the build instead of the page.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { SYSTEMS } from "../src/model/catalog/index.js";
+import { KIND } from "../src/model/kit.js";
+import { createShell, X0, X1, Z0, Z1, YB, YR } from "../src/model/shell.js";
+
+const isPt = (p) => Array.isArray(p) && p.length === 3 && p.every((n) => typeof n === "number" && Number.isFinite(n));
+const near = (p) => Math.abs(p[0]) < 40 && Math.abs(p[2]) < 40 && p[1] > -12 && p[1] < 30;
+
+function record(v) {
+  const calls = [], bad = [];
+  const pt = (what, p) => { if (!isPt(p)) bad.push(`${what}: not a point ${JSON.stringify(p)}`); else if (!near(p)) bad.push(`${what}: far from the house ${JSON.stringify(p)}`); };
+  const kind = (what, k) => { if (!KIND[k]) bad.push(`${what}: unknown kind ${k}`); };
+  const st = (what, o) => { const s = o && typeof o.st === "number" ? o.st : 0; if (s < 0 || s >= Math.max(1, v.steps.length)) bad.push(`${what}: stage ${s} is past the last step`); };
+  const b = new Proxy({}, {
+    get(_, name) {
+      return (...a) => {
+        calls.push(name);
+        if (name === "pipe" || name === "duct" || name === "wire") { kind(name, a[0]); if (!Array.isArray(a[1]) || a[1].length < 2) bad.push(`${name}: needs two points or more`); else a[1].forEach((p) => pt(name, p)); st(name, a[2]); }
+        else if (name === "emit") { kind(name, a[0]); pt(name, a[1].at); if (a[1].dir) { if (!isPt(a[1].dir)) bad.push("emit: bad dir"); } st(name, a[1]); }
+        else if (name === "box" || name === "glow") { pt(name, a[0]); if (!isPt(a[1]) || a[1].some((n) => n <= 0)) bad.push(`${name}: bad size ${JSON.stringify(a[1])}`); }
+        else if (name === "cyl") { pt(name, a[0]); const r2 = a[4] && a[4].r2; if (!(a[1] >= 0) || !(a[1] > 0 || r2 > 0) || !(a[2] > 0)) bad.push("cyl: bad radius or height"); }
+        else if (name === "line") { if (!Array.isArray(a[0]) || a[0].length < 2) bad.push("line: needs two points"); else a[0].forEach((p) => pt(name, p)); }
+        else if (name === "heat") a.slice(0, 4).forEach((p) => pt(name, p));
+        else if (name === "label") { if (typeof a[0] !== "string" || !a[0].trim()) bad.push("label: empty text"); pt("label " + a[0], a[1]); if (typeof a[2] !== "number" || a[2] < 0 || a[2] >= Math.max(1, v.steps.length)) bad.push(`label ${a[0]}: step ${a[2]} does not exist`); }
+        else if (name === "fan") pt(name, a[0]);
+        return {};
+      };
+    }
+  });
+  return { b, calls, bad };
+}
+
+const views = SYSTEMS.flatMap((s) => s.variants.map((v) => ({ s, v })));
+
+test("every system and view has a unique id", () => {
+  const ids = SYSTEMS.map((s) => s.id); assert.equal(new Set(ids).size, ids.length);
+  for (const s of SYSTEMS) { const vs = s.variants.map((v) => v.id); assert.equal(new Set(vs).size, vs.length, s.id); }
+});
+
+test("every view has a name, a blurb, facts and steps with a camera", () => {
+  for (const { s, v } of views) {
+    const id = `${s.id}--${v.id}`;
+    assert.ok(v.name && v.blurb, id + " name and blurb");
+    assert.ok(Array.isArray(v.steps) && v.steps.length >= 3, id + " steps");
+    for (const [i, k] of v.steps.entries()) {
+      assert.ok(k.t && k.d, `${id} step ${i} text`);
+      if (k.at) { assert.ok(isPt(k.at) && near(k.at), `${id} step ${i} camera target`); assert.ok(k.dist == null || (k.dist > 1 && k.dist < 60), `${id} step ${i} distance`); assert.ok(k.el == null || (k.el > -0.6 && k.el < 1.56), `${id} step ${i} tilt`); }
+    }
+    if (v.facts) for (const f of v.facts) assert.ok(Array.isArray(f) && f.length === 2 && f[0] && f[1], id + " fact");
+  }
+});
+
+test("every view builds with finite coordinates, known flow kinds and labels on real steps", () => {
+  const problems = []; const seen = new Set();
+  for (const { s, v } of views) {
+    const { b, calls, bad } = record(v);
+    try { v.build(b); } catch (e) { problems.push(`${s.id}--${v.id}: build threw ${e.message}`); continue; }
+    if (!calls.length) problems.push(`${s.id}--${v.id}: draws nothing`);
+    bad.forEach((m) => { const k = `${s.id}--${v.id}: ${m}`; if (!seen.has(k)) { seen.add(k); problems.push(k); } });
+  }
+  assert.deepEqual(problems.slice(0, 25), []);
+});
+
+test("views in a system that is compared side by side share its fact labels", () => {
+  for (const s of SYSTEMS) {
+    if (!s.compare) continue;
+    for (const v of s.variants) { const have = (v.facts || []).map((f) => f[0]); for (const k of s.compare) assert.ok(have.includes(k), `${s.id}--${v.id} is missing the fact ${k}`); }
+  }
+});
+
+test("the house shell draws an outline and a framing set, all inside the lot", () => {
+  const sh = createShell();
+  assert.ok(sh.segments.outline > 200, "outline segments"); assert.ok(sh.segments.framing > 400, "framing segments");
+  for (const part of [sh.lines, sh.frame]) {
+    const p = part.geometry.getAttribute("position"), lv = part.geometry.getAttribute("aLv");
+    assert.equal(p.count, lv.count);
+    for (let i = 0; i < p.count; i++) { assert.ok(Number.isFinite(p.getX(i) + p.getY(i) + p.getZ(i))); assert.ok(p.getY(i) >= YB - 0.3 && p.getY(i) <= YR + 0.01); assert.ok([0, 1, 2, 3].includes(Math.round(lv.getX(i)))); }
+  }
+  assert.ok(X1 > X0 && Z1 > Z0);
+  sh.setFrame(false); assert.equal(sh.frame.visible, false); sh.setFrame(true, 0.8); assert.equal(sh.frame.visible, true);
+});
