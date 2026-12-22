@@ -11,7 +11,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Solid, Flows, Emit, Panels, KIND, GAP, explode, levelOf, lift, liftable } from "./kit.js";
-import { createShell, YB, Y1, Y2, Y3 } from "./shell.js";
+import { createShell, YB, Y1, Y2, Y3, X0, Z1 } from "./shell.js";
 import { SYSTEMS, LAYERS, HAZARDS, HAZARD_RISKS } from "./catalog/index.js";
 import { GUIDES, GUIDE_GROUPS, CALENDAR } from "./catalog/guides.js";
 import { GLOSSARY } from "./catalog/glossary.js";
@@ -36,6 +36,16 @@ export const LEVELS = [
   { id: "ground", name: "Below ground", band: [-99, 0.02], look: -2.2 }
 ];
 
+// room names drawn on the floors, and a tag for each storey at the front left corner
+const ROOMS = [
+  ["Mechanical room", [-3.1, YB + 0.05, -2.7]], ["Laundry", [4.0, YB + 0.05, -2.5]],
+  ["Kitchen", [2.6, Y1 + 0.05, -2.6]], ["Dining", [-3.0, Y1 + 0.05, -2.0]], ["Living room", [-2.8, Y1 + 0.05, 2.1]],
+  ["Bathroom", [3.0, Y2 + 0.05, -2.8]], ["Bedroom", [-3.6, Y2 + 0.05, 2.1]], ["Bedroom", [2.8, Y2 + 0.05, 2.2]], ["Bedroom", [-3.7, Y2 + 0.05, -2.3]],
+  ["Attic", [0, Y3 + 0.5, 0]]
+];
+const FLOORS = [["Basement", -1.0], ["Main floor", (Y1 + Y2) / 2], ["Upper floor", (Y2 + Y3) / 2], ["Attic", Y3 + 1.0]].map(([n, y]) => [n, [X0 - 0.5, y, Z1 + 0.5]]);
+const KIDS = Object.keys(KIND), kidOf = (k) => KIDS.indexOf(k);
+
 function createEngine(host, canvas, labelBox) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }); } catch (e) { return null; }
@@ -56,9 +66,9 @@ function createEngine(host, canvas, labelBox) {
   controls.minDistance = 3.5; controls.maxDistance = 46; controls.minPolarAngle = 0.2; controls.maxPolarAngle = Math.PI * 0.62;
   controls.autoRotateSpeed = 0.55;
 
-  const uniforms = { uTime: { value: 0 }, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uScale: { value: 60 }, uGain: { value: 1 }, uExplode: explode };
+  const uniforms = { uTime: { value: 0 }, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uScale: { value: 60 }, uGain: { value: 1 }, uPick: { value: -1 }, uExplode: explode };
   // overlays share the clock and the point scale, but are always fully drawn and dimmed
-  const overlayUniforms = { uTime: uniforms.uTime, uScale: uniforms.uScale, uExplode: explode, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uGain: { value: 0.34 } };
+  const overlayUniforms = { uTime: uniforms.uTime, uScale: uniforms.uScale, uExplode: explode, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uGain: { value: 0.34 }, uPick: { value: -1 } };
   const HOME = { target: [0, 2.7, 0.2], az: 0.62, el: 0.32, dist: 27.5 };
   let W = 1, H = 1, current = null, labels = [], marker = null, tween = null, reveal = null, fit = 1, visible = true, lost = false;
   let onUser = () => {}, onLabel = () => {};
@@ -81,10 +91,10 @@ function createEngine(host, canvas, labelBox) {
     const note = (k, o) => { if (o && o.legend === false) return; if (!kinds.includes(k)) kinds.push(k); };
     let maxSt = 0; const seen = (st) => { if (st > maxSt) maxSt = st; return st || 0; };
     const b = {
-      pipe(kind, pts, o = {}) { kind = remap(kind); note(kind, o); if (o.to) note(o.to, o); flows.pipe(pts, o.r || 0.04, seen(o.st), o.speed == null ? 0.6 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
-      duct(kind, pts, o = {}) { note(kind, o); if (o.to) note(o.to, o); flows.duct(pts, o.w || 0.4, o.h || 0.24, seen(o.st), o.speed == null ? 0.8 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
-      wire(kind, pts, o = {}) { note(kind, o); flows.pipe(pts, o.r || 0.018, seen(o.st), o.speed == null ? 1.7 : o.speed, KIND[kind].c, null); },
-      emit(kind, o) { if (quiet) return; note(kind, o); seen(o.st); emit.add({ ...o, color: KIND[kind].c }); },
+      pipe(kind, pts, o = {}) { kind = remap(kind); note(kind, o); if (o.to) note(o.to, o); flows.kid = kidOf(kind); flows.kid2 = o.to ? kidOf(o.to) : flows.kid; flows.pipe(pts, o.r || 0.04, seen(o.st), o.speed == null ? 0.6 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
+      duct(kind, pts, o = {}) { note(kind, o); if (o.to) note(o.to, o); flows.kid = kidOf(kind); flows.kid2 = o.to ? kidOf(o.to) : flows.kid; flows.duct(pts, o.w || 0.4, o.h || 0.24, seen(o.st), o.speed == null ? 0.8 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
+      wire(kind, pts, o = {}) { note(kind, o); flows.kid = flows.kid2 = kidOf(kind); flows.pipe(pts, o.r || 0.018, seen(o.st), o.speed == null ? 1.7 : o.speed, KIND[kind].c, null); },
+      emit(kind, o) { if (quiet) return; note(kind, o); seen(o.st); emit.add({ ...o, color: KIND[kind].c, kid: kidOf(kind) }); },
       box(at, s, color, o) { solid.box(at, s, color, o); },
       cyl(at, r, h, color, o) { solid.cyl(at, r, h, color, o); },
       glow(at, s, color) { solid.box(at, s, color, { glow: true, edge: false }); },
@@ -139,6 +149,14 @@ function createEngine(host, canvas, labelBox) {
 
   // ---- labels and the step marker are DOM, positioned over the canvas every frame
   const v3 = new THREE.Vector3();
+  // room names and storey tags: quiet words on the drawing, so a viewer knows where in the house they are looking
+  const roomBox = document.createElement("div"); roomBox.className = "mdl__labels mdl__rooms"; roomBox.setAttribute("aria-hidden", "true"); host.insertBefore(roomBox, labelBox);
+  const rooms = [...ROOMS.map((r) => [...r, "mdl-room"]), ...FLOORS.map((r) => [...r, "mdl-room is-floor"])].map(([text, at, cls]) => { const el = document.createElement("span"); el.className = cls; const b2 = document.createElement("b"); b2.textContent = text; el.appendChild(b2); roomBox.appendChild(el); return { el, at }; });
+  let roomsOn = true;
+  const paintRooms = () => { const s = current && state.step != null ? current.steps[state.step] : null; roomBox.hidden = !roomsOn || !!cmp || !!(s && s.at && (s.dist || 9) < 16); };
+  // the framing detail: the viewer's switch, times how much of it this view wants, less while one colour is picked out
+  const frameState = { on: true, k: 1, view: 1 };
+  const paintFrame = () => shell.setFrame(frameState.on, frameState.k * frameState.view * (uniforms.uPick.value >= 0 ? 0.5 : 1));
   function place(el, at) {
     v3.set(at[0], lift(at[1], at[2]), at[2]).project(camera);
     const on = v3.z < 1 && v3.x > -1.1 && v3.x < 1.1 && v3.y > -1.1 && v3.y < 1.1 && at[1] >= clip.lo - 0.4 && at[1] <= clip.hi + 0.4 && at[2] <= clip.z + 0.3;
@@ -191,15 +209,16 @@ function createEngine(host, canvas, labelBox) {
     if (cmp) { dispose(cmp.group); cmp = null; labelBox.hidden = false; }
     scene.add(current.group);
     shell.setStrength(variant.shell == null ? 1 : variant.shell);
+    uniforms.uPick.value = -1; frameState.view = variant.frame == null ? 1 : variant.frame; paintFrame();
     uniforms.uFocus.value = -1; state.step = null; state.glassStep = false; paintGlass();
     if (reduce) { uniforms.uReveal.value = 99; reveal = null; }
     else { uniforms.uReveal.value = 0; reveal = { from: 0, to: current.maxSt + 1, t0: performance.now(), ms: Math.min(3200, 900 + (current.maxSt + 1) * 420), done: 99 }; }
-    setLabels(null); focus(null);
-    return { kinds: current.kinds.map((k) => ({ id: k, name: KIND[k].n, color: "#" + KIND[k].c.toString(16).padStart(6, "0") })) };
+    setLabels(null); focus(null); paintRooms();
+    return { kinds: current.kinds.map((k) => ({ id: k, name: KIND[k].n, say: KIND[k].d || "", color: "#" + KIND[k].c.toString(16).padStart(6, "0") })) };
   }
   function step(i) {
     if (!current) return;
-    state.step = i;
+    state.step = i; paintRooms();
     if (i == null) { uniforms.uFocus.value = -1; uniforms.uReveal.value = 99; reveal = null; state.glassStep = false; paintGlass(); setLabels(null); focus(null); return; }
     const s = current.steps[i]; if (!s) return;
     const st = s.st == null ? i : s.st;
@@ -294,6 +313,7 @@ function createEngine(host, canvas, labelBox) {
       current.group.visible = true; cmp.group.visible = false; renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); camera.aspect = a0; camera.updateProjectionMatrix();
     } else renderer.render(scene, camera);
     labels.forEach((l) => place(l.el, l.at)); if (marker) place(marker.el, marker.at);
+    if (!roomBox.hidden) rooms.forEach((l) => place(l.el, l.at));
   }
   requestAnimationFrame(frame);
 
@@ -328,6 +348,7 @@ function createEngine(host, canvas, labelBox) {
       if (cmp) { dispose(cmp.group); cmp = null; }
       if (variant && current) { cmp = build(variant, uniforms, true); cmp.group.visible = false; scene.add(cmp.group); labelBox.hidden = true; uniforms.uReveal.value = 99; reveal = null; }
       else labelBox.hidden = false;
+      paintRooms();
     },
     comparing() { return !!cmp; },
     // camera presets
@@ -340,7 +361,11 @@ function createEngine(host, canvas, labelBox) {
     // the look: x-ray lines, the solid dollhouse, or both together
     setLook(look) { doll.setOn(look !== "xray"); shell.group.visible = look !== "doll"; },
     // the framing detail (studs, joists, trusses, foundation) on or off
-    setFrame(on) { shell.setFrame(on, coarse ? 0.8 : 1); },
+    setFrame(on) { frameState.on = !!on; frameState.k = coarse ? 0.8 : 1; paintFrame(); },
+    // pick one kind of line out of the view (its id in KIND) and dim the rest; null shows everything again
+    pick(id) { uniforms.uPick.value = id == null ? -1 : kidOf(id); paintFrame(); },
+    picked() { return uniforms.uPick.value < 0 ? null : KIDS[uniforms.uPick.value]; },
+    setRooms(on) { roomsOn = !!on; paintRooms(); },
     frameCount() { return shell.segments; },
     doll,
     // how strongly background layers (such as the thermal camera) are drawn

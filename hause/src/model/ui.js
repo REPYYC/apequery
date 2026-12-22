@@ -74,8 +74,36 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     if (shown === key) return;
     shown = key; let kinds = [];
     if (engine) kinds = engine.select(variant).kinds;
-    legend.innerHTML = kinds.map((k) => `<span><i style="background:${k.color}"></i>${esc(k.name)}</span>`).join("");
-    legend.hidden = !kinds.length;
+    paintLegend(kinds);
+  }
+  // the colour key is also a filter: point at or tap a colour and everything else in the drawing dims
+  const say = document.createElement("p"); say.className = "mdl__say"; say.setAttribute("aria-live", "polite"); say.hidden = true; legend.parentNode.insertBefore(say, legend);
+  let keyKinds = [], keyPick = null;
+  const IDLE = "Tap a colour to see only that part of the house.";
+  function paintSay(id) {
+    const k = keyKinds.find((x) => x.id === id);
+    say.innerHTML = k ? `<b><i style="background:${k.color}"></i>${esc(k.name)}</b>${k.say ? " " + esc(k.say) : ""}` : IDLE;
+    say.classList.toggle("is-idle", !k); say.hidden = legend.hidden || keyKinds.length < 2;
+    say.style.setProperty("--key-h", legend.offsetHeight + "px");
+  }
+  function paintLegend(kinds) {
+    keyKinds = kinds || []; keyPick = null;
+    const many = keyKinds.length > 1 && !!engine;
+    legend.innerHTML = keyKinds.map((k) => `<button type="button" data-k="${esc(k.id)}" aria-pressed="false"${many ? "" : " disabled"}><i style="background:${k.color}"></i>${esc(k.name)}</button>`).join("") + (many ? `<button type="button" class="mdl__legend-all" data-k="" hidden>Show everything</button>` : "");
+    legend.hidden = !keyKinds.length; legend.classList.remove("has-pick");
+    paintSay(null);
+  }
+  function pickKind(id) {
+    keyPick = id && id !== keyPick ? id : null;
+    if (engine) engine.pick(keyPick);
+    legend.querySelectorAll("[data-k]").forEach((b) => { if (b.dataset.k) b.setAttribute("aria-pressed", String(b.dataset.k === keyPick)); else b.hidden = !keyPick; });
+    legend.classList.toggle("has-pick", !!keyPick); paintSay(keyPick);
+  }
+  legend.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b && !b.disabled) pickKind(b.dataset.k || null); });
+  // a mouse can preview a colour by pointing at it; leaving the key goes back to what was picked
+  if (engine && matchMedia("(hover: hover)").matches) {
+    legend.addEventListener("pointerover", (e) => { const b = e.target.closest("[data-k]"); if (b && b.dataset.k && !b.disabled) { engine.pick(b.dataset.k); paintSay(b.dataset.k); } });
+    legend.addEventListener("pointerleave", () => { engine.pick(keyPick); paintSay(keyPick); });
   }
 
   /* ------------------------------------------------------------------ playing through steps or stops */
@@ -307,6 +335,12 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     });
     slice.addEventListener("input", () => { const t = +slice.value / 100; engine.setSlice(t); sliceOut.textContent = t < 0.01 ? "Off" : Math.round(t * 100) + "%"; });
     glassBox.addEventListener("change", () => setGlass(glassBox.checked));
+    // room names on the floors: remembered between visits
+    const roomBoxEl = $("mdlRooms");
+    if (roomBoxEl) {
+      roomBoxEl.checked = store.get("look").rooms !== false; engine.setRooms(roomBoxEl.checked);
+      roomBoxEl.addEventListener("change", () => { engine.setRooms(roomBoxEl.checked); store.set("look", { ...store.get("look"), rooms: roomBoxEl.checked }); });
+    }
     // framing detail: remembered between visits
     const frameBox = $("mdlFrame");
     if (frameBox) {
@@ -471,5 +505,5 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   }
   // tab counts in the rail head
   document.querySelectorAll("#mdlTabs button").forEach((b) => { const n = { systems: systems.length, guides: guides.length, hazards: hazards.length }[b.dataset.tab]; if (n && !b.querySelector("em")) b.insertAdjacentHTML("beforeend", `<em>${n}</em>`); });
-  return { go, jumpTo, addSearch, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
+  return { paintLegend, go, jumpTo, addSearch, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
 }

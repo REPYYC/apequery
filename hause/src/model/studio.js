@@ -57,7 +57,7 @@ export function mountStudio({ ui, engine }) {
   const note = (id, key, v) => { const m = MATS[key].find((x) => x[0] === v); $(id).textContent = m ? m[2] : ""; };
   note("mdlMatS", "supply", pipes.supply); note("mdlMatD", "drain", pipes.drain);
   const openSheet = (on) => { sheet.hidden = !on; tools.querySelector('[data-st="controls"]').setAttribute("aria-expanded", String(on)); };
-  const legendFrom = (out) => { if (!out || !legend) return; legend.innerHTML = out.kinds.map((k) => `<span><i style="background:${k.color}"></i>${esc(k.name)}</span>`).join(""); legend.hidden = !out.kinds.length; };
+  const legendFrom = (out) => { if (out && ui.paintLegend) ui.paintLegend(out.kinds); };
   sheet.addEventListener("click", (e) => {
     if (e.target.closest('[data-st="close"]')) { openSheet(false); return; }
     const b = e.target.closest("[data-v]"); if (!b) return;
@@ -154,7 +154,7 @@ export function mountStudio({ ui, engine }) {
   function flash(html) { toast.innerHTML = html; toast.hidden = false; toast.classList.add("is-in"); clearTimeout(hide); hide = setTimeout(() => { toast.classList.remove("is-in"); setTimeout(() => { toast.hidden = true; }, 300); }, 9000); }
   toast.addEventListener("click", () => { toast.hidden = true; });
   let prev = null;
-  const kindsNow = () => (legend ? [...legend.querySelectorAll("span")].map((x) => x.textContent) : []);
+  const kindsNow = () => (legend ? [...legend.querySelectorAll("[data-k]")].filter((x) => x.dataset.k).map((x) => x.textContent) : []);
   document.addEventListener("hause:state", () => {
     const now = { mode: state.mode, sys: state.sys, variant: state.variant, hz: state.hazard };
     if (cmpOn && (now.mode !== "system" || !prev || now.sys !== prev.sys || now.variant !== prev.variant)) setCompare(false);

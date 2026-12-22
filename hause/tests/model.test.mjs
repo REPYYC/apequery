@@ -82,3 +82,12 @@ test("the house shell draws an outline and a framing set, all inside the lot", (
   assert.ok(X1 > X0 && Z1 > Z0);
   sh.setFrame(false); assert.equal(sh.frame.visible, false); sh.setFrame(true, 0.8); assert.equal(sh.frame.visible, true);
 });
+
+// the colour key doubles as a filter, and says one plain sentence about the colour that is picked
+test("every colour in the whole-house view has a plain sentence to go with it", () => {
+  const seen = new Set(), b = new Proxy({}, { get: (_, name) => (...a) => { if (name === "pipe" || name === "duct" || name === "wire" || name === "emit") { seen.add(a[0]); if (a[1] && a[1].to) seen.add(a[1].to); if (a[2] && a[2].to) seen.add(a[2].to); } return {}; } });
+  SYSTEMS[0].variants[0].build(b);
+  assert.ok(seen.size >= 6, "the whole-house view should carry several kinds");
+  for (const k of seen) assert.ok(KIND[k] && KIND[k].d, `kind ${k} has no description`);
+  for (const [k, v] of Object.entries(KIND)) if (v.d) { assert.ok(/[.]$/.test(v.d), `${k}: description should end with a period`); assert.ok(!/["!]/.test(v.d) && !v.d.includes("—"), `${k}: plain punctuation only`); }
+});

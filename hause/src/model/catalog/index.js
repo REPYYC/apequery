@@ -26,8 +26,8 @@ const HOUSE = {
   summary: "A house is a set of separate systems threaded through the same walls and floors. Seen together they look tangled. Taken one at a time, each is simple.",
   variants: [
     {
-      id: "all", name: "All systems",
-      blurb: "This is a typical two-storey house on a full basement with a gas furnace, shown as an x-ray. Step through the layers here, then pick any system on the list to see how it works and what the alternatives are.",
+      id: "all", name: "All systems", frame: 0.4,
+      blurb: "This is a typical two-storey house on a full basement with a gas furnace, shown as an x-ray. Tap a colour in the key under the drawing to see one thing at a time, or step through the layers here. Then pick any system on the list to see how it works and what the alternatives are.",
       facts: [["Air", "Furnace, supply ducts and return ducts"], ["Water", "Supply lines in, drains and vents out"], ["Power", "Service, meter, panel and circuits"], ["Fuel", "Gas meter and a branch to each appliance"]],
       steps: [
         { t: "Air", d: "The furnace pushes warm air through a trunk duct under the main floor and up through the walls to every room. A second set of ducts brings it back. The same ducts carry cooling and fresh air.", at: [0, 1.6, 0], dist: 22, az: 0.62, el: 0.36 },

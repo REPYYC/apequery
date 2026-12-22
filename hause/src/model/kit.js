@@ -28,50 +28,50 @@ export function liftable(mat) {
 }
 const lvAttr = (geo, arr) => geo.setAttribute("aLv", new THREE.Float32BufferAttribute(arr, 1));
 
-// What each kind of line carries: colour and the legend name. `to` is the colour the flow fades to along its run.
+// What each kind of line carries: colour, the legend name and, for the common ones, a plain sentence about it (d). `to` is the colour the flow fades to along its run.
 export const KIND = {
-  supply: { c: 0xff9a4d, n: "Warm supply air" },
-  cool: { c: 0x6fd6ff, n: "Cooled supply air" },
-  ret: { c: 0x8c9cff, n: "Return air" },
-  fresh: { c: 0x7df9c0, n: "Fresh outdoor air" },
-  stale: { c: 0xc9a27a, n: "Stale indoor air" },
-  gas: { c: 0xffd84d, n: "Natural gas" },
-  flue: { c: 0xe0705a, n: "Hot exhaust" },
-  pvc: { c: 0xc8ccd2, n: "Cool exhaust / intake air" },
-  hot: { c: 0xff5a3c, n: "Hot water" },
-  cold: { c: 0x3fa9ff, n: "Cold water" },
-  hard: { c: 0x9fb8a8, n: "Hard water, untreated" },
-  brine: { c: 0xf2ead0, n: "Salt brine" },
-  warm: { c: 0xffa040, n: "Warm return water" },
-  drain: { c: 0x9fb48a, n: "Drain / waste" },
-  vent: { c: 0xb9bccd, n: "Plumbing vent (air)" },
-  storm: { c: 0x58b7ff, n: "Rain and groundwater" },
-  wire: { c: 0xffc94a, n: "Electricity (AC)" },
-  dc: { c: 0x7df9c0, n: "Solar power (DC)" },
-  ctrl: { c: 0xc6f24e, n: "Control signal" },
-  hotgas: { c: 0xff7ad1, n: "Refrigerant: hot gas" },
-  liquid: { c: 0xa98cff, n: "Refrigerant: liquid" },
-  coldgas: { c: 0x74c7ff, n: "Refrigerant: cool gas" },
-  loopout: { c: 0x45b8d8, n: "Ground loop: out to the ground" },
-  loopin: { c: 0x5fe0a0, n: "Ground loop: back, warmer" },
-  radon: { c: 0xd98cff, n: "Radon in soil gas" },
-  heat: { c: 0xff6a3d, n: "Heat leaving the house" },
-  melt: { c: 0x9fd8ff, n: "Meltwater" },
-  sun: { c: 0xffe08a, n: "Sunlight" },
-  ground: { c: 0x5fe07a, n: "Grounding and bonding" },
-  snow: { c: 0xdfe9f2, n: "Snow and ice" },
-  leak: { c: 0xffb38a, n: "Warm, moist house air" },
-  load: { c: 0xffb347, n: "Weight on the structure" },
-  smoke: { c: 0xa8b0ba, n: "Smoke" },
-  exit: { c: 0x5fe07a, n: "Way out" },
+  supply: { c: 0xff9a4d, n: "Warm supply air", d: "Air the furnace has heated, on its way to the floor registers in every room." },
+  cool: { c: 0x6fd6ff, n: "Cooled supply air", d: "Air the cooling coil has chilled, on its way to every room." },
+  ret: { c: 0x8c9cff, n: "Return air", d: "Room air on its way back to the furnace to be filtered and heated or cooled again." },
+  fresh: { c: 0x7df9c0, n: "Fresh outdoor air", d: "Outdoor air brought in on purpose, so the house is not breathing through its cracks." },
+  stale: { c: 0xc9a27a, n: "Stale indoor air", d: "Used indoor air, with its moisture and smells, on its way outside." },
+  gas: { c: 0xffd84d, n: "Natural gas", d: "Fuel from the street, in its own pipe from the meter to each gas appliance." },
+  flue: { c: 0xe0705a, n: "Hot exhaust", d: "Burnt gases from a flame, leaving the house through a metal vent or chimney." },
+  pvc: { c: 0xc8ccd2, n: "Cool exhaust / intake air", d: "The plastic pipes of a high-efficiency appliance: one brings air in, one carries cooled exhaust out." },
+  hot: { c: 0xff5a3c, n: "Hot water", d: "Water that has been through the water heater, on its way to hot taps and appliances." },
+  cold: { c: 0x3fa9ff, n: "Cold water", d: "Water under pressure from the street, on its way to every tap, toilet and the water heater." },
+  hard: { c: 0x9fb8a8, n: "Hard water, untreated", d: "Water as it arrives, before a softener or filter has treated it." },
+  brine: { c: 0xf2ead0, n: "Salt brine", d: "Salt water the softener uses to clean itself, then sends to the drain." },
+  warm: { c: 0xffa040, n: "Warm return water", d: "Heating water coming back to the boiler after giving up its heat." },
+  drain: { c: 0x9fb48a, n: "Drain / waste", d: "Used water leaving by gravity through sloped pipes to the sewer. Nothing pumps it." },
+  vent: { c: 0xb9bccd, n: "Plumbing vent (air)", d: "Pipes that carry only air. They let air in behind draining water and send sewer gas out above the roof." },
+  storm: { c: 0x58b7ff, n: "Rain and groundwater", d: "Rain, snowmelt and water in the soil, which the house must steer away from the basement." },
+  wire: { c: 0xffc94a, n: "Electricity (AC)", d: "Power from the street, through the meter and the panel, out to every light, outlet and appliance." },
+  dc: { c: 0x7df9c0, n: "Solar power (DC)", d: "Power straight from the solar panels, before an inverter turns it into house power." },
+  ctrl: { c: 0xc6f24e, n: "Control signal", d: "A low-voltage signal, such as the thermostat telling the furnace to start." },
+  hotgas: { c: 0xff7ad1, n: "Refrigerant: hot gas", d: "Refrigerant after the compressor has squeezed it. It is hot and ready to give up heat." },
+  liquid: { c: 0xa98cff, n: "Refrigerant: liquid", d: "Refrigerant that has given up its heat and turned to liquid." },
+  coldgas: { c: 0x74c7ff, n: "Refrigerant: cool gas", d: "Refrigerant that has soaked up heat and is going back to the compressor." },
+  loopout: { c: 0x45b8d8, n: "Ground loop: out to the ground", d: "Fluid heading out to the buried loop to trade heat with the ground." },
+  loopin: { c: 0x5fe0a0, n: "Ground loop: back, warmer", d: "Fluid coming back from the ground loop, carrying the heat it picked up." },
+  radon: { c: 0xd98cff, n: "Radon in soil gas", d: "A gas from the soil with no smell or colour. It is harmful to breathe over many years." },
+  heat: { c: 0xff6a3d, n: "Heat leaving the house", d: "Heat escaping through the roof, walls, windows and gaps." },
+  melt: { c: 0x9fd8ff, n: "Meltwater", d: "Snow on the roof that has melted and is running toward the eaves." },
+  sun: { c: 0xffe08a, n: "Sunlight", d: "Sunlight landing on the roof or the solar panels." },
+  ground: { c: 0x5fe07a, n: "Grounding and bonding", d: "A safety path that carries stray electricity into the earth." },
+  snow: { c: 0xdfe9f2, n: "Snow and ice", d: "Snow and ice sitting on the house." },
+  leak: { c: 0xffb38a, n: "Warm, moist house air", d: "Warm, damp indoor air slipping into a cold space, where its moisture can freeze or condense." },
+  load: { c: 0xffb347, n: "Weight on the structure", d: "The weight of the house and everything on it, on its way down to the ground." },
+  smoke: { c: 0xa8b0ba, n: "Smoke", d: "Smoke, which rises and spreads along ceilings first." },
+  exit: { c: 0x5fe07a, n: "Way out", d: "The way out of the house in an emergency." },
   hail: { c: 0xeaf2fa, n: "Hail" },
-  co: { c: 0xff6fae, n: "Carbon monoxide" },
+  co: { c: 0xff6fae, n: "Carbon monoxide", d: "A gas from burning fuel that you cannot see or smell. It is dangerous to breathe." },
   mould: { c: 0x7fbf4f, n: "Mould spores" },
   asb: { c: 0xffb347, n: "Possible asbestos" },
   lead: { c: 0x9aa5ff, n: "Possible lead" },
-  fire: { c: 0xff7a2a, n: "Flame" },
+  fire: { c: 0xff7a2a, n: "Flame", d: "Open flame." },
   ember: { c: 0xffa040, n: "Embers" },
-  wind: { c: 0xbfe3ff, n: "Wind" },
+  wind: { c: 0xbfe3ff, n: "Wind", d: "Wind pushing on the house." },
   uplift: { c: 0xff5a8a, n: "Wind uplift" },
   surge: { c: 0xfff27a, n: "Power surge" },
   crack: { c: 0xff8a5a, n: "Crack" },
@@ -182,10 +182,10 @@ export class Solid {
 
 /* ------------------------------------------------------------------ Flows */
 const FLOW_VERT = `
-attribute vec3 aCol; attribute float aU; attribute float aS; attribute float aSpd; ${LIFT_PARS}
-varying vec3 vCol; varying float vU; varying float vS; varying float vSpd; varying vec3 vN;
+attribute vec3 aCol; attribute float aU; attribute float aS; attribute float aSpd; attribute vec2 aK; ${LIFT_PARS}
+varying vec3 vCol; varying float vU; varying float vS; varying float vSpd; varying vec3 vN; varying vec2 vK;
 #include <clipping_planes_pars_vertex>
-void main() { vCol = aCol; vU = aU; vS = aS; vSpd = aSpd; vN = normalize(normalMatrix * normal); vec3 p = position; p.y += ${LIFT}; vec4 mvPosition = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mvPosition;
+void main() { vCol = aCol; vK = aK; vU = aU; vS = aS; vSpd = aSpd; vN = normalize(normalMatrix * normal); vec3 p = position; p.y += ${LIFT}; vec4 mvPosition = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mvPosition;
 #include <clipping_planes_vertex>
 }`;
 const PRECISION = `
@@ -195,8 +195,8 @@ precision highp float;
 precision mediump float;
 #endif`;
 const FLOW_FRAG = PRECISION + `
-uniform float uTime; uniform float uReveal; uniform float uFocus; uniform float uDim; uniform float uGain;
-varying vec3 vCol; varying float vU; varying float vS; varying float vSpd; varying vec3 vN;
+uniform float uTime; uniform float uReveal; uniform float uFocus; uniform float uDim; uniform float uGain; uniform float uPick;
+varying vec3 vCol; varying float vU; varying float vS; varying float vSpd; varying vec3 vN; varying vec2 vK;
 #include <clipping_planes_pars_fragment>
 void main() {
 #include <clipping_planes_fragment>
@@ -209,11 +209,13 @@ void main() {
   float st = floor(vS);
   float lit = uFocus < 0.0 ? 1.0 : (abs(st - uFocus) < 0.5 ? 1.25 : uDim);
   vec3 col = vCol * (0.26 + 1.05 * pulse + 0.4 * rim) * lit + vCol * head * 1.6;
-  gl_FragColor = vec4(col * uGain, 1.0);
+  float pk = uPick < 0.0 ? 1.0 : ((abs(vK.x - uPick) < 0.5 || abs(vK.y - uPick) < 0.5) ? 1.3 : 0.045);
+  gl_FragColor = vec4(col * uGain * pk, 1.0);
 }`;
 
 export class Flows {
-  constructor() { this.p = []; this.n = []; this.c = []; this.u = []; this.s = []; this.v = []; this.l = []; }
+  // kid, kid2: what the next run carries (its place in KIND), so one kind can be picked out and the rest dimmed
+  constructor() { this.p = []; this.n = []; this.c = []; this.u = []; this.s = []; this.v = []; this.l = []; this.k = []; this.kid = -2; this.kid2 = -2; }
   _run(pts, st, speed, colA, colB, section) {
     const P = pts.map((q) => new THREE.Vector3(q[0], q[1], q[2])); let total = 0; const lens = [];
     for (let i = 1; i < P.length; i++) { const l = P[i].distanceTo(P[i - 1]); lens.push(l); total += l; }
@@ -234,7 +236,7 @@ export class Flows {
         for (const [base, r, t, u] of quad) {
           this.p.push(base.x + r.o.x, base.y + r.o.y, base.z + r.o.z); this.n.push(r.n.x, r.n.y, r.n.z);
           this.c.push(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
-          this.u.push(u * f); this.s.push(st + t * 0.98); this.v.push(speed * f); this.l.push(base === A ? lA : lB);
+          this.u.push(u * f); this.s.push(st + t * 0.98); this.v.push(speed * f); this.l.push(base === A ? lA : lB); this.k.push(this.kid, this.kid2);
         }
       }
       run += len;
@@ -257,7 +259,7 @@ export class Flows {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(this.n, 3));
     geo.setAttribute("aCol", new THREE.Float32BufferAttribute(this.c, 3)); geo.setAttribute("aU", new THREE.Float32BufferAttribute(this.u, 1));
-    geo.setAttribute("aS", new THREE.Float32BufferAttribute(this.s, 1)); geo.setAttribute("aSpd", new THREE.Float32BufferAttribute(this.v, 1)); lvAttr(geo, this.l);
+    geo.setAttribute("aS", new THREE.Float32BufferAttribute(this.s, 1)); geo.setAttribute("aSpd", new THREE.Float32BufferAttribute(this.v, 1)); geo.setAttribute("aK", new THREE.Float32BufferAttribute(this.k, 2)); lvAttr(geo, this.l);
     const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: FLOW_VERT, fragmentShader: FLOW_FRAG, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, clipping: true });
     const mesh = new THREE.Mesh(geo, mat); mesh.renderOrder = 3; return mesh;
   }
@@ -265,8 +267,8 @@ export class Flows {
 
 /* ------------------------------------------------------------------- Emit */
 const EMIT_VERT = `
-attribute vec3 aDir; attribute vec3 aOff; attribute vec4 aSeed; attribute vec3 aCol; attribute float aS; ${LIFT_PARS}
-uniform float uTime; uniform float uReveal; uniform float uScale; uniform float uFocus; uniform float uDim; uniform float uGain;
+attribute vec3 aDir; attribute vec3 aOff; attribute vec4 aSeed; attribute vec3 aCol; attribute float aS; attribute float aK; ${LIFT_PARS}
+uniform float uTime; uniform float uReveal; uniform float uScale; uniform float uFocus; uniform float uDim; uniform float uGain; uniform float uPick;
 varying vec3 vCol; varying float vA;
 #include <clipping_planes_pars_vertex>
 void main() {
@@ -276,7 +278,8 @@ void main() {
 #include <clipping_planes_vertex>
   float on = step(aS, uReveal);
   float lit = uFocus < 0.0 ? 1.0 : (abs(floor(aS) - uFocus) < 0.5 ? 1.2 : uDim);
-  vA = sin(3.14159 * t) * on * lit * uGain; vCol = aCol;
+  float pk = uPick < 0.0 ? 1.0 : (abs(aK - uPick) < 0.5 ? 1.2 : 0.04);
+  vA = sin(3.14159 * t) * on * lit * uGain * pk; vCol = aCol;
   gl_PointSize = aSeed.z * uScale * on / max(0.1, -mv.z);
   gl_Position = projectionMatrix * mv;
 }`;
@@ -288,16 +291,16 @@ void main() {
   vec2 q = gl_PointCoord - 0.5; float d = dot(q, q) * 4.0; if (d > 1.0) discard; float a = (1.0 - d); gl_FragColor = vec4(vCol * a * (0.45 + a) * vA, 1.0); }`;
 
 export class Emit {
-  constructor() { this.p = []; this.d = []; this.o = []; this.s = []; this.c = []; this.st = []; this.l = []; this.seed = 7; }
+  constructor() { this.p = []; this.d = []; this.o = []; this.s = []; this.c = []; this.st = []; this.l = []; this.k = []; this.seed = 7; }
   _r() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
   // n particles leaving `at` (or anywhere in the box `area` [w,h,d] around it) along dir*len, spreading by `spread`
-  add({ at, dir, len = 1, spread = 0.15, n = 14, color, st = 0, speed = 0.4, size = 1, area }) {
+  add({ at, dir, len = 1, spread = 0.15, n = 14, color, st = 0, speed = 0.4, size = 1, area, kid = -2 }) {
     const col = rgb(color), L = Math.hypot(dir[0], dir[1], dir[2]) || 1, lv = levelOf(at[1] + 0.03, at[2]);
     for (let i = 0; i < n; i++) {
       const ax = area ? (this._r() - 0.5) * area[0] : 0, ay = area ? (this._r() - 0.5) * area[1] : 0, az = area ? (this._r() - 0.5) * area[2] : 0;
       this.p.push(at[0] + ax, at[1] + ay, at[2] + az); this.d.push((dir[0] / L) * len, (dir[1] / L) * len, (dir[2] / L) * len);
       this.o.push((this._r() - 0.5) * 2 * spread, (this._r() - 0.5) * 2 * spread, (this._r() - 0.5) * 2 * spread);
-      this.s.push(this._r(), speed * (0.75 + this._r() * 0.5), size * (0.7 + this._r() * 0.6), 0); this.c.push(col[0], col[1], col[2]); this.st.push(st + 0.5); this.l.push(lv);
+      this.s.push(this._r(), speed * (0.75 + this._r() * 0.5), size * (0.7 + this._r() * 0.6), 0); this.c.push(col[0], col[1], col[2]); this.st.push(st + 0.5); this.l.push(lv); this.k.push(kid);
     }
   }
   build(uniforms) {
@@ -305,7 +308,7 @@ export class Emit {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3)); geo.setAttribute("aDir", new THREE.Float32BufferAttribute(this.d, 3));
     geo.setAttribute("aOff", new THREE.Float32BufferAttribute(this.o, 3)); geo.setAttribute("aSeed", new THREE.Float32BufferAttribute(this.s, 4));
-    geo.setAttribute("aCol", new THREE.Float32BufferAttribute(this.c, 3)); geo.setAttribute("aS", new THREE.Float32BufferAttribute(this.st, 1)); lvAttr(geo, this.l);
+    geo.setAttribute("aCol", new THREE.Float32BufferAttribute(this.c, 3)); geo.setAttribute("aS", new THREE.Float32BufferAttribute(this.st, 1)); geo.setAttribute("aK", new THREE.Float32BufferAttribute(this.k, 1)); lvAttr(geo, this.l);
     const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: EMIT_VERT, fragmentShader: EMIT_FRAG, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, clipping: true });
     const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 4; return pts;
   }
