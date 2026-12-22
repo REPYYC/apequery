@@ -29,6 +29,17 @@ import { FLOW, glow, plate, rod, sceneHandle, solid } from "../_shared/scene-kit
  *     House air (rising to the floors above, or drawn down through the gaps) is drawn as wide, soft, pale cream
  *     streaks, a local colour chosen so it cannot be mistaken for a crack or for the soil gas.
  *   - The sump pit has a little water in the bottom, so it reads as a sump and not as a second suction point.
+ *   - Wear and upkeep, drawn from the model's fan age and seal switch: red vibration marks beside a fan whose
+ *     bearing has grown noisy (one, two, then three as its condition passes 75, 50 and 25 per cent), a gauge whose
+ *     levels close up, water standing in the level run of the pipe above the fan, a glued pipe joint above the fan
+ *     that cracks, caulk at the floor crack that shrinks and a sump lid that lifts when they are not kept sealed,
+ *     and ice at the outdoor end of the pipe in deep cold. Snow lies on the ground outdoors below 0 C.
+ *   - Protection: radon in the basement air is drawn as a pale lilac haze with drifting specks. Real radon cannot
+ *     be seen. The haze follows the model's radon level, so the room clears while the fan wins and fills when it
+ *     stops. A plain figure stands in the room on the step about protection. A small long-term test device sits
+ *     on a shelf on the back wall on the steps about warning signs and upkeep.
+ *   - Tags drawn in the scene (dark plates with a lime edge and a leader line) name each sign of wear, each
+ *     warning sign and each upkeep habit. A plate on the wall shows the fan's age, condition and years left.
  *   - Canonical numbers used by the model: 10 Pa of suction at the far edge of the slab, 200 Pa (about 20 mm of
  *     water) at the gauge, a stack pull of 6.6 Pa at -15 C.
  *
@@ -57,7 +68,12 @@ const SOIL_GAS = 0xd98cff;                 // radon in soil gas, as in the house
 const HOUSE_AIR = 0xfff6ec;                // house air: a pale cream, local to this lesson (see the note above)
 const OPEN = { x0: 1.6, x1: 2.75, z0: -1.25, z1: -0.45 };   // stair opening in the floor above the basement
 
-const COLOUR = { soil: 0x9a8a78, gravel: 0xb7b2a7, stone: 0x8f8b82, grass: 0x8aa570, wood: 0xd8bc90, woodDark: 0xc4a678, liquid: 0xff5a3c };
+const COLOUR = { soil: 0x9a8a78, gravel: 0xb7b2a7, stone: 0x8f8b82, grass: 0x8aa570, wood: 0xd8bc90, woodDark: 0xc4a678, liquid: 0xff5a3c, snow: 0xe3edf4, ice: 0xa9d6f2, alarm: 0xe5484d };
+const JOINT_Y = 1.7;                       // a glued joint in the pipe above the fan
+const WATER = { x0: -2.78, x1: -2.2 };     // the low spot in the level run of the pipe where water collects
+const LIME = "#b7e23a";
+const TAG_PX = 170;                        // canvas pixels for one scene unit in the tags
+const ZT = 0.42;                           // the tags float just in front of the cut plane
 
 const CAMERA_PRESETS = {
   hero: { position: [2.6, 3.0, 10], target: [-0.25, -0.25, -0.5], zoom: 1.0 },
@@ -66,6 +82,8 @@ const CAMERA_PRESETS = {
   fan: { position: [0.6, 2.6, 10], target: [-0.55, -0.2, -0.5], zoom: 1.0 },
   gauge: { position: [2.2, 2.2, 10], target: [-0.35, -0.25, -0.5], zoom: 1.0 },
   tryit: { position: [2.6, 3.0, 10], target: [-0.6, -0.25, -0.5], zoom: 1.0 },
+  protect: { position: [2.6, 3.0, 10], target: [-0.25, -0.25, -0.5], zoom: 1.0 },
+  care: { position: [2.2, 2.8, 10], target: [-0.45, -0.1, -0.5], zoom: 1.0 },
 };
 
 /* ------------------------------------------------------------------ geometry helpers */
@@ -180,6 +198,76 @@ const darkSliver = (x, w, y0, y1) => {
   return m;
 };
 
+/* ------------------------------------------------------------------ tags drawn in the scene */
+
+const FONT = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif";
+function roundRect(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+  g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+  g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath();
+}
+const flatMat = (o) => new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false, ...o });
+
+// A dark plate with a lime edge: an optional number in a lime disc, a bold first line and a plain second line.
+function tagPlate(num, title, sub) {
+  const c = document.createElement("canvas");
+  const g = c.getContext("2d");
+  const fTitle = "700 34px " + FONT, fSub = "500 29px " + FONT;
+  g.font = fTitle; const wT = g.measureText(title).width;
+  g.font = fSub; const wS = sub ? g.measureText(sub).width : 0;
+  const badge = num ? 58 : 0, pad = 20;
+  c.width = Math.ceil(pad + badge + Math.max(wT, wS) + pad);
+  c.height = sub ? 104 : 66;
+  g.fillStyle = "rgba(22, 24, 29, 0.95)"; g.strokeStyle = LIME; g.lineWidth = 4;
+  roundRect(g, 2, 2, c.width - 4, c.height - 4, 18); g.fill(); g.stroke();
+  if (num) {
+    g.fillStyle = LIME; g.beginPath(); g.arc(pad + 22, c.height / 2, 22, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#16181d"; g.font = "800 30px " + FONT; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(String(num), pad + 22, c.height / 2 + 2);
+  }
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+  g.fillStyle = "#d9f27a"; g.font = fTitle; g.fillText(title, pad + badge, sub ? 44 : 45);
+  if (sub) { g.fillStyle = "#f3f1e8"; g.font = fSub; g.fillText(sub, pad + badge, 84); }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const w = c.width / TAG_PX, h = c.height / TAG_PX;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), flatMat({ map: tex }));
+  m.renderOrder = 31;
+  return { mesh: m, w, h };
+}
+
+// A set of tags. Each tag: { num, title, sub, at: [x, y] (the plate's centre), to: [[x, y, z], ...] (what it names) }.
+// The leader runs from the edge of the plate to a lime dot on the part.
+function tagSet(tags) {
+  const group = new THREE.Group();
+  const mats = [];
+  const lineMat = flatMat({ color: LIME }); mats.push(lineMat);
+  for (const t of tags) {
+    const { mesh, w, h } = tagPlate(t.num, t.title, t.sub);
+    mesh.position.set(t.at[0], t.at[1], ZT);
+    mats.push(mesh.material);
+    for (const to of t.to || []) {
+      const end = new THREE.Vector3(to[0], to[1], to[2] ?? 0.05);
+      // start on the plate edge nearest the part
+      const dx = end.x - t.at[0], dy = end.y - t.at[1];
+      const k = Math.min(w / 2 / Math.max(1e-6, Math.abs(dx)), h / 2 / Math.max(1e-6, Math.abs(dy)));
+      const start = new THREE.Vector3(t.at[0] + dx * k, t.at[1] + dy * k, ZT);
+      const len = start.distanceTo(end);
+      const line = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, len, 6), lineMat);
+      line.position.copy(start).add(end).multiplyScalar(0.5);
+      line.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.clone().sub(start).normalize());
+      line.renderOrder = 29;
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 10), lineMat);
+      dot.position.copy(end); dot.renderOrder = 30;
+      group.add(line, dot);
+    }
+    group.add(mesh);
+  }
+  return { group, mats, plates: group.children.filter((o) => o.renderOrder === 31) };
+}
+
 export function mount(canvas, ctx = {}) {
   const stage = createStudioStage(canvas, {
     theme: ctx.theme === "dark" ? "dark" : "light",
@@ -206,6 +294,8 @@ export function mount(canvas, ctx = {}) {
     soil.add(earth(layerGeo(SUMP.x - 0.35, SUMP.x + 0.35, SUMP.bot, GRAVEL_BOT, [{ x: SUMP.x, r: SUMP.r + 0.004 }]), COLOUR.soil)); // soil round the sump liner
     soil.add(earthBox(X_OUT, WALL.x0, GRADE_Y, GRADE_Y + 0.04, -DEPTH, 0, COLOUR.grass));                // grass at the ground surface
   }
+  const snow = earthBox(X_OUT, WALL.x0, GRADE_Y + 0.04, GRADE_Y + 0.2, -DEPTH, 0, COLOUR.snow);          // snow on the ground, below 0 C
+  soil.add(snow);
   // gravel under the slab, with the suction pit and the sump liner cut out of it
   soil.add(earth(layerGeo(WALL.x1, X_IN, GRAVEL_BOT, SLAB_BOT, [{ x: PX, r: PIT.r }, { x: SUMP.x, r: SUMP.r + 0.004 }]), COLOUR.gravel));
   {
@@ -264,16 +354,30 @@ export function mount(canvas, ctx = {}) {
 
   /* ---------------------------------------------------------------- sealing: a sealed crack, and the sump pit with a sealed lid */
   const crackSeal = new THREE.Group(); crackSeal.name = "part_crack_seal";
-  crackSeal.add(box(CX1 - 0.012, CX1 + 0.012, FLOOR_Y - 0.09, FLOOR_Y, -DEPTH + 0.01, 0, "clayDark"));      // sealant pressed into the crack
-  crackSeal.add(box(CX1 - 0.04, CX1 + 0.04, FLOOR_Y, FLOOR_Y + 0.015, -DEPTH + 0.01, 0, "clayDark"));       // and smoothed over it
+  const caulk = new THREE.Group();          // scaled about the crack when the caulk shrinks
+  caulk.add(box(-0.012, 0.012, FLOOR_Y - 0.09, FLOOR_Y, -DEPTH + 0.01, 0, "clayDark"));                   // sealant pressed into the crack
+  caulk.add(box(-0.04, 0.04, FLOOR_Y, FLOOR_Y + 0.015, -DEPTH + 0.01, 0, "clayDark"));                    // and smoothed over it
+  caulk.position.x = CX1;
+  crackSeal.add(caulk);
+  const crackOpen = darkSliver(CX1 + 0.004, 0.016, SLAB_BOT + 0.03, FLOOR_Y - 0.004);                     // the crack, open again beside the shrunken caulk
+  crackOpen.visible = false;
+  crackSeal.add(crackOpen);
   stage.registerPart("crack_seal", crackSeal, { anchor: [CX1, FLOOR_Y + 0.015, 0], accent: "teal" });
 
   const sump = new THREE.Group(); sump.name = "part_sump";
   sump.add(halfRingY(SUMP.x, SUMP.bot, FLOOR_Y, SUMP.r, SUMP.r - 0.02, "clayDark"));                  // plastic liner, cut in half
   sump.add(halfRingY(SUMP.x, SUMP.bot, SUMP.bot + 0.03, SUMP.r, 0.001, "clayDark"));                  // its bottom
-  sump.add(halfRingY(SUMP.x, FLOOR_Y, FLOOR_Y + 0.045, SUMP.r + 0.07, 0.001, "clayMid"));             // lid, cut in half
-  sump.add(halfTorus(SUMP.x, FLOOR_Y + 0.008, SUMP.r + 0.035, 0.014, "clayDark"));                   // gasket under the lid
-  [-0.22, 0.22].forEach((dx) => sump.add(rod(0.016, 0.02, [SUMP.x + dx, FLOOR_Y + 0.055, -0.05], "y", "clayDark"))); // lid bolts
+  // The lid and its bolts hang from a hinge line at the lid's right edge, so the lid can lift when it is not kept sealed.
+  const LID_PIVOT = [SUMP.x + SUMP.r + 0.07, FLOOR_Y];
+  const lid = new THREE.Group(), lidInner = new THREE.Group();
+  lidInner.add(halfRingY(SUMP.x, FLOOR_Y, FLOOR_Y + 0.045, SUMP.r + 0.07, 0.001, "clayMid"));         // lid, cut in half
+  [-0.22, 0.22].forEach((dx) => lidInner.add(rod(0.016, 0.02, [SUMP.x + dx, FLOOR_Y + 0.055, -0.05], "y", "clayDark"))); // lid bolts
+  lidInner.position.set(-LID_PIVOT[0], -LID_PIVOT[1], 0);
+  lid.position.set(LID_PIVOT[0], LID_PIVOT[1], 0);
+  lid.add(lidInner);
+  sump.add(lid);
+  const gasket = halfTorus(SUMP.x, FLOOR_Y + 0.008, SUMP.r + 0.035, 0.014, "clayDark");               // gasket under the lid
+  sump.add(gasket);
   {
     // a little groundwater standing in the bottom of the sump, cut in half like the liner
     const wr = SUMP.r - 0.022, wy0 = SUMP.bot + 0.03, wh = 0.16;
@@ -306,12 +410,53 @@ export function mount(canvas, ctx = {}) {
     pipeG.add(rod(0.018, PX - PR - 0.01 - WALL.x1, [(WALL.x1 + PX - PR - 0.01) / 2, y, -0.03], "x", "clayDark"));
     pipeG.add(plate(0.02, 0.1, 0.08, [WALL.x1 + 0.01, y, -0.04], "clayDark"));
   });
+  // a glued joint above the fan: a socket ring round the pipe
+  pipeG.add(halfRingY(PX, JOINT_Y - 0.07, JOINT_Y + 0.07, PR + 0.024, PR + 0.002, "clayMid"));
+  // the crack that opens across that joint as the system ages: a fine line first, then a wide jagged one
+  const crackMat = new THREE.MeshBasicMaterial({ color: 0x2a2730 });
+  const jointCrack = new THREE.Group();
+  [[-0.09, 0.012, 0.3], [0.0, -0.01, -0.25], [0.09, 0.008, 0.2]].forEach(([dx, dy, rot]) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.014, 0.16), crackMat);
+    m.position.set(dx, dy, -0.07); m.rotation.z = rot; m.userData.keepDark = true;
+    jointCrack.add(m);
+  });
+  jointCrack.position.set(PX, JOINT_Y, 0);
+  jointCrack.visible = false;
+  pipeG.add(jointCrack);
+  // water standing in the low spot of the level run, cut at the plane like the pipe
+  const pipeWaterMat = new THREE.MeshStandardMaterial({ color: FLOW.drain, roughness: 0.25, metalness: 0 });
+  pipeWaterMat.userData.lockColor = true;
+  const pipeWater = new THREE.Mesh(new THREE.BoxGeometry(WATER.x1 - WATER.x0, 1, 0.075).translate(0, 0.5, 0), pipeWaterMat);
+  pipeWater.position.set((WATER.x0 + WATER.x1) / 2, DY - PRI, -0.036);
+  pipeWater.visible = false;
+  pipeG.add(pipeWater);
   stage.registerPart("pipe", pipeG, { anchor: [PX + PR, -0.5, 0], accent: "orange" });
 
   const outlet = new THREE.Group(); outlet.name = "part_outlet";
   outlet.add(halfPipe([[RIM.x1 + 0.01, DY, 0], [RIM.x1 + 0.05, DY, 0]], PR + 0.025, PR + 0.002, "clayDark"));          // collar, inside face of the rim
   outlet.add(halfPipe([[WALL.x0 - 0.08, DY, 0], [WALL.x0 - 0.04, DY, 0]], PR + 0.025, PR + 0.002, "clayDark"));        // collar, outside face of the siding
   outlet.add(halfPipe([[PIPE_END - 0.04, DY, 0], [PIPE_END + 0.06, DY, 0]], PR + 0.022, PR + 0.002, "clayDark"));      // end fitting
+  // ice that builds on the end of the pipe in deep cold: a lumpy collar round the mouth and icicles under it
+  const ice = new THREE.Group();
+  {
+    const iceMat = new THREE.MeshStandardMaterial({ color: COLOUR.ice, roughness: 0.18, metalness: 0, flatShading: true });
+    iceMat.userData.lockColor = true;
+    const lump = new THREE.IcosahedronGeometry(1, 0);
+    [[0.0, 0.1, 0.07], [-0.03, -0.1, 0.075], [0.03, 0.02, 0.06], [-0.02, -0.03, 0.055], [0.04, -0.07, 0.05]].forEach(([dx, dy, r], i) => {
+      const m = new THREE.Mesh(lump, iceMat);
+      m.position.set(dx, dy, i === 2 || i === 3 ? -PR - 0.01 : -0.03); m.scale.set(r, r * 0.9, r); m.rotation.set(i, i * 1.3, i * 0.7);
+      ice.add(m);
+    });
+    [[-0.03, 0.3, 0.035], [0.04, 0.2, 0.028], [0.09, 0.13, 0.022]].forEach(([dx, len, r]) => {
+      const m = new THREE.Mesh(new THREE.ConeGeometry(r, len, 7).rotateX(Math.PI).translate(0, -len / 2, 0), iceMat);
+      m.position.set(dx, -PR - 0.015, -0.04);
+      ice.add(m);
+    });
+    ice.traverse((o) => { if (o.isMesh) addArchitecturalEdges(o, 30); });
+  }
+  ice.position.set(PIPE_END, DY, 0);
+  ice.visible = false;
+  outlet.add(ice);
   stage.registerPart("outlet", outlet, { anchor: [PIPE_END, DY + PR + 0.03, 0], accent: "orange" });
 
   /* ---------------------------------------------------------------- the fan: housing cut in half, impeller and motor whole */
@@ -338,6 +483,15 @@ export function mount(canvas, ctx = {}) {
   fan.add(plate(0.1, 0.12, 0.08, [PX - FAN.r - 0.04, 1.14, -0.12], "clayDark"));
   fan.add(rod(0.012, PX - FAN.r - 0.09 - WALL.x1, [(PX - FAN.r - 0.09 + WALL.x1) / 2, 1.14, -0.12], "x", "graphite"));
   fan.add(plate(0.03, 0.16, 0.1, [WALL.x1 + 0.015, 1.14, -0.12], "clayLight"));
+  // vibration marks: red arcs beside the housing that appear as the bearing grows noisy
+  const buzzMat = flatMat({ color: COLOUR.alarm });
+  const buzz = [0.37, 0.46, 0.55].map((r) => {
+    const arc = 0.9;
+    const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, 8, 20, arc).rotateZ(-arc / 2), buzzMat);
+    m.position.set(PX, (FAN.y0 + FAN.y1) / 2, 0.06); m.renderOrder = 14; m.visible = false;
+    fan.add(m);
+    return m;
+  });
   stage.registerPart("fan", fan, { anchor: [PX + FAN.r - 0.01, FAN.y1 - 0.12, 0.02], accent: "orange" });
 
   /* ---------------------------------------------------------------- U-tube gauge on its board beside the pipe */
@@ -426,7 +580,6 @@ export function mount(canvas, ctx = {}) {
     radius: 0.024, color: SOIL_GAS, colorStops: { start: SOIL_GAS, mid: SOIL_GAS, end: HOUSE_AIR, midAt: 0.72 }, speed: 0.4, particleCount: 24, opacity: 0.9,
   });
   const entryFlow = new THREE.Group(); entryFlow.add(entry.group);
-  stage.registerPart("entry_flow", entryFlow, { anchor: [CX2 + 0.15, -0.95, -0.25], accent: "ember" });
 
   // House air. Warm air rises from the basement floor and leaves through the stair opening to the floors above
   // (the stack effect that pulls on the basement floor). Wide, soft, pale streaks with an arrowhead where they
@@ -458,10 +611,134 @@ export function mount(canvas, ctx = {}) {
     ],
     radius: 0.03, color: HOUSE_AIR, colorStops: { start: HOUSE_AIR, mid: HOUSE_AIR, end: SOIL_GAS, midAt: 0.6 }, speed: 0.3, particleCount: 14, opacity: 0.7, swirlAmp: 0.004,
   });
-  const houseAir = new THREE.Group(); houseAir.add(rise.group, down.group, ...arrows);
+  // The same two flows through the floor crack at CX1 once its caulk has shrunk and opened: basement air drawn
+  // down it to the pit while the fan wins, soil gas coming up it while the house wins.
+  const leakDown = flowRibbon({
+    curves: [[...downGap(CX1 + 0.004), [CX1 - 0.04, -1.47, ZF], [-0.4, -1.5, ZF], [-1.0, -1.5, ZF], [PIT_R, -1.5, ZF]]],
+    radius: 0.03, color: HOUSE_AIR, colorStops: { start: HOUSE_AIR, mid: HOUSE_AIR, end: SOIL_GAS, midAt: 0.6 }, speed: 0.3, particleCount: 8, opacity: 0.7, swirlAmp: 0.004,
+  });
+  const leakEntry = flowRibbon({
+    curves: [[[0.05, -2.2, ZF], [0.22, -1.9, ZF], [0.32, -1.62, ZF], ...throughGap(CX1 + 0.004), [CX1 + 0.04, -1.0, -0.05], [0.52, -0.84, -0.3], [0.7, -0.72, -0.6]]],
+    radius: 0.024, color: SOIL_GAS, colorStops: { start: SOIL_GAS, mid: SOIL_GAS, end: HOUSE_AIR, midAt: 0.72 }, speed: 0.4, particleCount: 10, opacity: 0.9,
+  });
+  entryFlow.add(leakEntry.group);
+  stage.registerPart("entry_flow", entryFlow, { anchor: [CX2 + 0.15, -0.95, -0.25], accent: "ember" });
+  const houseAir = new THREE.Group(); houseAir.add(rise.group, down.group, leakDown.group, ...arrows);
   stage.registerPart("house_air", houseAir, { anchor: [2.55, 1.8, -0.78], accent: "gold" });
 
+  /* ---------------------------------------------------------------- protection: radon in the room air, drawn as a haze */
+  const ROOM = { x0: WALL.x1 + 0.02, x1: X_IN - 0.02, y0: FLOOR_Y + 0.02, y1: RIM.y0 - 0.02 };
+  const roomAir = new THREE.Group(); roomAir.name = "part_room_air";
+  const hazeMat = flatMat({ color: SOIL_GAS, opacity: 0, depthTest: true });
+  const hazeWall = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.x1 - ROOM.x0, ROOM.y1 - ROOM.y0), hazeMat);
+  hazeWall.position.set((ROOM.x0 + ROOM.x1) / 2, (ROOM.y0 + ROOM.y1) / 2, -DEPTH + 0.012);
+  hazeWall.renderOrder = 2;
+  const speckMat = flatMat({ color: SOIL_GAS, opacity: 0, depthTest: true });
+  const SPECKS = 90;
+  const specks = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), speckMat, SPECKS);
+  specks.renderOrder = 3; specks.frustumCulled = false;
+  const speckAt = [];
+  {
+    let seed = 29;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (let i = 0; i < SPECKS; i++) speckAt.push([ROOM.x0 + 0.1 + rnd() * (ROOM.x1 - ROOM.x0 - 0.2), rnd(), -DEPTH + 0.12 + rnd() * (DEPTH - 0.3), 0.022 + rnd() * 0.03, 0.6 + rnd() * 0.8]);
+  }
+  const speckDummy = new THREE.Object3D();
+  roomAir.add(hazeWall, specks);
+  roomAir.visible = false;
+  stage.registerPart("room_air", roomAir, { anchor: [0.9, 0.9, -DEPTH + 0.02], accent: "gold" });
+
+  // a plain figure standing in the basement (shown on the step about protection)
+  const person = new THREE.Group(); person.name = "part_person";
+  {
+    const PXM = -0.35, PZM = -0.9, F = FLOOR_Y;
+    const cap = (r, len, x, y, z = 0, rz = 0) => { const m = solid(new THREE.CapsuleGeometry(r, len, 6, 14), "clayLight", {}, 40); m.position.set(PXM + x, F + y, PZM + z); m.rotation.z = rz; return m; };
+    person.add(cap(0.085, 0.72, -0.11, 0.45), cap(0.085, 0.72, 0.11, 0.45));                     // legs
+    person.add(cap(0.2, 0.52, 0, 1.3));                                                         // body
+    person.add(cap(0.065, 0.6, -0.29, 1.32, 0, -0.12), cap(0.065, 0.6, 0.29, 1.32, 0, 0.12));   // arms
+    const head = solid(new THREE.SphereGeometry(0.17, 20, 14), "clayLight", {}, 40);
+    head.position.set(PXM, F + 2.0, PZM);
+    person.add(head);
+  }
+  stage.registerPart("person", person, { anchor: [-0.18, FLOOR_Y + 1.5, -0.8], accent: "teal" });
+
+  // a long-term radon test device on a small shelf on the back wall
+  const tester = new THREE.Group(); tester.name = "part_tester";
+  const TEST = { x: 1.05, y: 0.25, z: -DEPTH + 0.14 };
+  tester.add(plate(0.5, 0.03, 0.26, [TEST.x, TEST.y - 0.015, TEST.z], "clayDark"));            // shelf
+  tester.add(plate(0.03, 0.14, 0.03, [TEST.x - 0.18, TEST.y - 0.1, -DEPTH + 0.03], "clayDark"), plate(0.03, 0.14, 0.03, [TEST.x + 0.18, TEST.y - 0.1, -DEPTH + 0.03], "clayDark")); // brackets
+  tester.add(rod(0.13, 0.1, [TEST.x, TEST.y + 0.05, TEST.z], "y", "clayLight"));                // the device: a small puck
+  tester.add(rod(0.06, 0.012, [TEST.x, TEST.y + 0.105, TEST.z], "y", "clayDark"));              // its vent
+  stage.registerPart("tester", tester, { anchor: [TEST.x + 0.13, TEST.y + 0.06, TEST.z], accent: "teal" });
+
+  /* ---------------------------------------------------------------- tags: signs of wear, warning signs, upkeep habits */
+  const AT = { gauge: [-0.05, 0.05], fan: [-0.42, 1.22], pipe: [-1.35, 3.08], joint: [-0.4, 2.0], seal: [1.75, -0.55], outlet: [-4.45, 0.1], test: [2.65, 0.3] };
+  const TO = {
+    gauge: [-1.16, -0.1, 0.0], fan: [PX + 0.6, (FAN.y0 + FAN.y1) / 2, 0.06], pipe: [(WATER.x0 + WATER.x1) / 2, DY - 0.03, 0.04], joint: [PX + PR + 0.03, JOINT_Y, 0.03],
+    crack: [CX1 + 0.02, FLOOR_Y + 0.03, 0.02], lid: [SUMP.x - 0.25, FLOOR_Y + 0.08, 0.02], outlet: [PIPE_END - 0.03, DY - PR - 0.06, 0.02], test: [TEST.x + 0.1, TEST.y + 0.12, TEST.z],
+  };
+  const wearTags = tagSet([
+    { title: "Bearing", sub: "gets noisy", at: AT.fan, to: [TO.fan] },
+    { title: "Gauge", sub: "reading drops", at: AT.gauge, to: [TO.gauge] },
+    { title: "Low spot", sub: "collects water", at: AT.pipe, to: [TO.pipe] },
+    { title: "Joint", sub: "cracks or loosens", at: AT.joint, to: [TO.joint] },
+    { title: "Caulk", sub: "shrinks and opens", at: AT.seal, to: [TO.crack, TO.lid] },
+    { title: "Outlet", sub: "ices up in deep cold", at: AT.outlet, to: [TO.outlet] },
+  ]);
+  const signTags = tagSet([
+    { num: 1, title: "Gauge", sub: "level on both sides", at: AT.gauge, to: [TO.gauge] },
+    { num: 2, title: "Fan", sub: "silent or rattling", at: AT.fan, to: [TO.fan] },
+    { num: 3, title: "Pipe", sub: "gurgling water", at: AT.pipe, to: [TO.pipe] },
+    { num: 4, title: "Test result", sub: "has crept up", at: AT.test, to: [TO.test] },
+  ]);
+  const careTags = tagSet([
+    { num: 1, title: "Gauge", sub: "glance each month", at: AT.gauge, to: [TO.gauge] },
+    { num: 2, title: "Fan", sub: "listen for the hum", at: AT.fan, to: [TO.fan] },
+    { num: 3, title: "Lid and cracks", sub: "keep them sealed", at: AT.seal, to: [TO.crack, TO.lid] },
+    { num: 4, title: "Outlet", sub: "clear of snow and ice", at: AT.outlet, to: [TO.outlet] },
+    { num: 5, title: "House air", sub: "retest on a schedule", at: AT.test, to: [TO.test] },
+  ]);
+  wearTags.group.name = "part_tags_wear"; signTags.group.name = "part_tags_signs"; careTags.group.name = "part_tags_care";
+  stage.registerPart("tags_wear", wearTags.group, { anchor: [AT.joint[0], AT.joint[1], ZT], accent: "orange" });
+  stage.registerPart("tags_signs", signTags.group, { anchor: [AT.gauge[0], AT.gauge[1], ZT], accent: "orange" });
+  stage.registerPart("tags_care", careTags.group, { anchor: [AT.gauge[0], AT.gauge[1], ZT], accent: "orange" });
+
+  // a plate that shows the fan's age, its condition and the years it has left, redrawn when they change
+  const lifeBar = new THREE.Group(); lifeBar.name = "part_life_bar";
+  const LIFE = { w: 470, h: 142, at: [2.08, 1.55] };
+  const lifeCanvas = document.createElement("canvas"); lifeCanvas.width = LIFE.w; lifeCanvas.height = LIFE.h;
+  const lifeTex = new THREE.CanvasTexture(lifeCanvas); lifeTex.colorSpace = THREE.SRGBColorSpace;
+  const lifeMat = flatMat({ map: lifeTex });
+  const lifePlate = new THREE.Mesh(new THREE.PlaneGeometry(LIFE.w / TAG_PX, LIFE.h / TAG_PX), lifeMat);
+  lifePlate.position.set(LIFE.at[0], LIFE.at[1], ZT); lifePlate.renderOrder = 31;
+  lifeBar.add(lifePlate);
+  let lifeKey = "";
+  const drawLife = (age, cond, left, running) => {
+    const key = age + "|" + cond + "|" + left + "|" + running;
+    if (key === lifeKey) return;
+    lifeKey = key;
+    const g = lifeCanvas.getContext("2d");
+    g.clearRect(0, 0, LIFE.w, LIFE.h);
+    g.fillStyle = "rgba(22, 24, 29, 0.95)"; g.strokeStyle = LIME; g.lineWidth = 4;
+    roundRect(g, 2, 2, LIFE.w - 4, LIFE.h - 4, 18); g.fill(); g.stroke();
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillStyle = "#d9f27a"; g.font = "700 32px " + FONT;
+    g.fillText("Fan age: " + age + (age === 1 ? " year" : " years"), 22, 42);
+    // ten cells, one for each year of the fan's life in this model; the lit ones are the years left
+    const colour = cond > 50 ? LIME : cond > 25 ? "#ffc94a" : "#e5484d";
+    for (let i = 0; i < 10; i++) {
+      g.fillStyle = i < left ? colour : "#3a3d45";
+      roundRect(g, 22 + i * 43, 56, 37, 22, 5); g.fill();
+    }
+    g.fillStyle = "#f3f1e8"; g.font = "500 26px " + FONT;
+    g.fillText(cond <= 0 ? "Worn out. The fan has stopped." : "Condition " + cond + " % \u00b7 " + left + (left === 1 ? " year left" : " years left") + (running ? "" : " \u00b7 off"), 22, 116);
+    lifeTex.needsUpdate = true;
+  };
+  drawLife(0, 100, 10, true);
+  stage.registerPart("life_bar", lifeBar, { anchor: [LIFE.at[0], LIFE.at[1] + LIFE.h / TAG_PX / 2 - 0.04, ZT], accent: "orange" });
+
   const num = (v, f) => (Number.isFinite(Number(v)) ? Number(v) : f);
+  let sealOpen = 0, hazeShown = 0, iceShown = 0, waterShown = 0;
   const MM_TO_UNITS = 0.01;    // drawn scale of the gauge: 10 mm of difference is one tick, 0.1 units
   let shownMm = 20;
 
@@ -471,14 +748,76 @@ export function mount(canvas, ctx = {}) {
   const setArrowTheme = (t) => arrowMat.color.setHex(ARROW_HEX[t === "dark" ? "dark" : "light"]);
   setArrowTheme(ctx.theme);
 
-  const handle = sceneHandle(stage, (d, sim) => {
+  const handle = sceneHandle(stage, (d, sim, t) => {
     const fanNorm = Math.max(0, Math.min(1, num(sim.fanNorm, 0.667)));
     const fanOn = sim.fanOn !== undefined ? Boolean(sim.fanOn) : true;
     const entering = Boolean(sim.entering);
     const entryNorm = Math.max(0, Math.min(1, num(sim.entryNorm, 0)));
     const stackNorm = Math.max(0, Math.min(1, num(sim.stackNorm, 0.54)));
 
+    const wearNorm = Math.max(0, Math.min(1, num(sim.wearNorm, 0)));
+    const wearStage = Math.round(num(sim.wearStage, 0));
+    const sealedOn = sim.sealed === undefined ? true : num(sim.sealed, 1) >= 0.5;
+    const outdoorC = num(sim.outdoorC, -15);
+    const ease = (k) => Math.min(1, d * k);
+
     impeller.rotation.y -= d * (fanOn ? 4 + 16 * fanNorm : 0);
+
+    // wear on the fan: vibration marks and a slight shake, more of both as the bearing gets worse
+    const noisy = fanOn ? Math.min(3, wearStage) : 0;
+    buzz.forEach((m, i) => { m.visible = noisy > i; });
+    buzzMat.opacity = 0.6 + 0.4 * Math.sin(t * 13);
+    fan.position.x = noisy ? Math.sin(t * 47) * 0.0035 * noisy : 0;
+
+    // wear on the pipe: water in the low spot, and a crack across the joint above the fan
+    waterShown += (wearNorm - waterShown) * ease(3);
+    pipeWater.visible = waterShown > 0.04;
+    pipeWater.scale.y = 0.012 + 0.066 * waterShown;
+    jointCrack.visible = wearStage >= 2;
+    jointCrack.scale.set(1, wearStage >= 3 ? 1.9 : 1, 1);
+
+    // seals: the caulk shrinks back from the crack and the sump lid lifts when they are not kept sealed
+    sealOpen += ((sealedOn ? 0 : 1) - sealOpen) * ease(4);
+    caulk.scale.x = 1 - 0.62 * sealOpen;
+    caulk.position.x = CX1 - 0.014 * sealOpen;
+    crackOpen.visible = sealOpen > 0.3;
+    lid.rotation.z = -0.13 * sealOpen;
+    gasket.scale.y = 1 - 0.85 * sealOpen;
+
+    // outdoors: snow on the ground below freezing, and ice on the end of the pipe in deep cold
+    snow.visible = outdoorC <= 0;
+    iceShown += (Math.max(0, Math.min(1, num(sim.iceNorm, 0))) - iceShown) * ease(3);
+    ice.visible = iceShown > 0.03;
+    ice.scale.setScalar(0.7 + 0.9 * iceShown);
+
+    // radon in the room air: the haze fills and clears with the model's radon level
+    hazeShown += (Math.max(0, Math.min(1, num(sim.hazeNorm, 0))) - hazeShown) * ease(1.6);
+    const airAlpha = num(roomAir.userData.revealAlpha, 1) * num(roomAir.userData.focusOpacityScale, 1);
+    const hazeNow = Math.sqrt(Math.max(0, hazeShown));
+    roomAir.userData.hiddenBySim = hazeNow < 0.02;
+    hazeMat.opacity = 0.34 * hazeNow * airAlpha;
+    speckMat.opacity = 0.85 * hazeNow * airAlpha;
+    if (hazeNow >= 0.02) {
+      const H = ROOM.y1 - ROOM.y0 - 0.2;
+      speckAt.forEach(([x, y0, z, r, v], i) => {
+        const y = ROOM.y0 + 0.1 + (((y0 + t * 0.035 * v) % 1) * H);
+        speckDummy.position.set(x + Math.sin(t * 0.6 * v + i) * 0.05, y, z);
+        speckDummy.scale.setScalar(r);
+        speckDummy.updateMatrix();
+        specks.setMatrixAt(i, speckDummy.matrix);
+      });
+      specks.instanceMatrix.needsUpdate = true;
+    }
+
+    // tags and the life plate fade with their step, and their plates turn to face the camera so the words stay square
+    for (const set of [wearTags, signTags, careTags]) {
+      const a = num(set.group.userData.revealAlpha, 1);
+      for (const m of set.mats) m.opacity = a;
+      if (a > 0.01) for (const plateMesh of set.plates) plateMesh.quaternion.copy(stage.camera.quaternion);
+    }
+    lifePlate.quaternion.copy(stage.camera.quaternion);
+    lifeMat.opacity = num(lifeBar.userData.revealAlpha, 1);
+    drawLife(Math.round(num(sim.ageYears, 0)), Math.round(num(sim.conditionPct, 100)), Math.round(num(sim.yearsLeft, 10)), fanOn || Boolean(sim.wornOut));
 
     // gauge: the liquid rises on the pipe side by half the difference and falls on the open side by the other half
     shownMm += (num(sim.gaugeMm, 20) - shownMm) * Math.min(1, d * 4);
@@ -493,6 +832,8 @@ export function mount(canvas, ctx = {}) {
     exhaust.update(d, pull);
     entry.update(d, entering ? { speedScale: 0.5 + 1.6 * entryNorm, opacityScale: 0.55 + 0.6 * Math.min(1, entryNorm * 3) } : off);
     down.update(d, fanOn && !entering ? { speedScale: 0.6, opacityScale: 0.9 } : off);
+    leakDown.update(d, fanOn && !entering && sealOpen > 0.5 ? { speedScale: 0.7, opacityScale: 1.0 } : off);
+    leakEntry.update(d, entering && sealOpen > 0.5 ? { speedScale: 0.5 + 1.6 * entryNorm, opacityScale: 0.55 + 0.6 * Math.min(1, entryNorm * 3) } : off);
     const riseOpacity = 0.25 + 0.85 * stackNorm;
     rise.update(d, { speedScale: 0.3 + 1.1 * stackNorm, opacityScale: riseOpacity });
     const ud = houseAir.userData;

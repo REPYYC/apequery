@@ -94,11 +94,11 @@ export const LESSONS = [
     words: "well pump private well pressure tank bladder air charge pressure switch cut in cut out short cycling waterlogged pitless adapter frost line acreage",
   },
   {
-    id: "radon-fan", name: "Inside a radon fan system", kind: "Air quality", steps: 6,
-    blurb: "Cut through the basement floor, watch winter pull soil gas in through the cracks, then see how a small fan under suction turns the flow around.",
+    id: "radon-fan", name: "Inside a radon fan system", kind: "Air quality", steps: 10,
+    blurb: "Cut through the basement floor, watch winter pull soil gas in through the cracks, then see how a small fan turns the flow around, how the fan and the seals wear with age, and the habits that keep it working.",
     for: ["radon--mitigated", "radon--unmitigated"],
     guides: [], hazards: ["radon"],
-    words: "radon fan mitigation sub slab depressurization suction pit pipe manometer gauge stack effect soil gas cracks basement lung cancer test",
+    words: "radon fan mitigation sub slab depressurization suction pit pipe manometer gauge stack effect soil gas cracks basement lung cancer test how long does a radon fan last fan noise gauge level sealed sump lid caulk retest maintenance signs of failure",
   },
   {
     id: "radiant-floor", name: "Inside a heated floor", kind: "Heating", steps: 8,

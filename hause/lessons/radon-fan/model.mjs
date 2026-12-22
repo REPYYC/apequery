@@ -42,10 +42,29 @@
 //     radon = 20 + 200 x 0.3 x net pull = 20 + 60 x net pull
 //     Fan off at -15 C: net pull 6.6 Pa -> 1.98 m3/h of soil gas -> 20 + 396 = 416 Bq/m3.
 //     Check: 1.98 m3/h is 1.1 % of the 180 m3/h of ventilation air, a believable share for soil gas.
+//
+//   Wear and upkeep (illustrative; a real fan can last fewer or more years, and wear is not this even).
+//     The Slab suction control is what a new fan holds under a floor whose cracks and sump lid are sealed.
+//     Fan life = 10 years. condition = 100 x (1 - age / 10) per cent, never below 0. years left = 10 - age,
+//         never below 0. At 6 years: 100 x (1 - 6 / 10) = 40 %, 4 years left.
+//     A worn fan pulls less: share of full suction = 0.4 + 0.6 x condition / 100. At condition 0 the fan has
+//         stopped and pulls nothing. At 40 %: 0.4 + 0.6 x 0.40 = 0.64.
+//     Seals. If the cracks and the sump lid are not kept sealed, the fan pulls basement air through them and
+//         25 % of its effect under the floor is lost: suction held = fan suction x 0.75.
+//     suction held under the floor = slider x wear share x seal share. This, not the slider, is compared with
+//         the stack pull, and the radon sum above is unchanged.
+//         New fan, sealed: 10 x 1.0 x 1.0 = 10 Pa (the same as before).
+//         New fan, not sealed: 10 x 1.0 x 0.75 = 7.5 Pa.
+//         6 years, not sealed: 10 x 0.64 x 0.75 = 4.8 Pa. At -30 C the stack pull is 9.9 Pa, so the net pull is
+//         5.1 Pa: 0.3 x 5.1 = 1.53 m3/h of soil gas, 20 + 200 x 1.53 = 326 Bq/m3.
+//     The gauge is on the pipe beside the fan, so it follows the fan's wear and not the seals:
+//         gauge = slider x wear share / 0.05. At 6 years: 10 x 0.64 / 0.05 = 128 Pa, 128 / 9.79 = 13.1 mm, shown as 13.
+//     Signs drawn but not counted in the numbers: water in a low spot of the pipe, a cracked joint, and ice at the
+//         outlet. Ice is drawn from -20 C down while the fan runs, growing to its full size at -40 C.
 
 export const VARIANTS = {
-  on: { label: "Fan on", suctionPa: 10, outdoorC: -15 },
-  off: { label: "Fan off", suctionPa: 0, outdoorC: -15 },
+  on: { label: "Fan on", suctionPa: 10, outdoorC: -15, ageYears: 0, sealed: 1 },
+  off: { label: "Fan off", suctionPa: 0, outdoorC: -15, ageYears: 0, sealed: 1 },
 };
 
 export const BASE_VARIANT = "on";
@@ -67,6 +86,12 @@ export const SPEC = {
   suctionMaxPa: 15,
   outdoorMinC: -40,
   outdoorMaxC: 20,
+  fanLifeYears: 10, // years a fan lasts in this model
+  ageMaxYears: 20,
+  wearFloor: 0.4, // share of its full suction a fan still holds just before it stops
+  unsealedLoss: 0.25, // share of the system's effect lost when the cracks and the sump lid are not kept sealed
+  iceStartC: -20, // ice is drawn at the outlet from here down
+  hazeFullBq: 400, // the drawing's haze is at its thickest at this level
 };
 
 function clamp(v, lo, hi) {
@@ -85,7 +110,7 @@ function stackPull(outdoorC) {
 const STACK_MAX_PA = round1(stackPull(SPEC.outdoorMinC)); // 12.3 Pa at -40 C
 
 /**
- * @param {{ suctionPa?: number, outdoorC?: number }} [params]
+ * @param {{ suctionPa?: number, outdoorC?: number, ageYears?: number, sealed?: number }} [params]
  * @param {string} [variant]
  */
 export function simModel(params = {}, variant = BASE_VARIANT) {
@@ -95,15 +120,31 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
   const suctionPa = Math.round(clamp(params.suctionPa ?? preset.suctionPa, SPEC.suctionMinPa, SPEC.suctionMaxPa) * 2) / 2;
   const outdoorC = Math.round(clamp(params.outdoorC ?? preset.outdoorC, SPEC.outdoorMinC, SPEC.outdoorMaxC));
 
-  const fanOn = suctionPa > 0;
+  // fan age in whole years; the seal switch is 1 (cracks and sump lid kept sealed) or 0
+  const ageYears = Math.round(clamp(params.ageYears ?? preset.ageYears, 0, SPEC.ageMaxYears));
+  const sealedIn = Number(params.sealed ?? preset.sealed);
+  const sealed = Number.isFinite(sealedIn) && sealedIn < 0.5 ? 0 : 1;
+
+  // wear: condition falls in a straight line to 0 at the end of the fan's life
+  const conditionPct = Math.max(0, Math.round(100 * (1 - ageYears / SPEC.fanLifeYears)));
+  const yearsLeft = Math.max(0, SPEC.fanLifeYears - ageYears);
+  const wornOut = conditionPct === 0;
+  const wearStage = conditionPct > 75 ? 0 : conditionPct > 50 ? 1 : conditionPct > 25 ? 2 : conditionPct > 0 ? 3 : 4;
+
+  const fanOn = suctionPa > 0 && !wornOut;
+  const wearShare = fanOn ? SPEC.wearFloor + ((1 - SPEC.wearFloor) * conditionPct) / 100 : 0;
+  const sealShare = sealed ? 1 : 1 - SPEC.unsealedLoss;
+  const fanPa = round1(suctionPa * wearShare); // what the worn fan would hold under a sealed floor
+  const heldPa = round1(suctionPa * wearShare * sealShare); // what it holds under this floor
+
   const stackPa = round1(stackPull(outdoorC)); // how far the basement air at the floor is below outdoor pressure
-  const gaugePa = Math.round(suctionPa / SPEC.gaugeShare); // suction in the pipe at the gauge
+  const gaugePa = Math.round((suctionPa * wearShare) / SPEC.gaugeShare); // suction in the pipe at the gauge
   const gaugeMm = Math.round(gaugePa / SPEC.waterPaPerMm); // difference between the two liquid levels, as water (against outdoor pressure; see the note above)
 
   // Compare the two pulls as shown (both to 0.1 Pa).
-  const entering = stackPa > suctionPa; // the house pulls harder than the fan: soil gas comes into the room
-  const marginPa = round1(suctionPa - stackPa); // positive: the fan is winning by this much; negative: the house is
-  const netPa = entering ? round1(stackPa - suctionPa) : 0; // pull that moves soil gas into the room
+  const entering = stackPa > heldPa; // the house pulls harder than the fan: soil gas comes into the room
+  const marginPa = round1(heldPa - stackPa); // positive: the fan is winning by this much; negative: the house is
+  const netPa = entering ? round1(stackPa - heldPa) : 0; // pull that moves soil gas into the room
 
   const entryM3h = round2(SPEC.leakM3hPerPa * netPa);
   const addPerM3h = SPEC.soilGasBq / SPEC.ventM3h; // 200 Bq/m3 for each m3/h of soil gas
@@ -114,6 +155,14 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
     suctionPa,
     outdoorC,
     indoorC: SPEC.indoorC,
+    ageYears,
+    sealed,
+    conditionPct,
+    yearsLeft,
+    wornOut,
+    wearStage,
+    fanPa,
+    heldPa,
     fanOn,
     stackPa,
     gaugePa,
@@ -125,9 +174,12 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
     radonBq,
     guidelineBq: SPEC.guidelineBq,
     // 0..1 values for the animation
-    fanNorm: Number((suctionPa / SPEC.suctionMaxPa).toFixed(3)),
+    fanNorm: Number(((suctionPa * wearShare) / SPEC.suctionMaxPa).toFixed(3)),
+    wearNorm: Number((1 - conditionPct / 100).toFixed(3)),
+    iceNorm: fanOn ? Number(clamp((SPEC.iceStartC - outdoorC) / 20, 0, 1).toFixed(3)) : 0,
+    hazeNorm: Number(clamp((radonBq - SPEC.backgroundBq) / (SPEC.hazeFullBq - SPEC.backgroundBq), 0, 1).toFixed(3)),
     stackNorm: Number(clamp(stackPa / STACK_MAX_PA, 0, 1).toFixed(3)),
     entryNorm: Number(clamp(netPa / STACK_MAX_PA, 0, 1).toFixed(3)),
-    status: !fanOn ? "Fan off, soil gas coming in" : entering ? "House pulls harder, soil gas coming in" : "Soil gas goes to the pipe",
+    status: wornOut && suctionPa > 0 ? "Fan worn out and stopped, soil gas coming in" : !fanOn ? "Fan off, soil gas coming in" : entering ? "House pulls harder, soil gas coming in" : "Soil gas goes to the pipe",
   };
 }
