@@ -18,10 +18,27 @@
 //     Because the curve is a straight line this is the same as: flow = clear-line flow x (1 - blocked share).
 //   Check valve: sits 0.3 m above the floor. The pipe above it, up to the high point, is 2.2 m of 38 mm bore.
 //     Water it holds = pi / 4 x 0.038 x 0.038 x 2.2 x 1000 = 2.5 L.
+//
+// Wear (an illustrative ageing rule, not a measured one, and separate from the water balance above):
+//   Assumed base life of the pump and its float switch with no upkeep: 10 years.
+//   Tested and cleaned each year: adds 30 % to the base life, so 10 x (100 + 30) / 100 = 13 years.
+//   Condition (per cent) = max(0, 100 x (1 - age / life)), shown rounded to a whole number.
+//   Years left           = max(0, life - age).
+//   Worked checks:
+//     no upkeep, age 5:  100 x (1 - 5 / 10) = 50 %, and 10 - 5 = 5 years left.
+//     upkeep, age 5:     100 x (1 - 5 / 13) = 61.5 -> 62 %, and 13 - 5 = 8 years left.
+//     no upkeep, age 10: 0 % and 0 years left. With upkeep that comes at age 13.
+//   The picture changes with the condition: stage 0 above 75 %, stage 1 at 75 % or less, stage 2 at 50 % or
+//   less, stage 3 at 25 % or less. The stage uses the rounded condition, the same number the readout shows.
+//   Wear share = 1 - condition / 100. It drives the rust on the pump and the leak at the check valve.
+//   Dirt share = the wear share with no upkeep, and 0 with upkeep, because the pit, the float and the end of
+//   the discharge line are then cleaned and checked each year. It drives the silt, the float and the outlet.
+//   The wear rule only changes the picture and the two wear readouts. It does not change the pump flow.
+//   High-water alarm: its sensor hangs 0.50 m above the pit floor, above both float switches (0.32 and 0.42 m).
 
 export const VARIANTS = {
-  mains: { label: "House power", inflowLpm: 20, blockedPct: 0 },
-  outage: { label: "Power outage", inflowLpm: 20, blockedPct: 0 },
+  mains: { label: "House power", inflowLpm: 20, blockedPct: 0, ageYears: 0, upkeep: 0 },
+  outage: { label: "Power outage", inflowLpm: 20, blockedPct: 0, ageYears: 0, upkeep: 0 },
 };
 
 export const BASE_VARIANT = "mains";
@@ -34,6 +51,13 @@ export const SPEC = {
   pipeBoreM: 0.038, // inside diameter of the discharge pipe
   heldRiseM: 2.2, // pipe from the check valve up to the high point
   inflowMaxLpm: 150, // top of the Inflow slider
+  alarmLevelM: 0.5, // height of the high-water alarm sensor above the pit floor
+  wear: {
+    baseLifeYears: 10, // assumed life of the pump and float switch with no upkeep
+    upkeepBonusPct: 30, // tested and cleaned each year adds this share to the base life
+    ageMaxYears: 20, // top of the Pump age slider
+    stageAtPct: [75, 50, 25], // the picture changes at these conditions
+  },
   // on and off levels are heights above the pit floor
   pumps: {
     main: { maxLpm: 200, shutoffM: 7.5, onLevelM: 0.32, offLevelM: 0.12 },
@@ -50,7 +74,7 @@ const round1 = (x) => Math.round(x * 10) / 10;
 const round2 = (x) => Math.round(x * 100) / 100;
 
 /**
- * @param {{ inflowLpm?: number, blockedPct?: number }} [params]
+ * @param {{ inflowLpm?: number, blockedPct?: number, ageYears?: number, upkeep?: number }} [params]
  * @param {string} [variant]
  */
 export function simModel(params = {}, variant = BASE_VARIANT) {
@@ -58,6 +82,8 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
   const preset = VARIANTS[name];
   const inflowLpm = Math.round(clamp(params.inflowLpm ?? preset.inflowLpm, 0, SPEC.inflowMaxLpm));
   const blockedPct = Math.round(clamp(params.blockedPct ?? preset.blockedPct, 0, 100));
+  const ageYears = Math.round(clamp(params.ageYears ?? preset.ageYears, 0, SPEC.wear.ageMaxYears));
+  const upkeep = clamp(params.upkeep ?? preset.upkeep, 0, 1) >= 0.5 ? 1 : 0;
   const mainPower = name === "mains";
   const pump = mainPower ? SPEC.pumps.main : SPEC.pumps.backup;
 
@@ -86,10 +112,30 @@ export function simModel(params = {}, variant = BASE_VARIANT) {
   // Share of the time the pump runs. Over a full cycle it must move what came in: inflow / pump flow.
   const dutyPct = cycling ? Math.round((100 * inflowLpm) / pumpLpm) : dry ? 0 : 100;
 
+  // Wear: life = base x (100 + bonus x upkeep) / 100; condition = max(0, 100 x (1 - age / life)).
+  const lifeYears = (SPEC.wear.baseLifeYears * (100 + SPEC.wear.upkeepBonusPct * upkeep)) / 100; // 10 or 13
+  const conditionPct = Math.round(Math.max(0, 100 * (1 - ageYears / lifeYears)));
+  const yearsLeft = Math.max(0, lifeYears - ageYears);
+  const yearsPast = Math.max(0, ageYears - lifeYears);
+  const [s1, s2, s3] = SPEC.wear.stageAtPct;
+  const wearStage = conditionPct > s1 ? 0 : conditionPct > s2 ? 1 : conditionPct > s3 ? 2 : 3;
+  const wearNorm = Number((1 - conditionPct / 100).toFixed(2));
+
   return {
     variant: name,
     inflowLpm,
     blockedPct,
+    ageYears,
+    upkeep,
+    lifeYears,
+    conditionPct,
+    yearsLeft,
+    yearsPast,
+    endOfLife: ageYears >= lifeYears,
+    wearStage,
+    wearNorm, // 0 new .. 1 worn out: rust on the pump, leak at the check valve
+    dirtNorm: upkeep ? 0 : wearNorm, // silt in the pit, a sticking float, debris at the outlet
+    alarmLevelM: SPEC.alarmLevelM,
     mainPower,
     activePump: mainPower ? "main" : "backup",
     liftM: SPEC.liftM,

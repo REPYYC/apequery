@@ -52,11 +52,11 @@ export const LESSONS = [
     words: "tankless on demand water heater instant heat exchanger burner flow sensor lukewarm cold water inlet winter",
   },
   {
-    id: "sump-pump", name: "Inside a sump pit", kind: "Drainage", steps: 6,
-    blurb: "Cut through the yard, the wall and the floor, follow ground water to the pit, then find out what happens when the line outside is blocked or the power goes out.",
+    id: "sump-pump", name: "Inside a sump pit", kind: "Drainage", steps: 10,
+    blurb: "Cut through the yard, the wall and the floor and follow ground water to the pit. See what a blocked line or a power cut does, watch the pump wear as it ages, and learn the upkeep that adds years.",
     for: ["drainage--rain", "drainage--wet-basement"],
     guides: ["water-on-floor", "basement", "diy-sump"], hazards: ["basement-flood", "power"],
-    words: "sump pump pit weeping tile float switch check valve discharge backup battery basement flood ground water storm power cut",
+    words: "sump pump pit weeping tile float switch check valve discharge backup battery high water alarm basement flood ground water storm power cut how long does a sump pump last test clean silt rust maintenance signs of failure runs constantly",
   },
   {
     id: "humidifier", name: "Inside a furnace humidifier", kind: "Ventilation", steps: 6,

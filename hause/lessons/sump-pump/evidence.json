@@ -2,14 +2,15 @@
   "version": 2,
   "sources": [],
   "limits": [
-    "This is one common layout. Builders and makers arrange the pit, the pump, the float and the discharge line differently. Many houses have no backup pump, and some drain their weeping tile to a storm sewer and have no pit.",
+    "This is one common layout. Builders and makers arrange the pit, the pump, the float and the discharge line differently. Many houses have no backup pump or high-water alarm, and some drain their weeping tile to a storm sewer and have no pit.",
     "The numbers come from an illustrative steady-state water balance with straight-line pump curves. It compares rates and reports times. It does not predict the performance of any particular pump or how much water reaches any particular house. The drawing moves the pit level much faster than real time.",
     "The pit size (0.45 m across, 0.75 m deep), the 0.20 m between the float's two levels, the 3.0 m lift, both pump curves, the 38 mm pipe bore, the 20 and 60 L/min inflows and the rule that turns a blocked line into extra head are assumptions made for the model. Pipe friction on a clear line and water stored in the gravel and weeping tile are left out. On house power the model does not add the backup pump.",
+    "The wear numbers are an illustrative ageing rule, not measured facts. The 10 year life with no upkeep, the 30 % that yearly testing and cleaning adds, the straight-line fall in condition and the 0.5 m alarm height are assumptions made for the model. A real pump can fail much earlier or last much longer. The wear rule changes the picture and the condition readout only. It does not lower the pump flow, which a real worn pump would.",
     "The model's pit, 0.45 m across, is narrower than building codes now ask for in many new houses, which call for a floor area of about 0.25 m2 (about 0.57 m across). A wider pit holds more water between the float's two levels, so the pump would start less often.",
     "Other simplifications: the pumps, stand and pipes in the pit take up some of its volume, about 1 L drains back from below the check valve each cycle, the backup pump's real lift is nearer 2.9 m than 3.0 m, and the time to reach the floor uses a fixed lift and the pit volume only.",
     "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
-    "Nothing here is a repair instruction. Sump pumps and discharge lines are installed and serviced by licensed plumbers, and the wiring and outlets that feed them by licensed electricians.",
-    "Water on a basement floor can carry electricity from outlets, cords and appliances. Stay out of standing water until the power to that area is off."
+    "Nothing here is a repair instruction. The yearly jobs shown are simple checks, and anything past them is work for a licensed trade. Sump pumps and discharge lines are installed and serviced by licensed plumbers, and the wiring and outlets that feed them by licensed electricians.",
+    "Water on a basement floor can carry electricity from outlets, cords and appliances. Stay out of standing water until the power to that area is off. Unplug a pump before reaching into the pit."
   ],
   "claims": [
     {
@@ -31,7 +32,11 @@
         2,
         3,
         4,
-        5
+        5,
+        6,
+        7,
+        8,
+        9
       ],
       "text": "The cutaway shows one common layout, cut through the yard, the foundation wall, the basement floor and the pit liner. The pit cover is left off. The water pipes are drawn see-through and a little thicker than real pipe. One short piece of weeping tile stands for the pipe that runs around the footing. A short post with a strap holds up the outdoor pipe. Groundwater and discharge water share one colour.",
       "basis": "Chosen for clarity. Part shapes, sizes and proportions are schematic and are not any maker's product. The pit level moves much faster than real time. Labels name the part each leader points at."
@@ -107,7 +112,7 @@
       "kind": "illustrative",
       "steps": [
         3,
-        5
+        9
       ],
       "text": "The model gives each pump a straight-line curve: flow = max flow x (1 - head / shutoff head). The main pump has a max flow of 200 L/min and a shutoff head of 7.5 m. The backup pump has 100 L/min and 6.0 m. The lift from the pit water to the high point of the pipe is fixed at 3.0 m.",
       "basis": "Values chosen for the model, inside the range of small house sump pumps. Real pump curves are curved, and the lift changes a little as the pit level moves. Pipe friction on a clear line is left out. Check: 120 L/min lifted 3 m is 0.002 m3/s x 1000 kg/m3 x 9.81 x 3 = 59 W of useful work."
@@ -117,7 +122,7 @@
       "kind": "simulated",
       "steps": [
         3,
-        5
+        9
       ],
       "when": "preset",
       "variant": "mains",
@@ -165,7 +170,8 @@
         2,
         3,
         4,
-        5
+        5,
+        9
       ],
       "text": "Some pits have a second, smaller pump that runs from a battery when the power is out. Its float is set higher than the main pump's float, so it starts only when the main pump has not kept the water down. When the power is out the main pump's float still reaches its switch, but the main pump cannot run. The backup pump has its own float switch and its own check valve, and joins the same discharge line.",
       "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Many houses have no backup pump. Other kinds of backup exist. The drawing leaves out the charger that keeps the battery full."
@@ -175,7 +181,8 @@
       "kind": "simulated",
       "steps": [
         3,
-        5
+        5,
+        9
       ],
       "when": "preset",
       "variant": "outage",
@@ -254,10 +261,176 @@
       ]
     },
     {
-      "id": "storm",
+      "id": "power-out",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "The storms that fill a sump pit can also knock out the power, and a main pump that plugs into the wall cannot run without it. A battery backup pump can take over, but a battery can run down in a long outage.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. How long a battery lasts depends on its size, its age and how often the pump runs. The model does not work out a battery run time."
+    },
+    {
+      "id": "backup-smaller",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "In this model the backup pump moves 50 L/min, less than half of the main pump's 120 L/min.",
+      "basis": "Half of 120 is 60, and 50 is less than 60. Both flows come from the model's assumed pump curves at a lift of 3 m."
+    },
+    {
+      "id": "alarm",
+      "kind": "estimated",
+      "steps": [
+        5,
+        7
+      ],
+      "text": "A high-water alarm has a sensor set above the float switches in the pit. If the water reaches the sensor the alarm sounds. Many run on their own small battery, so they still work when the power is out. An alarm warns the people in the house. It does not pump any water.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Many houses have no high-water alarm. Some alarms plug into the wall, and some send a message to a phone. Here the sensor is drawn clipped to the discharge pipe, with a sounder box strapped to the pipe above the floor."
+    },
+    {
+      "id": "alarm-level",
       "kind": "illustrative",
       "steps": [
         5
+      ],
+      "text": "The model's alarm sensor hangs 0.5 m above the pit floor, above both float switches.",
+      "basis": "A height chosen for the model. The main float's switch is at 0.32 m and the backup float's switch is at 0.42 m, so 0.5 m is above both and below the 0.75 m floor.",
+      "checks": [
+        {
+          "field": "alarmLevelM",
+          "eq": 0.5
+        }
+      ]
+    },
+    {
+      "id": "alarm-trigger",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "On a power outage with a clear line, more than 50 L/min coming in is more than the backup pump's 50 L/min. The pit then keeps rising, so the water reaches the alarm sensor.",
+      "basis": "The model's backup pump moves 50 L/min with a clear line. With 51 L/min or more coming in the pit gains water every minute, and the sensor at 0.5 m is below the 0.75 m floor, so the water passes it on the way up. The drawing sounds the alarm while the drawn water is at or above the sensor."
+    },
+    {
+      "id": "wear-rule",
+      "kind": "illustrative",
+      "steps": [
+        6,
+        7,
+        8
+      ],
+      "text": "The model gives the pump and its float switch a life of 10 years with no upkeep. Testing and cleaning it each year adds 30 %, which makes 13 years. Condition is 100 % when new and falls in a straight line to 0 % at the end of that life. Years left is the life minus the age.",
+      "basis": "An illustrative ageing rule, not a measured one. Life = 10 x (100 + 30 x upkeep) / 100, so 10 or 13 years. Condition = max(0, 100 x (1 - age / life)), rounded to a whole number. Years left = max(0, life - age). The 10 years and the 30 % are assumptions. Real pumps fail early or last much longer, depending on how often they run, the water and the make."
+    },
+    {
+      "id": "wear-age8",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "when": "preset",
+      "text": "In this model a pump that is 8 years old with no upkeep shows 20 % condition and 2 years left.",
+      "basis": "Model: life 10 years. 100 x (1 - 8 / 10) = 20 %. 10 - 8 = 2 years. The 10 year life is an assumption.",
+      "checks": [
+        {
+          "field": "conditionPct",
+          "eq": 20
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 2
+        }
+      ]
+    },
+    {
+      "id": "wear-causes",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Sump pumps wear out. Silt and gravel settle in the pit and can block the pump's intake. Debris can tangle a float so it hangs up, and the water then rises higher before the pump starts. Rust and mineral scale build up on the pump. A worn check valve lets the water held in the pipe run back into the pit. Outdoors, leaves and mud can collect at the end of the discharge line, and in winter the end can freeze.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Which of these happens first, and how fast, differs from house to house."
+    },
+    {
+      "id": "wear-picture",
+      "kind": "illustrative",
+      "steps": [
+        6,
+        7,
+        8
+      ],
+      "text": "The drawing shows wear from the model's condition number: silt and gravel in the pit, debris round the float, rust and scale on the pump, water running back through the check valve, a rust-coloured line on the pit wall and debris at the end of the line. Yearly upkeep clears the silt, the float and the end of the line in the drawing. The Pump age control changes the picture and the condition readout only.",
+      "basis": "Chosen for clarity. The picture changes at 75 %, 50 % and 25 % condition. The wear rule does not change the pump flow, the fill time or the run time in this model. A real worn pump moves less water. Ice or debris in the line is modelled separately by the Blocked line control."
+    },
+    {
+      "id": "wear-age5",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "preset",
+      "text": "In this model a pump that is 5 years old with no upkeep shows 50 % condition and 5 years left.",
+      "basis": "Model: life 10 years. 100 x (1 - 5 / 10) = 50 %. 10 - 5 = 5 years. The 10 year life is an assumption.",
+      "checks": [
+        {
+          "field": "conditionPct",
+          "eq": 50
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "upkeep-age5",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "With Tested and cleaned set to 1, the model gives the pump 13 years in place of 10. At 5 years old it then shows 62 % condition and 8 years left.",
+      "basis": "Model: life 10 x (100 + 30) / 100 = 13 years. 100 x (1 - 5 / 13) = 61.5, shown as 62 %. 13 - 5 = 8 years. The 10 year life and the 30 % are assumptions."
+    },
+    {
+      "id": "upkeep-jobs",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "Five yearly jobs help a sump pump last. 1: pour a bucket of water into the pit and watch the float lift, the pump start and the water drop. 2: lift the cover and clear silt and gravel from the pit. 3: check the float moves freely. 4: check the end of the discharge line outdoors is clear and points away from the house. 5: test the backup battery and the alarm. Unplug the pump before reaching into the pit.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Makers give their own upkeep steps and how often to do them. The bucket, the pail, the arrow and the numbered badges in the drawing are teaching props. Anything past these checks is work for a licensed plumber."
+    },
+    {
+      "id": "wear-age9",
+      "kind": "simulated",
+      "steps": [
+        8
+      ],
+      "when": "preset",
+      "text": "In this model a pump that is 9 years old with no upkeep shows 10 % condition.",
+      "basis": "Model: life 10 years. 100 x (1 - 9 / 10) = 10 %. The 10 year life is an assumption.",
+      "checks": [
+        {
+          "field": "conditionPct",
+          "eq": 10
+        }
+      ]
+    },
+    {
+      "id": "signs",
+      "kind": "estimated",
+      "steps": [
+        8
+      ],
+      "text": "Six signs that a sump pump may be failing. 1: the pump runs all the time. 2: it runs but the water does not drop, which can mean a blocked line or a worn pump. 3: a loud rattle or grinding. 4: it switches on and off every few seconds, often a float or check valve fault. 5: a rust-coloured line high on the pit wall, left where water has stood. 6: a damp floor around the lid. Any of these is a reason to call a licensed plumber before the next storm.",
+      "basis": "General description of residential foundation drainage and sump pumps; not pinned to a source text. Details vary by builder, maker and installation. Each sign can have more than one cause, and a pump can also fail with no warning. The six numbered badges in the drawing mark where each sign shows. The drawing does not act the signs out."
+    },
+    {
+      "id": "storm",
+      "kind": "illustrative",
+      "steps": [
+        9
       ],
       "text": "The challenge starts with a storm sending 60 L/min into the pit.",
       "basis": "An inflow chosen for the challenge, half of the main pump's 120 L/min. Real inflow depends on the soil, the water table, the lot and the storm."
@@ -266,7 +439,7 @@
       "id": "blocked-line",
       "kind": "illustrative",
       "steps": [
-        5
+        9
       ],
       "text": "Ice or debris in the discharge line holds water back. The model treats the blocked share of the line as extra head: head = 3.0 m + blocked share x (shutoff head - 3.0 m). The flow falls in step with the blockage and reaches zero when the line is fully blocked.",
       "basis": "A simplifying rule chosen for the model. With a straight-line pump curve it is the same as clear-line flow x (1 - blocked share): at 51 % blocked the main pump moves 120 x 0.49 = 58.8 L/min. A real blockage does not act in such even steps."
@@ -275,7 +448,7 @@
       "id": "keeps-up",
       "kind": "derived",
       "steps": [
-        5
+        9
       ],
       "text": "A pump keeps up when it can move at least as much water as arrives. With 60 L/min arriving and a clear line, the main pump's 120 L/min keeps up and the backup pump's 50 L/min does not.",
       "basis": "120 is more than 60. 50 is 10 L/min short of 60, so the 52.5 L between the backup pump's start level and the floor fill in 52.5 / 10 = 5.3 min after rounding. The backup pump keeps up once the inflow is 50 L/min or less."
@@ -284,7 +457,7 @@
       "id": "mains-no-backup",
       "kind": "illustrative",
       "steps": [
-        5
+        9
       ],
       "text": "On house power this model counts only the main pump and leaves the backup pump out. In a real pit the backup pump would start when the water reached its float.",
       "basis": "A simplification chosen for the model, so the challenge is about one pump at a time. With the backup added on house power, the pit in the challenge would hold until the line was more blocked."
@@ -293,7 +466,7 @@
       "id": "overflow",
       "kind": "simulated",
       "steps": [
-        5
+        9
       ],
       "when": "success",
       "text": "In this model the challenge is met when the pump in use moves less water than is coming in. The pit then keeps rising past the float and spills onto the basement floor.",
@@ -421,6 +594,82 @@
     },
     {
       "title": [
+        "power-out",
+        "backup",
+        "alarm"
+      ],
+      "narration": [
+        "power-out",
+        "backup",
+        "alarm",
+        "alarm-level"
+      ],
+      "variant.outage": [
+        "power-out",
+        "backup",
+        "backup-flow",
+        "backup-smaller",
+        "alarm",
+        "alarm-level",
+        "alarm-trigger"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "wear-causes"
+      ],
+      "narration": [
+        "wear-causes",
+        "wear-rule",
+        "wear-age8",
+        "wear-picture"
+      ],
+      "callout.0": [
+        "wear-picture"
+      ],
+      "callout.1": [
+        "wear-picture"
+      ]
+    },
+    {
+      "title": [
+        "upkeep-jobs",
+        "wear-rule"
+      ],
+      "narration": [
+        "wear-age5",
+        "upkeep-jobs",
+        "wear-rule",
+        "upkeep-age5",
+        "alarm",
+        "wear-picture"
+      ],
+      "callout.0": [
+        "upkeep-jobs"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "signs"
+      ],
+      "narration": [
+        "wear-age9",
+        "wear-rule",
+        "signs",
+        "wear-picture"
+      ]
+    },
+    {
+      "title": [
         "keeps-up"
       ],
       "narration": [
@@ -462,7 +711,9 @@
       "variant": "mains",
       "params": {
         "inflowLpm": 20,
-        "blockedPct": 0
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "basis": "The pit depth is a constant in the model: 0.75 m from the pit floor to the top of the basement floor.",
       "checks": [
@@ -479,7 +730,9 @@
       "variant": "mains",
       "params": {
         "inflowLpm": 20,
-        "blockedPct": 0
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "basis": "pi / 4 x 0.45 x 0.45 x 1000 = 159.04 L per metre. 159.04 x 0.20 = 31.8 L. 31.8 / 20 = 1.59 min.",
       "checks": [
@@ -500,7 +753,9 @@
       "variant": "outage",
       "params": {
         "inflowLpm": 20,
-        "blockedPct": 0
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "basis": "The backup pump's two levels are also 0.20 m apart, so the same 31.8 L fill in 31.8 / 20 = 1.59 min.",
       "checks": [
@@ -521,7 +776,9 @@
       "variant": "mains",
       "params": {
         "inflowLpm": 20,
-        "blockedPct": 0
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "basis": "200 x (1 - 3.0 / 7.5) = 200 x 0.6 = 120 L/min at a head of 3.0 m.",
       "checks": [
@@ -546,7 +803,9 @@
       "variant": "mains",
       "params": {
         "inflowLpm": 20,
-        "blockedPct": 0
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "basis": "pi / 4 x 0.038 x 0.038 = 0.001134 m2. 0.001134 x 2.2 x 1000 = 2.495 L, shown as 2.5.",
       "checks": [
@@ -563,7 +822,9 @@
       "variant": "outage",
       "params": {
         "inflowLpm": 20,
-        "blockedPct": 0
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "basis": "100 x (1 - 3.0 / 6.0) = 100 x 0.5 = 50 L/min at a head of 3.0 m.",
       "checks": [
@@ -588,7 +849,9 @@
       "variant": "mains",
       "params": {
         "inflowLpm": 20,
-        "blockedPct": 0
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "basis": "120 - 20 = 100 L/min net. 31.8 / 100 = 0.318 min, reported as 0.32. The pump runs 20 / 120 = 17 % of the time.",
       "checks": [
@@ -613,7 +876,9 @@
       "variant": "outage",
       "params": {
         "inflowLpm": 20,
-        "blockedPct": 0
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "basis": "50 - 20 = 30 L/min net. 31.8 / 30 = 1.06 min, which is 1.06 x 60 = 64 s. The backup pump runs 20 / 50 = 40 % of the time.",
       "checks": [
@@ -632,13 +897,146 @@
       ]
     },
     {
+      "id": "alarm-height",
+      "claim": "alarm-level",
+      "step": 5,
+      "variant": "outage",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
+      },
+      "basis": "The alarm height is a constant in the model: 0.5 m above the pit floor. 0.5 is more than 0.42 and 0.32.",
+      "checks": [
+        {
+          "field": "alarmLevelM",
+          "eq": 0.5
+        },
+        {
+          "field": "onLevelM",
+          "eq": 0.42
+        }
+      ]
+    },
+    {
+      "id": "age8-no-upkeep",
+      "claim": "wear-age8",
+      "step": 6,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0,
+        "ageYears": 8,
+        "upkeep": 0
+      },
+      "basis": "Life 10 years. 100 x (1 - 8 / 10) = 20 %. 10 - 8 = 2 years left. 20 is at or below 25, so the picture is at its last stage.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 10
+        },
+        {
+          "field": "conditionPct",
+          "eq": 20
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 2
+        },
+        {
+          "field": "wearStage",
+          "eq": 3
+        }
+      ]
+    },
+    {
+      "id": "age5-no-upkeep",
+      "claim": "wear-age5",
+      "step": 7,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0,
+        "ageYears": 5,
+        "upkeep": 0
+      },
+      "basis": "Life 10 years. 100 x (1 - 5 / 10) = 50 %. 10 - 5 = 5 years left.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 10
+        },
+        {
+          "field": "conditionPct",
+          "eq": 50
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "age5-upkeep",
+      "claim": "upkeep-age5",
+      "step": 7,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0,
+        "ageYears": 5,
+        "upkeep": 1
+      },
+      "basis": "Life 10 x 130 / 100 = 13 years. 100 x (1 - 5 / 13) = 61.54, shown as 62 %. 13 - 5 = 8 years left.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 13
+        },
+        {
+          "field": "conditionPct",
+          "eq": 62
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 8
+        }
+      ]
+    },
+    {
+      "id": "age9-no-upkeep",
+      "claim": "wear-age9",
+      "step": 8,
+      "variant": "mains",
+      "params": {
+        "inflowLpm": 20,
+        "blockedPct": 0,
+        "ageYears": 9,
+        "upkeep": 0
+      },
+      "basis": "Life 10 years. 100 x (1 - 9 / 10) = 10 %. 10 - 9 = 1 year left.",
+      "checks": [
+        {
+          "field": "conditionPct",
+          "eq": 10
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 1
+        }
+      ]
+    },
+    {
       "id": "storm-holds",
       "claim": "overflow",
-      "step": 5,
+      "step": 9,
       "variant": "mains",
       "params": {
         "inflowLpm": 60,
-        "blockedPct": 50
+        "blockedPct": 50,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "accepted": false,
       "basis": "Head = 3.0 + 0.50 x (7.5 - 3.0) = 5.25 m. 200 x (1 - 5.25 / 7.5) = 60.0 L/min, equal to the 60 L/min coming in, so the level holds and the pit does not overflow.",
@@ -664,11 +1062,13 @@
     {
       "id": "storm-floods",
       "claim": "overflow",
-      "step": 5,
+      "step": 9,
       "variant": "mains",
       "params": {
         "inflowLpm": 60,
-        "blockedPct": 51
+        "blockedPct": 51,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "accepted": true,
       "basis": "Head = 3.0 + 0.51 x 4.5 = 5.295 m. 200 x (1 - 5.295 / 7.5) = 58.8 L/min, which is 1.2 L/min less than the 60 coming in. 68.4 / 1.2 = 57 min to the floor.",
@@ -694,11 +1094,13 @@
     {
       "id": "storm-power-cut",
       "claim": "overflow",
-      "step": 5,
+      "step": 9,
       "variant": "outage",
       "params": {
         "inflowLpm": 60,
-        "blockedPct": 0
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "accepted": true,
       "basis": "The backup pump moves 100 x (1 - 3.0 / 6.0) = 50 L/min, 10 less than the 60 coming in. Its start level is 0.42 m above the pit floor, so 159.04 x (0.75 - 0.42) = 52.5 L remain below the floor. 52.5 / 10 = 5.25 min, reported as 5.3.",
@@ -724,11 +1126,13 @@
     {
       "id": "power-cut-keeps-up",
       "claim": "overflow",
-      "step": 5,
+      "step": 9,
       "variant": "outage",
       "params": {
         "inflowLpm": 50,
-        "blockedPct": 0
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "accepted": false,
       "basis": "With the inflow lowered to 50 L/min the backup pump's 50 L/min matches it, so the level holds.",
@@ -750,11 +1154,13 @@
     {
       "id": "storm-main-clear",
       "claim": "main-flow",
-      "step": 5,
+      "step": 9,
       "variant": "mains",
       "params": {
         "inflowLpm": 60,
-        "blockedPct": 0
+        "blockedPct": 0,
+        "ageYears": 0,
+        "upkeep": 0
       },
       "accepted": false,
       "basis": "A clear line leaves the main pump at 200 x (1 - 3.0 / 7.5) = 120 L/min, twice the 60 L/min coming in. 31.8 / (120 - 60) = 0.53 min of running each cycle.",

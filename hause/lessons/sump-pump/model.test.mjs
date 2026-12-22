@@ -187,4 +187,93 @@ describe("sump-pump simulation model", () => {
     assert.equal(u.inflowLpm, 0);
     assert.equal(u.blockedPct, 0);
   });
+
+  it("wear: base life 10 years, 13 with yearly upkeep", () => {
+    // no upkeep, age 5: 100 x (1 - 5 / 10) = 50 %, 10 - 5 = 5 years left
+    const a = simModel({ ageYears: 5, upkeep: 0 }, "mains");
+    assert.equal(a.lifeYears, 10);
+    assert.equal(a.conditionPct, 50);
+    assert.equal(a.yearsLeft, 5);
+    assert.equal(a.wearStage, 2);
+    assert.equal(a.wearNorm, 0.5);
+    assert.equal(a.dirtNorm, 0.5);
+    // upkeep, age 5: life 10 x 130 / 100 = 13; 100 x (1 - 5 / 13) = 61.5 -> 62 %, 13 - 5 = 8 years left
+    const b = simModel({ ageYears: 5, upkeep: 1 }, "mains");
+    assert.equal(b.lifeYears, 13);
+    assert.equal(b.conditionPct, 62);
+    assert.equal(b.yearsLeft, 8);
+    assert.equal(b.wearStage, 1);
+    assert.equal(b.dirtNorm, 0);
+    assert.equal(SPEC.wear.baseLifeYears, 10);
+    assert.equal(SPEC.wear.upkeepBonusPct, 30);
+  });
+
+  it("wear: a new pump is at 100 % and the presets start new", () => {
+    for (const variant of Object.keys(VARIANTS)) {
+      const s = simModel({}, variant);
+      assert.equal(s.ageYears, 0);
+      assert.equal(s.upkeep, 0);
+      assert.equal(s.conditionPct, 100);
+      assert.equal(s.yearsLeft, 10);
+      assert.equal(s.wearStage, 0);
+      assert.equal(s.endOfLife, false);
+    }
+  });
+
+  it("wear: the end of life comes at 10 years, or 13 with upkeep, and never goes below zero", () => {
+    assert.equal(simModel({ ageYears: 9 }, "mains").conditionPct, 10);
+    assert.equal(simModel({ ageYears: 9 }, "mains").endOfLife, false);
+    const end = simModel({ ageYears: 10 }, "mains");
+    assert.equal(end.conditionPct, 0);
+    assert.equal(end.yearsLeft, 0);
+    assert.equal(end.endOfLife, true);
+    assert.equal(end.wearStage, 3);
+    const kept = simModel({ ageYears: 10, upkeep: 1 }, "mains");
+    assert.equal(kept.conditionPct, 23); // 100 x (1 - 10 / 13) = 23.1
+    assert.equal(kept.yearsLeft, 3);
+    assert.equal(simModel({ ageYears: 12, upkeep: 1 }, "mains").endOfLife, false);
+    assert.equal(simModel({ ageYears: 13, upkeep: 1 }, "mains").endOfLife, true);
+    const old = simModel({ ageYears: 20, upkeep: 1 }, "outage");
+    assert.equal(old.conditionPct, 0);
+    assert.equal(old.yearsLeft, 0);
+    assert.equal(old.yearsPast, 7);
+  });
+
+  it("wear: condition never rises with age, and upkeep never lowers it", () => {
+    for (const upkeep of [0, 1]) {
+      let last = 101;
+      for (let ageYears = 0; ageYears <= 20; ageYears += 1) {
+        const s = simModel({ ageYears, upkeep }, "mains");
+        assert.ok(s.conditionPct <= last, `age ${ageYears}`);
+        assert.ok(s.conditionPct >= 0 && s.conditionPct <= 100);
+        assert.ok(s.wearNorm >= 0 && s.wearNorm <= 1);
+        assert.ok(simModel({ ageYears, upkeep: 1 }, "mains").conditionPct >= simModel({ ageYears, upkeep: 0 }, "mains").conditionPct);
+        last = s.conditionPct;
+      }
+    }
+  });
+
+  it("wear: the picture stages change at 75, 50 and 25 per cent", () => {
+    // no upkeep: age 2 is 80 %, age 3 is 70 %, age 5 is 50 %, age 7 is 30 %, age 8 is 20 %
+    assert.deepEqual([0, 2, 3, 4, 5, 7, 8, 10].map((ageYears) => simModel({ ageYears }, "mains").wearStage), [0, 0, 1, 1, 2, 2, 3, 3]);
+  });
+
+  it("wear does not change the water balance, and the alarm sits above both floats", () => {
+    const fresh = simModel({ inflowLpm: 60, blockedPct: 30 }, "mains");
+    const worn = simModel({ inflowLpm: 60, blockedPct: 30, ageYears: 20 }, "mains");
+    for (const k of ["pumpLpm", "netLpm", "fillMin", "runMin", "floodMin", "dutyPct", "flooding", "status"]) assert.equal(worn[k], fresh[k], k);
+    assert.equal(fresh.alarmLevelM, 0.5);
+    assert.ok(SPEC.alarmLevelM > SPEC.pumps.backup.onLevelM && SPEC.alarmLevelM < SPEC.pitDepthM);
+  });
+
+  it("clamps bad wear input", () => {
+    const s = simModel({ ageYears: Number.NaN, upkeep: "x" }, "mains");
+    assert.equal(s.ageYears, 0);
+    assert.equal(s.upkeep, 0);
+    const t = simModel({ ageYears: 99, upkeep: 7 }, "mains");
+    assert.equal(t.ageYears, 20);
+    assert.equal(t.upkeep, 1);
+    assert.equal(simModel({ ageYears: -4 }, "mains").ageYears, 0);
+    assert.equal(simModel({ ageYears: 4.6 }, "mains").ageYears, 5);
+  });
 });

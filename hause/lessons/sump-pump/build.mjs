@@ -9,7 +9,8 @@ import { buildLesson } from "../_shared/build-lesson.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-const ALL_PARTS = ["ground", "house", "rim", "weeping_tile", "inlet", "pit", "water", "pump", "float", "discharge", "check_valve", "outlet", "backup", "battery", "power", "seep_flow", "inlet_flow", "discharge_flow"];
+const ALL_PARTS = ["ground", "house", "rim", "weeping_tile", "inlet", "pit", "water", "pump", "float", "discharge", "check_valve", "outlet", "backup", "battery", "power", "seep_flow", "inlet_flow", "discharge_flow", "alarm", "silt", "rust", "tangle", "clog"];
+// The wear parts (silt, rust, tangle, clog) are always listed. The model's condition number decides whether they show.
 
 // The model is drawn with the basement on the left of the screen and the yard on the right.
 const STEPS = [
@@ -106,6 +107,74 @@ const STEPS = [
   },
   {
     step: 5,
+    tab: "Power out",
+    title: "A battery pump and an alarm cover a power outage",
+    narration:
+      "The storms that fill the pit can also knock out the power, and the main pump cannot run without it. Choose Power outage to see what takes over. A battery on the floor runs the smaller backup pump, whose float is set higher. A high-water alarm is clipped to the discharge pipe in the pit, 0.5 metres above the pit floor and above both floats. It has its own small battery. If the water reaches it, it sounds. It warns you. It does not pump.",
+    narrationByVariant: {
+      outage:
+        "The power is out here, so the main pump has stopped. The battery on the floor runs the smaller backup pump. In this model it moves 50 litres a minute, less than half of what the main pump moves, and a battery can run down in a long outage. A high-water alarm is clipped to the discharge pipe in the pit, 0.5 metres above the pit floor and above both floats. It has its own small battery. If the water reaches it, it sounds. It warns you. It does not pump. Raise Inflow in Tune above 50 to set it off.",
+    },
+    variant: "outage",
+    focus: ["backup", "battery", "alarm", "water", "discharge_flow"],
+    accents: { backup: "orange", battery: "orange", alarm: "ember", water: "cobalt", discharge_flow: "cobalt" },
+    reveal: ALL_PARTS,
+    camera: { preset: "backup", zoom: 0.8 },
+    callouts: [
+      { target: "alarm", label: "High-water alarm", place: "left" },
+      { target: "battery", label: "Backup battery", place: "left" },
+    ],
+    tryOut: null,
+  },
+  {
+    step: 6,
+    tab: "Wear",
+    title: "Silt, rust and a sticking float wear a pump out",
+    narration:
+      "A sump pump wears out. This model gives the pump and its float switch 10 years with no upkeep. This one is 8 years old, so it shows 20 % condition and 2 years left. Silt and gravel have settled in the pit, where they can block the pump's intake. Debris has tangled the float, so it hangs up and the water rises higher before the pump starts. Rust and scale coat the pump. The worn check valve lets water in the pipe run back. Outdoors, leaves and mud collect at the end of the line, and in winter it can freeze. Move Pump age in Tune to watch it build.",
+    variant: "mains",
+    sim: { ageYears: 8 },
+    focus: ["silt", "rust", "tangle", "float", "check_valve", "water", "discharge_flow"],
+    accents: { float: "orange", check_valve: "orange", water: "cobalt", discharge_flow: "cobalt" },
+    reveal: ALL_PARTS,
+    camera: { preset: "wear", zoom: 1.05 },
+    callouts: [
+      { target: "check_valve", label: "Check valve", place: "left" },
+      { target: "tangle", label: "Tangled float", place: "left" },
+    ],
+    tryOut: null,
+  },
+  {
+    step: 7,
+    tab: "Upkeep",
+    title: "Five yearly jobs that add years",
+    narration:
+      "This pump is 5 years old with no upkeep: 50 % condition and 5 years left in this model. Five yearly jobs are numbered. 1: pour in a bucket of water and watch the float lift, the pump start and the water drop. 2: lift the cover and clear out silt and gravel. 3: check the float moves freely. 4: check the line's end outdoors is clear and points away from the house. 5: test the backup battery and alarm. Set Tested and cleaned to 1 in Tune for 13 years in place of 10, so 62 % and 8 years left. Unplug the pump before reaching into the pit.",
+    sim: { ageYears: 5 },
+    focus: null,
+    reveal: [...ALL_PARTS, "bucket", "tasks"],
+    camera: { preset: "upkeep", zoom: 0.46 },
+    callouts: [
+      { target: "bucket", label: "Bucket of water", place: "left" },
+      { target: "outlet", label: "End of the line", place: "right" },
+    ],
+    tryOut: null,
+  },
+  {
+    step: 8,
+    tab: "Signs",
+    title: "Six signs a sump pump is failing",
+    narration:
+      "This pump is 9 years old with no upkeep, at 10 % condition in this model. Six signs are numbered. 1: the pump runs all the time. 2: it runs but the water does not drop, which can mean a blocked line or a worn pump. 3: a loud rattle or grinding. 4: it switches on and off every few seconds, often a float or check valve fault. 5: a rust-coloured line high on the pit wall, left where water has stood. 6: a damp floor around the lid. Any of these is a reason to call a licensed plumber before the next storm.",
+    sim: { ageYears: 9 },
+    focus: null,
+    reveal: [...ALL_PARTS, "signs"],
+    camera: { preset: "signs", zoom: 0.95 },
+    callouts: [],
+    tryOut: null,
+  },
+  {
+    step: 9,
     tab: "Try it",
     title: "When the pump cannot keep up",
     narration:
@@ -137,28 +206,31 @@ await buildLesson({
   id: "sump-pump",
   title: "How a Sump Pump Keeps a Basement Dry",
   about: "Sump pit and pump · cutaway through the floor",
-  description: "An interactive 3D lesson on how a sump pit and pump collect groundwater from around a foundation and send it outdoors.",
+  description: "An interactive 3D lesson on how a sump pit and pump protect a basement, how the pump wears with age, how long it lasts and the yearly upkeep that adds years.",
   home: { href: "../model.html#drainage--rain", label: "Drainage" },
   variants: [
-    { name: "mains", label: "House power", defaults: { inflowLpm: 20, blockedPct: 0 } },
-    { name: "outage", label: "Power outage", defaults: { inflowLpm: 20, blockedPct: 0 } },
+    { name: "mains", label: "House power", defaults: { inflowLpm: 20, blockedPct: 0, ageYears: 0, upkeep: 0 } },
+    { name: "outage", label: "Power outage", defaults: { inflowLpm: 20, blockedPct: 0, ageYears: 0, upkeep: 0 } },
   ],
   controls: [
     { id: "inflowLpm", label: "Inflow", min: 0, max: 150, step: 1, unit: "L/min" },
     { id: "blockedPct", label: "Blocked line", min: 0, max: 100, step: 1, unit: "%" },
+    { id: "ageYears", label: "Pump age", min: 0, max: 20, step: 1, unit: "years" },
+    { id: "upkeep", label: "Tested and cleaned (0 no, 1 yes)", min: 0, max: 1, step: 1, unit: "" },
   ],
+  // Three readouts only. Fill time and run time share the middle one, to leave room for the pump's condition.
   telemetry: [
     { id: "pumpLpm", label: "Pump moves", formatSrc: "(s) => `${s.pumpLpm} L/min`" },
     {
       id: "fillMin",
-      label: "Pit fills in",
+      label: "Cycle",
       formatSrc:
-        "(s) => s.dry ? `no inflow` : s.flooding ? (s.floodMin < 1.5 ? `${Math.round(s.floodMin * 60)} s to the floor` : `${s.floodMin} min to the floor`) : s.fillMin < 1.5 ? `${Math.round(s.fillMin * 60)} s` : `${s.fillMin.toFixed(1)} min`",
+        "(s) => { const f = (m) => m < 1.5 ? `${Math.round(m * 60)} s` : `${m.toFixed(1)} min`; return s.dry ? `no inflow` : s.flooding ? `floor in ${s.floodMin < 1.5 ? `${Math.round(s.floodMin * 60)} s` : `${s.floodMin} min`}` : s.holding ? `runs non-stop` : `fill ${f(s.fillMin)} · run ${f(s.runMin)}`; }",
     },
     {
-      id: "runMin",
-      label: "Pump runs",
-      formatSrc: "(s) => s.dry ? `not needed` : s.flooding || s.holding ? `non-stop` : s.runMin < 1.5 ? `${Math.round(s.runMin * 60)} s a cycle` : `${s.runMin.toFixed(1)} min a cycle`",
+      id: "conditionPct",
+      label: "Condition",
+      formatSrc: "(s) => s.endOfLife ? `0 % · past its life` : `${s.conditionPct} % · ${s.yearsLeft} ${s.yearsLeft === 1 ? `year` : `years`} left`",
     },
   ],
   steps: STEPS,
