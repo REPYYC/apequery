@@ -1000,6 +1000,19 @@
   "boost": 2
  },
  {
+  "id": "lesson-sewer-line",
+  "kind": "3D lesson",
+  "title": "Inside the sewer line to the street",
+  "sub": "Follow the one pipe that carries everything from the basement to the city main. See the slope, the trench, the…",
+  "href": "lessons/sewer-line.html",
+  "img": "media/lessons/sewer-line.webp",
+  "text": "Drains sewer sewers sewer line sewer lateral building drain main stack clay tile plastic pipe joints tree roots belly sag grease cleanout camera inspection sewer scope slope fall trench sand bed backfill property line city main floor drain backup sewage backwater valve slow drains gurgle ",
+  "tags": [
+   "sewer line"
+  ],
+  "boost": 2
+ },
+ {
   "id": "guide-cold-room",
   "kind": "Guide",
   "title": "Why is one room always cold?",

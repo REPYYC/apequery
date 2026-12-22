@@ -1,0 +1,728 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout: a house with a basement, a floor drain and a main cleanout inside, and a gravity sewer line under the front yard to a city main in the street. Houses differ. Some have the cleanout outside, some have no floor drain, some have a backwater valve or a sump, some share a line with a neighbour, and rural houses drain to a septic system instead.",
+    "The numbers come from an illustrative steady-state model: capacity left is the clear capacity times the square of the open share of the pipe, and the line backs up when the house flow is larger. They do not predict when any real sewer line will back up.",
+    "Assumed values: a 100 mm pipe, a 15 m run at 2 % slope, clear capacity 300 L/min for clay tile and 430 L/min for plastic, clay lengths of 0.9 m and plastic lengths of 3 m, a shower at 8 L/min, a toilet flush at 20 L/min and a washer at 40 L/min, and one Blockage number standing for roots, grease and settled solids together.",
+    "The drawing is not to scale. The yard is squeezed, the pipes are drawn fatter than real and the slope steeper, and the roots, grease, belly and water are drawn larger than life so they can be seen.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "This is not a repair instruction. Clearing, inspecting, repairing or replacing a sewer line, and fitting a backwater valve, is work for a licensed plumber or drain contractor. Who is responsible for which part of the line is set locally.",
+    "Sewage is a health hazard. Stay out of backed-up water, keep children and pets away, and do not dig near buried lines until they have been located."
+  ],
+  "claims": [
+    {
+      "id": "path",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "Every drain in a house joins one pipe. Wastewater runs down the main stack into the building drain under the basement floor, out through the foundation wall, and along the sewer line under the yard to the city main in the street, where it joins through a fitting on the upper side of the main.",
+      "basis": "General description of a gravity house sewer in a house with a basement; not pinned to a source text. Layouts differ, as the limits say."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The drawing is a section cut straight down through the house, the front yard and half the street. The yard is squeezed to fit, the pipes are drawn fatter than real, and the slope is drawn steeper than it is. The close views leave out the crown of the tree and show its stump and roots. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. The 15 metre run is drawn about 10.5 units long and the 100 millimetre pipe 0.26 units across, so the pipe is drawn several times too fat for its length. The drawn slope is 4 per cent against the 2 per cent of the model. Part shapes and counts are schematic."
+    },
+    {
+      "id": "variants",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        3,
+        5,
+        7
+      ],
+      "text": "The lesson compares two example lines of the same size, length and slope: a 1950s clay tile line laid in short lengths of 0.9 metres, and a modern plastic line laid in long lengths of 3 metres. The plastic pipe is smoother inside, so in this model it carries more water when clear.",
+      "basis": "Assumed example lines. Clear capacity is set to 300 litres a minute for clay and 430 for plastic, from the usual open-channel flow formula for a 100 millimetre pipe at 2 per cent slope running about 60 per cent deep, with a rougher wall for clay than for plastic. Real pipe lengths, ages and materials vary."
+    },
+    {
+      "id": "ownership",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "In many places the owner is responsible for the sewer line as far as the property line and the city for the rest, but the split differs by place, so the owner should check locally.",
+      "basis": "General statement; rules for who looks after which part of the line differ between municipalities. Not pinned to a source text."
+    },
+    {
+      "id": "slope-rule",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "A house sewer has no pump. It drains by gravity, so it must slope down toward the main. A 100 millimetre pipe is commonly laid at a slope of about 2 per cent. In a pipe that is too flat the water slows and solids settle.",
+      "basis": "General plumbing practice for small gravity drains; the exact minimum slope is set by the local plumbing code and is not pinned to a source text here."
+    },
+    {
+      "id": "fall",
+      "kind": "simulated",
+      "steps": [
+        2
+      ],
+      "checks": [
+        {
+          "field": "fallM",
+          "eq": 0.3
+        },
+        {
+          "field": "fallMmPerM",
+          "eq": 20
+        }
+      ],
+      "text": "In this model the sewer run is 15 metres long at a slope of 2 per cent, so it falls 0.30 metres from the house to the main, which is 20 millimetres for each metre.",
+      "basis": "15 x 2 / 100 = 0.30 metres of fall. 2 per cent of 1000 millimetres is 20 millimetres in each metre. The level dashed line and the fall bar in the drawing show this gap, drawn larger than scale."
+    },
+    {
+      "id": "trench",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "A buried sewer pipe lies in a trench. The pipe rests on and is covered by a bed of sand or fine gravel that supports it evenly along its length. Above the bed is backfill, the soil that was dug out and put back, and on top are topsoil and lawn. Lengths of pipe meet at joints.",
+      "basis": "General description of how a buried drain pipe is bedded; bedding material and depth differ by place and by the age of the work. Not pinned to a source text."
+    },
+    {
+      "id": "joints-clay",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "when": "preset",
+      "variant": "clay",
+      "checks": [
+        {
+          "field": "joints",
+          "eq": 16
+        }
+      ],
+      "text": "In this model the clay tile line has a joint about every 0.9 metres, 16 joints in the run.",
+      "basis": "15 / 0.9 = 16.7, so 17 lengths are needed and there are 17 - 1 = 16 joints between them within the run."
+    },
+    {
+      "id": "joints-plastic",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "when": "preset",
+      "variant": "plastic",
+      "checks": [
+        {
+          "field": "joints",
+          "eq": 4
+        }
+      ],
+      "text": "In this model the plastic line has only 4 joints in the run. Plastic drain pipe joints are glued or sealed with a rubber gasket.",
+      "basis": "15 / 3 = 5 lengths, so 5 - 1 = 4 joints between them within the run. The way the joints are made is a general statement, not pinned to a source text."
+    },
+    {
+      "id": "cleanout",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "A main cleanout is a capped opening on the drain. In this house it is in the basement floor near the front wall; in other houses it is outside in the yard. With the cap off, a drain contractor can push an inspection camera on a stiff cable down the line and see roots, cracks, sags and build-up on a screen, along with how far down the pipe each one is.",
+      "basis": "General description of a cleanout and a drain camera inspection; not pinned to a source text. Where the cleanout is, and whether a house has one, differs."
+    },
+    {
+      "id": "blockages",
+      "kind": "estimated",
+      "steps": [
+        5,
+        7
+      ],
+      "text": "Three common things narrow a sewer line. Tree roots follow moisture to a leaky joint and grow into the pipe, which is common in old clay tile. A belly is a sag where the ground under the pipe settled; it holds standing water and solids settle in it. Grease cools and sticks to the pipe wall.",
+      "basis": "General description of common sewer line faults; not pinned to a source text. Other faults, such as a crushed, cracked or shifted pipe, are not drawn."
+    },
+    {
+      "id": "blockage-drawing",
+      "kind": "illustrative",
+      "steps": [
+        5,
+        6,
+        7
+      ],
+      "text": "The root mass, the grease lining, the solids in the belly, the water at the floor drain and the wet strip of lawn are drawn to explain the idea. One Blockage setting sizes all of the trouble in the pipe at once, and on the plastic line the root stays outside the pipe.",
+      "basis": "Drawn by rule from the Blockage control. A real line is narrowed at one place more than another, and a camera inspection is the way to find where."
+    },
+    {
+      "id": "plastic-roots",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "Sealed plastic joints keep roots out for as long as they stay sound.",
+      "basis": "General statement; a plastic line with a failed, pulled or badly made joint can also let roots in. Not pinned to a source text."
+    },
+    {
+      "id": "signs",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "A sewer line that is closing up gives early signs: gurgling drains, the lowest drain in the house running slow first, and water showing at the basement floor drain when a large flow such as the washer drains. Outside, a wet, sunken or extra green strip of lawn over the line can mark a broken pipe.",
+      "basis": "General description of common warning signs; not pinned to a source text. Each sign can have other causes, so they are prompts for an inspection, not a diagnosis."
+    },
+    {
+      "id": "hazards",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Sewage is a health hazard, so people, children and pets should stay out of it. Clearing and repairing a sewer line is work for a licensed plumber or drain contractor, and buried lines should be located before anyone digs.",
+      "basis": "General safety practice; not pinned to a source text. Local rules set who may do the work and how buried lines are located."
+    },
+    {
+      "id": "backup-rule",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "In this model a line backs up when the house sends more water than the narrowed pipe can carry, and the water then shows at the lowest opening, the basement floor drain. The Water running control offers the flows of a shower, a toilet flush and a washer in every mix, including 48 litres a minute for the washer and a shower together. Blockage moves in steps of 5 per cent.",
+      "basis": "Assumed steady-state rule. Capacity left = clear capacity x (100 - blockage)^2 / 10000, because a narrowed pipe loses both open area and speed. Assumed flows: shower 8, toilet flush 20 and washer 40 litres a minute, so washer and shower are 48. Equal flow and capacity counts as draining. Real fixtures surge and pipes store some water, so real lines back up less sharply."
+    },
+    {
+      "id": "valve",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "A backwater valve on the building drain stops sewage in the city main from being pushed back into the house. It does not clear a blockage in the house's own line.",
+      "basis": "General description of what a backwater valve does; not pinned to a source text. The dashed box only marks where one would fit in this drawing."
+    },
+    {
+      "id": "preset-clay",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "clay",
+      "checks": [
+        {
+          "field": "capacityLpm",
+          "eq": 147
+        },
+        {
+          "field": "backsUp",
+          "eq": false
+        }
+      ],
+      "text": "In this model the clay line opens 30 per cent blocked with 48 litres a minute running. It has 147 litres a minute of capacity left and drains.",
+      "basis": "300 x (100 - 30)^2 / 10000 = 300 x 0.49 = 147. 48 is less than 147, so it drains."
+    },
+    {
+      "id": "preset-plastic",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "when": "preset",
+      "variant": "plastic",
+      "checks": [
+        {
+          "field": "capacityLpm",
+          "eq": 430
+        },
+        {
+          "field": "backsUp",
+          "eq": false
+        }
+      ],
+      "text": "In this model the plastic line opens clear, 0 per cent blocked, with 48 litres a minute running. It has 430 litres a minute of capacity and drains.",
+      "basis": "430 x (100 - 0)^2 / 10000 = 430. 48 is less than 430, so it drains."
+    },
+    {
+      "id": "plastic-70",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model the plastic line, with the washer and a shower sending 48 litres a minute, still drains at 65 per cent blocked and first backs up at 70 per cent.",
+      "basis": "65 per cent: 430 x 35^2 / 10000 = 52.675, shown 52.7, more than 48. 70 per cent: 430 x 30^2 / 10000 = 38.7, less than 48."
+    },
+    {
+      "id": "smallest-backup",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "checks": [
+        {
+          "field": "smallestBackup",
+          "eq": true
+        },
+        {
+          "field": "blockagePct",
+          "eq": 65
+        },
+        {
+          "field": "runningLpm",
+          "eq": 48
+        },
+        {
+          "field": "capacityLpm",
+          "eq": 36.8
+        },
+        {
+          "field": "backsUp",
+          "eq": true
+        }
+      ],
+      "text": "In this model, with the washer and a shower sending 48 litres a minute, 65 per cent is the smallest blockage, in steps of 5 per cent, that backs the clay tile line up. It leaves about 36.8 litres a minute. At 60 per cent the line carries exactly 48 and still drains.",
+      "basis": "65 per cent: 300 x 35^2 / 10000 = 36.75, shown 36.8, less than 48. 60 per cent: 300 x 40^2 / 10000 = 48, equal to the flow, which counts as draining. The margin at 60 per cent is zero, so a slightly different assumed capacity or flow would move the answer by one step."
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "path"
+      ],
+      "narration": [
+        "path",
+        "drawing",
+        "variants"
+      ],
+      "variant.plastic": [
+        "path",
+        "drawing",
+        "variants"
+      ],
+      "callout.0": [
+        "path",
+        "drawing"
+      ],
+      "callout.1": [
+        "path",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "path"
+      ],
+      "narration": [
+        "path",
+        "ownership"
+      ],
+      "callout.0": [
+        "path",
+        "drawing"
+      ],
+      "callout.1": [
+        "ownership",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "slope-rule"
+      ],
+      "narration": [
+        "slope-rule",
+        "fall",
+        "drawing"
+      ],
+      "callout.0": [
+        "fall",
+        "drawing"
+      ],
+      "callout.1": [
+        "fall"
+      ]
+    },
+    {
+      "title": [
+        "trench"
+      ],
+      "narration": [
+        "trench",
+        "drawing",
+        "variants",
+        "joints-clay"
+      ],
+      "variant.plastic": [
+        "trench",
+        "drawing",
+        "variants",
+        "joints-plastic"
+      ],
+      "callout.0": [
+        "trench",
+        "drawing"
+      ],
+      "callout.1": [
+        "trench",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "cleanout"
+      ],
+      "narration": [
+        "cleanout"
+      ],
+      "callout.0": [
+        "cleanout",
+        "drawing"
+      ],
+      "callout.1": [
+        "cleanout",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "blockages"
+      ],
+      "narration": [
+        "blockages",
+        "blockage-drawing"
+      ],
+      "variant.plastic": [
+        "blockages",
+        "plastic-roots",
+        "blockage-drawing"
+      ],
+      "callout.0": [
+        "blockages",
+        "blockage-drawing"
+      ],
+      "callout.1": [
+        "blockages",
+        "blockage-drawing"
+      ]
+    },
+    {
+      "title": [
+        "signs"
+      ],
+      "narration": [
+        "signs",
+        "hazards"
+      ],
+      "callout.0": [
+        "signs",
+        "blockage-drawing"
+      ],
+      "callout.1": [
+        "signs",
+        "blockage-drawing"
+      ]
+    },
+    {
+      "title": [
+        "backup-rule"
+      ],
+      "narration": [
+        "backup-rule",
+        "valve",
+        "drawing"
+      ],
+      "variant.plastic": [
+        "backup-rule",
+        "valve",
+        "plastic-70",
+        "variants"
+      ],
+      "callout.0": [
+        "valve",
+        "drawing"
+      ],
+      "callout.1": [
+        "backup-rule",
+        "drawing"
+      ],
+      "prompt": [
+        "backup-rule",
+        "smallest-backup"
+      ],
+      "success": [
+        "smallest-backup"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "clay-preset",
+      "claim": "preset-clay",
+      "step": 5,
+      "variant": "clay",
+      "params": {
+        "blockagePct": 30,
+        "runningLpm": 48
+      },
+      "basis": "300 x 70^2 / 10000 = 147 litres a minute. 48 < 147, so it drains with 99 to spare.",
+      "checks": [
+        {
+          "field": "capacityLpm",
+          "eq": 147
+        },
+        {
+          "field": "backsUp",
+          "eq": false
+        },
+        {
+          "field": "status",
+          "eq": "Drains"
+        }
+      ]
+    },
+    {
+      "id": "plastic-preset",
+      "claim": "preset-plastic",
+      "step": 5,
+      "variant": "plastic",
+      "params": {
+        "blockagePct": 0,
+        "runningLpm": 48
+      },
+      "basis": "430 x 100^2 / 10000 = 430 litres a minute. 48 < 430, so it drains.",
+      "checks": [
+        {
+          "field": "capacityLpm",
+          "eq": 430
+        },
+        {
+          "field": "backsUp",
+          "eq": false
+        },
+        {
+          "field": "status",
+          "eq": "Drains"
+        }
+      ]
+    },
+    {
+      "id": "fall-15m",
+      "claim": "fall",
+      "step": 2,
+      "variant": "clay",
+      "params": {
+        "blockagePct": 30,
+        "runningLpm": 48
+      },
+      "basis": "15 m x 2 / 100 = 0.3 m. 2 per cent of 1000 mm = 20 mm in each metre.",
+      "checks": [
+        {
+          "field": "fallM",
+          "eq": 0.3
+        },
+        {
+          "field": "fallMmPerM",
+          "eq": 20
+        }
+      ]
+    },
+    {
+      "id": "joints-clay-run",
+      "claim": "joints-clay",
+      "step": 3,
+      "variant": "clay",
+      "params": {
+        "blockagePct": 30,
+        "runningLpm": 48
+      },
+      "basis": "15 / 0.9 = 16.7, so 17 lengths and 16 joints.",
+      "checks": [
+        {
+          "field": "joints",
+          "eq": 16
+        }
+      ]
+    },
+    {
+      "id": "joints-plastic-run",
+      "claim": "joints-plastic",
+      "step": 3,
+      "variant": "plastic",
+      "params": {
+        "blockagePct": 0,
+        "runningLpm": 48
+      },
+      "basis": "15 / 3 = 5 lengths and 4 joints.",
+      "checks": [
+        {
+          "field": "joints",
+          "eq": 4
+        }
+      ]
+    },
+    {
+      "id": "clay-60-drains",
+      "claim": "smallest-backup",
+      "step": 7,
+      "variant": "clay",
+      "params": {
+        "blockagePct": 60,
+        "runningLpm": 48
+      },
+      "accepted": false,
+      "basis": "300 x 40^2 / 10000 = 48. The flow of 48 is not more than 48, so it still drains. One step below the answer.",
+      "checks": [
+        {
+          "field": "capacityLpm",
+          "eq": 48
+        },
+        {
+          "field": "backsUp",
+          "eq": false
+        },
+        {
+          "field": "smallestBackup",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "clay-65-backs-up",
+      "claim": "smallest-backup",
+      "step": 7,
+      "variant": "clay",
+      "params": {
+        "blockagePct": 65,
+        "runningLpm": 48
+      },
+      "accepted": true,
+      "basis": "300 x 35^2 / 10000 = 36.75, shown 36.8. 48 > 36.75, so it backs up, and 60 per cent did not: this is the smallest.",
+      "checks": [
+        {
+          "field": "capacityLpm",
+          "eq": 36.8
+        },
+        {
+          "field": "backsUp",
+          "eq": true
+        },
+        {
+          "field": "smallestBackup",
+          "eq": true
+        },
+        {
+          "field": "status",
+          "eq": "Backs up"
+        }
+      ]
+    },
+    {
+      "id": "clay-70-past",
+      "claim": "smallest-backup",
+      "step": 7,
+      "variant": "clay",
+      "params": {
+        "blockagePct": 70,
+        "runningLpm": 48
+      },
+      "accepted": false,
+      "basis": "300 x 30^2 / 10000 = 27. It backs up, but 65 per cent already did, so this is not the smallest.",
+      "checks": [
+        {
+          "field": "capacityLpm",
+          "eq": 27
+        },
+        {
+          "field": "backsUp",
+          "eq": true
+        },
+        {
+          "field": "smallestBackup",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "clay-65-washer-only",
+      "claim": "smallest-backup",
+      "step": 7,
+      "variant": "clay",
+      "params": {
+        "blockagePct": 65,
+        "runningLpm": 40
+      },
+      "accepted": false,
+      "basis": "Capacity 36.75 against the washer alone at 40: it backs up, but the challenge asks for 48 litres a minute running.",
+      "checks": [
+        {
+          "field": "capacityLpm",
+          "eq": 36.8
+        },
+        {
+          "field": "backsUp",
+          "eq": true
+        },
+        {
+          "field": "smallestBackup",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "plastic-65-drains",
+      "claim": "plastic-70",
+      "step": 7,
+      "variant": "plastic",
+      "params": {
+        "blockagePct": 65,
+        "runningLpm": 48
+      },
+      "accepted": false,
+      "basis": "430 x 35^2 / 10000 = 52.675, shown 52.7. 48 < 52.675, so the plastic line still drains. The challenge is for the clay line only.",
+      "checks": [
+        {
+          "field": "capacityLpm",
+          "eq": 52.7
+        },
+        {
+          "field": "backsUp",
+          "eq": false
+        },
+        {
+          "field": "smallestBackup",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "plastic-70-backs-up",
+      "claim": "plastic-70",
+      "step": 7,
+      "variant": "plastic",
+      "params": {
+        "blockagePct": 70,
+        "runningLpm": 48
+      },
+      "accepted": false,
+      "basis": "430 x 30^2 / 10000 = 38.7. 48 > 38.7, so it backs up. The challenge is for the clay line only.",
+      "checks": [
+        {
+          "field": "capacityLpm",
+          "eq": 38.7
+        },
+        {
+          "field": "backsUp",
+          "eq": true
+        },
+        {
+          "field": "smallestBackup",
+          "eq": false
+        }
+      ]
+    }
+  ]
+}

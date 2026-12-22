@@ -254,6 +254,13 @@ export const LESSONS = [
     guides: ["water-on-floor", "basement", "older-home"], hazards: ["basement-flood", "mould"],
     words: "foundation foundation wall basement wall footing concrete dampproofing waterproofing membrane dimpled drainage sheet weeping tile perforated drain pipe gravel filter cloth backfill grading slope downspout extension window well sump pit pump hydrostatic water pressure efflorescence white powder crack horizontal crack seepage leak damp sill gasket slab",
   },
+  {
+    id: "sewer-line", name: "Inside the sewer line to the street", kind: "Drains", steps: 8,
+    blurb: "Follow the one pipe that carries everything from the basement to the city main. See the slope, the trench, the cleanout, and how roots, a belly and grease lead to a backup.",
+    for: ["drains--gravity", "drains--backwater"],
+    guides: ["slow-drains", "older-home"], hazards: ["sewer-backup"],
+    words: "sewer sewers sewer line sewer lateral building drain main stack clay tile plastic pipe joints tree roots belly sag grease cleanout camera inspection sewer scope slope fall trench sand bed backfill property line city main floor drain backup sewage backwater valve slow drains gurgle",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {
