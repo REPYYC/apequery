@@ -922,6 +922,45 @@
   "boost": 2
  },
  {
+  "id": "lesson-attic",
+  "kind": "3D lesson",
+  "title": "Inside an attic",
+  "sub": "Cut an attic open from eave to ridge: the ceiling lid, loose-fill insulation and its depth, the air path from soffit…",
+  "href": "lessons/attic.html",
+  "img": "media/lessons/attic.webp",
+  "text": "Roof attic insulation loose fill blown insulation r-value rsi depth ruler baffle soffit roof vent ridge attic hatch weatherstripping pot light recessed light bathroom fan duct plumbing vent stack vapour barrier poly air sealing air leaks frost on nails vermiculite asbestos trusses roof deck underlay shingles ",
+  "tags": [
+   "attic"
+  ],
+  "boost": 2
+ },
+ {
+  "id": "lesson-attic-rain",
+  "kind": "3D lesson",
+  "title": "Inside attic rain",
+  "sub": "How house air leaks into a cold attic, turns to frost under the roof, and drips through the ceiling at the thaw.",
+  "href": "lessons/attic-rain.html",
+  "img": "media/lessons/attic-rain.webp",
+  "text": "Roof attic rain attic frost frost under roof deck nail points ceiling stain after cold snap thaw drip air leak attic hatch recessed light bathroom fan duct humidity air sealing poly water stain no roof leak chinook ",
+  "tags": [
+   "attic rain"
+  ],
+  "boost": 2
+ },
+ {
+  "id": "lesson-roof-layers",
+  "kind": "3D lesson",
+  "title": "Inside a shingle roof",
+  "sub": "Peel a shingle roof back layer by layer, see where rain, wind and ice get in, then find how far up the eave the ice…",
+  "href": "lessons/roof-layers.html",
+  "img": "media/lessons/roof-layers.webp",
+  "text": "Roof shingle shingles asphalt roof layers underlayment membrane ice and water drip edge deck sheathing truss flashing vent boot step flashing eave eavestrough overhang slope pitch hail wind curling leak re-roof ",
+  "tags": [
+   "roof layers"
+  ],
+  "boost": 2
+ },
+ {
   "id": "guide-cold-room",
   "kind": "Guide",
   "title": "Why is one room always cold?",

@@ -212,6 +212,27 @@ export const LESSONS = [
     guides: ["water-on-floor", "going-away"], hazards: ["leaks", "basement-flood"],
     words: "leak sensor water sensor leak detector automatic shutoff valve motorised valve smart water valve hub flow sensor burst hose washer hose water main main shutoff meter flood basement flood water damage going away vacation sump pressure test",
   },
+  {
+    id: "attic", name: "Inside an attic", kind: "Roof", steps: 8,
+    blurb: "Cut an attic open from eave to ridge: the ceiling lid, loose-fill insulation and its depth, the air path from soffit to roof vent, and the holes that leak house air.",
+    for: ["roof--vented", "envelope--original", "envelope--upgraded"],
+    guides: ["moved-in", "cold-room", "high-bills", "before-winter"], hazards: ["attic-rain", "ice-dams", "mould", "hidden-materials"],
+    words: "attic insulation loose fill blown insulation r-value rsi depth ruler baffle soffit roof vent ridge attic hatch weatherstripping pot light recessed light bathroom fan duct plumbing vent stack vapour barrier poly air sealing air leaks frost on nails vermiculite asbestos trusses roof deck underlay shingles",
+  },
+  {
+    id: "attic-rain", name: "Inside attic rain", kind: "Roof", steps: 8,
+    blurb: "How house air leaks into a cold attic, turns to frost under the roof, and drips through the ceiling at the thaw.",
+    for: ["roof--ice-dam", "roof--vented"],
+    guides: ["damp-air", "before-winter", "ice-on-roof"], hazards: ["attic-rain", "mould"],
+    words: "attic rain attic frost frost under roof deck nail points ceiling stain after cold snap thaw drip air leak attic hatch recessed light bathroom fan duct humidity air sealing poly water stain no roof leak chinook",
+  },
+  {
+    id: "roof-layers", name: "Inside a shingle roof", kind: "Roof", steps: 8,
+    blurb: "Peel a shingle roof back layer by layer, see where rain, wind and ice get in, then find how far up the eave the ice membrane must go.",
+    for: ["roof--roof-layers", "roof--vented", "roof--hail"],
+    guides: ["new-roof", "storm"], hazards: ["hail", "wind", "ice-dams", "leaks"],
+    words: "shingle shingles asphalt roof layers underlayment membrane ice and water drip edge deck sheathing truss flashing vent boot step flashing eave eavestrough overhang slope pitch hail wind curling leak re-roof",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {

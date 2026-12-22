@@ -1,0 +1,864 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common Canadian layout: a vented attic under a truss roof, with loose-fill insulation on a flat ceiling. Attics and makers of their parts differ. Many older houses have no poly, or poly that was never sealed at its seams. Some roofs have a ridge vent or gable vents, raised-heel trusses, rafters, a cathedral ceiling or a low slope, and the drawing does not cover them.",
+    "The numbers come from an illustrative steady-state model of heat flow through the ceiling, using thermal resistances (RSI), plus a fixed amount of house air leaking up. They do not predict the heat loss of any particular house. The model leaves out the wood framing, the thinner insulation at the eaves, settling of the fill, wind, sun on the roof and the warmth the attic air picks up.",
+    "Assumed values: loose-fill insulation at RSI 0.025 for each millimetre, ceiling drywall and air films together RSI 0.25, a house at 21 C, attic air at the outdoor temperature, a 100 square metre ceiling, air leaks of 20 litres a second in the 1970s attic and 5 in the modern attic, 1.2 watts carried by each litre a second of air for each degree, and the vent rule of thumb of 1 to 300. R-50 is used as a common upgrade target, not as the rule for any one place. Local building rules set the real values.",
+    "The drawing is not to scale. The attic is drawn narrower than real, the room below is cut short, and the drywall, the poly, the roof layers and the depth ruler are drawn thicker or wider than real. The air paths are drawn to show the idea, not measured. Frost, stains, the blocked soffit, the short fan duct, the low spot and the animal trail appear only on the step about what goes wrong, and the model does not work them out.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Air sealing and adding attic insulation are jobs for a qualified insulation contractor, wiring and light fixtures in the attic are work for a licensed electrician, and roof vents are work for a roofer.",
+    "Step only on the framing in an attic, never on the ceiling between it, and wear a mask. Older attics can hold vermiculite insulation, which may contain asbestos. Do not disturb it, and have it tested."
+  ],
+  "claims": [
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The cutaway shows one side of an attic in winter, cut open from the outside wall up to the ridge, with the top-floor ceiling below it. The attic is drawn narrower than real and its thin layers thicker. On some steps a pit is dug in the insulation near the ridge with one corner of the poly cut back, and at the eave the shingles, the underlay and the roof deck are cut back in steps. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. One drawing unit is 1 m. The drawn attic is 3.4 m from wall to ridge, where a real one is often 4 to 6 m. The ceiling drywall is drawn 30 mm thick and the poly 8 mm, the roof deck 22 mm, the underlay 12 mm and the shingles 30 mm. The room below is cut off 0.45 m under the ceiling, and the partition wall has no drywall on the side facing the viewer so the vent stack inside it shows. Trusses are drawn 600 mm apart. Part shapes and counts are schematic."
+    },
+    {
+      "id": "attic-basics",
+      "kind": "estimated",
+      "steps": [
+        0
+      ],
+      "text": "A vented attic is a cold space over a warm lid. Loose-fill insulation lies on the top-floor ceiling. The space above the insulation is cold on purpose: outdoor air flows through it. Roof trusses, the wooden frames, hold up the roof. The ridge is the peak of the roof.",
+      "basis": "General description of a vented attic under a truss roof in a cold climate; not pinned to a source text. The outdoor air is drawn in mint, the colour the house model uses for outdoor air."
+    },
+    {
+      "id": "variants",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        2,
+        5,
+        7
+      ],
+      "text": "The 1970s attic starts with 150 mm of loose-fill insulation and the modern attic with 400 mm. In the 1970s attic the hatch is a bare panel with gaps round it and the recessed light is open to the attic. The modern attic has weatherstripping and a lid of rigid foam on the hatch, an airtight cover over the light, and sealant where the stack passes the ceiling.",
+      "basis": "Typical of each age, chosen for the comparison. Attics of the 1970s were often insulated to about R-20 and have settled or been topped up since; new houses in cold parts of Canada are commonly built to R-50 or R-60. Attics of either age vary, and many old ones have been air sealed since."
+    },
+    {
+      "id": "lid",
+      "kind": "estimated",
+      "steps": [
+        1,
+        3
+      ],
+      "text": "The ceiling is the lid on the heated house. The drywall is the surface you see from the room. On top of it lies a polyethylene sheet, the poly, which is the air and vapour barrier: its job is to keep warm, moist house air out of the cold attic. The bottom chords, the flat bottom boards of the trusses, hold the ceiling up.",
+      "basis": "General description; not pinned to a source text. The poly does this job only where it is whole and sealed at its seams and at every hole through it. The statement is about what the layer is for, not a promise that a given ceiling is airtight."
+    },
+    {
+      "id": "depth",
+      "kind": "estimated",
+      "steps": [
+        2,
+        7
+      ],
+      "text": "Loose-fill insulation is blown in and lies like a blanket. The deeper it is, the more it slows the heat, so depth sets how well the insulation works. A depth ruler stapled to a truss shows the depth. Insulation does not stop air.",
+      "basis": "General description; not pinned to a source text. Loose fill slows heat by trapping still air, and air under pressure passes through it, which is why air sealing is a separate job."
+    },
+    {
+      "id": "ruler",
+      "kind": "illustrative",
+      "steps": [
+        2,
+        7
+      ],
+      "text": "The depth ruler in the drawing has one band for each 100 mm, up to 600 mm. The insulation in front of it hides it up to the depth of the fill.",
+      "basis": "Drawn wider than a real ruler so the bands can be seen. Real rulers are marked in inches, millimetres or R-values, depending on the product."
+    },
+    {
+      "id": "heat-colours",
+      "kind": "illustrative",
+      "steps": [
+        2,
+        7
+      ],
+      "text": "The colours on the cut face of the insulation show temperature: orange at the warm ceiling, fading to pale near 0 °C and violet at the cold top.",
+      "basis": "A colour scale chosen for the drawing. The temperature runs in a straight line from the top of the drywall to the top of the fill, and the attic air is taken to be at the outdoor temperature. Above 0 C outdoors the top is pale, not violet."
+    },
+    {
+      "id": "rsi-def",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "RSI is the metric R-value. The imperial R-value printed on insulation is RSI times 5.678.",
+      "basis": "Unit conversion: 1 m2 K/W = 5.678 ft2 F h/Btu."
+    },
+    {
+      "id": "rsi-assumptions",
+      "kind": "illustrative",
+      "steps": [
+        2,
+        7
+      ],
+      "text": "The model takes loose-fill insulation as RSI 0.025 for each millimetre of depth, and the ceiling drywall and air films together as RSI 0.25. Total RSI = 0.25 + 0.025 x depth in mm. Heat loss through each square metre = (21 - outdoor temperature) / total RSI.",
+      "basis": "RSI 0.025 per mm is about R-3.6 per inch, in the range of blown cellulose and a little above blown glass fibre. The framing is left out, and the attic air is taken to be at the outdoor temperature."
+    },
+    {
+      "id": "rating-old",
+      "kind": "simulated",
+      "steps": [
+        2,
+        7
+      ],
+      "text": "In this model, the 1970s attic with 150 mm of loose fill rates RSI 4.00, which is about R-22.7. At -30 °C outside and 21 °C inside, each square metre loses 12.8 watts.",
+      "basis": "0.25 + 0.025 x 150 = 4.00. 4.00 x 5.678 = 22.7. (21 - (-30)) / 4.00 = 51 / 4.00 = 12.75 W/m2, shown 12.8.",
+      "when": "preset",
+      "variant": "old",
+      "checks": [
+        {
+          "field": "depthMm",
+          "eq": 150
+        },
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "totalRsi",
+          "eq": 4
+        },
+        {
+          "field": "rValue",
+          "eq": 22.7
+        },
+        {
+          "field": "heatLossW",
+          "eq": 12.8
+        }
+      ]
+    },
+    {
+      "id": "rating-modern",
+      "kind": "simulated",
+      "steps": [
+        2,
+        7
+      ],
+      "text": "In this model, the modern attic with 400 mm of loose fill rates RSI 10.25, which is about R-58.2. At -30 °C outside and 21 °C inside, each square metre loses 5.0 watts.",
+      "basis": "0.25 + 0.025 x 400 = 10.25. 10.25 x 5.678 = 58.2. 51 / 10.25 = 4.98 W/m2, shown 5.0.",
+      "when": "preset",
+      "variant": "modern",
+      "checks": [
+        {
+          "field": "depthMm",
+          "eq": 400
+        },
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "totalRsi",
+          "eq": 10.25
+        },
+        {
+          "field": "rValue",
+          "eq": 58.2
+        },
+        {
+          "field": "heatLossW",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "From the top down: shingles, underlay, the wood roof deck, cold attic air, insulation, poly, drywall. The eave is the low edge of the roof. Under the deck are the sloping top chords of the trusses, with a baffle in each space between them.",
+      "basis": "General description of a shingled truss roof over a vented attic; not pinned to a source text. The baffles are drawn blue. Baffles sit only near the eave, and many older attics have none."
+    },
+    {
+      "id": "venting",
+      "kind": "estimated",
+      "steps": [
+        0,
+        4
+      ],
+      "text": "The attic is vented so it stays cold and dry. Outdoor air comes in through holes in the soffit, the underside of the roof overhang. A baffle in each truss space holds the insulation back and keeps a channel open under the roof deck. The air crosses the attic and leaves through a roof vent near the ridge, taking moisture with it.",
+      "basis": "General description; not pinned to a source text. Air moves by wind and because warmed attic air rises. Venting carries away small amounts of moisture; it cannot make up for large air leaks from the house."
+    },
+    {
+      "id": "vent-rule",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "text": "A common rule of thumb is 1 square metre of open vent for every 300 square metres of insulated ceiling, split between the soffits and the roof. By that rule a 100 square metre ceiling needs about 0.33 square metres.",
+      "basis": "100 / 300 = 0.33 m2. The 1 to 300 ratio is a widely used rule of thumb for vented attics, and local building rules set the real figure, which is larger for low slopes. The model shows this value as a fixed number that the controls do not change.",
+      "checks": [
+        {
+          "field": "ventAreaM2",
+          "eq": 0.33
+        }
+      ]
+    },
+    {
+      "id": "holes",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "Warm air rises and pushes up through any gap in the ceiling, so every hole in the lid leaks air. The usual gaps are the attic hatch, recessed lights, the bathroom fan and the holes for pipes and wires. In the drawing the bathroom fan has an insulated duct that runs to a hood on the roof, and the plumbing vent stack runs up through the roof.",
+      "basis": "General description; not pinned to a source text. In winter the warm air in a house is lighter than the outdoor air, which pushes it up and out at the top of the house. The leaking house air is drawn in tan, the colour the house model uses for indoor air on its way out."
+    },
+    {
+      "id": "leak-assumption",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "The leak rates are assumed: 20 litres of house air each second for the 1970s attic and 5 for the modern attic. No ceiling is perfectly tight, so some air still gets through in the modern attic. Each litre a second of air carries 1.2 watts for each degree of temperature difference.",
+      "basis": "Chosen to show the size of the effect; real leak rates vary widely and are found with a blower door test. 1.2 kg/m3 x 1005 J/(kg K) = 1.206 W for each L/s and each degree, used as 1.2. The tan ribbons are thinner and fainter in the modern attic."
+    },
+    {
+      "id": "leak-old",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "In this model, in the 1970s attic at -30 °C outside, 20 litres of house air leaking up each second carry 1224 watts. That is about as much as the 1275 watts that pass through 150 mm of insulation over a 100 square metre ceiling.",
+      "basis": "1.2 x 20 x 51 = 1224 W. 51 / 4.00 = 12.75 W/m2, x 100 m2 = 1275 W.",
+      "when": "preset",
+      "variant": "old",
+      "checks": [
+        {
+          "field": "depthMm",
+          "eq": 150
+        },
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "leakLs",
+          "eq": 20
+        },
+        {
+          "field": "leakW",
+          "eq": 1224
+        },
+        {
+          "field": "ceilingLossW",
+          "eq": 1275
+        }
+      ]
+    },
+    {
+      "id": "leak-modern",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "In this model, in the modern attic at -30 °C outside, 5 litres of house air leaking up each second carry 306 watts, against 498 watts that pass through 400 mm of insulation over a 100 square metre ceiling.",
+      "basis": "1.2 x 5 x 51 = 306 W. 51 / 10.25 = 4.976 W/m2, x 100 m2 = 498 W.",
+      "when": "preset",
+      "variant": "modern",
+      "checks": [
+        {
+          "field": "depthMm",
+          "eq": 400
+        },
+        {
+          "field": "outdoorC",
+          "eq": -30
+        },
+        {
+          "field": "leakLs",
+          "eq": 5
+        },
+        {
+          "field": "leakW",
+          "eq": 306
+        },
+        {
+          "field": "ceilingLossW",
+          "eq": 498
+        }
+      ]
+    },
+    {
+      "id": "problems",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "What goes wrong in an attic: frost on the nail tips means moist house air is getting in. Dark stains on the insulation show where air leaks up through it. Insulation pushed into the eave with no baffle blocks the soffit. A fan duct that stops short dumps wet air into the attic. Low spots and animal trails leave thin patches.",
+      "basis": "General description of common findings; not pinned to a source text. The stains are dust that the insulation filters out of leaking air. Frost on nail tips can also follow a very cold, clear night, so it is a sign to look further, not proof on its own. The drawing shows each of these on this step only."
+    },
+    {
+      "id": "attic-safety",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Look in from the hatch with a mask on, and step only on the framing, never on the ceiling between it. Older attics can hold vermiculite, a pebbly insulation that may contain asbestos. Do not disturb it, and have it tested.",
+      "basis": "General safety advice; not pinned to a source text. Ceiling drywall will not hold a person. Some vermiculite insulation sold until about 1990 contains asbestos, and only a laboratory test can tell."
+    },
+    {
+      "id": "topup",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "Blowing in more loose fill is the usual attic upgrade, and R-50 is a common target for it. Insulation does not stop air, so the leaks in the lid are sealed first. Air sealing and adding insulation near old wiring or recessed lights need a qualified contractor.",
+      "basis": "General description; not pinned to a source text. R-50 is a common target for attic upgrades in cold parts of Canada; local rules and programs set their own. Old wiring and light fixtures not made to be covered can overheat under insulation, which is why a qualified contractor checks them first."
+    },
+    {
+      "id": "r50-mark",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "The challenge asks how deep the fill must be for R-50, which is RSI 8.81. The Insulation depth control moves 25 mm at a time, and the challenge is set on the 1970s attic.",
+      "basis": "50 / 5.678 = 8.806. Depth needed: (8.806 - 0.25) / 0.025 = 342 mm, which falls between two slider positions."
+    },
+    {
+      "id": "modern-start",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model the modern attic starts at 400 mm, about R-58.2, so it is already past R-50, and the challenge does not count there.",
+      "basis": "0.25 + 0.025 x 400 = 10.25. 10.25 x 5.678 = 58.2, above 50. The challenge test accepts the 1970s attic only.",
+      "when": "preset",
+      "variant": "modern",
+      "checks": [
+        {
+          "field": "depthMm",
+          "eq": 400
+        },
+        {
+          "field": "rValue",
+          "eq": 58.2
+        },
+        {
+          "field": "meetsR50",
+          "eq": true
+        },
+        {
+          "field": "leastDepthR50",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "r50-target",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model 350 mm is the least depth, in 25 mm steps, that brings the 1970s attic to R-50: it then rates RSI 9.00, about R-51.1. At 325 mm it rates only R-47.6.",
+      "basis": "350 mm: 0.25 + 8.75 = 9.00, x 5.678 = 51.1, at least 50. 325 mm: 0.25 + 8.125 = 8.375, x 5.678 = 47.55, shown 47.6, short of 50.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "leastDepthR50",
+          "eq": true
+        },
+        {
+          "field": "depthMm",
+          "eq": 350
+        },
+        {
+          "field": "totalRsi",
+          "eq": 9
+        },
+        {
+          "field": "rValue",
+          "eq": 51.1
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "attic-basics"
+      ],
+      "narration": [
+        "drawing",
+        "attic-basics",
+        "variants",
+        "venting"
+      ],
+      "variant.modern": [
+        "drawing",
+        "attic-basics",
+        "variants",
+        "venting"
+      ],
+      "callout.0": [
+        "attic-basics",
+        "drawing"
+      ],
+      "callout.1": [
+        "venting",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "lid"
+      ],
+      "narration": [
+        "lid",
+        "drawing"
+      ],
+      "callout.0": [
+        "lid",
+        "drawing"
+      ],
+      "callout.1": [
+        "lid",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "depth"
+      ],
+      "narration": [
+        "depth",
+        "ruler",
+        "heat-colours",
+        "rsi-def",
+        "rsi-assumptions",
+        "rating-old"
+      ],
+      "variant.modern": [
+        "depth",
+        "ruler",
+        "heat-colours",
+        "rsi-def",
+        "rsi-assumptions",
+        "rating-modern"
+      ],
+      "callout.0": [
+        "depth",
+        "ruler",
+        "drawing"
+      ],
+      "callout.1": [
+        "depth",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "layers"
+      ],
+      "narration": [
+        "layers",
+        "lid",
+        "drawing"
+      ],
+      "callout.0": [
+        "layers",
+        "drawing"
+      ],
+      "callout.1": [
+        "layers",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "venting"
+      ],
+      "narration": [
+        "venting",
+        "vent-rule"
+      ],
+      "callout.0": [
+        "venting",
+        "drawing"
+      ],
+      "callout.1": [
+        "venting",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "holes"
+      ],
+      "narration": [
+        "holes",
+        "variants",
+        "leak-assumption",
+        "leak-old"
+      ],
+      "variant.modern": [
+        "holes",
+        "variants",
+        "leak-assumption",
+        "leak-modern"
+      ],
+      "callout.0": [
+        "holes",
+        "drawing"
+      ],
+      "callout.1": [
+        "holes",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "problems"
+      ],
+      "narration": [
+        "problems",
+        "attic-safety"
+      ],
+      "callout.0": [
+        "problems",
+        "drawing"
+      ],
+      "callout.1": [
+        "problems",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "r50-mark"
+      ],
+      "narration": [
+        "topup",
+        "depth",
+        "variants",
+        "rating-old",
+        "r50-mark"
+      ],
+      "variant.modern": [
+        "topup",
+        "depth",
+        "variants",
+        "modern-start",
+        "r50-mark"
+      ],
+      "callout.0": [
+        "depth",
+        "ruler",
+        "drawing"
+      ],
+      "callout.1": [
+        "depth",
+        "drawing"
+      ],
+      "prompt": [
+        "r50-mark",
+        "variants"
+      ],
+      "success": [
+        "r50-target"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "old-preset",
+      "claim": "rating-old",
+      "step": 2,
+      "variant": "old",
+      "params": {
+        "depthMm": 150,
+        "outdoorC": -30
+      },
+      "basis": "0.25 + 0.025 x 150 = 4.00; 4.00 x 5.678 = 22.71, shown 22.7; 51 / 4.00 = 12.75 W/m2, shown 12.8.",
+      "checks": [
+        {
+          "field": "totalRsi",
+          "eq": 4
+        },
+        {
+          "field": "rValue",
+          "eq": 22.7
+        },
+        {
+          "field": "heatLossW",
+          "eq": 12.8
+        }
+      ]
+    },
+    {
+      "id": "modern-preset",
+      "claim": "rating-modern",
+      "step": 2,
+      "variant": "modern",
+      "params": {
+        "depthMm": 400,
+        "outdoorC": -30
+      },
+      "basis": "0.25 + 0.025 x 400 = 10.25; 10.25 x 5.678 = 58.20, shown 58.2; 51 / 10.25 = 4.976 W/m2, shown 5.0.",
+      "checks": [
+        {
+          "field": "totalRsi",
+          "eq": 10.25
+        },
+        {
+          "field": "rValue",
+          "eq": 58.2
+        },
+        {
+          "field": "heatLossW",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "vent-area",
+      "claim": "vent-rule",
+      "step": 4,
+      "variant": "old",
+      "params": {
+        "depthMm": 150,
+        "outdoorC": -30
+      },
+      "basis": "100 m2 / 300 = 0.333 m2, shown 0.33. It does not depend on the controls.",
+      "checks": [
+        {
+          "field": "ventAreaM2",
+          "eq": 0.33
+        }
+      ]
+    },
+    {
+      "id": "vent-area-other",
+      "claim": "vent-rule",
+      "step": 4,
+      "variant": "modern",
+      "params": {
+        "depthMm": 600,
+        "outdoorC": 10
+      },
+      "basis": "100 m2 / 300 = 0.333 m2, shown 0.33, at any depth and temperature.",
+      "checks": [
+        {
+          "field": "ventAreaM2",
+          "eq": 0.33
+        }
+      ]
+    },
+    {
+      "id": "old-leak",
+      "claim": "leak-old",
+      "step": 5,
+      "variant": "old",
+      "params": {
+        "depthMm": 150,
+        "outdoorC": -30
+      },
+      "basis": "1.2 x 20 x 51 = 1224 W by air. 51 / 4.00 x 100 = 1275 W through the insulation.",
+      "checks": [
+        {
+          "field": "leakLs",
+          "eq": 20
+        },
+        {
+          "field": "leakW",
+          "eq": 1224
+        },
+        {
+          "field": "ceilingLossW",
+          "eq": 1275
+        }
+      ]
+    },
+    {
+      "id": "modern-leak",
+      "claim": "leak-modern",
+      "step": 5,
+      "variant": "modern",
+      "params": {
+        "depthMm": 400,
+        "outdoorC": -30
+      },
+      "basis": "1.2 x 5 x 51 = 306 W by air. 51 / 10.25 x 100 = 497.6 W through the insulation, shown 498.",
+      "checks": [
+        {
+          "field": "leakLs",
+          "eq": 5
+        },
+        {
+          "field": "leakW",
+          "eq": 306
+        },
+        {
+          "field": "ceilingLossW",
+          "eq": 498
+        }
+      ]
+    },
+    {
+      "id": "depth-350-old",
+      "claim": "r50-target",
+      "step": 7,
+      "variant": "old",
+      "params": {
+        "depthMm": 350,
+        "outdoorC": -30
+      },
+      "accepted": true,
+      "basis": "0.25 + 0.025 x 350 = 9.00; 9.00 x 5.678 = 51.10, at least 50. One step less, 325 mm, gives 47.55, so 350 mm is the least.",
+      "checks": [
+        {
+          "field": "leastDepthR50",
+          "eq": true
+        },
+        {
+          "field": "totalRsi",
+          "eq": 9
+        },
+        {
+          "field": "rValue",
+          "eq": 51.1
+        }
+      ]
+    },
+    {
+      "id": "depth-325-old",
+      "claim": "r50-target",
+      "step": 7,
+      "variant": "old",
+      "params": {
+        "depthMm": 325,
+        "outdoorC": -30
+      },
+      "accepted": false,
+      "basis": "0.25 + 0.025 x 325 = 8.375, shown 8.38; 8.375 x 5.678 = 47.55, shown 47.6, short of 50.",
+      "checks": [
+        {
+          "field": "leastDepthR50",
+          "eq": false
+        },
+        {
+          "field": "meetsR50",
+          "eq": false
+        },
+        {
+          "field": "rValue",
+          "eq": 47.6
+        }
+      ]
+    },
+    {
+      "id": "depth-375-old",
+      "claim": "r50-target",
+      "step": 7,
+      "variant": "old",
+      "params": {
+        "depthMm": 375,
+        "outdoorC": -30
+      },
+      "accepted": false,
+      "basis": "0.25 + 0.025 x 375 = 9.625; x 5.678 = 54.65, shown 54.7. It reaches R-50 but is not the least depth that does.",
+      "checks": [
+        {
+          "field": "leastDepthR50",
+          "eq": false
+        },
+        {
+          "field": "meetsR50",
+          "eq": true
+        },
+        {
+          "field": "rValue",
+          "eq": 54.7
+        }
+      ]
+    },
+    {
+      "id": "depth-350-warm",
+      "claim": "r50-target",
+      "step": 7,
+      "variant": "old",
+      "params": {
+        "depthMm": 350,
+        "outdoorC": 0
+      },
+      "accepted": true,
+      "basis": "The rating does not depend on the outdoor temperature: still RSI 9.00 and R-51.1, so 350 mm is accepted at 0 C too. Heat loss 21 / 9.00 = 2.33 W/m2, shown 2.3.",
+      "checks": [
+        {
+          "field": "leastDepthR50",
+          "eq": true
+        },
+        {
+          "field": "rValue",
+          "eq": 51.1
+        },
+        {
+          "field": "heatLossW",
+          "eq": 2.3
+        }
+      ]
+    },
+    {
+      "id": "modern-start",
+      "claim": "modern-start",
+      "step": 7,
+      "variant": "modern",
+      "params": {
+        "depthMm": 400,
+        "outdoorC": -30
+      },
+      "accepted": false,
+      "basis": "10.25 x 5.678 = 58.2, above 50, but the challenge accepts the 1970s attic only.",
+      "checks": [
+        {
+          "field": "leastDepthR50",
+          "eq": false
+        },
+        {
+          "field": "meetsR50",
+          "eq": true
+        },
+        {
+          "field": "rValue",
+          "eq": 58.2
+        }
+      ]
+    },
+    {
+      "id": "modern-350",
+      "claim": "modern-start",
+      "step": 7,
+      "variant": "modern",
+      "params": {
+        "depthMm": 350,
+        "outdoorC": -30
+      },
+      "accepted": false,
+      "basis": "On the modern attic 350 mm also rates R-51.1, but the challenge accepts the 1970s attic only.",
+      "checks": [
+        {
+          "field": "leastDepthR50",
+          "eq": false
+        },
+        {
+          "field": "rValue",
+          "eq": 51.1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,666 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout: a wood-frame Canadian house with roof trusses, a wood deck and asphalt shingles. Roofs differ by age, region and builder. Many older roofs have no membrane at the eave, no drip edge or no vent baffles, and the rules for each depend on the local building code.",
+    "The numbers come from an illustrative steady-state geometry model of the eave. It works out lengths from the slope and the overhang. It does not predict leaks, ice or the life of any roof.",
+    "Assumed values: the membrane must reach 300 mm inside the warm face of the wall, measured level; the wall is 0.15 m thick; a roll of membrane is 0.91 m wide and rows lap 0.09 m; a shingle is 336 mm tall with 143 mm showing; the example pond behind ice is 100 mm deep. The two slopes, 4 in 12 and 8 in 12, and the 0.60 m opening overhang are chosen for the lesson.",
+    "The drawing is not to scale through its thickness. The thin layers, the nails and the sealant strip are drawn larger than real, and the ice, the water paths and the damage are drawn to show the idea, not measured.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Roofing, flashing and eave repairs are jobs for qualified roofers, and some need a building permit.",
+    "Do not walk on a roof. Falls from roofs and ladders cause serious injuries. Roofing work needs fall protection."
+  ],
+  "claims": [
+    {
+      "id": "layers",
+      "kind": "estimated",
+      "steps": [
+        0,
+        2,
+        3
+      ],
+      "text": "An asphalt shingle roof is a stack of layers. From the top: shingles, a starter strip at the edge, underlayment, a self-sticking membrane along the eave, the wood roof deck, and the trusses that hold the roof up. Attic insulation lies on the ceiling below, and a foam vent baffle in each space keeps an air path open above it. Trusses are often 600 millimetres apart.",
+      "basis": "General description of a common Canadian wood-frame roof with asphalt shingles; not pinned to a source text. Truss spacing of 600 mm (24 inches) is common but 400 mm also occurs. Roofs differ, as the limits say."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The cutaway shows the bottom two metres of one roof slope, 3.4 metres along the eave, with the eavestrough, a short piece of the outside wall below, and a side wall at the far end. The near end is cut open and the layers are peeled back in steps. The thin layers are drawn thicker than real. Labels name the part each leader points at. Blue ribbons show where water runs. Orange lines on the last step mark where the membrane must reach.",
+      "basis": "Chosen for clarity. Lengths along and up the roof are to scale, but the shingles, underlayment, membrane, deck and flashing are drawn several times thicker than real so they can be seen. The nails and the sealant strip are drawn larger than real. Part shapes and counts are schematic. The top row of shingles is left uncovered so the sealant strip and nails show."
+    },
+    {
+      "id": "variants",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        4,
+        7
+      ],
+      "text": "Two roofs are compared. The low-slope roof rises 4 for every 12 across, about 18 degrees. The steep roof rises 8 for every 12 across, about 34 degrees. Both open with a 0.60 metre eave overhang.",
+      "basis": "Angle = atan(rise / 12): atan(4/12) = 18.43 degrees and atan(8/12) = 33.69 degrees. The two slopes and the 0.60 m opening overhang are chosen for the lesson; both slopes are common on houses."
+    },
+    {
+      "id": "slope-low",
+      "kind": "simulated",
+      "steps": [
+        0,
+        4
+      ],
+      "when": "preset",
+      "variant": "low",
+      "text": "In this model the low-slope roof is 4 in 12, 18.4 degrees. With the opening 0.60 m overhang it needs 1.11 m of membrane up the slope, which takes 2 rows. A pond 100 millimetres deep behind ice reaches about 0.32 metres up this slope.",
+      "basis": "atan(4/12) = 18.43 degrees. Level run 0.60 + 0.15 + 0.30 = 1.05 m; 1.05 / cos(18.43) = 1.05 / 0.94868 = 1.107 m, more than one 0.91 m roll, so 2 rows covering 0.91 + 0.82 = 1.73 m. Pond reach = 0.10 / sin(18.43) = 0.10 / 0.31623 = 0.316, shown 0.32 m. The 100 mm depth is an example only.",
+      "checks": [
+        {
+          "field": "riseIn12",
+          "eq": 4
+        },
+        {
+          "field": "slopeDeg",
+          "eq": 18.4
+        },
+        {
+          "field": "widthM",
+          "eq": 1.107
+        },
+        {
+          "field": "rows",
+          "eq": 2
+        },
+        {
+          "field": "pondReachM",
+          "eq": 0.32
+        }
+      ]
+    },
+    {
+      "id": "slope-steep",
+      "kind": "simulated",
+      "steps": [
+        0,
+        4
+      ],
+      "when": "preset",
+      "variant": "steep",
+      "text": "In this model the steep roof is 8 in 12, 33.7 degrees. With the opening 0.60 m overhang it needs 1.26 m of membrane up the slope, which takes 2 rows. A pond 100 millimetres deep behind ice reaches only about 0.18 metres up this slope.",
+      "basis": "atan(8/12) = 33.69 degrees. Level run 1.05 m; 1.05 / cos(33.69) = 1.05 / 0.83205 = 1.262 m, so 2 rows covering 1.73 m. Pond reach = 0.10 / sin(33.69) = 0.10 / 0.55470 = 0.180 m. The 100 mm depth is an example only.",
+      "checks": [
+        {
+          "field": "riseIn12",
+          "eq": 8
+        },
+        {
+          "field": "slopeDeg",
+          "eq": 33.7
+        },
+        {
+          "field": "widthM",
+          "eq": 1.262
+        },
+        {
+          "field": "rows",
+          "eq": 2
+        },
+        {
+          "field": "pondReachM",
+          "eq": 0.18
+        }
+      ]
+    },
+    {
+      "id": "shed",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "Asphalt shingles shed water, they do not seal it out. Each row laps over the row below like scales, so rain runs from shingle to shingle down the slope and into the eavestrough.",
+      "basis": "General description of how lapped roofing works; not pinned to a source text."
+    },
+    {
+      "id": "shingle-size",
+      "kind": "illustrative",
+      "steps": [
+        1
+      ],
+      "text": "In this lesson each shingle is 336 millimetres tall and 143 millimetres of it show, so every spot on the roof has at least two layers of shingle.",
+      "basis": "336 mm and 143 mm are typical of a common metric shingle size and are assumed here; sizes vary by product. Least layers = floor(336 / 143) = 2, and 336 - 2 x 143 = 50 mm of each row lies under two more rows.",
+      "checks": [
+        {
+          "field": "shingleLayersMin",
+          "eq": 2
+        },
+        {
+          "field": "headlapMm",
+          "eq": 50
+        }
+      ]
+    },
+    {
+      "id": "sealant",
+      "kind": "estimated",
+      "steps": [
+        1,
+        6
+      ],
+      "text": "A sealant strip, a line of tar on each shingle, softens in the sun and glues down the row above. The nails sit just above it and the next row covers both. Wind can break the seal and lift a shingle.",
+      "basis": "General description of self-sealing asphalt shingles; not pinned to a source text. Nail position varies by product. The lesson draws the top row uncovered to show them."
+    },
+    {
+      "id": "underlay",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Wind can push rain uphill and under the edge of a shingle. Underlayment, a sheet rolled out over the roof deck before the shingles go on, is a second line of defence: water that gets under the shingles lands on it and runs down to the edge. The roof deck is sheets of wood nailed to the frame. It holds the nails and stiffens the roof.",
+      "basis": "General description; not pinned to a source text. The path of the wind-driven water in the drawing shows the idea and is not measured."
+    },
+    {
+      "id": "ice",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "The eave is the cold edge of the roof, out past the warm house. In winter, meltwater can freeze there into a ridge of ice. More meltwater ponds behind the ice and backs up under the shingles. A self-sticking ice and water membrane along the eave sticks to the deck and seals around the nails driven through it, so backed-up water sits on it as long as the membrane reaches higher than the water. Water behind the ice lies level, so it reaches further up a low slope than a steep one. A metal drip edge sends water clear of the wood and into the eavestrough.",
+      "basis": "General description of ice damming and eave protection; not pinned to a source text. The size of the ice ridge, the icicles and the pond in the drawing are illustrative."
+    },
+    {
+      "id": "flashing",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "Most roof leaks start where something breaks the surface. A plumbing vent pipe is sealed by a boot flashing: a metal plate with a rubber collar that grips the pipe, with its top tucked under the shingles above and its bottom over the shingles below. Where the roof meets a wall, step flashing does the same job: each row gets one bent piece of metal, turned up the wall behind the siding. A valley, where two slopes meet, gets a metal or membrane lining. No valley is drawn.",
+      "basis": "General description of common flashing practice; not pinned to a source text. Details differ by product and builder."
+    },
+    {
+      "id": "problems",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Shingles wear out. With age they curl at the corners and shed their grit, leaving bald dark patches. Hail leaves dark bruises where it knocks the grit off. The rubber collar of a vent boot can crack before the shingles fail. With no drip edge, the wood at the roof edge can rot. Indoors, the first sign is often a brown stain on a ceiling.",
+      "basis": "Common ways an asphalt shingle roof ages and fails; general statements not pinned to a source text. The damage in the drawing is placed for clarity, and how soon any part fails varies widely."
+    },
+    {
+      "id": "safety",
+      "kind": "estimated",
+      "steps": [
+        6,
+        7
+      ],
+      "text": "Do not walk on the roof to check it. Look from the ground with binoculars, or from a ladder at the eave. After hail or strong wind, have a qualified roofer inspect the roof before you make an insurance claim. Roofing work needs fall protection and is a job for qualified roofers.",
+      "basis": "General safety advice; not pinned to a source text. Insurers set their own claim steps."
+    },
+    {
+      "id": "rule",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "In this lesson the membrane must run from the roof edge to a point 300 millimetres inside the warm face of the outside wall, measured level. The wall is taken as 0.15 m thick. A wider overhang pushes that point further up the roof, and a steeper roof makes the same level distance longer along the slope. One roll is taken as 0.91 metres wide, and each further row laps 0.09 metres over the one below, so it adds 0.82 metres. The challenge changes the overhang 0.05 m at a time, from 0.25 m to 0.85 m, on the low-slope roof.",
+      "basis": "The 300 mm rule, the 0.15 m wall, the 0.91 m roll and the 0.09 m lap are assumptions chosen for the lesson. They resemble common practice, but the rule that applies to a real roof depends on the local building code and the product, and may differ. Width along the slope = (overhang + 0.15 + 0.30) / cos(angle)."
+    },
+    {
+      "id": "steep-one-row",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model, on the steep 8 in 12 roof one row of membrane covers an overhang of only 0.30 metres. At 0.35 metres it needs a second row.",
+      "basis": "0.30 m: run 0.75, width 0.75 / 0.83205 = 0.901 m, inside one 0.91 m roll. 0.35 m: run 0.80, width 0.961 m, more than 0.91 m."
+    },
+    {
+      "id": "widest",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model 0.40 m is the widest overhang on the low-slope roof that one row of membrane still covers. The membrane must then be 0.90 m up the slope, just inside one 0.91 m roll. At 0.45 m it must be 0.95 m, so a second row is needed.",
+      "basis": "4 in 12, 0.40 m: run 0.85, width 0.85 / 0.94868 = 0.896 m, at most 0.91 m, so 1 row. 0.45 m: run 0.90, width 0.949 m, so 2 rows. The margin is small, 0.896 against 0.91, so a slightly different assumed wall thickness or roll width would move the answer by one step.",
+      "checks": [
+        {
+          "field": "widestOneRow",
+          "eq": true
+        },
+        {
+          "field": "overhangM",
+          "eq": 0.4
+        },
+        {
+          "field": "rows",
+          "eq": 1
+        },
+        {
+          "field": "widthM",
+          "eq": 0.896
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "layers"
+      ],
+      "narration": [
+        "drawing",
+        "layers",
+        "shed",
+        "variants",
+        "slope-low"
+      ],
+      "variant.steep": [
+        "drawing",
+        "layers",
+        "shed",
+        "variants",
+        "slope-steep"
+      ],
+      "callout.0": [
+        "shed",
+        "drawing"
+      ],
+      "callout.1": [
+        "shed",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "shed"
+      ],
+      "narration": [
+        "shed",
+        "shingle-size",
+        "sealant",
+        "drawing"
+      ],
+      "callout.0": [
+        "sealant",
+        "drawing"
+      ],
+      "callout.1": [
+        "sealant",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "underlay",
+        "layers"
+      ],
+      "narration": [
+        "underlay",
+        "layers",
+        "drawing"
+      ],
+      "callout.0": [
+        "underlay",
+        "drawing"
+      ],
+      "callout.1": [
+        "underlay",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "layers",
+        "drawing"
+      ],
+      "narration": [
+        "layers",
+        "drawing"
+      ],
+      "callout.0": [
+        "layers",
+        "drawing"
+      ],
+      "callout.1": [
+        "layers",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "ice"
+      ],
+      "narration": [
+        "ice",
+        "variants",
+        "slope-low"
+      ],
+      "variant.steep": [
+        "ice",
+        "variants",
+        "slope-steep"
+      ],
+      "callout.0": [
+        "ice",
+        "drawing"
+      ],
+      "callout.1": [
+        "ice",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "flashing"
+      ],
+      "narration": [
+        "flashing",
+        "drawing"
+      ],
+      "callout.0": [
+        "flashing",
+        "drawing"
+      ],
+      "callout.1": [
+        "flashing",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "problems"
+      ],
+      "narration": [
+        "problems",
+        "sealant",
+        "safety"
+      ],
+      "callout.0": [
+        "problems",
+        "drawing"
+      ],
+      "callout.1": [
+        "sealant",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "rule"
+      ],
+      "narration": [
+        "rule",
+        "drawing",
+        "safety"
+      ],
+      "variant.steep": [
+        "rule",
+        "drawing",
+        "steep-one-row",
+        "variants",
+        "safety"
+      ],
+      "callout.0": [
+        "rule",
+        "drawing"
+      ],
+      "callout.1": [
+        "rule",
+        "drawing"
+      ],
+      "prompt": [
+        "rule",
+        "variants"
+      ],
+      "success": [
+        "widest"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "low-preset",
+      "claim": "slope-low",
+      "step": 0,
+      "variant": "low",
+      "params": {
+        "overhangM": 0.6
+      },
+      "basis": "atan(4/12) = 18.43 degrees. Run 0.60 + 0.45 = 1.05; 1.05 / 0.94868 = 1.107 m; over 0.91, so 2 rows covering 1.73 m. Level reach inside the warm face = 1.73 x 0.94868 - 0.75 = 0.891 m.",
+      "checks": [
+        {
+          "field": "slopeDeg",
+          "eq": 18.4
+        },
+        {
+          "field": "widthM",
+          "eq": 1.107
+        },
+        {
+          "field": "rows",
+          "eq": 2
+        },
+        {
+          "field": "coveredM",
+          "eq": 1.73
+        },
+        {
+          "field": "reachInsideM",
+          "eq": 0.891
+        }
+      ]
+    },
+    {
+      "id": "steep-preset",
+      "claim": "slope-steep",
+      "step": 0,
+      "variant": "steep",
+      "params": {
+        "overhangM": 0.6
+      },
+      "basis": "atan(8/12) = 33.69 degrees. Run 1.05; 1.05 / 0.83205 = 1.262 m; 2 rows covering 1.73 m.",
+      "checks": [
+        {
+          "field": "slopeDeg",
+          "eq": 33.7
+        },
+        {
+          "field": "widthM",
+          "eq": 1.262
+        },
+        {
+          "field": "rows",
+          "eq": 2
+        },
+        {
+          "field": "coveredM",
+          "eq": 1.73
+        }
+      ]
+    },
+    {
+      "id": "low-pond",
+      "claim": "slope-low",
+      "step": 4,
+      "variant": "low",
+      "params": {
+        "overhangM": 0.6
+      },
+      "basis": "0.10 / sin(18.43 degrees) = 0.10 / 0.31623 = 0.316, shown 0.32 m.",
+      "checks": [
+        {
+          "field": "pondReachM",
+          "eq": 0.32
+        }
+      ]
+    },
+    {
+      "id": "steep-pond",
+      "claim": "slope-steep",
+      "step": 4,
+      "variant": "steep",
+      "params": {
+        "overhangM": 0.6
+      },
+      "basis": "0.10 / sin(33.69 degrees) = 0.10 / 0.55470 = 0.180 m.",
+      "checks": [
+        {
+          "field": "pondReachM",
+          "eq": 0.18
+        }
+      ]
+    },
+    {
+      "id": "shingle-layers",
+      "claim": "shingle-size",
+      "step": 1,
+      "variant": "low",
+      "params": {
+        "overhangM": 0.6
+      },
+      "basis": "floor(336 / 143) = 2 layers at least; 336 - 286 = 50 mm headlap. Does not depend on the slope or overhang.",
+      "checks": [
+        {
+          "field": "shingleLayersMin",
+          "eq": 2
+        },
+        {
+          "field": "headlapMm",
+          "eq": 50
+        }
+      ]
+    },
+    {
+      "id": "low-035",
+      "claim": "widest",
+      "step": 7,
+      "variant": "low",
+      "params": {
+        "overhangM": 0.35
+      },
+      "accepted": false,
+      "basis": "Run 0.80; 0.80 / 0.94868 = 0.843 m; 1 row. But 0.40 m also fits in one row, so this is not the widest.",
+      "checks": [
+        {
+          "field": "widestOneRow",
+          "eq": false
+        },
+        {
+          "field": "rows",
+          "eq": 1
+        },
+        {
+          "field": "widthM",
+          "eq": 0.843
+        }
+      ]
+    },
+    {
+      "id": "low-040",
+      "claim": "widest",
+      "step": 7,
+      "variant": "low",
+      "params": {
+        "overhangM": 0.4
+      },
+      "accepted": true,
+      "basis": "Run 0.85; 0.85 / 0.94868 = 0.896 m, inside 0.91 m, so 1 row. At 0.45 m the width is 0.949 m and needs 2 rows, so 0.40 m is the widest.",
+      "checks": [
+        {
+          "field": "widestOneRow",
+          "eq": true
+        },
+        {
+          "field": "rows",
+          "eq": 1
+        },
+        {
+          "field": "widthM",
+          "eq": 0.896
+        }
+      ]
+    },
+    {
+      "id": "low-045",
+      "claim": "widest",
+      "step": 7,
+      "variant": "low",
+      "params": {
+        "overhangM": 0.45
+      },
+      "accepted": false,
+      "basis": "Run 0.90; 0.90 / 0.94868 = 0.949 m, over 0.91 m, so 2 rows.",
+      "checks": [
+        {
+          "field": "widestOneRow",
+          "eq": false
+        },
+        {
+          "field": "rows",
+          "eq": 2
+        },
+        {
+          "field": "widthM",
+          "eq": 0.949
+        }
+      ]
+    },
+    {
+      "id": "steep-030",
+      "claim": "steep-one-row",
+      "step": 7,
+      "variant": "steep",
+      "params": {
+        "overhangM": 0.3
+      },
+      "accepted": false,
+      "basis": "Run 0.75; 0.75 / 0.83205 = 0.901 m; 1 row. The challenge is for the low-slope roof only.",
+      "checks": [
+        {
+          "field": "widestOneRow",
+          "eq": false
+        },
+        {
+          "field": "rows",
+          "eq": 1
+        },
+        {
+          "field": "widthM",
+          "eq": 0.901
+        }
+      ]
+    },
+    {
+      "id": "steep-035",
+      "claim": "steep-one-row",
+      "step": 7,
+      "variant": "steep",
+      "params": {
+        "overhangM": 0.35
+      },
+      "accepted": false,
+      "basis": "Run 0.80; 0.80 / 0.83205 = 0.961 m; 2 rows.",
+      "checks": [
+        {
+          "field": "widestOneRow",
+          "eq": false
+        },
+        {
+          "field": "rows",
+          "eq": 2
+        },
+        {
+          "field": "widthM",
+          "eq": 0.961
+        }
+      ]
+    }
+  ]
+}

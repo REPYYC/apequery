@@ -116,7 +116,7 @@ it) and rebuild the model bundle with `node scripts/build.mjs --model`.
 The numbers in a lesson are an illustrative steady-state model, and `evidence.json` says which values are assumptions.
 Have a licensed technician read a lesson before it is relied on.
 
-There are 29 lessons, one for each major mechanical part of a house:
+There are 32 lessons, covering the major mechanical parts of a house and the main parts of the building itself:
 
 | Lesson | Opens from |
 |---|---|
@@ -149,6 +149,9 @@ There are 29 lessons, one for each major mechanical part of a house:
 | `gas-meter` gas meter and house gas piping | Natural gas: from the street to the flame |
 | `leak-shutoff` leak sensors and automatic shutoff | Luxury: leak sensors and automatic shutoff |
 | `gas-fireplace` direct-vent gas fireplace | Luxury: fireplace |
+| `roof-layers` shingle roof layers | Roof and attic: roof layers, working as designed, hail |
+| `attic-rain` attic frost that melts through the ceiling | Roof and attic: ice dams and attic frost, working as designed |
+| `attic` attic insulation, air barrier and vents | Roof and attic: working as designed; Heat loss: 1970s and upgraded |
 
 Each lesson was checked by two independent reviewers, one for the physics and wording, one for the drawing, and
 passed the toolkit's review gate (`scripts/studio-review.mjs verify`) before it counts as done.

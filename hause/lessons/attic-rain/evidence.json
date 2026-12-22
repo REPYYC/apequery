@@ -1,0 +1,807 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common layout: a truss roof over an insulated ceiling, with a bathroom fan, a recessed light and an attic hatch in the ceiling. Houses and makers differ. Many ceilings leak at other places too, such as plumbing pipes, wiring holes and the tops of walls.",
+    "The numbers come from an illustrative steady-state frost balance for the whole attic of a small house: the same amount of frost is added and removed on every cold day, and all of it melts at the thaw. It does not predict the frost in any particular attic, and it leaves out the outdoor temperature, wind, sun and how the frost is spread.",
+    "Assumed values: the house starts at 40 % relative humidity; at that humidity the leaky ceiling adds 0.6 kg of frost a day and the sealed ceiling 0.05 kg; the frost added goes with the square of the indoor humidity; the attic vents remove 0.1 kg a day; the insulation can soak up 3 kg of meltwater and dry out, and more than that drips through the ceiling.",
+    "The drawing is not to scale. The rooms are drawn shorter than real and the frost far thicker than real. Where the water comes through the ceiling, the size of the stain, the rust and the mould are drawn to show the idea and are not worked out by the model.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Air sealing a ceiling, reconnecting or re-routing fan ducts and repairing wet insulation or drywall are jobs for a qualified contractor, and wiring at lights and fans is work for a licensed electrician.",
+    "Step only on the framing in an attic. Older attics can hold vermiculite insulation that may contain asbestos. Do not disturb it, and have it tested before any work."
+  ],
+  "claims": [
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The drawing is a slice through a house in deep winter, cut open like a builder's section drawing: a bathroom and a hallway, the attic above them and the roof under snow. The rooms are drawn shorter than real. The frost is drawn much thicker than real. On some steps the view is from below, so the underside of the roof deck shows. The fan, its duct, the recessed light, the attic hatch and the roof vents are drawn cut in half, and the insulation is held back from the fan and the light so they can be seen. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. The rooms are drawn 0.85 m tall and the slice is 1.3 m deep and 4.7 m wide. The frost layer is drawn 4 to 38 mm thick, scaled by the square root of the model's stored frost; real attic frost is usually a few millimetres. Shapes, sizes and counts of parts are schematic."
+    },
+    {
+      "id": "attic-rain",
+      "kind": "estimated",
+      "steps": [
+        0,
+        5,
+        6
+      ],
+      "text": "Attic rain is water that drips from a ceiling with no hole in the roof. Frost builds up under the roof during a cold snap, then melts all at once when the weather warms. It can look like a roof leak, but nothing came through the roof.",
+      "basis": "General description of attic frost and its melting in cold-climate houses; not pinned to a source text."
+    },
+    {
+      "id": "drip-drawn",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        5,
+        6,
+        7
+      ],
+      "text": "When the model says the meltwater is more than the insulation can soak up, the drawing shows water coming through the hallway ceiling at one spot, a brown stain on the ceiling and a drip to the floor. The snow lies on a sound roof with no hole in it.",
+      "basis": "Chosen for clarity: the scene shows the stain and the drip when simModel returns drips true. Where water really comes through depends on the seams and fixtures of the ceiling. The model does not work out where it lands or how big the stain is."
+    },
+    {
+      "id": "sealed-preset",
+      "kind": "simulated",
+      "steps": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "when": "preset",
+      "variant": "sealed",
+      "text": "In this model, with the sealed ceiling at 40 % indoor humidity, 0.05 kg of frost is added each day. The attic vents can carry away 0.1 kg a day, so no frost builds up. After the 10-day cold snap the attic holds 0.0 kg, so nothing melts and nothing drips.",
+      "basis": "Sealed ceiling: added = 0.05 x (40 / 40)^2 = 0.05 kg/day. Net = max(0, 0.05 - 0.1) = 0. Stored = 10 x 0 = 0.0 kg, not above 3 kg.",
+      "checks": [
+        {
+          "field": "humidityPct",
+          "eq": 40
+        },
+        {
+          "field": "days",
+          "eq": 10
+        },
+        {
+          "field": "addedKgPerDay",
+          "eq": 0.05
+        },
+        {
+          "field": "frostKg",
+          "eq": 0
+        },
+        {
+          "field": "drips",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "leaky-preset",
+      "kind": "simulated",
+      "steps": [
+        2,
+        4,
+        5
+      ],
+      "when": "preset",
+      "variant": "leaky",
+      "text": "In this model, with the leaky ceiling at 40 % indoor humidity, the leaks add 0.6 kg of frost a day. The attic vents carry away 0.1 kg a day, so the frost grows by 0.5 kg a day. After 10 days the attic holds 5.0 kg, which is 5.0 litres of water when it melts, more than 3 kg, so it drips through the ceiling.",
+      "basis": "Leaky ceiling: added = 0.6 x (40 / 40)^2 = 0.6 kg/day. Net = 0.6 - 0.1 = 0.5 kg/day. Stored = 10 x 0.5 = 5.0 kg. 5.0 is above 3, so drips is true.",
+      "checks": [
+        {
+          "field": "humidityPct",
+          "eq": 40
+        },
+        {
+          "field": "days",
+          "eq": 10
+        },
+        {
+          "field": "addedKgPerDay",
+          "eq": 0.6
+        },
+        {
+          "field": "netKgPerDay",
+          "eq": 0.5
+        },
+        {
+          "field": "frostKg",
+          "eq": 5
+        },
+        {
+          "field": "meltLitres",
+          "eq": 5
+        },
+        {
+          "field": "drips",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "assumptions",
+      "kind": "illustrative",
+      "steps": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "text": "The model's numbers are assumptions chosen for the lesson. The house starts at 40 % relative humidity. At that humidity the leaky ceiling adds 0.6 kg of frost a day to the attic and the sealed ceiling 0.05 kg. The frost added each day goes with the square of the indoor humidity. The attic vents carry away 0.1 kg a day. The insulation can soak up 3 kg of meltwater and dry out again, and anything more drips through the ceiling.",
+      "basis": "Round values for the whole attic of a small house, set in model.mjs (VARIANTS and SPEC). They are not measurements. The square stands for two things that rise together with humidity: more water in each cubic metre of leaking air, and more of it staying on the cold deck. Real attics differ widely with the weather, the leaks and the venting."
+    },
+    {
+      "id": "moisture",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "Showers, cooking, laundry, plants and breathing all put water vapour into the air of a house. Relative humidity says how full of vapour the air is. Damp air is not a problem while it stays in the heated rooms. A bathroom fan is there to carry shower steam outdoors.",
+      "basis": "General description of indoor moisture sources and of what a bathroom exhaust fan is for; not pinned to a source text. Very damp air can still wet cold windows and walls indoors, which this lesson does not cover."
+    },
+    {
+      "id": "controls",
+      "kind": "illustrative",
+      "steps": [
+        1,
+        7
+      ],
+      "text": "The Indoor humidity control sets the relative humidity of the house air in the model, from 20 % to 60 % in steps of 5. The Cold snap control sets how many days the cold lasts, from 1 to 21.",
+      "basis": "Slider ranges chosen for the lesson (SPEC in model.mjs)."
+    },
+    {
+      "id": "stack",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Warm air rises, so in winter house air pushes up against the top-floor ceiling. Any gap lets it through into the attic, and it takes its water vapour along.",
+      "basis": "General description of the stack effect and of air leakage into attics; not pinned to a source text."
+    },
+    {
+      "id": "leaks",
+      "kind": "illustrative",
+      "steps": [
+        2
+      ],
+      "text": "This drawing's leaky ceiling has three gaps: an attic hatch that is a loose panel with no weatherstrip, a recessed light with gaps in and around its metal can, and a bathroom fan whose duct has come off its roof hood, so the fan blows shower steam straight into the attic.",
+      "basis": "Three common leak paths, chosen for the drawing. Real ceilings also leak at plumbing pipes, wiring holes, wall top plates and chimneys."
+    },
+    {
+      "id": "sealed",
+      "kind": "estimated",
+      "steps": [
+        2,
+        7
+      ],
+      "text": "In the sealed version the attic hatch has weatherstrip and a slab of foam on top, the recessed light sits under an airtight cover sealed to the ceiling, and the fan's duct is clamped to the fan and to its roof hood, so shower steam goes outdoors. A trace of house air still gets through small gaps the drawing does not show, such as holes for wires.",
+      "basis": "General description of air sealing at ceiling openings; not pinned to a source text. How well a sealed ceiling works depends on every joint: the weatherstrip, the cover's seal to the ceiling, both duct clamps and the hood. The model gives the sealed ceiling a small leak, 0.05 kg of frost a day at 40 %, for the gaps that remain."
+    },
+    {
+      "id": "layers",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "A roof like this is built in layers. From the outside in: snow, shingles, a sheet of underlay, then the roof deck, which is sheets of wood nailed to the trusses. The shingle nails go right through the deck, so their points stick out underneath. Below the deck is the open attic, then loose insulation lying on the ceiling. Under the insulation a plastic sheet, the poly, is the air barrier meant to stop house air, and the drywall ceiling hangs below it.",
+      "basis": "General description of a truss roof and an insulated ceiling in a Canadian house; not pinned to a source text. Older houses may have boards for a deck, batts for insulation or no poly."
+    },
+    {
+      "id": "layers-drawn",
+      "kind": "illustrative",
+      "steps": [
+        3
+      ],
+      "text": "On the layers step the layers are peeled back at the top of the slope, and the insulation is drawn about 300 mm deep.",
+      "basis": "Chosen for clarity. The peel cuts each layer back a little further than the one below it. The insulation is drawn 0.3 m deep, about RSI 8; the model does not use the depth."
+    },
+    {
+      "id": "venting",
+      "kind": "estimated",
+      "steps": [
+        3,
+        4
+      ],
+      "text": "Outdoor air flows through the attic from the soffit vent to the roof vent, so the roof deck stays about as cold as the outdoors, far below freezing in a cold snap. The moving air carries a little moisture away, but very cold air holds little water.",
+      "basis": "General description of attic ventilation; not pinned to a source text. A baffle at the eave keeps the air channel open above the insulation."
+    },
+    {
+      "id": "frost-forms",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "Moist house air that reaches the cold roof deck and the nail points leaves its water vapour there as frost. The vapour turns straight to frost, and the frost gets thicker for as long as the cold lasts.",
+      "basis": "General description of frost forming on surfaces below freezing (deposition); not pinned to a source text."
+    },
+    {
+      "id": "vents-short",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "text": "In this model the leaky ceiling adds more frost each day than the attic vents carry away at every humidity the control allows.",
+      "basis": "At the lowest setting, 20 %: added = 0.6 x (20 / 40)^2 = 0.15 kg/day, more than the 0.1 kg/day the vents remove. Added rises with humidity, so it is more at every other setting."
+    },
+    {
+      "id": "thaw",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "When a warm spell arrives, or strong sun heats the roof, the deck climbs above freezing and the frost melts within hours. The water rains onto the insulation. What the insulation cannot hold runs down to the ceiling, finds a seam or a fixture and drips into the room.",
+      "basis": "General description of attic frost melting; not pinned to a source text. How fast it melts depends on the weather."
+    },
+    {
+      "id": "litre",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "1 kg of frost is 1 litre of water.",
+      "basis": "Water has a density of 1 kg per litre, and frost is frozen water, so 1 kg of frost melts to 1 kg, which is 1 litre, of water."
+    },
+    {
+      "id": "signs",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "The clue is timing. A stain that shows up on a mild day after a cold snap, with no rain, points to frost and not to the roof. In an attic that has had frost, the nail points are rusty, the insulation is matted where it got wet, and the underside of the deck is stained or spotted with mould.",
+      "basis": "General description of the signs of attic frost; not pinned to a source text. A roof leak can leave similar stains, so the timing and the attic signs are read together."
+    },
+    {
+      "id": "signs-sealed",
+      "kind": "illustrative",
+      "steps": [
+        6
+      ],
+      "text": "The drawing shows the stain, the matted insulation, the rusty nail points and the mould only when the model has stored some frost. With the sealed ceiling at its starting settings the model stores none, so the sealed attic shows no signs.",
+      "basis": "Chosen for clarity: the scene shows the damage when simModel returns a frostKg above 0. The model does not work out rust or mould."
+    },
+    {
+      "id": "safety",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Wet insulation and stained drywall need to dry fully before any repair. Step only on the framing in an attic. Older attics can hold vermiculite insulation that may contain asbestos, so do not disturb it.",
+      "basis": "General safety guidance for attics; not pinned to a source text. The ceiling between the framing will not hold a person."
+    },
+    {
+      "id": "fix",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "Drier house air carries less water into the attic, so lowering indoor humidity helps. The lasting fix is to seal the ceiling and duct every fan outdoors. Sealing a ceiling and ducting fans outdoors are jobs for a qualified contractor.",
+      "basis": "General guidance on preventing attic frost; not pinned to a source text."
+    },
+    {
+      "id": "tryit-drawn",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "On the last step the drawing shows the frost at the end of the cold snap together with the meltwater it becomes.",
+      "basis": "Chosen for clarity, so the frost and its result can be seen while the controls are moved. In a real attic the frost is gone by the time the water drips."
+    },
+    {
+      "id": "sealed-max",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model the sealed ceiling never drips. Even at 60 % humidity for 21 days the attic holds only 0.3 kg of frost.",
+      "basis": "Sealed ceiling at the top of both controls: added = 0.05 x (60 / 40)^2 = 0.1125 kg/day. Net = 0.0125. Stored = 21 x 0.0125 = 0.2625 kg, shown 0.3, far under 3 kg. Every other setting stores less."
+    },
+    {
+      "id": "challenge-setup",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "The challenge is for the leaky ceiling with a 10-day cold snap. Indoor humidity moves in steps of 5, and the answer is the highest setting that does not drip at the thaw.",
+      "basis": "The 10-day cold snap and the 5-point step are chosen for the lesson."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "when": "success",
+      "text": "In this model, on the leaky ceiling with a 10-day cold snap, 30 % is the highest indoor humidity, in steps of 5, that does not drip at the thaw. After 10 days the attic holds 2.4 kg of frost, under the 3 kg the insulation can soak up. At 35 % it holds 3.6 kg and drips.",
+      "basis": "30 %: added = 0.6 x (30 / 40)^2 = 0.3375. Net = 0.2375. Stored = 10 x 0.2375 = 2.375 kg, shown 2.4, not above 3. 35 %: added = 0.6 x (35 / 40)^2 = 0.459375. Net = 0.359375. Stored = 3.59375 kg, shown 3.6, above 3, so it drips.",
+      "checks": [
+        {
+          "field": "highestDry",
+          "eq": true
+        },
+        {
+          "field": "variant",
+          "eq": "leaky"
+        },
+        {
+          "field": "humidityPct",
+          "eq": 30
+        },
+        {
+          "field": "days",
+          "eq": 10
+        },
+        {
+          "field": "frostKg",
+          "eq": 2.4
+        },
+        {
+          "field": "drips",
+          "eq": false
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "attic-rain"
+      ],
+      "narration": [
+        "drawing",
+        "attic-rain",
+        "drip-drawn"
+      ],
+      "variant.sealed": [
+        "drawing",
+        "sealed-preset",
+        "attic-rain"
+      ],
+      "callout.0": [
+        "drip-drawn"
+      ],
+      "callout.1": [
+        "drip-drawn",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "moisture"
+      ],
+      "narration": [
+        "moisture",
+        "assumptions",
+        "controls"
+      ],
+      "callout.0": [
+        "moisture",
+        "drawing"
+      ],
+      "callout.1": [
+        "moisture",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "stack"
+      ],
+      "narration": [
+        "stack",
+        "leaks",
+        "leaky-preset",
+        "assumptions"
+      ],
+      "variant.sealed": [
+        "stack",
+        "sealed",
+        "sealed-preset",
+        "assumptions"
+      ],
+      "callout.0": [
+        "leaks",
+        "drawing"
+      ],
+      "callout.1": [
+        "leaks",
+        "sealed",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "layers"
+      ],
+      "narration": [
+        "layers",
+        "layers-drawn",
+        "venting"
+      ],
+      "callout.0": [
+        "layers",
+        "drawing"
+      ],
+      "callout.1": [
+        "layers",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "frost-forms"
+      ],
+      "narration": [
+        "drawing",
+        "venting",
+        "frost-forms",
+        "leaky-preset",
+        "assumptions"
+      ],
+      "variant.sealed": [
+        "drawing",
+        "venting",
+        "frost-forms",
+        "sealed-preset",
+        "vents-short",
+        "assumptions"
+      ],
+      "callout.0": [
+        "frost-forms",
+        "drawing"
+      ],
+      "callout.1": [
+        "frost-forms",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "thaw",
+        "attic-rain"
+      ],
+      "narration": [
+        "thaw",
+        "litre",
+        "leaky-preset",
+        "assumptions",
+        "attic-rain"
+      ],
+      "variant.sealed": [
+        "thaw",
+        "litre",
+        "sealed-preset",
+        "assumptions"
+      ],
+      "callout.0": [
+        "thaw",
+        "drawing"
+      ],
+      "callout.1": [
+        "drip-drawn"
+      ]
+    },
+    {
+      "title": [
+        "signs",
+        "attic-rain"
+      ],
+      "narration": [
+        "signs",
+        "safety"
+      ],
+      "variant.sealed": [
+        "signs",
+        "signs-sealed",
+        "safety"
+      ],
+      "callout.0": [
+        "signs",
+        "signs-sealed"
+      ],
+      "callout.1": [
+        "signs",
+        "signs-sealed"
+      ]
+    },
+    {
+      "title": [
+        "fix",
+        "target"
+      ],
+      "narration": [
+        "fix",
+        "assumptions",
+        "tryit-drawn"
+      ],
+      "variant.sealed": [
+        "sealed",
+        "sealed-max",
+        "challenge-setup",
+        "fix"
+      ],
+      "callout.0": [
+        "tryit-drawn",
+        "drawing"
+      ],
+      "callout.1": [
+        "drip-drawn"
+      ],
+      "prompt": [
+        "challenge-setup",
+        "controls"
+      ],
+      "success": [
+        "target"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "leaky-preset-4",
+      "claim": "leaky-preset",
+      "step": 4,
+      "variant": "leaky",
+      "params": {
+        "humidityPct": 40,
+        "days": 10
+      },
+      "basis": "0.6 x 1 = 0.6 kg/day added. 0.6 - 0.1 = 0.5 kg/day net. 10 x 0.5 = 5.0 kg, above 3, so it drips.",
+      "checks": [
+        {
+          "field": "addedKgPerDay",
+          "eq": 0.6
+        },
+        {
+          "field": "netKgPerDay",
+          "eq": 0.5
+        },
+        {
+          "field": "frostKg",
+          "eq": 5
+        },
+        {
+          "field": "drips",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "sealed-preset-4",
+      "claim": "sealed-preset",
+      "step": 4,
+      "variant": "sealed",
+      "params": {
+        "humidityPct": 40,
+        "days": 10
+      },
+      "basis": "0.05 x 1 = 0.05 kg/day added, less than the 0.1 the vents remove. Net 0. Stored 0.0 kg. It dries out.",
+      "checks": [
+        {
+          "field": "addedKgPerDay",
+          "eq": 0.05
+        },
+        {
+          "field": "netKgPerDay",
+          "eq": 0
+        },
+        {
+          "field": "frostKg",
+          "eq": 0
+        },
+        {
+          "field": "drips",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "leaky-20",
+      "claim": "vents-short",
+      "step": 4,
+      "variant": "leaky",
+      "params": {
+        "humidityPct": 20,
+        "days": 10
+      },
+      "basis": "0.6 x (20 / 40)^2 = 0.15 kg/day added, more than 0.1. Net 0.05. 10 x 0.05 = 0.5 kg.",
+      "checks": [
+        {
+          "field": "addedKgPerDay",
+          "eq": 0.15
+        },
+        {
+          "field": "netKgPerDay",
+          "eq": 0.05
+        },
+        {
+          "field": "frostKg",
+          "eq": 0.5
+        },
+        {
+          "field": "building",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "leaky-30-pass",
+      "claim": "target",
+      "step": 7,
+      "variant": "leaky",
+      "params": {
+        "humidityPct": 30,
+        "days": 10
+      },
+      "accepted": true,
+      "basis": "0.6 x 0.5625 = 0.3375 kg/day added. Net 0.2375. 10 x 0.2375 = 2.375 kg, shown 2.4, not above 3. At 35 % it would be 3.59 kg and drip, so 30 % is the highest that stays dry.",
+      "checks": [
+        {
+          "field": "highestDry",
+          "eq": true
+        },
+        {
+          "field": "addedKgPerDay",
+          "eq": 0.34
+        },
+        {
+          "field": "frostKg",
+          "eq": 2.4
+        },
+        {
+          "field": "drips",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "leaky-35-fail",
+      "claim": "target",
+      "step": 7,
+      "variant": "leaky",
+      "params": {
+        "humidityPct": 35,
+        "days": 10
+      },
+      "accepted": false,
+      "basis": "0.6 x 0.765625 = 0.459375 kg/day added. Net 0.359375. 10 x 0.359375 = 3.59375 kg, shown 3.6, above 3, so it drips.",
+      "checks": [
+        {
+          "field": "highestDry",
+          "eq": false
+        },
+        {
+          "field": "addedKgPerDay",
+          "eq": 0.46
+        },
+        {
+          "field": "frostKg",
+          "eq": 3.6
+        },
+        {
+          "field": "drips",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "leaky-25-fail",
+      "claim": "target",
+      "step": 7,
+      "variant": "leaky",
+      "params": {
+        "humidityPct": 25,
+        "days": 10
+      },
+      "accepted": false,
+      "basis": "0.6 x 0.390625 = 0.234375 kg/day added. Net 0.134375. Stored 1.34375 kg, shown 1.3. It dries out, but 30 % also dries out, so 25 % is not the highest.",
+      "checks": [
+        {
+          "field": "highestDry",
+          "eq": false
+        },
+        {
+          "field": "frostKg",
+          "eq": 1.3
+        },
+        {
+          "field": "drips",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "leaky-30-9days-fail",
+      "claim": "target",
+      "step": 7,
+      "variant": "leaky",
+      "params": {
+        "humidityPct": 30,
+        "days": 9
+      },
+      "accepted": false,
+      "basis": "9 x 0.2375 = 2.1375 kg, shown 2.1. It dries out, but the cold snap is not 10 days, so the challenge is not met.",
+      "checks": [
+        {
+          "field": "highestDry",
+          "eq": false
+        },
+        {
+          "field": "frostKg",
+          "eq": 2.1
+        },
+        {
+          "field": "drips",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "sealed-max",
+      "claim": "sealed-max",
+      "step": 7,
+      "variant": "sealed",
+      "params": {
+        "humidityPct": 60,
+        "days": 21
+      },
+      "accepted": false,
+      "basis": "0.05 x 2.25 = 0.1125 kg/day added. Net 0.0125. 21 x 0.0125 = 0.2625 kg, shown 0.3, not above 3. The challenge is for the leaky ceiling only.",
+      "checks": [
+        {
+          "field": "highestDry",
+          "eq": false
+        },
+        {
+          "field": "addedKgPerDay",
+          "eq": 0.11
+        },
+        {
+          "field": "frostKg",
+          "eq": 0.3
+        },
+        {
+          "field": "drips",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "sealed-30-fail",
+      "claim": "sealed-max",
+      "step": 7,
+      "variant": "sealed",
+      "params": {
+        "humidityPct": 30,
+        "days": 10
+      },
+      "accepted": false,
+      "basis": "0.05 x 0.5625 = 0.028 kg/day added, less than 0.1. Stored 0.0 kg. It dries out, but the challenge is for the leaky ceiling only.",
+      "checks": [
+        {
+          "field": "highestDry",
+          "eq": false
+        },
+        {
+          "field": "frostKg",
+          "eq": 0
+        },
+        {
+          "field": "drips",
+          "eq": false
+        }
+      ]
+    }
+  ]
+}
