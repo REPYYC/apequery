@@ -1,0 +1,714 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "This is one common way to build a three-coat stucco wall on a wood frame. Walls differ by age, region and builder: some have one layer of paper, plank sheathing, a drainage mat instead of strapping, foam behind the stucco, or thin acrylic finishes on foam, which work differently.",
+    "The numbers come from an illustrative steady monthly balance of wetting and drying behind one metre of crack. They are not measurements and do not predict what happens in any particular wall.",
+    "Assumed values: 0.5 L of water entering for each 0.1 mm of crack width on a rainy day; 20 per cent of it reaching the sheathing on two layers of paper and 3 per cent over a drainage gap; drying of 0.05 L a day on paper and 0.25 L a day over a gap; a 30-day month. The model ignores wind, sun, the season, drying on rainy days and water that enters anywhere but the crack, and it puts no limit on how much water the sheathing can hold.",
+    "The drawing is not to scale. The coats, the lath, the papers and the gap are drawn much thicker than real, the wall is drawn shorter than real, the weep holes are drawn on the front edge of the screed, and the laps of the paper round the window are not drawn. The clearance above the soil is given as 200 mm or more; local rules differ.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Stucco repairs, re-cladding, window flashing and changes to the ground beside the wall are jobs for qualified stucco and building envelope contractors, and some need a building permit.",
+    "Older stucco and the materials behind it can contain asbestos. Have them tested before anyone cuts, drills or sands them. Stains, bulges or soft spots need a qualified person to open the wall and look, because what is behind stucco cannot be judged from outside."
+  ],
+  "claims": [
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The cutaway shows a slice of one stucco wall, from the foundation up past a window, cut at the left end and across the top, with each layer cut back in steps. The layers are drawn much thicker than real. On some steps a patch of stucco is cut away, or the left end of the sheathing and the insulation comes away, to show what is behind. Labels name the part each leader points at.",
+      "basis": "Chosen for clarity. Along the wall 1 drawing unit is about 0.25 m and up the wall about 0.5 m. The three coats, the lath, the papers and the gap are drawn several times thicker than real, and the patch that is cut away does not exist on a real wall. Part shapes and counts are schematic."
+    },
+    {
+      "id": "stucco-shell",
+      "kind": "estimated",
+      "steps": [
+        0,
+        2
+      ],
+      "text": "Stucco is a hard cement shell on a wood-frame wall. It sheds most rain, but it is not waterproof: it soaks up rain like a hard sponge, and some water passes through it and through small cracks. The layers behind it catch the water that gets through and let it out at the bottom. Rain falls on the wall, and the outer coat is the stucco you see.",
+      "basis": "General description of cement stucco as a cladding that absorbs water and relies on a drainage layer behind it; not pinned to a source text."
+    },
+    {
+      "id": "variants",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        4,
+        7
+      ],
+      "text": "Two walls are compared. On the first, the stucco sits tight on two layers of building paper: the stucco bonds to the outer paper, and water creeps down and drains slowly in the thin space between the two papers. On the second, wood strapping holds a 10 millimetre drainage gap open between the building paper and the stucco. Water runs freely down the gap, and outdoor air comes in at the bottom and rises and moves up through it. On the gap wall the lath has its own paper backing and is fastened over the wood strapping, so wet stucco stays out of the gap.",
+      "basis": "Two common ways of building a stucco wall, simplified. The 10 mm gap, held by strapping, stands for any drained and vented space behind stucco; some walls use a drainage mat instead. How much air moves through a real gap depends on its openings at the top and bottom. In the drawing the gap is open at the weep screed and at the top of the slice."
+    },
+    {
+      "id": "coats",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "Stucco goes on wet, in three coats. First comes metal lath, a diamond mesh nailed on over the building paper. The scratch coat is pushed into the mesh and scored with grooves so the next coat can grip. The brown coat builds the wall out flat. The thin finish coat gives the colour and texture. Together the three coats are about 20 millimetres thick.",
+      "basis": "General description of traditional three-coat cement stucco on metal lath; a total thickness of about 19 to 22 mm is typical. Not pinned to a source text. Some newer systems use one or two coats."
+    },
+    {
+      "id": "paper",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "The wall behind stucco is wrapped in building paper, a sheet soaked with asphalt. It goes on in two layers, an inner paper and an outer paper, lapped like shingles so water runs down.",
+      "basis": "General description of asphalt-saturated building paper used in two layers behind stucco; not pinned to a source text. Some walls use other sheathing membranes."
+    },
+    {
+      "id": "frame",
+      "kind": "estimated",
+      "steps": [
+        3
+      ],
+      "text": "Behind the papers is a wood wall: wood sheathing, nailed to the studs, the upright boards of the frame. Batts of insulation fill the spaces between the studs. On the room side come a polyethylene sheet, which stops moist house air, and the drywall.",
+      "basis": "General description of a Canadian wood-frame wall; not pinned to a source text. Older walls may have plank sheathing and no polyethylene."
+    },
+    {
+      "id": "rot-risk",
+      "kind": "estimated",
+      "steps": [
+        3,
+        6,
+        7
+      ],
+      "text": "The sheathing is hidden on both sides, and it is the layer that rots if it stays wet. Wood that stays wet rots. Sheathing can rot behind stucco that looks sound, and what is behind it cannot be judged from outside.",
+      "basis": "General statement about decay of wood that stays wet for long periods and about concealed damage behind stucco; not pinned to a source text. How fast wood decays depends on temperature and how wet it stays."
+    },
+    {
+      "id": "screed",
+      "kind": "estimated",
+      "steps": [
+        4,
+        7
+      ],
+      "text": "Water behind the stucco runs down to the weep screed, a metal strip under the bottom edge with small holes in it, and leaves there: it drips out through the holes onto the ground. The screed must stay in the open air, 200 millimetres or more above the soil, so the holes stay clear and the stucco cannot soak up water from the ground.",
+      "basis": "General description of a weep screed. A clearance of about 200 mm between stucco and finished ground is a common Canadian building code figure for stucco on a wood-frame wall; local rules differ and clearances over paving are often smaller. Not pinned to a source text."
+    },
+    {
+      "id": "screed-drawn",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "text": "Real weep holes are under the nose of the strip. They are drawn on its front edge so you can see them.",
+      "basis": "Chosen for clarity: the underside of the screed cannot be seen from this view."
+    },
+    {
+      "id": "window",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "Most leaks start at openings. Over the window, a metal head flashing sticks out past the stucco and tips water away from the top of the frame. Under the window, a sloped sill sheds water clear of the wall. The papers are lapped around the opening so water behind the stucco is steered past it.",
+      "basis": "General description of flashing and lapping at a window in a stucco wall; not pinned to a source text. The laps of the paper round the window are not drawn."
+    },
+    {
+      "id": "joints",
+      "kind": "estimated",
+      "steps": [
+        5,
+        6
+      ],
+      "text": "Stucco shrinks as it cures and moves with the house, so it cracks. Hairline cracks are normal. A control joint is a metal strip set in a planned break, and it gives the stucco room to move. Cracks at window corners let rain in.",
+      "basis": "General description of shrinkage cracking in cement stucco and of control joints; not pinned to a source text. Whether a given crack matters depends on its width, where it is and what is behind it."
+    },
+    {
+      "id": "problems",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Trouble starts when water gets in faster than it can leave. Soil or a patio against the wall buries the weep screed, and caulk over the weep holes traps water the same way. Stains under a window, bulges and soft spots are warning signs. The drawing shows a patio over the weep screed and rotted sheathing behind the stucco.",
+      "basis": "General description of common causes and signs of moisture damage in stucco walls; not pinned to a source text. The rot is drawn to show the idea, not measured."
+    },
+    {
+      "id": "asbestos",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "Older stucco and the materials behind it can contain asbestos, so have it tested before cutting or sanding.",
+      "basis": "Asbestos was used in some stucco, plaster and sheathing products in older Canadian houses; general safety statement, not pinned to a source text."
+    },
+    {
+      "id": "contractors",
+      "kind": "estimated",
+      "steps": [
+        7
+      ],
+      "text": "Repairs and re-cladding are jobs for qualified contractors.",
+      "basis": "General statement; stucco repair and re-cladding affect how the wall sheds water and are done by stucco and building envelope contractors. Not pinned to a source text."
+    },
+    {
+      "id": "model-rules",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "In this model, rain gets in at the crack on rainy days and a share of it reaches the sheathing. On dry days the sheathing dries a little. If more water arrives in a month than can dry, the sheathing stays wet. The model counts 0.5 L for each 0.1 mm of crack width, behind each metre of crack, on each rainy day. Of that, 20 per cent reaches the sheathing on the paper wall and 3 per cent on the gap wall. The sheathing can dry 0.05 L on each dry day on the paper wall and 0.25 L on the gap wall. The month has 30 days.",
+      "basis": "All of these values are assumptions chosen for the lesson, not measurements. Real walls differ widely with wind, exposure, the path the water takes and the season. The model is a monthly balance: it does not follow the water day by day and it ignores drying on rainy days."
+    },
+    {
+      "id": "preset-paper",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model, with a 0.3 mm crack and 10 rainy days, 3.00 L reaches the sheathing behind each metre of crack on the paper wall and only 1.00 L can dry.",
+      "basis": "Enters 3 x 0.5 L x 10 days = 15 L. Reaches 15 x 0.20 = 3.00 L. Dry days 30 - 10 = 20; can dry 20 x 0.05 = 1.00 L. Left 2.00 L, so the sheathing stays wet.",
+      "when": "preset",
+      "variant": "paper",
+      "checks": [
+        {
+          "field": "crackMm",
+          "eq": 0.3
+        },
+        {
+          "field": "rainyDays",
+          "eq": 10
+        },
+        {
+          "field": "reachL",
+          "eq": 3
+        },
+        {
+          "field": "dryL",
+          "eq": 1
+        },
+        {
+          "field": "leftL",
+          "eq": 2
+        },
+        {
+          "field": "staysWet",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "preset-gap",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model, with a 0.3 mm crack and 10 rainy days, only 0.45 L reaches the sheathing behind each metre of crack on the gap wall and up to 5.00 L can dry.",
+      "basis": "Enters 15 L. Reaches 15 x 0.03 = 0.45 L. Can dry 20 x 0.25 = 5.00 L. Nothing is left, so the sheathing dries out.",
+      "when": "preset",
+      "variant": "gap",
+      "checks": [
+        {
+          "field": "crackMm",
+          "eq": 0.3
+        },
+        {
+          "field": "rainyDays",
+          "eq": 10
+        },
+        {
+          "field": "reachL",
+          "eq": 0.45
+        },
+        {
+          "field": "dryL",
+          "eq": 5
+        },
+        {
+          "field": "leftL",
+          "eq": 0
+        },
+        {
+          "field": "staysWet",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "gap-always-dries",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model the gap wall dries out at every crack width on the slider with 10 rainy days.",
+      "basis": "The widest crack on the slider is 1.0 mm. It sends 10 x 0.5 x 10 x 0.03 = 1.50 L to the sheathing, and the wall can dry 20 x 0.25 = 5.00 L. Narrower cracks send less."
+    },
+    {
+      "id": "challenge-setup",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "The challenge asks how wide a crack this wall can dry from. It is set on the wall with stucco on two layers of paper, with Rainy days at 10, and Crack width changes one step of 0.1 mm at a time. Sheathing reads Dries out when no water is left at the end of the month. The gap wall cannot complete it, so the learner switches to Stucco on two layers of paper first.",
+      "basis": "The 10 rainy days, the 0.1 mm step and the choice of the paper wall are made for the lesson. The widest crack counts when the sheathing dries out at that width and stays wet one step wider."
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model 0.1 mm is the widest crack the paper wall can dry from with 10 rainy days. 1.00 L reaches the sheathing in the month and 1.00 L can dry. At 0.2 mm, 2.00 L arrives and 1.00 L is left in the wood.",
+      "basis": "0.1 mm: 1 x 0.5 x 10 x 0.20 = 1.00 L reaches the sheathing; 20 x 0.05 = 1.00 L can dry; nothing is left. 0.2 mm: 2 x 0.5 x 10 x 0.20 = 2.00 L; 2.00 - 1.00 = 1.00 L is left. The answer sits exactly on the line (1.00 against 1.00), so a slightly different assumed share or drying rate would move it.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "variant",
+          "eq": "paper"
+        },
+        {
+          "field": "rainyDays",
+          "eq": 10
+        },
+        {
+          "field": "widestDryCrack",
+          "eq": true
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "stucco-shell"
+      ],
+      "narration": [
+        "drawing",
+        "stucco-shell",
+        "variants"
+      ],
+      "variant.gap": [
+        "drawing",
+        "stucco-shell",
+        "variants"
+      ],
+      "callout.0": [
+        "stucco-shell",
+        "drawing"
+      ],
+      "callout.1": [
+        "stucco-shell",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "coats"
+      ],
+      "narration": [
+        "coats"
+      ],
+      "variant.gap": [
+        "coats",
+        "variants"
+      ],
+      "callout.0": [
+        "coats",
+        "drawing"
+      ],
+      "callout.1": [
+        "coats",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "stucco-shell",
+        "paper"
+      ],
+      "narration": [
+        "stucco-shell",
+        "paper",
+        "variants",
+        "drawing"
+      ],
+      "variant.gap": [
+        "stucco-shell",
+        "paper",
+        "variants",
+        "drawing"
+      ],
+      "callout.0": [
+        "paper",
+        "drawing"
+      ],
+      "callout.1": [
+        "paper",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "frame"
+      ],
+      "narration": [
+        "drawing",
+        "frame",
+        "rot-risk"
+      ],
+      "callout.0": [
+        "frame",
+        "drawing"
+      ],
+      "callout.1": [
+        "frame",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "screed"
+      ],
+      "narration": [
+        "screed",
+        "screed-drawn",
+        "variants"
+      ],
+      "variant.gap": [
+        "screed",
+        "screed-drawn",
+        "variants"
+      ],
+      "callout.0": [
+        "screed",
+        "drawing"
+      ],
+      "callout.1": [
+        "screed",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "window",
+        "joints"
+      ],
+      "narration": [
+        "window",
+        "joints"
+      ],
+      "callout.0": [
+        "window",
+        "drawing"
+      ],
+      "callout.1": [
+        "joints",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "problems"
+      ],
+      "narration": [
+        "joints",
+        "problems",
+        "rot-risk",
+        "asbestos"
+      ],
+      "callout.0": [
+        "problems",
+        "drawing"
+      ],
+      "callout.1": [
+        "problems",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "challenge-setup"
+      ],
+      "narration": [
+        "model-rules",
+        "rot-risk",
+        "preset-paper",
+        "challenge-setup",
+        "contractors"
+      ],
+      "variant.gap": [
+        "model-rules",
+        "preset-gap",
+        "gap-always-dries",
+        "challenge-setup",
+        "contractors"
+      ],
+      "callout.0": [
+        "model-rules",
+        "drawing"
+      ],
+      "callout.1": [
+        "screed",
+        "drawing"
+      ],
+      "prompt": [
+        "challenge-setup"
+      ],
+      "success": [
+        "challenge"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "paper-preset",
+      "claim": "preset-paper",
+      "step": 7,
+      "variant": "paper",
+      "params": {
+        "crackMm": 0.3,
+        "rainyDays": 10
+      },
+      "accepted": false,
+      "basis": "3 x 0.5 x 10 x 0.20 = 3.00 L reaches the sheathing; 20 x 0.05 = 1.00 L can dry; 2.00 L is left.",
+      "checks": [
+        {
+          "field": "reachL",
+          "eq": 3
+        },
+        {
+          "field": "dryL",
+          "eq": 1
+        },
+        {
+          "field": "leftL",
+          "eq": 2
+        },
+        {
+          "field": "staysWet",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "gap-preset",
+      "claim": "preset-gap",
+      "step": 7,
+      "variant": "gap",
+      "params": {
+        "crackMm": 0.3,
+        "rainyDays": 10
+      },
+      "accepted": false,
+      "basis": "3 x 0.5 x 10 x 0.03 = 0.45 L reaches the sheathing; 20 x 0.25 = 5.00 L can dry; nothing is left.",
+      "checks": [
+        {
+          "field": "reachL",
+          "eq": 0.45
+        },
+        {
+          "field": "dryL",
+          "eq": 5
+        },
+        {
+          "field": "leftL",
+          "eq": 0
+        },
+        {
+          "field": "staysWet",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "gap-widest",
+      "claim": "gap-always-dries",
+      "step": 7,
+      "variant": "gap",
+      "params": {
+        "crackMm": 1,
+        "rainyDays": 10
+      },
+      "accepted": false,
+      "basis": "10 x 0.5 x 10 x 0.03 = 1.50 L reaches the sheathing; 20 x 0.25 = 5.00 L can dry; nothing is left. Not accepted: the challenge is for the paper wall.",
+      "checks": [
+        {
+          "field": "reachL",
+          "eq": 1.5
+        },
+        {
+          "field": "dryL",
+          "eq": 5
+        },
+        {
+          "field": "staysWet",
+          "eq": false
+        },
+        {
+          "field": "widestDryCrack",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "crack-01",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "paper",
+      "params": {
+        "crackMm": 0.1,
+        "rainyDays": 10
+      },
+      "accepted": true,
+      "basis": "1 x 0.5 x 10 x 0.20 = 1.00 L; 20 x 0.05 = 1.00 L can dry; nothing is left. One step wider stays wet.",
+      "checks": [
+        {
+          "field": "reachL",
+          "eq": 1
+        },
+        {
+          "field": "dryL",
+          "eq": 1
+        },
+        {
+          "field": "leftL",
+          "eq": 0
+        },
+        {
+          "field": "staysWet",
+          "eq": false
+        },
+        {
+          "field": "widestDryCrack",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "crack-02",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "paper",
+      "params": {
+        "crackMm": 0.2,
+        "rainyDays": 10
+      },
+      "accepted": false,
+      "basis": "2 x 0.5 x 10 x 0.20 = 2.00 L; 1.00 L can dry; 1.00 L is left, so it stays wet.",
+      "checks": [
+        {
+          "field": "reachL",
+          "eq": 2
+        },
+        {
+          "field": "dryL",
+          "eq": 1
+        },
+        {
+          "field": "leftL",
+          "eq": 1
+        },
+        {
+          "field": "staysWet",
+          "eq": true
+        },
+        {
+          "field": "widestDryCrack",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "crack-00",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "paper",
+      "params": {
+        "crackMm": 0,
+        "rainyDays": 10
+      },
+      "accepted": false,
+      "basis": "No crack, no water: it dries out, but 0.1 mm still dries too, so this is not the widest.",
+      "checks": [
+        {
+          "field": "reachL",
+          "eq": 0
+        },
+        {
+          "field": "staysWet",
+          "eq": false
+        },
+        {
+          "field": "widestDryCrack",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "crack-01-rain-11",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "paper",
+      "params": {
+        "crackMm": 0.1,
+        "rainyDays": 11
+      },
+      "accepted": false,
+      "basis": "1 x 0.5 x 11 x 0.20 = 1.10 L; 19 x 0.05 = 0.95 L can dry; 0.15 L is left. Also not at 10 rainy days.",
+      "checks": [
+        {
+          "field": "reachL",
+          "eq": 1.1
+        },
+        {
+          "field": "dryL",
+          "eq": 0.95
+        },
+        {
+          "field": "leftL",
+          "eq": 0.15
+        },
+        {
+          "field": "staysWet",
+          "eq": true
+        },
+        {
+          "field": "widestDryCrack",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "id": "crack-01-gap",
+      "claim": "challenge",
+      "step": 7,
+      "variant": "gap",
+      "params": {
+        "crackMm": 0.1,
+        "rainyDays": 10
+      },
+      "accepted": false,
+      "basis": "The gap wall dries out here (0.15 L against 5.00 L), but the challenge is for the paper wall.",
+      "checks": [
+        {
+          "field": "reachL",
+          "eq": 0.15
+        },
+        {
+          "field": "dryL",
+          "eq": 5
+        },
+        {
+          "field": "staysWet",
+          "eq": false
+        },
+        {
+          "field": "widestDryCrack",
+          "eq": false
+        }
+      ]
+    }
+  ]
+}

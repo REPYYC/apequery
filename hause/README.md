@@ -116,7 +116,7 @@ it) and rebuild the model bundle with `node scripts/build.mjs --model`.
 The numbers in a lesson are an illustrative steady-state model, and `evidence.json` says which values are assumptions.
 Have a licensed technician read a lesson before it is relied on.
 
-There are 32 lessons, covering the major mechanical parts of a house and the main parts of the building itself:
+There are 35 lessons, covering the major mechanical parts of a house and the main parts of the building itself:
 
 | Lesson | Opens from |
 |---|---|
@@ -149,6 +149,9 @@ There are 32 lessons, covering the major mechanical parts of a house and the mai
 | `gas-meter` gas meter and house gas piping | Natural gas: from the street to the flame |
 | `leak-shutoff` leak sensors and automatic shutoff | Luxury: leak sensors and automatic shutoff |
 | `gas-fireplace` direct-vent gas fireplace | Luxury: fireplace |
+| `foundation-wall` basement foundation wall, footing and weeping tile | Rain and groundwater: a rainy day, wet basement |
+| `stucco-wall` stucco wall layers and drainage | Structure: inside a wall |
+| `roof-types` four roof coverings compared: wear, hail and upkeep | Roof and attic: roof layers, working as designed, hail |
 | `roof-layers` shingle roof layers | Roof and attic: roof layers, working as designed, hail |
 | `attic-rain` attic frost that melts through the ceiling | Roof and attic: ice dams and attic frost, working as designed |
 | `attic` attic insulation, air barrier and vents | Roof and attic: working as designed; Heat loss: 1970s and upgraded |

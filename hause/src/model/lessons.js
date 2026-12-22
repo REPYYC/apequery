@@ -233,6 +233,27 @@ export const LESSONS = [
     guides: ["new-roof", "storm"], hazards: ["hail", "wind", "ice-dams", "leaks"],
     words: "shingle shingles asphalt roof layers underlayment membrane ice and water drip edge deck sheathing truss flashing vent boot step flashing eave eavestrough overhang slope pitch hail wind curling leak re-roof",
   },
+  {
+    id: "roof-types", name: "Roof types, side by side", kind: "Roof", steps: 8,
+    blurb: "Asphalt shingles, metal panels, concrete tile and a flat roof membrane on the same cutaway. See how each one sheds rain, how it wears with age, what hail does to it and what upkeep adds.",
+    for: ["roof--vented", "roof--roof-layers", "roof--hail"],
+    guides: ["new-roof", "storm"], hazards: ["hail", "wind", "leaks"],
+    words: "roof roofing roof types shingles asphalt metal roof standing seam tile concrete tile flat roof membrane underlayment deck eavestrough gutter downspout scupper parapet flashing pipe boot hail wind granules moss rust blister ponding upkeep maintenance lifespan how long does a roof last replace",
+  },
+  {
+    id: "stucco-wall", name: "Inside a stucco wall", kind: "Structure", steps: 8,
+    blurb: "Peel a stucco wall back coat by coat, follow rain through a hairline crack down to the weep screed, then find how wide a crack the wall can still dry from.",
+    for: ["structure--wall-layers"],
+    guides: ["older-home", "built-1960-1980"], hazards: ["mould", "hidden-materials"],
+    words: "stucco exterior stucco three-coat stucco scratch coat brown coat finish coat metal lath building paper tar paper sheathing weep screed drainage gap rainscreen strapping head flashing window sill control joint hairline crack stucco crack caulk stain bulge soft spot rot wet wall asbestos cladding outside wall siding exterior",
+  },
+  {
+    id: "foundation-wall", name: "Inside a basement wall", kind: "Drainage", steps: 8,
+    blurb: "Cut through a basement wall and the soil beside it: footing, dampproofing, drainage sheet, weeping tile and sump. Clog the drain and watch water pressure build on the wall.",
+    for: ["drainage--rain", "drainage--wet-basement"],
+    guides: ["water-on-floor", "basement", "older-home"], hazards: ["basement-flood", "mould"],
+    words: "foundation foundation wall basement wall footing concrete dampproofing waterproofing membrane dimpled drainage sheet weeping tile perforated drain pipe gravel filter cloth backfill grading slope downspout extension window well sump pit pump hydrostatic water pressure efflorescence white powder crack horizontal crack seepage leak damp sill gasket slab",
+  },
 ];
 
 export function mountLessons({ ui, engine }) {

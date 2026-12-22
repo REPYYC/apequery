@@ -961,6 +961,45 @@
   "boost": 2
  },
  {
+  "id": "lesson-roof-types",
+  "kind": "3D lesson",
+  "title": "Roof types, side by side",
+  "sub": "Asphalt shingles, metal panels, concrete tile and a flat roof membrane on the same cutaway. See how each one sheds…",
+  "href": "lessons/roof-types.html",
+  "img": "media/lessons/roof-types.webp",
+  "text": "Roof roof roofing roof types shingles asphalt metal roof standing seam tile concrete tile flat roof membrane underlayment deck eavestrough gutter downspout scupper parapet flashing pipe boot hail wind granules moss rust blister ponding upkeep maintenance lifespan how long does a roof last replace ",
+  "tags": [
+   "roof types"
+  ],
+  "boost": 2
+ },
+ {
+  "id": "lesson-stucco-wall",
+  "kind": "3D lesson",
+  "title": "Inside a stucco wall",
+  "sub": "Peel a stucco wall back coat by coat, follow rain through a hairline crack down to the weep screed, then find how wide…",
+  "href": "lessons/stucco-wall.html",
+  "img": "media/lessons/stucco-wall.webp",
+  "text": "Structure stucco exterior stucco three-coat stucco scratch coat brown coat finish coat metal lath building paper tar paper sheathing weep screed drainage gap rainscreen strapping head flashing window sill control joint hairline crack stucco crack caulk stain bulge soft spot rot wet wall asbestos cladding outside wall siding exterior ",
+  "tags": [
+   "stucco wall"
+  ],
+  "boost": 2
+ },
+ {
+  "id": "lesson-foundation-wall",
+  "kind": "3D lesson",
+  "title": "Inside a basement wall",
+  "sub": "Cut through a basement wall and the soil beside it: footing, dampproofing, drainage sheet, weeping tile and sump. Clog…",
+  "href": "lessons/foundation-wall.html",
+  "img": "media/lessons/foundation-wall.webp",
+  "text": "Drainage foundation foundation wall basement wall footing concrete dampproofing waterproofing membrane dimpled drainage sheet weeping tile perforated drain pipe gravel filter cloth backfill grading slope downspout extension window well sump pit pump hydrostatic water pressure efflorescence white powder crack horizontal crack seepage leak damp sill gasket slab ",
+  "tags": [
+   "foundation wall"
+  ],
+  "boost": 2
+ },
+ {
   "id": "guide-cold-room",
   "kind": "Guide",
   "title": "Why is one room always cold?",

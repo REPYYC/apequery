@@ -1,0 +1,1814 @@
+{
+  "version": 2,
+  "sources": [],
+  "limits": [
+    "These are one common layout for each of four roof coverings. Makers, regions and builders differ: metal roofs also come with exposed screws, tile is also laid without battens, and flat roofs also drain through inside drains and use glued or torched membranes.",
+    "The numbers come from an illustrative steady-state ageing model, not from measurements. It does not predict the life of any real roof. Real roofs vary with the product, the slope, the sun, the installation and the weather.",
+    "Assumed values: base lives of 20 years for asphalt shingles, 50 for metal panels, 50 for concrete tile and 25 for a flat roof membrane; a loss of 15, 2, 8 and 5 per cent of base life for each severe hail storm; a gain of 15 per cent of base life from regular upkeep; a straight-line fall in condition from 100 per cent to 0; and picture changes near 75, 50 and 25 per cent. A severe hail storm is not defined by stone size. The model does not track wind, and the litter in the eavestrough is a drawing aid.",
+    "The drawing is not to scale. Thin sheets are drawn thicker than real, the taper of the flat roof is drawn steeper than real, and the wear and hail marks are schematic.",
+    "General statements about how this equipment works are not pinned to source texts yet. Have a licensed technician review this lesson before relying on it.",
+    "Nothing here is a repair instruction. Roof inspection, repair and replacement are jobs for qualified roofing contractors with fall protection, and a change to a heavier covering needs a structural engineer.",
+    "Do not walk on a roof to inspect it. Metal and tile are slippery, and tile breaks underfoot. Look from the ground or from a window."
+  ],
+  "claims": [
+    {
+      "id": "purpose",
+      "kind": "estimated",
+      "steps": [
+        0
+      ],
+      "text": "Every roof has one job: get rain and melting snow off the house before it finds a way in.",
+      "basis": "General statement about what a roof is for; not pinned to a source text."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The cutaway shows the bottom two metres of a roof, or a strip of a flat roof beside its outside wall, cut open at the left end like a builder's section drawing, with its layers peeled back in steps. The buttons swap the covering. Thin layers are drawn thicker than real, and on the flat roof the slope to the drain is drawn steeper than real. On the layers step the layers float apart. On the upkeep step four jobs are numbered 1, 2, 3 and 4. Each label names what its leader points at: the roof covering, the wood deck, where pieces join, where water leaves, the sheet on the deck, what lies under the covering, the first place to look for wear, the sealant at the pipe boot, a hail mark, dents in soft metal, a water stain and the worn covering.",
+      "basis": "Chosen for clarity. One drawing unit is about 0.4 m, so the 5.25 units of slope are about 2.1 m. Sheets a few millimetres thick are drawn 5 to 10 mm thick. The taper of the flat roof is drawn at about 7 degrees; real tapers are about 1 to 2 degrees. Counts and shapes of wear and hail marks are schematic."
+    },
+    {
+      "id": "asphalt-common",
+      "kind": "estimated",
+      "steps": [
+        0
+      ],
+      "text": "Asphalt shingles are the most common covering on Canadian houses.",
+      "basis": "General statement about the housing stock; not pinned to a source text."
+    },
+    {
+      "id": "kinds",
+      "kind": "estimated",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "Metal panels run from the top of the roof to the eave in one piece. Concrete tiles are several times heavier than shingles. A flat roof cannot shed water with overlaps, so it is covered with one sealed sheet called a membrane.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say. Asphalt shingles weigh roughly 10 to 15 kg per square metre and concrete tile roughly 40 to 60, so several times heavier is a fair description."
+    },
+    {
+      "id": "tile-framing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        2
+      ],
+      "text": "In the tile drawing the rafters are drawn deeper and closer together than under the other coverings.",
+      "basis": "Chosen to show that tile needs stronger framing. The drawing uses 0.5 unit deep rafters 1.0 unit apart for tile, against 0.35 deep and 1.5 apart for the others. Real framing is sized by an engineer or the building code."
+    },
+    {
+      "id": "weight",
+      "kind": "estimated",
+      "steps": [
+        2,
+        7
+      ],
+      "text": "Tile is heavy, so the framing must be built for the weight. A heavier covering needs framing built for it, so ask a structural engineer before changing a lighter roof to tile or changing roof types.",
+      "basis": "General structural statement; not pinned to a source text."
+    },
+    {
+      "id": "shed-asphalt",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "Shingles are not sealed like a lid; they work like scales. Each row laps over the top of the row below, so rain lands on a shingle and runs down onto the next one. At the bottom edge, called the eave, it drops into the eavestrough and leaves by the downspout. Where a vent pipe comes through, a rubber boot and a metal plate called flashing steer the water around it.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say."
+    },
+    {
+      "id": "shed-metal",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "Each metal panel is one long sheet, so there are no cross joints for rain to get under. The side joints are folded up into raised seams that stand above the water. Rain runs down the flat of each panel between the seams, drops into the eavestrough at the eave and leaves by the downspout. Where a vent pipe comes through, a rubber boot with a sealed flange keeps the water out.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say. This is the standing-seam kind of metal roof. Very long slopes do use panels with end laps; a house slope is usually one piece."
+    },
+    {
+      "id": "shed-tile",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "Tiles shed water like scales. Each tile hangs from a wood strip called a batten and laps over the tile below. Wind can drive some rain past the tiles, so the sheet under them, the underlayment, is the real water barrier and must stay sound. Rain runs off the eave into the eavestrough and leaves by the downspout.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say."
+    },
+    {
+      "id": "shed-membrane",
+      "kind": "estimated",
+      "steps": [
+        1
+      ],
+      "text": "A flat roof is not quite flat. Insulation under the membrane is cut on a taper, so the surface slopes gently to a drain. Here the drain is a scupper, a lined opening through the low wall at the roof edge, called a parapet. Rain runs across the membrane, through the scupper into a box called a leader head and down the downspout. Water sits on a flat roof longer than on a sloped one, so every seam is welded shut.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say. Many flat roofs drain through inside drains instead of a scupper, and some membranes are glued or torched rather than welded."
+    },
+    {
+      "id": "layers-asphalt",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Under asphalt shingles: the deck, sheets of wood nailed to the rafters; along the eave, where ice can back water up under the shingles, a self-sealing membrane stuck to the deck; above it a sheet called underlayment over the rest, the second line of defence if water gets past the shingles; then the shingles, which go on last.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say."
+    },
+    {
+      "id": "layers-metal",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Under metal panels: the deck, sheets of wood nailed to the rafters; underlayment as a second line of defence; small metal clips screwed to the deck along each seam line. The panels fold over the clips, so no screw goes through the flat of a panel, and the panels can slide a little as they heat and cool.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say. This is the hidden-fastener kind. Other metal roofs are screwed through the panel face."
+    },
+    {
+      "id": "layers-tile",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Under concrete tile: the deck, sheets of wood nailed to the rafters; underlayment, which under tile is the real water barrier; wood battens nailed across the slope; each tile hooks over a batten.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say. Some tile roofs are fastened straight to the deck without battens."
+    },
+    {
+      "id": "layers-membrane",
+      "kind": "estimated",
+      "steps": [
+        2
+      ],
+      "text": "Under a flat roof membrane: the deck, sheets of wood on level joists; a vapour barrier sheet on the deck that keeps moist house air out of the roof; rigid insulation on top, thicker at the back so the surface slopes to the drain; then the membrane, which goes on last, turns up the inside of the parapet and over the top, under a metal cap.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say. This is the common layout with the insulation above the deck. Older flat roofs often have the insulation between the joists instead."
+    },
+    {
+      "id": "wear-asphalt",
+      "kind": "estimated",
+      "steps": [
+        3,
+        6
+      ],
+      "text": "Sun and weather knock the stone granules off asphalt shingles, and the grit collects in the eavestrough and at the bottom of the downspout. Bare asphalt dries out, then the tabs curl, crack and break away, leaving dark bald patches and curled or missing tabs.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say."
+    },
+    {
+      "id": "wear-metal",
+      "kind": "estimated",
+      "steps": [
+        3,
+        6
+      ],
+      "text": "The painted finish on metal fades and turns chalky first. Later, rust starts at cut edges along the eave, the bottom edge, and at screws, rust streaks show below pipes, the sealant around pipes and flashing dries out and cracks, and trim can come loose.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say."
+    },
+    {
+      "id": "wear-tile",
+      "kind": "estimated",
+      "steps": [
+        3,
+        6
+      ],
+      "text": "Concrete tile fades and grows moss, which holds water against it. Later some tiles crack, slip out of place or go missing. Out of sight, the underlayment below ages too, and it often wears out before the tiles do. It cannot be seen from outside, so the first sign of trouble there is often a stain on a ceiling.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say."
+    },
+    {
+      "id": "wear-membrane",
+      "kind": "estimated",
+      "steps": [
+        3,
+        6
+      ],
+      "text": "On a flat roof the edges of the welded seams start to lift first. Later, blisters rise where air or moisture is trapped under the membrane, and low spots hold ponds of water after rain, sometimes for days.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say. Standing water that is still there about two days after rain is the usual sign of poor drainage."
+    },
+    {
+      "id": "model-rules",
+      "kind": "illustrative",
+      "steps": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "The numbers come from an illustrative ageing model. With no hail and no upkeep it gives an asphalt roof 20 years, a metal roof 50, a tile roof 50 and a membrane 25. Each severe hail storm takes a share off the base life: 15 % for asphalt, 2 % for metal, 8 % for tile and 5 % for a membrane. Regular upkeep adds 15 % to the base life. Condition falls in a straight line from 100 % when new to 0 % at the expected life, and the picture changes near 75, 50 and 25 %. Real roofs vary with the product, the slope, the sun, the installation and the weather.",
+      "basis": "All of these values are assumptions chosen for the lesson, not measurements. Expected life = base x (1.15 if upkeep) x (1 - hail share x storms), never below 1 year. Condition = 100 x (1 - age / expected life), never below 0. Years left = expected life - age, never below 0. Roofs in 50 years = 50 / expected life, rounded up."
+    },
+    {
+      "id": "age15-asphalt",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "text": "In this model, with no hail and no upkeep, an asphalt roof is given 20 years, so at 15 years old it is at 25 % condition with 5 years left.",
+      "basis": "Expected life 20 years. Condition 100 x (1 - 15 / 20) = 25 %. Years left 20 - 15 = 5.",
+      "when": "preset",
+      "variant": "asphalt",
+      "checks": [
+        {
+          "field": "ageYears",
+          "eq": 15
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 20
+        },
+        {
+          "field": "conditionPct",
+          "eq": 25
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "age15-metal",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "text": "In this model, with no hail and no upkeep, a metal roof is given 50 years, so at 15 years old it is at 70 % condition with 35 years left.",
+      "basis": "Expected life 50 years. Condition 100 x (1 - 15 / 50) = 70 %. Years left 50 - 15 = 35.",
+      "when": "preset",
+      "variant": "metal",
+      "checks": [
+        {
+          "field": "ageYears",
+          "eq": 15
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 50
+        },
+        {
+          "field": "conditionPct",
+          "eq": 70
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 35
+        }
+      ]
+    },
+    {
+      "id": "age15-tile",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "text": "In this model, with no hail and no upkeep, a tile roof is given 50 years, so at 15 years old it is at 70 % condition with 35 years left.",
+      "basis": "Expected life 50 years. Condition 100 x (1 - 15 / 50) = 70 %. Years left 50 - 15 = 35.",
+      "when": "preset",
+      "variant": "tile",
+      "checks": [
+        {
+          "field": "ageYears",
+          "eq": 15
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 50
+        },
+        {
+          "field": "conditionPct",
+          "eq": 70
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 35
+        }
+      ]
+    },
+    {
+      "id": "age15-membrane",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "text": "In this model, with no hail and no upkeep, a membrane is given 25 years, so at 15 years old it is at 40 % condition with 10 years left.",
+      "basis": "Expected life 25 years. Condition 100 x (1 - 15 / 25) = 40 %. Years left 25 - 15 = 10.",
+      "when": "preset",
+      "variant": "membrane",
+      "checks": [
+        {
+          "field": "ageYears",
+          "eq": 15
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 25
+        },
+        {
+          "field": "conditionPct",
+          "eq": 40
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 10
+        }
+      ]
+    },
+    {
+      "id": "hail-asphalt",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "Hail does not usually punch through a roof. On shingles each stone leaves a bruise: a soft dark spot where the granules are knocked off and the mat under them is cracked. A bruised roof can look fine from the street while it ages faster. Strong wind can also lift and tear off tabs.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say."
+    },
+    {
+      "id": "hail-metal",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "Hail dents metal panels. Most dents are a matter of looks, but a hard hit can crack the paint, and rust can start there later. Strong wind pulls hardest at the edges of a roof, where loose trim can peel back.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say."
+    },
+    {
+      "id": "hail-tile",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "Large hail can crack a concrete tile. A cracked tile still sheds most rain, but it lets more water onto the underlayment, and pieces can slide off. Strong wind can lift tiles that are not clipped down.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say."
+    },
+    {
+      "id": "hail-membrane",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "Hail can puncture a membrane, most easily when it is old and stiff. A small puncture lets water into the insulation, where it spreads out of sight. Strong wind can peel a membrane back from a loose edge.",
+      "basis": "General description of this kind of roof; not pinned to a source text. Roofs differ, as the limits say."
+    },
+    {
+      "id": "soft-metal",
+      "kind": "estimated",
+      "steps": [
+        4
+      ],
+      "text": "Dents in soft metal, like the eavestrough or the cap on the parapet, are the easiest sign of hail to spot.",
+      "basis": "General statement; not pinned to a source text. Thin aluminium trim dents under hail that leaves little visible mark on the covering."
+    },
+    {
+      "id": "hail2-asphalt",
+      "kind": "simulated",
+      "steps": [
+        4,
+        7
+      ],
+      "text": "In this model, 2 severe hail storms each take 15 % off an asphalt roof's base life, so with no upkeep 20 years becomes 14.",
+      "basis": "20 x (1 - 2 x 0.15) = 20 x 0.70 = 14 years.",
+      "when": "preset",
+      "variant": "asphalt",
+      "checks": [
+        {
+          "field": "storms",
+          "eq": 2
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 14.0
+        }
+      ]
+    },
+    {
+      "id": "hail2-metal",
+      "kind": "simulated",
+      "steps": [
+        4,
+        7
+      ],
+      "text": "In this model, 2 severe hail storms each take 2 % off a metal roof's base life, so with no upkeep 50 years becomes 48.",
+      "basis": "50 x (1 - 2 x 0.02) = 50 x 0.96 = 48 years.",
+      "when": "preset",
+      "variant": "metal",
+      "checks": [
+        {
+          "field": "storms",
+          "eq": 2
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 48.0
+        }
+      ]
+    },
+    {
+      "id": "hail2-tile",
+      "kind": "simulated",
+      "steps": [
+        4,
+        7
+      ],
+      "text": "In this model, 2 severe hail storms each take 8 % off a tile roof's base life, so with no upkeep 50 years becomes 42.",
+      "basis": "50 x (1 - 2 x 0.08) = 50 x 0.84 = 42 years.",
+      "when": "preset",
+      "variant": "tile",
+      "checks": [
+        {
+          "field": "storms",
+          "eq": 2
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 42.0
+        }
+      ]
+    },
+    {
+      "id": "hail2-membrane",
+      "kind": "simulated",
+      "steps": [
+        4,
+        7
+      ],
+      "text": "In this model, 2 severe hail storms each take 5 % off a membrane's base life, so with no upkeep 25 years becomes 22.5.",
+      "basis": "25 x (1 - 2 x 0.05) = 25 x 0.90 = 22.5 years.",
+      "when": "preset",
+      "variant": "membrane",
+      "checks": [
+        {
+          "field": "storms",
+          "eq": 2
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 22.5
+        }
+      ]
+    },
+    {
+      "id": "upkeep-jobs",
+      "kind": "estimated",
+      "steps": [
+        5
+      ],
+      "text": "Four jobs do most of the good. Keep the eavestrough and roof valleys clear, or the scupper and roof drains on a flat roof, so water drains away and cannot back up under the covering or pond. Have cracked sealant at pipes and flashing redone. Have single damaged pieces dealt with early: damaged shingles replaced before water gets under them, loose screws, loose trim or a damaged metal panel fixed, cracked or slipped tiles replaced, punctures and open seams in a membrane patched. Keep branches cut back so they cannot scrape the roof or its finish, break tiles, or drop leaves on it.",
+      "basis": "General maintenance advice; not pinned to a source text. The drawing has no valley; valleys are named because they collect litter the same way."
+    },
+    {
+      "id": "upkeep-asphalt",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "In this model, with Regular upkeep switched on and no hail, upkeep adds 15 % to the base life, so the asphalt roof is given 23 years in place of 20.",
+      "basis": "20 x 1.15 = 23 years.",
+      "when": "preset",
+      "variant": "asphalt",
+      "checks": [
+        {
+          "field": "upkeep",
+          "eq": 1
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 23.0
+        }
+      ]
+    },
+    {
+      "id": "upkeep-metal",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "In this model, with Regular upkeep switched on and no hail, upkeep adds 15 % to the base life, so the metal roof is given 57.5 years in place of 50.",
+      "basis": "50 x 1.15 = 57.5 years.",
+      "when": "preset",
+      "variant": "metal",
+      "checks": [
+        {
+          "field": "upkeep",
+          "eq": 1
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 57.5
+        }
+      ]
+    },
+    {
+      "id": "upkeep-tile",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "In this model, with Regular upkeep switched on and no hail, upkeep adds 15 % to the base life, so the tile roof is given 57.5 years in place of 50.",
+      "basis": "50 x 1.15 = 57.5 years.",
+      "when": "preset",
+      "variant": "tile",
+      "checks": [
+        {
+          "field": "upkeep",
+          "eq": 1
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 57.5
+        }
+      ]
+    },
+    {
+      "id": "upkeep-membrane",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "In this model, with Regular upkeep switched on and no hail, upkeep adds 15 % to the base life, so the membrane is given 28.75 years in place of 25.",
+      "basis": "25 x 1.15 = 28.75 years. The readout shows one decimal place, 28.8.",
+      "when": "preset",
+      "variant": "membrane",
+      "checks": [
+        {
+          "field": "upkeep",
+          "eq": 1
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 28.8
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "kind": "estimated",
+      "steps": [
+        5,
+        6,
+        7
+      ],
+      "text": "Do not climb or walk on a roof to inspect it or work on it. Look from the ground or from a window. Metal is slippery underfoot. Tile is slippery and breaks underfoot. Roof work, including replacing a roof, is for qualified roofers and roofing contractors with fall protection.",
+      "basis": "General safety statement; not pinned to a source text."
+    },
+    {
+      "id": "signs",
+      "kind": "estimated",
+      "steps": [
+        6
+      ],
+      "text": "From the ground, a failing roof shows as stains where the eavestrough has overflowed, or on a flat roof as stains on the wall below the scupper or the parapet cap. Indoors it shows as stains on ceilings after rain. A flat roof is hard to see from the ground; from a higher window open seams, blisters or ponds may show. Inspecting a roof up close is a job for a roofer.",
+      "basis": "General statement; not pinned to a source text."
+    },
+    {
+      "id": "age45-asphalt",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "In this model, with no hail and no upkeep, a 45 year old asphalt roof is 25 years past the 20 years the model gives it, at 0 % condition.",
+      "basis": "45 - 20 = 25 years past. Condition 100 x (1 - 45 / 20) is below 0, so it is held at 0 %.",
+      "when": "preset",
+      "variant": "asphalt",
+      "checks": [
+        {
+          "field": "ageYears",
+          "eq": 45
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "yearsPast",
+          "eq": 25
+        },
+        {
+          "field": "conditionPct",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "age45-metal",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "In this model, with no hail and no upkeep, a 45 year old metal roof is at 10 % condition.",
+      "basis": "Condition 100 x (1 - 45 / 50) = 10 %.",
+      "when": "preset",
+      "variant": "metal",
+      "checks": [
+        {
+          "field": "ageYears",
+          "eq": 45
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "conditionPct",
+          "eq": 10
+        }
+      ]
+    },
+    {
+      "id": "age45-tile",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "In this model, with no hail and no upkeep, a 45 year old tile roof is at 10 % condition.",
+      "basis": "Condition 100 x (1 - 45 / 50) = 10 %.",
+      "when": "preset",
+      "variant": "tile",
+      "checks": [
+        {
+          "field": "ageYears",
+          "eq": 45
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "conditionPct",
+          "eq": 10
+        }
+      ]
+    },
+    {
+      "id": "age45-membrane",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "In this model, with no hail and no upkeep, a 45 year old membrane is 20 years past the 25 years the model gives it, at 0 % condition.",
+      "basis": "45 - 25 = 20 years past. Condition 100 x (1 - 45 / 25) is below 0, so it is held at 0 %.",
+      "when": "preset",
+      "variant": "membrane",
+      "checks": [
+        {
+          "field": "ageYears",
+          "eq": 45
+        },
+        {
+          "field": "storms",
+          "eq": 0
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "yearsPast",
+          "eq": 20
+        },
+        {
+          "field": "conditionPct",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "old-asphalt-look",
+      "kind": "illustrative",
+      "steps": [
+        6
+      ],
+      "text": "At 45 years the asphalt drawing shows every kind of wear at once.",
+      "basis": "The drawing's wear follows the model's wear value, which is at its limit once the condition is 0 %."
+    },
+    {
+      "id": "challenge-setup",
+      "kind": "illustrative",
+      "steps": [
+        7
+      ],
+      "text": "The challenge is set on the asphalt roof with no regular upkeep after 2 severe hail storms, which shortens its expected life. The learner raises Age of roof one year at a time and stops at the first age where Years left reads 0.0. The challenge is for the asphalt roof only, so on another covering the learner switches back to Asphalt shingles.",
+      "basis": "The conditions are chosen for the lesson. The check passes only on the asphalt roof, with Regular upkeep at 0 and Severe hail storms at 2, at the first whole year of age that is at or past the expected life."
+    },
+    {
+      "id": "challenge-life",
+      "kind": "simulated",
+      "steps": [
+        7
+      ],
+      "text": "In this model an asphalt roof with no regular upkeep that has been through 2 severe hail storms reaches the end of its expected life at 14 years. Each storm took 15 % off the 20 year base life, and 20 x 0.70 = 14. At 13 years it still had 1 year left.",
+      "basis": "Expected life 20 x (1 - 2 x 0.15) = 20 x 0.70 = 14 years. At age 14, years left 14 - 14 = 0 and condition 0 %. At age 13, years left 14 - 13 = 1.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "challengeMet",
+          "eq": true
+        },
+        {
+          "field": "ageYears",
+          "eq": 14
+        },
+        {
+          "field": "storms",
+          "eq": 2
+        },
+        {
+          "field": "upkeep",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 14
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 0
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "purpose",
+        "kinds"
+      ],
+      "narration": [
+        "purpose",
+        "drawing",
+        "asphalt-common"
+      ],
+      "variant.metal": [
+        "purpose",
+        "drawing",
+        "kinds"
+      ],
+      "variant.tile": [
+        "purpose",
+        "drawing",
+        "kinds",
+        "tile-framing"
+      ],
+      "variant.membrane": [
+        "purpose",
+        "drawing",
+        "kinds"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "shed-asphalt",
+        "shed-metal",
+        "shed-tile",
+        "shed-membrane"
+      ],
+      "narration": [
+        "shed-asphalt"
+      ],
+      "variant.metal": [
+        "shed-metal"
+      ],
+      "variant.tile": [
+        "shed-tile"
+      ],
+      "variant.membrane": [
+        "shed-membrane"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "layers-asphalt",
+        "layers-metal",
+        "layers-tile",
+        "layers-membrane"
+      ],
+      "narration": [
+        "drawing",
+        "layers-asphalt"
+      ],
+      "variant.metal": [
+        "drawing",
+        "layers-metal"
+      ],
+      "variant.tile": [
+        "drawing",
+        "layers-tile",
+        "weight",
+        "tile-framing"
+      ],
+      "variant.membrane": [
+        "drawing",
+        "layers-membrane"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "wear-asphalt",
+        "wear-metal",
+        "wear-tile",
+        "wear-membrane"
+      ],
+      "narration": [
+        "wear-asphalt",
+        "age15-asphalt",
+        "model-rules"
+      ],
+      "variant.metal": [
+        "wear-metal",
+        "age15-metal",
+        "model-rules"
+      ],
+      "variant.tile": [
+        "wear-tile",
+        "age15-tile",
+        "model-rules"
+      ],
+      "variant.membrane": [
+        "wear-membrane",
+        "age15-membrane",
+        "model-rules"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "hail-asphalt",
+        "hail-metal",
+        "hail-tile",
+        "hail-membrane"
+      ],
+      "narration": [
+        "hail-asphalt",
+        "soft-metal",
+        "hail2-asphalt",
+        "model-rules"
+      ],
+      "variant.metal": [
+        "hail-metal",
+        "soft-metal",
+        "hail2-metal",
+        "model-rules"
+      ],
+      "variant.tile": [
+        "hail-tile",
+        "soft-metal",
+        "hail2-tile",
+        "model-rules"
+      ],
+      "variant.membrane": [
+        "hail-membrane",
+        "soft-metal",
+        "hail2-membrane",
+        "model-rules"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing",
+        "soft-metal"
+      ]
+    },
+    {
+      "title": [
+        "upkeep-jobs",
+        "model-rules"
+      ],
+      "narration": [
+        "drawing",
+        "upkeep-jobs",
+        "upkeep-asphalt",
+        "model-rules",
+        "safety"
+      ],
+      "variant.metal": [
+        "drawing",
+        "upkeep-jobs",
+        "upkeep-metal",
+        "model-rules",
+        "safety"
+      ],
+      "variant.tile": [
+        "drawing",
+        "upkeep-jobs",
+        "upkeep-tile",
+        "model-rules",
+        "safety"
+      ],
+      "variant.membrane": [
+        "drawing",
+        "upkeep-jobs",
+        "upkeep-membrane",
+        "model-rules",
+        "safety"
+      ]
+    },
+    {
+      "title": [
+        "signs",
+        "wear-asphalt"
+      ],
+      "narration": [
+        "age45-asphalt",
+        "old-asphalt-look",
+        "wear-asphalt",
+        "signs",
+        "safety",
+        "model-rules"
+      ],
+      "variant.metal": [
+        "age45-metal",
+        "wear-metal",
+        "signs",
+        "safety"
+      ],
+      "variant.tile": [
+        "age45-tile",
+        "wear-tile",
+        "signs",
+        "safety"
+      ],
+      "variant.membrane": [
+        "age45-membrane",
+        "model-rules",
+        "wear-membrane",
+        "signs",
+        "safety"
+      ],
+      "callout.0": [
+        "drawing",
+        "signs"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "challenge-setup"
+      ],
+      "narration": [
+        "challenge-setup",
+        "hail2-asphalt",
+        "safety",
+        "weight"
+      ],
+      "variant.metal": [
+        "challenge-setup",
+        "hail2-metal",
+        "safety",
+        "weight"
+      ],
+      "variant.tile": [
+        "challenge-setup",
+        "hail2-tile",
+        "safety",
+        "weight"
+      ],
+      "variant.membrane": [
+        "challenge-setup",
+        "hail2-membrane",
+        "safety",
+        "weight"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "prompt": [
+        "challenge-setup"
+      ],
+      "success": [
+        "challenge-life"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "new-asphalt",
+      "claim": "model-rules",
+      "step": 3,
+      "variant": "asphalt",
+      "params": {
+        "ageYears": 0,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "A new roof with no hail and no upkeep: expected life 20 years, condition 100 %, roofs in 50 years = 50 / 20 rounded up = 3.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 20
+        },
+        {
+          "field": "conditionPct",
+          "eq": 100
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 20
+        },
+        {
+          "field": "roofsIn50",
+          "eq": 3
+        }
+      ]
+    },
+    {
+      "id": "age15-asphalt",
+      "claim": "age15-asphalt",
+      "step": 3,
+      "variant": "asphalt",
+      "params": {
+        "ageYears": 15,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "100 x (1 - 15 / 20) = 25 %; 20 - 15 = 5 years left.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 20
+        },
+        {
+          "field": "conditionPct",
+          "eq": 25
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "hail2-asphalt",
+      "claim": "hail2-asphalt",
+      "step": 4,
+      "variant": "asphalt",
+      "params": {
+        "ageYears": 10,
+        "storms": 2,
+        "upkeep": 0
+      },
+      "basis": "20 x 0.70 = 14 years. At age 10 the condition is 100 x (1 - 10 / 14) = 28.6, shown 29 %.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 14.0
+        },
+        {
+          "field": "conditionPct",
+          "eq": 29
+        }
+      ]
+    },
+    {
+      "id": "upkeep-asphalt",
+      "claim": "upkeep-asphalt",
+      "step": 5,
+      "variant": "asphalt",
+      "params": {
+        "ageYears": 10,
+        "storms": 0,
+        "upkeep": 1
+      },
+      "basis": "20 x 1.15 = 23 years; 23 - 10 = 13 years left.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 23.0
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 13.0
+        }
+      ]
+    },
+    {
+      "id": "age45-asphalt",
+      "claim": "age45-asphalt",
+      "step": 6,
+      "variant": "asphalt",
+      "params": {
+        "ageYears": 45,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "45 - 20 = 25 years past the expected life; the condition is held at 0 %.",
+      "checks": [
+        {
+          "field": "yearsPast",
+          "eq": 25
+        },
+        {
+          "field": "conditionPct",
+          "eq": 0
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "new-metal",
+      "claim": "model-rules",
+      "step": 3,
+      "variant": "metal",
+      "params": {
+        "ageYears": 0,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "A new roof with no hail and no upkeep: expected life 50 years, condition 100 %, roofs in 50 years = 50 / 50 rounded up = 1.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 50
+        },
+        {
+          "field": "conditionPct",
+          "eq": 100
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 50
+        },
+        {
+          "field": "roofsIn50",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "age15-metal",
+      "claim": "age15-metal",
+      "step": 3,
+      "variant": "metal",
+      "params": {
+        "ageYears": 15,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "100 x (1 - 15 / 50) = 70 %; 50 - 15 = 35 years left.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 50
+        },
+        {
+          "field": "conditionPct",
+          "eq": 70
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 35
+        }
+      ]
+    },
+    {
+      "id": "hail2-metal",
+      "claim": "hail2-metal",
+      "step": 4,
+      "variant": "metal",
+      "params": {
+        "ageYears": 10,
+        "storms": 2,
+        "upkeep": 0
+      },
+      "basis": "50 x 0.96 = 48 years. At age 10 the condition is 100 x (1 - 10 / 48) = 79.2, shown 79 %.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 48.0
+        },
+        {
+          "field": "conditionPct",
+          "eq": 79
+        }
+      ]
+    },
+    {
+      "id": "upkeep-metal",
+      "claim": "upkeep-metal",
+      "step": 5,
+      "variant": "metal",
+      "params": {
+        "ageYears": 10,
+        "storms": 0,
+        "upkeep": 1
+      },
+      "basis": "50 x 1.15 = 57.5 years; 57.5 - 10 = 47.5 years left.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 57.5
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 47.5
+        }
+      ]
+    },
+    {
+      "id": "age45-metal",
+      "claim": "age45-metal",
+      "step": 6,
+      "variant": "metal",
+      "params": {
+        "ageYears": 45,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "100 x (1 - 45 / 50) = 10 %; 50 - 45 = 5 years left.",
+      "checks": [
+        {
+          "field": "conditionPct",
+          "eq": 10
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "try-metal",
+      "claim": "hail2-metal",
+      "step": 7,
+      "variant": "metal",
+      "params": {
+        "ageYears": 14,
+        "storms": 2,
+        "upkeep": 0
+      },
+      "basis": "50 x 0.96 = 48 years. The challenge is for the asphalt roof only, so it is not met here.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 48.0
+        },
+        {
+          "field": "challengeMet",
+          "eq": false
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "new-tile",
+      "claim": "model-rules",
+      "step": 3,
+      "variant": "tile",
+      "params": {
+        "ageYears": 0,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "A new roof with no hail and no upkeep: expected life 50 years, condition 100 %, roofs in 50 years = 50 / 50 rounded up = 1.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 50
+        },
+        {
+          "field": "conditionPct",
+          "eq": 100
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 50
+        },
+        {
+          "field": "roofsIn50",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "age15-tile",
+      "claim": "age15-tile",
+      "step": 3,
+      "variant": "tile",
+      "params": {
+        "ageYears": 15,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "100 x (1 - 15 / 50) = 70 %; 50 - 15 = 35 years left.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 50
+        },
+        {
+          "field": "conditionPct",
+          "eq": 70
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 35
+        }
+      ]
+    },
+    {
+      "id": "hail2-tile",
+      "claim": "hail2-tile",
+      "step": 4,
+      "variant": "tile",
+      "params": {
+        "ageYears": 10,
+        "storms": 2,
+        "upkeep": 0
+      },
+      "basis": "50 x 0.84 = 42 years. At age 10 the condition is 100 x (1 - 10 / 42) = 76.2, shown 76 %.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 42.0
+        },
+        {
+          "field": "conditionPct",
+          "eq": 76
+        }
+      ]
+    },
+    {
+      "id": "upkeep-tile",
+      "claim": "upkeep-tile",
+      "step": 5,
+      "variant": "tile",
+      "params": {
+        "ageYears": 10,
+        "storms": 0,
+        "upkeep": 1
+      },
+      "basis": "50 x 1.15 = 57.5 years; 57.5 - 10 = 47.5 years left.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 57.5
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 47.5
+        }
+      ]
+    },
+    {
+      "id": "age45-tile",
+      "claim": "age45-tile",
+      "step": 6,
+      "variant": "tile",
+      "params": {
+        "ageYears": 45,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "100 x (1 - 45 / 50) = 10 %; 50 - 45 = 5 years left.",
+      "checks": [
+        {
+          "field": "conditionPct",
+          "eq": 10
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "try-tile",
+      "claim": "hail2-tile",
+      "step": 7,
+      "variant": "tile",
+      "params": {
+        "ageYears": 14,
+        "storms": 2,
+        "upkeep": 0
+      },
+      "basis": "50 x 0.84 = 42 years. The challenge is for the asphalt roof only, so it is not met here.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 42.0
+        },
+        {
+          "field": "challengeMet",
+          "eq": false
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "new-membrane",
+      "claim": "model-rules",
+      "step": 3,
+      "variant": "membrane",
+      "params": {
+        "ageYears": 0,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "A new roof with no hail and no upkeep: expected life 25 years, condition 100 %, roofs in 50 years = 50 / 25 rounded up = 2.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 25
+        },
+        {
+          "field": "conditionPct",
+          "eq": 100
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 25
+        },
+        {
+          "field": "roofsIn50",
+          "eq": 2
+        }
+      ]
+    },
+    {
+      "id": "age15-membrane",
+      "claim": "age15-membrane",
+      "step": 3,
+      "variant": "membrane",
+      "params": {
+        "ageYears": 15,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "100 x (1 - 15 / 25) = 40 %; 25 - 15 = 10 years left.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 25
+        },
+        {
+          "field": "conditionPct",
+          "eq": 40
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 10
+        }
+      ]
+    },
+    {
+      "id": "hail2-membrane",
+      "claim": "hail2-membrane",
+      "step": 4,
+      "variant": "membrane",
+      "params": {
+        "ageYears": 10,
+        "storms": 2,
+        "upkeep": 0
+      },
+      "basis": "25 x 0.90 = 22.5 years. At age 10 the condition is 100 x (1 - 10 / 22.5) = 55.6, shown 56 %.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 22.5
+        },
+        {
+          "field": "conditionPct",
+          "eq": 56
+        }
+      ]
+    },
+    {
+      "id": "upkeep-membrane",
+      "claim": "upkeep-membrane",
+      "step": 5,
+      "variant": "membrane",
+      "params": {
+        "ageYears": 10,
+        "storms": 0,
+        "upkeep": 1
+      },
+      "basis": "25 x 1.15 = 28.75 years; 28.75 - 10 = 18.75 years left, shown 18.8 of 28.8.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 28.8
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 18.8
+        }
+      ]
+    },
+    {
+      "id": "age45-membrane",
+      "claim": "age45-membrane",
+      "step": 6,
+      "variant": "membrane",
+      "params": {
+        "ageYears": 45,
+        "storms": 0,
+        "upkeep": 0
+      },
+      "basis": "45 - 25 = 20 years past the expected life; the condition is held at 0 %.",
+      "checks": [
+        {
+          "field": "yearsPast",
+          "eq": 20
+        },
+        {
+          "field": "conditionPct",
+          "eq": 0
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "try-membrane",
+      "claim": "hail2-membrane",
+      "step": 7,
+      "variant": "membrane",
+      "params": {
+        "ageYears": 14,
+        "storms": 2,
+        "upkeep": 0
+      },
+      "basis": "25 x 0.90 = 22.5 years. The challenge is for the asphalt roof only, so it is not met here.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 22.5
+        },
+        {
+          "field": "challengeMet",
+          "eq": false
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "asphalt-7",
+      "claim": "hail2-asphalt",
+      "step": 4,
+      "variant": "asphalt",
+      "params": {
+        "ageYears": 7,
+        "storms": 2,
+        "upkeep": 0
+      },
+      "basis": "20 x 0.70 = 14 years. At age 7 the condition is 100 x (1 - 7 / 14) = 50 %, and 50 / 14 rounded up is 4 roofs in 50 years.",
+      "checks": [
+        {
+          "field": "lifeYears",
+          "eq": 14
+        },
+        {
+          "field": "conditionPct",
+          "eq": 50
+        },
+        {
+          "field": "roofsIn50",
+          "eq": 4
+        }
+      ]
+    },
+    {
+      "id": "try-13",
+      "claim": "challenge-life",
+      "step": 7,
+      "variant": "asphalt",
+      "params": {
+        "ageYears": 13,
+        "storms": 2,
+        "upkeep": 0
+      },
+      "basis": "Expected life 20 x 0.70 = 14 years. 14 - 13 = 1 year left, so the roof is not yet at the end of its life.",
+      "checks": [
+        {
+          "field": "challengeMet",
+          "eq": false
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 1
+        },
+        {
+          "field": "lifeYears",
+          "eq": 14
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "try-14",
+      "claim": "challenge-life",
+      "step": 7,
+      "variant": "asphalt",
+      "params": {
+        "ageYears": 14,
+        "storms": 2,
+        "upkeep": 0
+      },
+      "basis": "Expected life 20 x 0.70 = 14 years. 14 - 14 = 0 years left, and one year earlier there was 1 year left, so 14 is the first age at the end of its life.",
+      "checks": [
+        {
+          "field": "challengeMet",
+          "eq": true
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 0
+        },
+        {
+          "field": "lifeYears",
+          "eq": 14
+        },
+        {
+          "field": "conditionPct",
+          "eq": 0
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "id": "try-15",
+      "claim": "challenge-life",
+      "step": 7,
+      "variant": "asphalt",
+      "params": {
+        "ageYears": 15,
+        "storms": 2,
+        "upkeep": 0
+      },
+      "basis": "Expected life 14 years. At 15 the roof is 1 year past it, so 15 is not the first age at the end of its life.",
+      "checks": [
+        {
+          "field": "challengeMet",
+          "eq": false
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 0
+        },
+        {
+          "field": "yearsPast",
+          "eq": 1
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "try-14-upkeep",
+      "claim": "challenge-life",
+      "step": 7,
+      "variant": "asphalt",
+      "params": {
+        "ageYears": 14,
+        "storms": 2,
+        "upkeep": 1
+      },
+      "basis": "With upkeep the expected life is 20 x 1.15 x 0.70 = 16.1 years, so at 14 there are 2.1 years left and the challenge, which is set with no upkeep, is not met.",
+      "checks": [
+        {
+          "field": "challengeMet",
+          "eq": false
+        },
+        {
+          "field": "lifeYears",
+          "eq": 16.1
+        },
+        {
+          "field": "yearsLeft",
+          "eq": 2.1
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "try-14-storms3",
+      "claim": "challenge-life",
+      "step": 7,
+      "variant": "asphalt",
+      "params": {
+        "ageYears": 14,
+        "storms": 3,
+        "upkeep": 0
+      },
+      "basis": "With 3 storms the expected life is 20 x 0.55 = 11 years. The roof is past it at 14, but the challenge is set at 2 storms, so it is not met.",
+      "checks": [
+        {
+          "field": "challengeMet",
+          "eq": false
+        },
+        {
+          "field": "lifeYears",
+          "eq": 11
+        }
+      ],
+      "accepted": false
+    }
+  ]
+}
