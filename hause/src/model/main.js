@@ -87,13 +87,13 @@ function createEngine(host, canvas, labelBox) {
 
   // ---- one system view, built from a variant's build(b)
   function build(variant, uni, quiet) {
-    const solid = new Solid(), flows = new Flows(), emit = new Emit(), panels = new Panels(), fans = [], labs = [], kinds = [];
+    const solid = new Solid(), flows = new Flows(), emit = new Emit(), panels = new Panels(), fans = [], labs = [], kinds = [], runs = [];
     const note = (k, o) => { if (o && o.legend === false) return; if (!kinds.includes(k)) kinds.push(k); };
     let maxSt = 0; const seen = (st) => { if (st > maxSt) maxSt = st; return st || 0; };
     const b = {
-      pipe(kind, pts, o = {}) { kind = remap(kind); note(kind, o); if (o.to) note(o.to, o); flows.kid = kidOf(kind); flows.kid2 = o.to ? kidOf(o.to) : flows.kid; flows.pipe(pts, o.r || 0.04, seen(o.st), o.speed == null ? 0.6 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
-      duct(kind, pts, o = {}) { note(kind, o); if (o.to) note(o.to, o); flows.kid = kidOf(kind); flows.kid2 = o.to ? kidOf(o.to) : flows.kid; flows.duct(pts, o.w || 0.4, o.h || 0.24, seen(o.st), o.speed == null ? 0.8 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
-      wire(kind, pts, o = {}) { note(kind, o); flows.kid = flows.kid2 = kidOf(kind); flows.pipe(pts, o.r || 0.018, seen(o.st), o.speed == null ? 1.7 : o.speed, KIND[kind].c, null); },
+      pipe(kind, pts, o = {}) { kind = remap(kind); note(kind, o); if (o.to) note(o.to, o); runs.push({ k: kind, pts, r: o.r || 0.04, st: o.st || 0 }); flows.kid = kidOf(kind); flows.kid2 = o.to ? kidOf(o.to) : flows.kid; flows.pipe(pts, o.r || 0.04, seen(o.st), o.speed == null ? 0.6 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
+      duct(kind, pts, o = {}) { note(kind, o); if (o.to) note(o.to, o); runs.push({ k: kind, pts, r: Math.max(o.w || 0.4, o.h || 0.24) / 2, st: o.st || 0 }); flows.kid = kidOf(kind); flows.kid2 = o.to ? kidOf(o.to) : flows.kid; flows.duct(pts, o.w || 0.4, o.h || 0.24, seen(o.st), o.speed == null ? 0.8 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
+      wire(kind, pts, o = {}) { note(kind, o); runs.push({ k: kind, pts, r: o.r || 0.018, st: o.st || 0 }); flows.kid = flows.kid2 = kidOf(kind); flows.pipe(pts, o.r || 0.018, seen(o.st), o.speed == null ? 1.7 : o.speed, KIND[kind].c, null); },
       emit(kind, o) { if (quiet) return; note(kind, o); seen(o.st); emit.add({ ...o, color: KIND[kind].c, kid: kidOf(kind) }); },
       box(at, s, color, o) { solid.box(at, s, color, o); },
       cyl(at, r, h, color, o) { solid.cyl(at, r, h, color, o); },
@@ -119,7 +119,7 @@ function createEngine(host, canvas, labelBox) {
       if (f.axis === "x") holder.rotation.z = Math.PI / 2; if (f.axis === "z") holder.rotation.x = Math.PI / 2;
       holder.add(g); group.add(holder); return { g, speed: f.speed, holder, f };
     });
-    return { group, body: body.userData.body || null, labels: labs, kinds, maxSt, spinners };
+    return { group, body: body.userData.body || null, labels: labs, kinds, maxSt, spinners, runs };
   }
   function dispose(group) { group.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); scene.remove(group); }
 
@@ -154,6 +154,57 @@ function createEngine(host, canvas, labelBox) {
   const rooms = [...ROOMS.map((r) => [...r, "mdl-room"]), ...FLOORS.map((r) => [...r, "mdl-room is-floor"])].map(([text, at, cls]) => { const el = document.createElement("span"); el.className = cls; const b2 = document.createElement("b"); b2.textContent = text; el.appendChild(b2); roomBox.appendChild(el); return { el, at }; });
   let roomsOn = true;
   const paintRooms = () => { const s = current && state.step != null ? current.steps[state.step] : null; roomBox.hidden = !roomsOn || !!cmp || !!(s && s.at && (s.dist || 9) < 16); };
+  // ---- naming a pipe by pointing at it: the runs of the view are tested in screen space, so it works with the
+  // floors pulled apart and forgives a finger that lands near a thin wire rather than on it
+  const tagBox = document.createElement("div"); tagBox.className = "mdl__labels mdl__tapbox"; tagBox.setAttribute("aria-hidden", "true"); host.appendChild(tagBox);
+  const tagEl = document.createElement("span"); tagEl.className = "mdl-tapname"; tagEl.hidden = true; tagBox.appendChild(tagEl);
+  let tag = null, pinned = null, onPipe = () => {};
+  function showTag(k, at, hover) {
+    tag = k && at ? { at } : null; tagEl.hidden = !tag; if (!tag) return;
+    tagEl.classList.toggle("is-hover", !!hover); tagEl.textContent = "";
+    const dot = document.createElement("i"); dot.style.background = "#" + KIND[k].c.toString(16).padStart(6, "0"); tagEl.append(dot, KIND[k].n);
+  }
+  const hA = new THREE.Vector3(), hB = new THREE.Vector3(), hM = new THREE.Vector3();
+  function hit(px, py) {
+    if (!current || cmp) return null;
+    const tol = coarse ? 20 : 9, unit = H / (2 * Math.tan((camera.fov * Math.PI) / 360)); let best = null;
+    for (const run of current.runs) {
+      if (run.st > uniforms.uReveal.value) continue;
+      for (let i = 1; i < run.pts.length; i++) {
+        const p = run.pts[i - 1], q = run.pts[i];
+        hA.set(p[0], lift(p[1], p[2]), p[2]).project(camera); hB.set(q[0], lift(q[1], q[2]), q[2]).project(camera);
+        if (hA.z > 1 || hB.z > 1) continue;
+        const ax = (hA.x + 1) / 2 * W, ay = (1 - hA.y) / 2 * H, dx = (hB.x + 1) / 2 * W - ax, dy = (1 - hB.y) / 2 * H - ay, len = dx * dx + dy * dy;
+        const t = len ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len)) : 0;
+        const at = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+        if (at[1] < clip.lo - 0.05 || at[1] > clip.hi + 0.05 || at[2] > clip.z + 0.05) continue;
+        const thick = run.r * unit / Math.max(1, hM.set(at[0], lift(at[1], at[2]), at[2]).distanceTo(camera.position));
+        const d = Math.max(0, Math.hypot(px - ax - dx * t, py - ay - dy * t) - thick), z = hA.z + (hB.z - hA.z) * t;
+        if (d > tol) continue;
+        if (!best || d < best.d - 2 || (Math.abs(d - best.d) <= 2 && z < best.z)) best = { d, z, kind: run.k, at };
+      }
+    }
+    return best;
+  }
+  const local = (e) => { const r = host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  let down = null, hoverQueued = false;
+  canvas.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  canvas.addEventListener("pointerup", (e) => {
+    const d = down; down = null;
+    if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 600) return;
+    const [x, y] = local(e), h = hit(x, y);
+    onPipe(h ? { kind: h.kind, at: h.at } : null);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || e.buttons || hoverQueued) return;
+    hoverQueued = true;
+    requestAnimationFrame(() => {
+      hoverQueued = false; const [x, y] = local(e), h = hit(x, y);
+      canvas.style.cursor = h ? "pointer" : "";
+      if (h) showTag(h.kind, h.at, true); else if (pinned) showTag(pinned.kind, pinned.at, false); else showTag(null);
+    });
+  });
+  canvas.addEventListener("pointerleave", () => { canvas.style.cursor = ""; if (pinned) showTag(pinned.kind, pinned.at, false); else showTag(null); });
   // the framing detail: the viewer's switch, times how much of it this view wants, less while one colour is picked out
   const frameState = { on: true, k: 1, view: 1 };
   const paintFrame = () => shell.setFrame(frameState.on, frameState.k * frameState.view * (uniforms.uPick.value >= 0 ? 0.5 : 1));
@@ -209,7 +260,7 @@ function createEngine(host, canvas, labelBox) {
     if (cmp) { dispose(cmp.group); cmp = null; labelBox.hidden = false; }
     scene.add(current.group);
     shell.setStrength(variant.shell == null ? 1 : variant.shell);
-    uniforms.uPick.value = -1; frameState.view = variant.frame == null ? 1 : variant.frame; paintFrame();
+    uniforms.uPick.value = -1; pinned = null; showTag(null); frameState.view = variant.frame == null ? 1 : variant.frame; paintFrame();
     uniforms.uFocus.value = -1; state.step = null; state.glassStep = false; paintGlass();
     if (reduce) { uniforms.uReveal.value = 99; reveal = null; }
     else { uniforms.uReveal.value = 0; reveal = { from: 0, to: current.maxSt + 1, t0: performance.now(), ms: Math.min(3200, 900 + (current.maxSt + 1) * 420), done: 99 }; }
@@ -314,6 +365,7 @@ function createEngine(host, canvas, labelBox) {
     } else renderer.render(scene, camera);
     labels.forEach((l) => place(l.el, l.at)); if (marker) place(marker.el, marker.at);
     if (!roomBox.hidden) rooms.forEach((l) => place(l.el, l.at));
+    if (tag) place(tagEl, tag.at);
   }
   requestAnimationFrame(frame);
 
@@ -363,7 +415,9 @@ function createEngine(host, canvas, labelBox) {
     // the framing detail (studs, joists, trusses, foundation) on or off
     setFrame(on) { frameState.on = !!on; frameState.k = coarse ? 0.8 : 1; paintFrame(); },
     // pick one kind of line out of the view (its id in KIND) and dim the rest; null shows everything again
-    pick(id) { uniforms.uPick.value = id == null ? -1 : kidOf(id); paintFrame(); },
+    // `at` (a point on the pipe that was tapped) pins a name tag there
+    pick(id, at) { uniforms.uPick.value = id == null ? -1 : kidOf(id); pinned = id != null && at ? { kind: id, at } : null; showTag(pinned && pinned.kind, pinned && pinned.at, false); paintFrame(); },
+    onPipe(fn) { onPipe = fn; }, hit,
     picked() { return uniforms.uPick.value < 0 ? null : KIDS[uniforms.uPick.value]; },
     setRooms(on) { roomsOn = !!on; paintRooms(); },
     frameCount() { return shell.segments; },

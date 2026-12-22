@@ -79,7 +79,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   // the colour key is also a filter: point at or tap a colour and everything else in the drawing dims
   const say = document.createElement("p"); say.className = "mdl__say"; say.setAttribute("aria-live", "polite"); say.hidden = true; legend.parentNode.insertBefore(say, legend);
   let keyKinds = [], keyPick = null;
-  const IDLE = "Tap a colour to see only that part of the house.";
+  const IDLE = "Tap a colour here, or a pipe in the drawing, to see only that.";
   function paintSay(id) {
     const k = keyKinds.find((x) => x.id === id);
     say.innerHTML = k ? `<b><i style="background:${k.color}"></i>${esc(k.name)}</b>${k.say ? " " + esc(k.say) : ""}` : IDLE;
@@ -93,17 +93,22 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     legend.hidden = !keyKinds.length; legend.classList.remove("has-pick");
     paintSay(null);
   }
-  function pickKind(id) {
-    keyPick = id && id !== keyPick ? id : null;
-    if (engine) engine.pick(keyPick);
+  function pickKind(id, at) {
+    keyPick = id && (at || id !== keyPick) ? id : null;
+    if (engine) engine.pick(keyPick, at);
     legend.querySelectorAll("[data-k]").forEach((b) => { if (b.dataset.k) b.setAttribute("aria-pressed", String(b.dataset.k === keyPick)); else b.hidden = !keyPick; });
     legend.classList.toggle("has-pick", !!keyPick); paintSay(keyPick);
   }
   legend.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b && !b.disabled) pickKind(b.dataset.k || null); });
+  // tapping a pipe, duct or wire in the drawing names it and picks its colour; tapping empty space lets go
+  if (engine) engine.onPipe((h) => {
+    if (h && keyKinds.length > 1 && keyKinds.some((k) => k.id === h.kind)) pickKind(h.kind, h.at);
+    else if (!h && keyPick) pickKind(null);
+  });
   // a mouse can preview a colour by pointing at it; leaving the key goes back to what was picked
   if (engine && matchMedia("(hover: hover)").matches) {
     legend.addEventListener("pointerover", (e) => { const b = e.target.closest("[data-k]"); if (b && b.dataset.k && !b.disabled) { engine.pick(b.dataset.k); paintSay(b.dataset.k); } });
-    legend.addEventListener("pointerleave", () => { engine.pick(keyPick); paintSay(keyPick); });
+    legend.addEventListener("pointerleave", () => { if (engine.picked() !== keyPick) engine.pick(keyPick); paintSay(keyPick); });
   }
 
   /* ------------------------------------------------------------------ playing through steps or stops */

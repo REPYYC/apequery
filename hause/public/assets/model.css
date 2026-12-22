@@ -702,3 +702,13 @@ html.mdl-lv-open { overflow: hidden; }
 @media (max-width: 1000px) and (orientation: landscape) and (max-height: 520px) { .mdl__say { display: none; } }
 @media print { .mdl__say, .mdl__rooms { display: none !important; } }
 @media (max-width: 1000px) { html:not(.mdl-is-max) .mdl-room:not(.is-floor) { display: none; } }
+
+/* ---- the name tag on a pipe that was tapped or pointed at ---- */
+.mdl__tapbox { z-index: 3; }
+.mdl-tapname { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 7px; margin: -40px 0 0 -14px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), 0.6); background: rgba(var(--bg-rgb), 0.94); color: var(--cream); font: 600 12px/1.2 var(--mono); white-space: nowrap; pointer-events: none; will-change: transform; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.mdl-tapname[hidden] { display: none; }
+.mdl-tapname i { width: 9px; height: 9px; border-radius: 50%; }
+.mdl-tapname::after { content: ""; position: absolute; left: 13px; top: 100%; width: 1px; height: 12px; background: rgba(var(--accent-rgb), 0.7); }
+.mdl-tapname.is-hover { border-color: var(--line-2); font-weight: 500; color: var(--cream-2); box-shadow: none; }
+.is-comparing .mdl__tapbox { display: none; }
+@media print { .mdl__tapbox { display: none !important; } }
