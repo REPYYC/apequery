@@ -130,3 +130,9 @@ test("every stop of the first-visit tour opens a real view, in short plain sente
   });
   TOUR_NEXT.forEach((n) => { if (n.go) assert.ok(GUIDES.some((g) => "guide-" + g.id === n.go), `${n.t}: no ${n.go}`); });
 });
+
+test("a view that draws its own building says where the camera starts", () => {
+  const mine = views.filter(({ v }) => v.own);
+  assert.ok(mine.length >= 9);
+  for (const { s, v } of mine) { const h = v.own.home; assert.ok(h && isPt(h.target) && near(h.target) && h.dist > 5 && h.dist <= 46 && Number.isFinite(h.az) && Number.isFinite(h.el), `${s.id}--${v.id}`); }
+});

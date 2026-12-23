@@ -63,6 +63,8 @@ export const KIND = {
   attic: { c: 0xe8c48a, n: "Attic air", d: "Outdoor air that came in at the eaves, leaving near the peak and taking heat and moisture with it." },
   leak: { c: 0xffb38a, n: "Warm, moist house air", d: "Warm, damp indoor air slipping into a cold space, where its moisture can freeze or condense." },
   load: { c: 0xffb347, n: "Weight on the structure", d: "The weight of the house and everything on it, on its way down to the ground." },
+  sprinkler: { c: 0xff5f7a, n: "Sprinkler water", d: "Water kept waiting under pressure. A sprinkler head opens only when the heat of a fire reaches it." },
+  steam: { c: 0xe6eef5, n: "Steam", d: "Water boiled into a hot vapour. It rises, fills the room and finds every gap." },
   smoke: { c: 0xa8b0ba, n: "Smoke", d: "Smoke, which rises and spreads along ceilings first." },
   exit: { c: 0x5fe07a, n: "Way out", d: "The way out of the house in an emergency." },
   hail: { c: 0xeaf2fa, n: "Hail" },

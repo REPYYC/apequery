@@ -145,6 +145,7 @@ function createEngine(host, canvas, labelBox) {
   function paintClip() {
     const lv = LEVELS.find((l) => l.id === state.level), planes = [];
     clip = { lo: -99, hi: 99, z: 99 };
+    if (current && current.variant && current.variant.own) { renderer.clippingPlanes = []; return; }
     if (lv && lv.band) {
       // the band is in resting heights; when the floors are apart the storey it selects has risen by its own lift
       const up = explode.value * GAP * levelOf((Math.max(lv.band[0], -3) + Math.min(lv.band[1], 9)) / 2);
@@ -160,8 +161,11 @@ function createEngine(host, canvas, labelBox) {
   // room names and storey tags: quiet words on the drawing, so a viewer knows where in the house they are looking
   const roomBox = document.createElement("div"); roomBox.className = "mdl__labels mdl__rooms"; roomBox.setAttribute("aria-hidden", "true"); host.insertBefore(roomBox, labelBox);
   const rooms = [...ROOMS.map((r) => [...r, "mdl-room"]), ...FLOORS.map((r) => [...r, "mdl-room is-floor"])].map(([text, at, cls]) => { const el = document.createElement("span"); el.className = cls; const b2 = document.createElement("b"); b2.textContent = text; el.appendChild(b2); roomBox.appendChild(el); return { el, at }; });
-  let roomsOn = true;
-  const paintRooms = () => { const s = current && state.step != null ? current.steps[state.step] : null; roomBox.hidden = !roomsOn || !!cmp || !!(s && s.at && (s.dist || 9) < 16); };
+  let roomsOn = true, look = "xray";
+  // a view can draw its own room or building (variant.own): the house, its room names and its floors step aside
+  const own = () => (current && current.variant && current.variant.own) || null;
+  const paintOwn = () => { const o = !!own(); shell.group.visible = !o && look !== "doll"; doll.setOn(!o && look !== "xray"); overlays.forEach((x) => { x.group.visible = !o; }); host.classList.toggle("is-own", o); apartTween = null; explode.value = o ? 0 : state.apart; paintClip(); };
+  const paintRooms = () => { const s = current && state.step != null ? current.steps[state.step] : null; roomBox.hidden = !roomsOn || !!cmp || !!own() || !!(s && s.at && (s.dist || 9) < 16); };
   // ---- naming a pipe by pointing at it: the runs of the view are tested in screen space, so it works with the
   // floors pulled apart and forgives a finger that lands near a thin wire rather than on it
   const tagBox = document.createElement("div"); tagBox.className = "mdl__labels mdl__tapbox"; tagBox.setAttribute("aria-hidden", "true"); host.appendChild(tagBox);
@@ -248,6 +252,7 @@ function createEngine(host, canvas, labelBox) {
     tween = { from, to: goal, t0: performance.now(), ms };
   }
   const homePose = () => {
+    const o = own(); if (o) return { ...o.home, dist: o.home.dist * fit };
     const lv = LEVELS.find((l) => l.id === state.level);
     const t = state.apart;
     if (lv && lv.band) return { target: [0, lift(lv.look), 0], az: HOME.az, el: 0.95, dist: 25 * fit };
@@ -267,7 +272,7 @@ function createEngine(host, canvas, labelBox) {
     current.steps = variant.steps || []; current.variant = variant;
     if (cmp) { dispose(cmp.group); cmp = null; labelBox.hidden = false; }
     scene.add(current.group);
-    shell.setStrength(variant.shell == null ? 1 : variant.shell);
+    shell.setStrength(variant.shell == null ? 1 : variant.shell); paintOwn();
     uniforms.uPick.value = -1; pinned = null; showTag(null); frameState.view = variant.frame == null ? 1 : variant.frame; paintFrame();
     uniforms.uFocus.value = -1; state.step = null; state.glassStep = false; paintGlass();
     if (reduce || quick) { uniforms.uReveal.value = 99; reveal = null; }
@@ -304,7 +309,7 @@ function createEngine(host, canvas, labelBox) {
       const o = build(layer, overlayUniforms, true); o.group.renderOrder = -1;
       // flat colour panels (the thermal layer) are drawn lighter as a background
       o.group.traverse((m) => { if (m.isMesh && m.material && m.material.opacity === 0.5) m.material.opacity = 0.24; });
-      scene.add(o.group); overlays.set(id, o);
+      o.group.visible = !own(); scene.add(o.group); overlays.set(id, o);
     }
   }
 
@@ -429,7 +434,7 @@ function createEngine(host, canvas, labelBox) {
     },
     setSpeed(m) { speedMul = Math.max(0, Math.min(3, m)); },
     // the look: x-ray lines, the solid dollhouse, or both together
-    setLook(look) { doll.setOn(look !== "xray"); shell.group.visible = look !== "doll"; },
+    setLook(v) { look = v; paintOwn(); },
     // the framing detail (studs, joists, trusses, foundation) on or off
     setFrame(on) { frameState.on = !!on; frameState.k = coarse ? 0.8 : 1; paintFrame(); },
     // pick one kind of line out of the view (its id in KIND) and dim the rest; null shows everything again

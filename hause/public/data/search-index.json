@@ -1445,6 +1445,51 @@
   "boost": 1
  },
  {
+  "id": "view-homes-townhouse",
+  "kind": "3D model",
+  "title": "Townhouse",
+  "sub": "Three tall, narrow homes that share their side walls. The one in lime is yours. Inside, it works much like a small…",
+  "href": "model.html#homes--townhouse",
+  "text": "Home types Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-homes-apartment-building",
+  "kind": "3D model",
+  "title": "Apartment building",
+  "sub": "Five floors of homes above a parkade. The lime box is one apartment. Its heat, hot water and fresh air may all be made…",
+  "href": "model.html#homes--apartment-building",
+  "text": "Home types Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-homes-condo",
+  "kind": "3D model",
+  "title": "Inside a condo",
+  "sub": "One home from the building, opened up from above. It has one bedroom, one bathroom and a balcony. You own the space…",
+  "href": "model.html#homes--condo",
+  "text": "Home types Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-homes-bungalow",
+  "kind": "3D model",
+  "title": "Bungalow",
+  "sub": "Everything on one level, over a basement of the same size. There are no bedrooms upstairs to climb to. In return, the…",
+  "href": "model.html#homes--bungalow",
+  "text": "Home types Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-homes-basement-suite",
+  "kind": "3D model",
+  "title": "House with a suite",
+  "sub": "One house, two households. The lime part is a separate home in the basement, with its own door, kitchen and bathroom.…",
+  "href": "model.html#homes--basement-suite",
+  "text": "Home types Overview",
+  "boost": 0
+ },
+ {
   "id": "view-spot-roof",
   "kind": "3D model",
   "title": "On the roof",
@@ -2018,6 +2063,42 @@
   "sub": "An attached garage holds a car, fuel and often a workshop, right beside the rooms people sleep in. The wall, the…",
   "href": "model.html#fire-safety--garage",
   "text": "Fire and CO safety Shell",
+  "boost": 0
+ },
+ {
+  "id": "view-bathroom-whole",
+  "kind": "3D model",
+  "title": "Everything in one room",
+  "sub": "A family bathroom with the tub, the toilet, a double sink and a fan, all drawn at once. It looks like a simple room.…",
+  "href": "model.html#bathroom--whole",
+  "text": "The bathroom Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-bathroom-steam-shower",
+  "kind": "3D model",
+  "title": "Steam shower",
+  "sub": "A shower built like a sealed box. A small boiler in a nearby cabinet fills it with steam at about 45 degrees. Because…",
+  "href": "model.html#bathroom--steam-shower",
+  "text": "The bathroom Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-bathroom-ensuite",
+  "kind": "3D model",
+  "title": "Large ensuite",
+  "sub": "Seven fixtures in one room: a walk-in shower with three outlets, a freestanding tub, two sinks, a wall-hung toilet, a…",
+  "href": "model.html#bathroom--ensuite",
+  "text": "The bathroom Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-bathroom-shower-layers",
+  "kind": "3D model",
+  "title": "Behind the shower tile",
+  "sub": "Tile and grout are not waterproof. They are the raincoat you can see. The layer that keeps your house dry is behind…",
+  "href": "model.html#bathroom--shower-layers",
+  "text": "The bathroom Rooms",
   "boost": 0
  },
  {

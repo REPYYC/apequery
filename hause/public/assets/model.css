@@ -829,3 +829,8 @@ html.mdl-lv-open { overflow: hidden; }
   .mdl-tour img { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .mdl-tour { animation: none; } }
+
+/* a view that draws its own room or building: the controls that belong to the two-storey house step aside */
+.mdl__stage.is-own .mdl-compass, .mdl__stage.is-own [data-st="doll"], .mdl__stage.is-own [data-act="view"], .mdl__stage.is-own #mdlView { display: none; }
+.mdl__stage.is-own :is([data-key="look"], [data-key="roof"], [data-key="siding"], [data-key="weather"]), .mdl__stage.is-own :is(p, h3, b, span, div):has(+ :is([data-key="look"], [data-key="roof"], [data-key="siding"], [data-key="weather"])), .mdl__stage.is-own label:has(#mdlCut) { display: none; }
+.mdl__stage.is-own [data-key="view"], .mdl__stage.is-own p:has(+ [data-key="view"]), .mdl__stage.is-own :is(label[for="mdlTemp"], #mdlTemp, #mdlTempNote) { display: none; }
