@@ -2069,7 +2069,7 @@
   "id": "view-kitchen-whole",
   "kind": "3D model",
   "title": "Everything in one room",
-  "sub": "A full kitchen with a sink, dishwasher, fridge, gas range, hood and island, all drawn at once. No other room brings…",
+  "sub": "A full kitchen with a sink, dishwasher, fridge, gas range, hood and island, all drawn at once. Click the dishwasher,…",
   "href": "model.html#kitchen--whole",
   "text": "The kitchen Rooms",
   "boost": 0
@@ -2108,6 +2108,15 @@
   "sub": "Two machines most people never look into. The fridge does not make cold. It moves heat out of the box and into your…",
   "href": "model.html#kitchen--fridge-dishwasher",
   "text": "The kitchen Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-dishwasher-inside",
+  "kind": "3D model",
+  "title": "Inside and behind",
+  "sub": "A dishwasher is a sealed box that sprays the same few litres of hot, soapy water over and over. It takes in hot water…",
+  "href": "model.html#dishwasher--inside",
+  "text": "Dishwasher Rooms",
   "boost": 0
  },
  {

@@ -77,11 +77,11 @@
 .mdl-facts dd { margin: 0; color: var(--cream); }
 .mdl-steps-head { display: flex; align-items: center; gap: 8px; margin-top: 26px; }
 .mdl-steps-head .mdl-h { margin: 0 auto 0 0; }
-.mdl-play, .mdl-overview { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--cream-2); font: 500 12px/1 var(--mono); letter-spacing: 0.04em; cursor: pointer; }
-.mdl-play { border-color: rgba(var(--accent-rgb), 0.5); color: var(--ember); }
-.mdl-play svg { width: 12px; height: 12px; fill: currentColor; }
+.mdl-play, .mdl-mc__play, .mdl-overview { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--cream-2); font: 500 12px/1 var(--mono); letter-spacing: 0.04em; cursor: pointer; }
+.mdl-play, .mdl-mc__play { border-color: rgba(var(--accent-rgb), 0.5); color: var(--ember); }
+.mdl-play svg, .mdl-mc__play svg { width: 12px; height: 12px; fill: currentColor; }
 .mdl-play[aria-pressed="true"] { background: rgba(var(--accent-rgb), 0.14); }
-.mdl-play:hover, .mdl-overview:hover { color: var(--cream); border-color: var(--cream-3); }
+.mdl-play:hover, .mdl-mc__play:hover, .mdl-overview:hover { color: var(--cream); border-color: var(--cream-3); }
 .mdl-steps { margin-top: 10px; display: grid; gap: 4px; counter-reset: none; }
 .mdl-step button { display: grid; grid-template-columns: 30px 1fr; gap: 10px; width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid transparent; background: none; text-align: left; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; }
 .mdl-step b { font: 500 11.5px/1.6 var(--mono); color: var(--cream-3); letter-spacing: 0.04em; }
@@ -519,7 +519,7 @@
 /* printing: the panel alone, black on white, every step open, a box to tick */
 @media print {
   body.mdl-page { background: #fff !important; }
-  .mdl-page .bar, .mdl__rail, .mdl__stage, .mdl__more, .foot, .mdl-ex, .mdl-pal, .mdl-tour, .skip, .mdl-print, .mdl-play, .mdl-overview, .mdl-cta, .mdl-rel, .swatches { display: none !important; }
+  .mdl-page .bar, .mdl__rail, .mdl__stage, .mdl__more, .foot, .mdl-ex, .mdl-pal, .mdl-tour, .skip, .mdl-print, .mdl-play, .mdl-mc__play, .mdl-overview, .mdl-cta, .mdl-rel, .swatches { display: none !important; }
   .mdl, .mdl__app { display: block !important; height: auto !important; padding: 0 !important; }
   .mdl__panel { position: static !important; overflow: visible !important; height: auto !important; max-height: none !important; border: 0 !important; padding: 0 !important; background: #fff !important; color: #111 !important; }
   .mdl__panel * { color: #111 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; animation: none !important; }
@@ -834,3 +834,72 @@ html.mdl-lv-open { overflow: hidden; }
 .mdl__stage.is-own .mdl-compass, .mdl__stage.is-own [data-st="doll"], .mdl__stage.is-own [data-act="view"], .mdl__stage.is-own #mdlView { display: none; }
 .mdl__stage.is-own :is([data-key="look"], [data-key="roof"], [data-key="siding"], [data-key="weather"]), .mdl__stage.is-own :is(p, h3, b, span, div):has(+ :is([data-key="look"], [data-key="roof"], [data-key="siding"], [data-key="weather"])), .mdl__stage.is-own label:has(#mdlCut) { display: none; }
 .mdl__stage.is-own [data-key="view"], .mdl__stage.is-own p:has(+ [data-key="view"]), .mdl__stage.is-own :is(label[for="mdlTemp"], #mdlTemp, #mdlTempNote) { display: none; }
+
+/* ---------- a machine taken apart (machine.js) ---------- */
+.mdl__stage.is-machine .mdl__stepper { display: none; }
+.mdl__stage.is-machine [data-st="compare"], .mdl__stage.is-machine [data-st="inspect"] { display: none; }
+.mdl-mc { margin-top: 14px; font-size: 15px; line-height: 1.55; color: var(--cream-2); }
+.mdl-mc__tabs { position: sticky; top: -27px; z-index: 3; display: flex; gap: 2px; margin: 0 -4px 16px; padding: 6px 4px; overflow-x: auto; scrollbar-width: none; background: var(--night); border-bottom: 1px solid var(--line); }
+.mdl-mc__tabs button { flex: 1 0 auto; min-height: 40px; padding: 0 11px; border: 0; border-radius: 9px; background: none; color: var(--cream-3); font-size: 13.5px; cursor: pointer; white-space: nowrap; }
+.mdl-mc__tabs button:hover { color: var(--cream); }
+.mdl-mc__tabs button[aria-selected="true"] { background: rgba(var(--accent-rgb), 0.14); color: var(--ember); font-weight: 600; }
+.mdl-mc__big { margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: var(--cream); }
+.mdl-mc__line { display: flex; gap: 3px; margin: 4px 0 12px; }
+.mdl-mc__line button { flex: 1 1 0; min-width: 24px; min-height: 40px; padding: 0; border: 1px solid var(--line-2); border-radius: 7px; background: rgba(var(--cream-rgb), 0.04); color: var(--cream-3); font: 600 12px/1 var(--mono); cursor: pointer; }
+.mdl-mc__line button.is-done { background: rgba(var(--accent-rgb), 0.16); color: var(--cream-2); }
+.mdl-mc__line button[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--on-accent); }
+.mdl-mc__card { padding: 16px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(var(--cream-rgb), 0.035); }
+.mdl-mc__card.is-part { border-color: rgba(var(--accent-rgb), 0.45); }
+.mdl-mc__card h3 { margin: 0 0 6px; font-size: 21px; line-height: 1.2; color: var(--cream); }
+.mdl-mc__card > p { margin: 0 0 12px; }
+.mdl-mc__card .mdl-mc__eye, .mdl-mc__eye { margin: 0 0 6px; font: 500 11px/1.4 var(--mono); letter-spacing: 0.04em; color: var(--cream-3); }
+.mdl-mc__card .mdl-sim__gauges { margin: 0 0 14px; }
+.mdl-mc__card .mdl-sim__g > i > u { background: var(--ember); }
+.mdl-mc__what { font-size: 16px; color: var(--cream); }
+.mdl-mc__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.mdl-mc__chip { min-height: 34px; padding: 6px 11px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--cream-2); font-size: 13px; line-height: 1.25; text-align: left; cursor: pointer; }
+.mdl-mc__chip:hover { border-color: var(--ember); color: var(--ember); }
+.mdl-mc__nav { display: flex; gap: 6px; margin-top: 4px; }
+.mdl-mc__nav button { flex: 1 1 0; min-height: 40px; padding: 6px 8px; border: 1px solid var(--line-2); border-radius: 10px; background: none; color: var(--cream); font-size: 13.5px; cursor: pointer; }
+.mdl-mc__nav button:hover:not(:disabled) { border-color: var(--ember); }
+.mdl-mc__nav button:disabled { opacity: 0.35; cursor: default; }
+.mdl-mc__dl { margin: 0 0 14px; display: grid; gap: 12px; }
+.mdl-mc__dl dt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 2px; font-weight: 600; font-size: 13.5px; color: var(--cream); }
+.mdl-mc__dl dd { margin: 0; }
+.mdl-mc__pull { margin-top: 18px; }
+#mcPull { width: 100%; margin: 4px 0 10px; accent-color: var(--ember); }
+.mdl-mc__list { display: grid; gap: 4px; }
+.mdl-mc__list button { display: grid; gap: 1px; padding: 9px 12px; border: 1px solid transparent; border-radius: 10px; background: rgba(var(--cream-rgb), 0.03); color: var(--cream-3); text-align: left; cursor: pointer; }
+.mdl-mc__list button b { font-size: 14.5px; font-weight: 600; color: var(--cream); }
+.mdl-mc__list button span { font-size: 13px; line-height: 1.4; }
+.mdl-mc__list button:hover, .mdl-mc__list button[aria-pressed="true"] { border-color: rgba(var(--accent-rgb), 0.5); }
+.mdl-var2 { min-height: 38px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--cream-2); font-size: 13.5px; cursor: pointer; }
+.mdl-var2[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--on-accent); font-weight: 600; }
+.mdl-mc__chain { --line-c: #ffc94a; list-style: none; margin: 0 0 14px; padding: 0; }
+.mdl-mc__chain.is-hot { --line-c: #ff5a3c; } .mdl-mc__chain.is-drain { --line-c: #9fb48a; }
+.mdl-mc__chain li { position: relative; }
+.mdl-mc__chain li:not(:last-child)::before { content: ""; position: absolute; left: 22px; top: 34px; bottom: -10px; width: 3px; background: var(--line-c); opacity: 0.55; }
+.mdl-mc__chain li > button:first-child { display: grid; grid-template-columns: 28px 1fr; gap: 12px; width: 100%; padding: 9px; border: 1px solid transparent; border-radius: 10px; background: none; color: inherit; text-align: left; cursor: pointer; }
+.mdl-mc__chain li > button:first-child:hover, .mdl-mc__chain button[aria-pressed="true"] { border-color: rgba(var(--accent-rgb), 0.5) !important; background: rgba(var(--accent-rgb), 0.06) !important; }
+.mdl-mc__chain b { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--line-c); color: #0b0d10; font: 700 12px/1 var(--mono); }
+.mdl-mc__chain strong { display: block; color: var(--cream); font-size: 15px; } .mdl-mc__chain em { font-style: normal; font-size: 14px; line-height: 1.5; }
+.mdl-mc__more { margin: 2px 0 10px 50px; padding: 6px 0; border: 0; background: none; color: var(--ember); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mdl-mc__off { padding: 11px 13px; border-left: 3px solid var(--ember); border-radius: 0 10px 10px 0; background: rgba(var(--cream-rgb), 0.05); color: var(--cream); }
+.mdl-mc__lever { margin-bottom: 20px; }
+.mdl-mc__pc { margin: 10px 0 0; display: grid; gap: 8px; } .mdl-mc__pc div { display: grid; grid-template-columns: 82px 1fr; gap: 8px; } .mdl-mc__pc dt { font-weight: 600; font-size: 13.5px; color: #5fe07a; } .mdl-mc__pc div + div dt { color: #ffc24d; } .mdl-mc__pc dd { margin: 0; font-size: 14px; line-height: 1.5; }
+.mdl-mc__pc.is-bad { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 90, 77, 0.5); background: rgba(255, 90, 77, 0.08); } .mdl-mc__pc.is-bad dt { color: #ff7a6e !important; }
+.mdl-mc__kinds { margin: 0 0 14px; display: grid; gap: 10px; } .mdl-mc__kinds dt { font-weight: 600; color: var(--cream); } .mdl-mc__kinds dd { margin: 0; font-size: 14px; }
+.mdl-mc__faults { display: grid; gap: 6px; margin-bottom: 14px; }
+.mdl-mc__faults > div { border: 1px solid var(--line-2); border-radius: 12px; } .mdl-mc__faults > .is-on { border-color: rgba(var(--accent-rgb), 0.5); } .mdl-mc__faults > .is-now { border-color: rgba(255, 90, 77, 0.6); }
+.mdl-mc__faults > div > button { width: 100%; min-height: 46px; padding: 10px 14px; border: 0; background: none; color: var(--cream); font-size: 15px; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; }
+.mdl-mc__faults > div > div { padding: 0 14px 12px; } .mdl-mc__faults p { margin: 0 0 10px; }
+.mdl-mc__faults ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; } .mdl-mc__faults li span { display: block; font-size: 14px; line-height: 1.5; }
+.mdl-mc__faults li button { padding: 4px 0; border: 0; background: none; color: var(--ember); font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mdl-mc :is(button, input):focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+.mdl-mc .mdl-variants + p { margin-top: 12px; }
+@media (max-width: 1000px) { .mdl-mc__tabs { position: static; gap: 0; } .mdl-mc__tabs button { padding: 0 8px; font-size: 13px; } }
+
+/* a page that hides sideways overflow becomes its own scroller, and then nothing can stay pinned: clip it instead, so the
+   drawing stays in view on a phone while its explanation scrolls under it */
+@supports (overflow: clip) { @media (max-width: 1000px) { body.mdl-page { overflow: visible; overflow-x: clip; } } }
+@media (max-width: 1000px) { .mdl__stage.is-machine .mdl__legend { bottom: 4px; } }

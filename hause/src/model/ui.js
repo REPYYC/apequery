@@ -1,4 +1,5 @@
 import { mountSim } from "./sim.js";
+import { mountMachine } from "./machine.js";
 // The page around the 3D view: the lists of systems and guides, the type switcher, the "how it works" steps, the
 // layers card, search, the legend, the comparison table and the glossary. It is plain DOM built from the catalog,
 // so it reads the same with or without WebGL.
@@ -77,10 +78,14 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     if (engine) kinds = engine.select(variant).kinds;
     paintLegend(kinds);
     if (variant.sim && state.mode === "system") sim.ready(variant); else sim.off();
+    if (variant.machine && state.mode === "system") machine.ready(variant); else machine.off();
   }
   // the colour key is also a filter: point at or tap a colour and everything else in the drawing dims
   const simFor = {}; systems.forEach((s) => s.variants.forEach((x, k) => { if (x.sim) (x.sim.hazards || []).forEach((id) => { simFor[id] = [s.id + (k ? "--" + x.id : ""), x.name]; }); }));
   const sim = mountSim({ engine, panel, stage: $("mdlStage") });
+  const machine = mountMachine({ engine, panel, stage: $("mdlStage"), reduce });
+  // clicking an object in the drawing: inside a machine it explains the part, anywhere else it opens the machine
+  if (engine) engine.onPart((p) => { if (p.go) jump(p.go); else machine.pick(p.id); });
   const say = document.createElement("p"); say.className = "mdl__say"; say.setAttribute("aria-live", "polite"); say.hidden = true; legend.parentNode.insertBefore(say, legend);
   let keyKinds = [], keyPick = null;
   const IDLE = "Tap a colour here, or a pipe in the drawing, to see only that.";
@@ -164,6 +169,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   /* ------------------------------------------------------------------ system mode */
   function setStep(i, fromPlay, follow) {
     if (!fromPlay) stop();
+    if (curV().machine && state.mode === "system") { state.step = null; if (i != null) machine.phase(i); return; }
     state.step = i; paintStepper(); paintSteps(i, fromPlay, follow);
     if (engine) engine.step(i);
   }
@@ -175,6 +181,13 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
         <button type="button" class="mdl-play" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Play</span></button></div>`;
   function renderSystem() {
     const s = cur(), v = curV(), many = s.variants.length > 1;
+    if (v.machine) {
+      panel.innerHTML = `<p class="eyebrow"><span class="code">${pad(state.sys + 1)} / ${pad(systems.length)}</span> ${esc(s.group || "System")}</p>
+        <h2 class="mdl-title"><span class="mdl-ico is-g-${esc((s.group || "overview").toLowerCase())}">${icon(s.icon)}</span>${esc(s.name)}</h2>
+        ${machine.html(v)}
+        <div class="mdl-mores">${list("Looking after it", s.care, "mdl-care")}${list("Questions to ask a pro", s.ask, "mdl-ask")}</div>${cta}`;
+      panel.scrollTop = 0; sim.off(); machine.bind(v); return;
+    }
     panel.innerHTML = `
       <p class="eyebrow"><span class="code">${pad(state.sys + 1)} / ${pad(systems.length)}</span> ${esc(s.group || "System")}</p>
       <h2 class="mdl-title"><span class="mdl-ico is-g-${esc((s.group || "overview").toLowerCase())}">${icon(s.icon)}</span>${esc(s.name)}</h2>
@@ -327,7 +340,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       if (b.dataset.act === "glass") setGlass(on);
     });
     engine.onUser(() => { const b = tools.querySelector('[data-act="spin"]'); if (b) b.setAttribute("aria-pressed", "false"); const h = $("mdlHint"); if (h) h.classList.add("is-gone"); });
-    engine.onLabel((l) => { if (state.mode !== "system") return; const i = engine.stepForLabel(l); if (i >= 0) setStep(i, false, true); });
+    engine.onLabel((l) => { if (l.go) { jump(l.go); return; } if (state.mode !== "system") return; if (l.part) { machine.pick(l.part); return; } const i = engine.stepForLabel(l); if (i >= 0) setStep(i, false, true); });
   }
   if (view && engine) {
     $("mdlLevels").innerHTML = levels.map((l, i) => `<button type="button" data-level="${l.id}" aria-pressed="${i === 0}">${esc(l.name)}</button>`).join("");
@@ -380,6 +393,10 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       v.steps.forEach((st, ki) => index.push({ kind: "Step", title: st.t, sub: s.name + (s.variants.length > 1 ? " · " + v.name : ""), text: st.t + " " + st.d, run: () => { go(si, vi); setStep(ki, false, true); } }));
     });
   });
+  systems.forEach((s, si) => s.variants.forEach((v, vi) => { const m = v.machine; if (!m) return;
+    Object.entries(m.parts).forEach(([id, p]) => index.push({ kind: "Part", title: p.name, sub: s.name + " · " + p.what, text: p.name + " " + p.what + " " + p.how + " " + p.fails, run: () => { go(si, vi); machine.pick(id); } }));
+    m.faults.forEach((f, k) => index.push({ kind: "Problem", title: f.t, sub: s.name + " · " + f.d, text: s.name + " " + f.t + " " + f.d, run: () => { go(si, vi); machine.fault(k); } }));
+  }));
   hazards.forEach((h, i) => index.push({ kind: "Hazard", title: h.name, sub: h.blurb, text: h.name + " " + h.blurb + " " + h.signs.join(" "), run: () => openHazard(i) }));
   glossary.forEach((t) => index.push({ kind: "Term", title: t.term, sub: t.text, text: t.term + " " + t.text, run: () => jump(t.go) }));
   index.forEach((x) => { x.lt = x.title.toLowerCase(); x.lx = x.text.toLowerCase(); });
@@ -399,7 +416,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!words.length) { hits = index.filter((x) => x.kind === "Guide").slice(0, 5).concat(index.filter((x) => x.kind === "Hazard").slice(0, 4), index.filter((x) => x.kind === "System").slice(1, 4), index.filter((x) => x.kind === "Lesson").slice(0, 3)); }
     else {
-      const rank = { Guide: 3, System: 4, Type: 3, Step: 1, Term: 2, Hazard: 4, Lesson: 5 }, seen = new Set();
+      const rank = { Guide: 3, System: 4, Type: 3, Step: 1, Term: 2, Hazard: 4, Lesson: 5, Part: 4, Problem: 5 }, seen = new Set();
       const score = (x, needAll) => {
         let s = 0, matched = 0;
         for (const w of words) {
@@ -517,5 +534,5 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   }
   // tab counts in the rail head
   document.querySelectorAll("#mdlTabs button").forEach((b) => { const n = { systems: systems.length, guides: guides.length, hazards: hazards.length }[b.dataset.tab]; if (n && !b.querySelector("em")) b.insertAdjacentHTML("beforeend", `<em>${n}</em>`); });
-  return { sim, paintLegend, go, jumpTo, addSearch, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
+  return { sim, machine, paintLegend, go, jumpTo, addSearch, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
 }

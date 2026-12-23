@@ -13,7 +13,7 @@ const isPt = (p) => Array.isArray(p) && p.length === 3 && p.every((n) => typeof 
 const near = (p) => Math.abs(p[0]) < 40 && Math.abs(p[2]) < 40 && p[1] > -12 && p[1] < 30;
 
 function record(v) {
-  const calls = [], bad = [];
+  const calls = [], bad = [], parts = new Map();
   const pt = (what, p) => { if (!isPt(p)) bad.push(`${what}: not a point ${JSON.stringify(p)}`); else if (!near(p)) bad.push(`${what}: far from the house ${JSON.stringify(p)}`); };
   const kind = (what, k) => { if (!KIND[k]) bad.push(`${what}: unknown kind ${k}`); };
   const st = (what, o) => { const s = o && typeof o.st === "number" ? o.st : 0; if (s < 0 || s >= Math.max(1, v.steps.length)) bad.push(`${what}: stage ${s} is past the last step`); };
@@ -21,6 +21,7 @@ function record(v) {
     get(_, name) {
       return (...a) => {
         calls.push(name);
+        if (name === "part") { if (parts.has(a[0])) bad.push("part drawn twice: " + a[0]); parts.set(a[0], a[2] || {}); if (typeof a[1] !== "function") bad.push("part: nothing to draw"); else a[1](); return {}; }
         if (name === "pipe" || name === "duct" || name === "wire") { kind(name, a[0]); if (!Array.isArray(a[1]) || a[1].length < 2) bad.push(`${name}: needs two points or more`); else a[1].forEach((p) => pt(name, p)); st(name, a[2]); }
         else if (name === "emit") { kind(name, a[0]); pt(name, a[1].at); if (a[1].dir) { if (!isPt(a[1].dir)) bad.push("emit: bad dir"); } st(name, a[1]); }
         else if (name === "box" || name === "glow") { pt(name, a[0]); if (!isPt(a[1]) || a[1].some((n) => n <= 0)) bad.push(`${name}: bad size ${JSON.stringify(a[1])}`); }
@@ -33,7 +34,7 @@ function record(v) {
       };
     }
   });
-  return { b, calls, bad };
+  return { b, calls, bad, parts };
 }
 
 const views = SYSTEMS.flatMap((s) => s.variants.map((v) => ({ s, v })));
@@ -135,4 +136,31 @@ test("a view that draws its own building says where the camera starts", () => {
   const mine = views.filter(({ v }) => v.own);
   assert.ok(mine.length >= 9);
   for (const { s, v } of mine) { const h = v.own.home; assert.ok(h && isPt(h.target) && near(h.target) && h.dist > 5 && h.dist <= 46 && Number.isFinite(h.az) && Number.isFinite(h.el), `${s.id}--${v.id}`); }
+});
+
+test("a machine taken apart: every part is drawn, and every link in the panel leads to one", () => {
+  for (const s of SYSTEMS) for (const v of s.variants) {
+    const m = v.machine; if (!m) continue;
+    const known = (where, id) => assert.ok(m.parts[id], `${v.id}: ${where} points at ${id}, which is not a part`);
+    for (const p of m.phases) { p.on.forEach((id) => known("phase " + p.id, id)); assert.ok(p.min[1] > p.min[0]); }
+    for (const h of m.hooks) { h.chain.forEach((c) => known("hook-up " + h.id, c[0])); assert.ok(m.cam[h.id], `${h.id} has a camera`); }
+    for (const l of m.setups) l.opts.forEach((o) => o.focus.forEach((id) => known("set-up " + o.id, id)));
+    for (const f of m.faults) f.c.forEach((c) => { known("problem " + f.t, c[0]); assert.ok(["you", "pro"].includes(c[2])); });
+    const groups = new Set(m.groups.map((g) => g[0]));
+    for (const [id, p] of Object.entries(m.parts)) { assert.ok(groups.has(p.g), id); for (const k of ["name", "what", "how", "fails", "check", "who"]) assert.ok(p[k], `${id} has no ${k}`); }
+    // draw every stage, every tab and every set-up
+    const before = JSON.stringify(m.state), drawn = new Set();
+    const go = (what) => { const r = record(v); v.build(r.b); assert.deepEqual(r.bad, [], what); r.parts.forEach((_, id) => { known("the drawing", id); drawn.add(id); }); return r; };
+    m.phases.forEach((_, i) => { m.state.tab = "run"; m.state.phase = i; go("phase " + i); });
+    for (const t of ["parts", "hook", "setups", "faults"]) { m.state.tab = t; go(t); }
+    for (const l of m.setups) for (const o of l.opts) { m.state.setup[l.id] = o.id; const r = go(o.id); o.focus.forEach((id) => assert.ok(r.parts.has(id), `${o.id} does not draw ${id}`)); m.state.setup[l.id] = l.opts[0].id; }
+    Object.assign(m.state, JSON.parse(before));
+    assert.deepEqual(Object.keys(m.parts).filter((id) => !drawn.has(id)), [], "parts that are never drawn");
+  }
+});
+
+test("a click on an object in a room opens a view that exists", () => {
+  const all = new Set(SYSTEMS.flatMap((s) => [s.id, ...s.variants.map((v) => s.id + "--" + v.id)])); let n = 0;
+  for (const s of SYSTEMS) for (const v of s.variants) { const r = record(v); v.build(r.b); r.parts.forEach((o) => { if (o.go) { n++; assert.ok(all.has(o.go), `${v.id}: ${o.go}`); } }); }
+  assert.ok(n >= 5);
 });
