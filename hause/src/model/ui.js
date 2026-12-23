@@ -184,7 +184,8 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     if (v.machine) {
       panel.innerHTML = `<p class="eyebrow"><span class="code">${pad(state.sys + 1)} / ${pad(systems.length)}</span> ${esc(s.group || "System")}</p>
         <h2 class="mdl-title"><span class="mdl-ico is-g-${esc((s.group || "overview").toLowerCase())}">${icon(s.icon)}</span>${esc(s.name)}</h2>
-        ${machine.html(v)}
+        ${many ? `<div class="mdl-variants mdl-mc__kin" role="group" aria-label="${esc(s.pick || "Type")}">${s.variants.map((x, i) => `<button type="button" class="mdl-var" data-i="${i}" aria-pressed="${i === state.variant}">${esc(x.name)}</button>`).join("")}</div>` : ""}
+        ${machine.html(v, s.variants)}
         <div class="mdl-mores">${list("Looking after it", s.care, "mdl-care")}${list("Questions to ask a pro", s.ask, "mdl-ask")}</div>${cta}`;
       panel.scrollTop = 0; sim.off(); machine.bind(v); return;
     }
@@ -394,8 +395,8 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     });
   });
   systems.forEach((s, si) => s.variants.forEach((v, vi) => { const m = v.machine; if (!m) return;
-    Object.entries(m.parts).forEach(([id, p]) => index.push({ kind: "Part", title: p.name, sub: s.name + " · " + p.what, text: p.name + " " + p.what + " " + p.how + " " + p.fails, run: () => { go(si, vi); machine.pick(id); } }));
-    m.faults.forEach((f, k) => index.push({ kind: "Problem", title: f.t, sub: s.name + " · " + f.d, text: s.name + " " + f.t + " " + f.d, run: () => { go(si, vi); machine.fault(k); } }));
+    Object.entries(m.parts).forEach(([id, p]) => index.push({ kind: "Part", title: p.name, sub: (s.variants.length > 1 ? v.name + " " + s.name.toLowerCase() : s.name) + " · " + p.what, text: p.name + " " + p.what + " " + p.how + " " + p.fails, run: () => { go(si, vi); machine.pick(id); } }));
+    m.faults.forEach((f, k) => index.push({ kind: "Problem", title: f.t, sub: (s.variants.length > 1 ? v.name + " " + s.name.toLowerCase() : s.name) + " · " + f.d, text: v.name + " " + s.name + " " + f.t + " " + f.d, run: () => { go(si, vi); machine.fault(k); } }));
   }));
   hazards.forEach((h, i) => index.push({ kind: "Hazard", title: h.name, sub: h.blurb, text: h.name + " " + h.blurb + " " + h.signs.join(" "), run: () => openHazard(i) }));
   glossary.forEach((t) => index.push({ kind: "Term", title: t.term, sub: t.text, text: t.term + " " + t.text, run: () => jump(t.go) }));

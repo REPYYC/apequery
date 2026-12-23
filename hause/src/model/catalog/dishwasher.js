@@ -61,7 +61,7 @@ const hooks = [
     chain: [["breaker", "Starts at the panel", "A breaker of its own. Nothing else heavy should be on this circuit."], ["outlet", "Goes to the sink cabinet", "The cable runs inside the wall to an outlet beside the machine, where you can reach the plug."], ["cord", "Passes through the cabinet side", "The cord goes through a smooth hole and lies under the machine."], ["jbox", "Joins at the front", "Black to black, white to white, and ground to the metal case. The kick plate covers it."], ["board", "Reaches the control board", "The board hands out power to the valve, the pumps and the heater."]],
     off: "To make it safe: turn off the breaker, then press start to be sure that nothing happens. Pulling the plug works too.",
     rules: ["It should not share a circuit with the fridge or the counter outlets", "An outlet close to a sink normally needs shock protection", "In most places, new wiring needs a permit"] },
-  { id: "water", name: "Water in", kind: "hot", lead: "A thin branch off the hot pipe under the sink. Hot water in means less work for the heater.",
+  { id: "water", name: "Water in", kind: "hot", pick: (s) => s.setup.water, lead: "A thin branch off the hot pipe under the sink. Hot water in means less work for the heater.",
     chain: [["shutoff", "Starts at the shut-off", "Under the sink, on the hot side. Turn this to stop the water to the machine."], ["supply", "Runs along the hose", "Braided steel, behind or beside the machine, with no sharp bends."], ["valve", "Waits at the inlet valve", "At the front corner, behind the kick plate. The water stops here until the board opens it."], ["tub", "Falls into the tub", "It enters through the side wall, above the water line, so it cannot be sucked back."]],
     off: "To stop the water: turn the shut-off under the sink clockwise. If it is stuck, use the main valve for the house.",
     rules: ["Aim for about 49 °C at the kitchen tap", "Run the tap hot before you press start, so the first fill is not cold", "Use a new hose with a new machine"] },
@@ -72,12 +72,12 @@ const hooks = [
 ];
 
 const setups = [
-  { id: "drain", name: "How it drains", opts: [
+  { id: "drain", pick: "drain", name: "How it drains", opts: [
     { id: "loop", n: "Sink pipe, high loop", good: "Simple and common. No holes in the counter.", watch: "The loop has to stay up. Check that the hose is still clipped under the counter.", focus: ["hose", "tail"] },
     { id: "disposer", n: "Into a disposer", good: "Tidy, with one connection. Food bits get ground up on the way out.", watch: "The plug inside the disposer inlet must be knocked out first. Run the disposer before each load.", focus: ["hose", "disposer"] },
     { id: "airgap", n: "Air gap on the counter", good: "The surest way to keep dirty water out. Some places require it.", watch: "Needs a hole in the counter or sink. If it spits water, the hose below is blocked.", focus: ["hose", "airgap"] },
     { id: "low", n: "No loop (wrong)", bad: true, good: "Nothing. This is a mistake you may find in an older or home-made job.", watch: "The hose lies low, so a full or blocked sink runs back into the tub. Dishes come out smelly, and there is water in the bottom. The fix is to lift the hose and clip it up high.", focus: ["hose", "tail"] }] },
-  { id: "power", name: "How it is powered", opts: [
+  { id: "power", cam: "power", name: "How it is powered", opts: [
     { id: "plug", n: "Cord and plug", good: "You can unplug it yourself, so repairs and swaps are easy.", watch: "The outlet belongs in the cabinet beside it, not behind it.", focus: ["outlet", "cord"] },
     { id: "hard", n: "Wired in", good: "Common in older homes. No plug to work loose.", watch: "There is no plug to pull. The breaker is the only way to turn it off, so label it. Swapping the machine means working on house wires.", focus: ["cord", "jbox"] }] },
   { id: "water", name: "Which water it gets", opts: [
@@ -101,6 +101,10 @@ const faults = [
 const M = {
   big: "A dishwasher is a sealed box that sprays the same few litres of hot, soapy water over and over. It takes in hot water at the front corner, heats it more, throws it around with a pump, then pumps it out through your sink drain. It fills and drains several times in one load.",
   facts: [["Water", "About 12 litres a load"], ["Power", "Mostly for heating water"], ["Time", "About 2 hours"], ["Often lasts", "Around 10 years"]],
+  title: "One load, start to finish", gauges: [["Water in the tub", "L", 5, " L"], ["Temperature", "C", 75, " °C"], ["Power", "W", 1400, " W"]],
+  note: "A typical normal cycle of about 2 hours, with round numbers. Yours will differ. The door is drawn open so that you can see in. A real one stops when the door opens.",
+  hookLead: "Three things connect it to your house. Most of it is hidden behind the machine and in the cabinet next door.",
+  faultNote: "Before you reach inside: turn off the breaker, and close the shut-off valve if you are working on a hose.",
   groups: [["in", "Inside the tub"], ["under", "Under the tub"], ["door", "In the door"], ["behind", "Behind and beside it"]],
   parts, phases, hooks, setups, kinds, faults,
   cam: { run: { at: [-0.2, 2.3, 1.3], dist: 12.5, az: 0.5, el: 0.27 }, parts: { at: [-1.2, 2.5, 0.9], dist: 15.9, az: 0.5, el: 0.3 }, power: { at: [-3.2, 3.3, 0], dist: 15.9, az: 0.42, el: 0.2 }, water: { at: [-1.6, 2.0, 0.2], dist: 12.5, az: 0.42, el: 0.22 }, drain: { at: [-1.6, 2.2, 0.2], dist: 12.5, az: 0.42, el: 0.22 }, setups: { at: [-1.9, 2.5, 0], dist: 13, az: 0.42, el: 0.22 }, faults: { at: [-1.2, 2.5, 0.9], dist: 15.9, az: 0.5, el: 0.3 } },

@@ -2120,6 +2120,42 @@
   "boost": 0
  },
  {
+  "id": "view-range-electric",
+  "kind": "3D model",
+  "title": "Electric",
+  "sub": "An electric range is a set of big, simple heaters. Power goes through a metal ribbon that glows, the glow heats the…",
+  "href": "model.html#range--electric",
+  "text": "Range Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-range-induction",
+  "kind": "3D model",
+  "title": "Induction",
+  "sub": "An induction range heats the pan, not the top. Copper coils under the glass make a fast-changing magnetic field, and…",
+  "href": "model.html#range--induction",
+  "text": "Range Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-range-gas",
+  "kind": "3D model",
+  "title": "Gas",
+  "sub": "A gas range mixes gas with air and burns it, right where you need it. Up top, a spark lights the flame. In the oven, a…",
+  "href": "model.html#range--gas",
+  "text": "Range Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-hood-inside",
+  "kind": "3D model",
+  "title": "Inside and out",
+  "sub": "A range hood is a wide mouth, a grease filter and a fan. It catches what rises from the pan and pushes it out of the…",
+  "href": "model.html#hood--inside",
+  "text": "Range hood Rooms",
+  "boost": 0
+ },
+ {
   "id": "view-bathroom-whole",
   "kind": "3D model",
   "title": "Everything in one room",

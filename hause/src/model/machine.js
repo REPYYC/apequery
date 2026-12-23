@@ -15,17 +15,17 @@ export function mountMachine({ engine, panel, stage, reduce }) {
   /* ---- what is shown for each way in */
   const time = (m) => (m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0"));
   function runTab() {
-    const P = M().phases, i = S().phase, p = P[i], end = P[P.length - 1].min[1];
+    const P = M().phases, i = S().phase, p = P[i];
     const bar = (n, val, max, unit) => `<div class="mdl-sim__g"><span>${n}</span><b>${val}${unit}</b><i><u style="width:${Math.max(1.5, Math.min(100, val / max * 100)).toFixed(1)}%"></u></i></div>`;
     return `<p class="mdl-mc__big">${esc(M().big)}</p>
       <dl class="mdl-facts">${M().facts.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
-      <div class="mdl-steps-head"><h3 class="mdl-h">One load, start to finish</h3><button type="button" class="mdl-mc__play" data-mc="play" aria-pressed="${!!timer}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${timer ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M7 5v14l12-7z"}"/></svg><span>${timer ? "Pause" : "Play"}</span></button></div>
-      <div class="mdl-mc__line" role="group" aria-label="Stages of the cycle">${P.map((x, k) => `<button type="button" data-ph="${k}" aria-pressed="${k === i}" aria-label="${esc(x.t)}" title="${esc(x.t)}" class="${k < i ? "is-done" : ""}" style="flex-grow:${Math.max(9, x.min[1] - x.min[0])}">${k + 1}</button>`).join("")}</div>
+      <div class="mdl-steps-head"><h3 class="mdl-h">${esc(M().title)}</h3><button type="button" class="mdl-mc__play" data-mc="play" aria-pressed="${!!timer}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${timer ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M7 5v14l12-7z"}"/></svg><span>${timer ? "Pause" : "Play"}</span></button></div>
+      <div class="mdl-mc__line" role="group" aria-label="Stages">${P.map((x, k) => `<button type="button" data-ph="${k}" aria-pressed="${k === i}" aria-label="${esc(x.t)}" title="${esc(x.t)}" class="${k < i ? "is-done" : ""}" style="flex-grow:${Math.max(9, x.min[1] - x.min[0])}">${k + 1}</button>`).join("")}</div>
       <div class="mdl-mc__card" aria-live="polite"><p class="mdl-mc__eye">Stage ${i + 1} of ${P.length} · ${time(p.min[0])} to ${time(p.min[1])}</p><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
-        <div class="mdl-sim__gauges">${bar("Water in the tub", p.L, 5, " L")}${bar("Temperature", p.C, 75, " °C")}${bar("Power", p.W, 1400, " W")}</div>
+        <div class="mdl-sim__gauges">${M().gauges.map(([n, k, max, unit]) => bar(esc(n), p[k], max, unit)).join("")}</div>
         <p class="mdl-mc__eye">Working now. Tap one to see it</p><div class="mdl-mc__chips">${p.on.map((x) => partBtn(x)).join("")}</div>
         <div class="mdl-mc__nav"><button type="button" data-ph="${i - 1}"${i ? "" : " disabled"}>Back</button><button type="button" data-ph="${i + 1}"${i < P.length - 1 ? "" : " disabled"}>Next${i < P.length - 1 ? ": " + esc(P[i + 1].t.toLowerCase()) : ""}</button></div></div>
-      <p class="small">A typical normal cycle of about ${time(end)}, with round numbers. Yours will differ. The door is drawn open so that you can see in. A real one stops when the door opens.</p>`;
+      <p class="small">${esc(M().note)}</p>`;
   }
   function partCard(id) {
     const p = M().parts[id], all = shown(), k = all.indexOf(id), P = M().phases.filter((x) => x.on.includes(id));
@@ -46,7 +46,7 @@ export function mountMachine({ engine, panel, stage, reduce }) {
   }
   function hookTab() {
     const h = M().hooks[hook];
-    return `<p class="mdl-mc__big">Three things connect it to your house. Most of it is hidden behind the machine and in the cabinet next door.</p>
+    return `<p class="mdl-mc__big">${esc(M().hookLead)}</p>
       <div class="mdl-variants" role="group" aria-label="Connection">${M().hooks.map((x, k) => `<button type="button" class="mdl-var2" data-hk="${k}" aria-pressed="${k === hook}">${esc(x.name)}</button>`).join("")}</div>
       <p>${esc(h.lead)}</p><h3 class="mdl-h">Follow it from end to end</h3>
       <ol class="mdl-mc__chain is-${h.kind}">${h.chain.map(([id, t, d], k) => `<li><button type="button" data-lk="${k}" aria-pressed="${k === link}"><b>${k + 1}</b><span><strong>${esc(t)}</strong><em>${esc(d)}</em></span></button>${k === link ? `<button type="button" class="mdl-mc__more" data-mp="${id}">More about this part: ${esc(name(id).toLowerCase())}</button>` : ""}</li>`).join("")}</ol>
@@ -62,21 +62,22 @@ export function mountMachine({ engine, panel, stage, reduce }) {
   function faultTab() {
     return `<p class="mdl-mc__big">Start from what you see. Each one lights up the likely causes in the drawing, in the order to check them.</p>
       <div class="mdl-mc__faults">${M().faults.map((f, k) => `<div class="${k === fault ? "is-on" : ""}${f.now ? " is-now" : ""}"><button type="button" data-f="${k}" aria-expanded="${k === fault}">${esc(f.t)}</button>${k === fault ? `<div><p>${esc(f.d)}</p><ol>${f.c.map(([id, d, who]) => `<li><button type="button" data-mp="${id}">${esc(name(id))}</button> <i class="mdl-tag mdl-tag--${who === "you" ? "check" : "pro"}">${WHO[who]}</i><span>${esc(d)}</span></li>`).join("")}</ol></div>` : ""}</div>`).join("")}</div>
-      <p class="small">Before you reach inside: turn off the breaker, and close the shut-off valve if you are working on a hose.</p>`;
+      <p class="small">${esc(M().faultNote)}</p>`;
   }
   const BODY = { run: runTab, parts: partsTab, hook: hookTab, setups: setupTab, faults: faultTab };
   const inner = () => `<div class="mdl-mc__tabs" role="tablist" aria-label="Ways to look at it">${TABS.map(([id, n]) => `<button type="button" role="tab" data-mt="${id}" aria-selected="${id === S().tab}">${n}</button>`).join("")}</div><div class="mdl-mc__body">${BODY[S().tab]()}</div>`;
-  function html(nv) { if (nv !== v) { stop(); v = nv; reset(); } return `<div class="mdl-mc">${inner()}</div>`; }
+  // changing to a sister machine keeps you on the same tab, so the two can be compared
+  function html(nv, sisters = []) { if (nv !== v) { const tab = v && sisters.includes(v) ? S().tab : "run"; stop(); v = nv; reset(); S().tab = tab; } return `<div class="mdl-mc">${inner()}</div>`; }
   function reset() { part = link = fault = lever = null; hook = 0; apart = 0; const m = v.machine; Object.assign(m.state, { tab: "run", phase: 0 }); m.setups.forEach((l) => { m.state.setup[l.id] = l.opts[0].id; }); }
 
   /* ---- the drawing follows */
   function camera() {
     if (!engine || !live) return;
     const c = M().cam, t = S().tab, fly = (k) => engine.look(c[k]);
-    if (t === "run") { engine.focusParts(null); engine.pull(0); fly("run"); }
+    if (t === "run") { engine.focusParts(null); engine.pull(0); fly(M().phases[S().phase].cam || "run"); }
     else if (t === "parts") { engine.pull(apart); if (part) engine.focusParts([part], { view: M().parts[part].view }); else { engine.focusParts(null); fly("parts"); } }
-    else if (t === "hook") { const h = M().hooks[hook]; engine.pull(0); if (link != null) { const id = h.chain[link][0]; engine.focusParts([id], { view: M().parts[id].view }); } else { engine.focusParts(h.chain.map((x) => x[0]), { still: true }); engine.pick(h.kind === "hot" ? S().setup.water : h.kind); fly(h.id); } }
-    else if (t === "setups") { engine.pull(0); if (lever) { const l = M().setups.find((x) => x.id === lever); engine.focusParts(l.opts.find((o) => o.id === S().setup[lever]).focus, { still: true }); if (lever === "drain") engine.pick("drain"); fly(lever === "power" ? "power" : "setups"); } else { engine.focusParts(null); fly("setups"); } }
+    else if (t === "hook") { const h = M().hooks[hook]; engine.pull(0); if (link != null) { const id = h.chain[link][0]; engine.focusParts([id], { view: M().parts[id].view }); } else { engine.focusParts(h.chain.map((x) => x[0]), { still: true }); { const k = h.pick ? h.pick(S()) : h.kind; if (k) engine.pick(k); } fly(h.id); } }
+    else if (t === "setups") { engine.pull(0); if (lever) { const l = M().setups.find((x) => x.id === lever); engine.focusParts(l.opts.find((o) => o.id === S().setup[lever]).focus, { still: true }); if (l.pick) engine.pick(l.pick); fly(l.cam || "setups"); } else { engine.focusParts(null); fly("setups"); } }
     else { engine.pull(0); if (fault != null) engine.focusParts(M().faults[fault].c.map((x) => x[0]), { still: true }); else engine.focusParts(null); fly("faults"); }
   }
   function draw({ build = false, to = null } = {}) {
@@ -94,7 +95,7 @@ export function mountMachine({ engine, panel, stage, reduce }) {
   function $css(n) { return parseFloat(getComputedStyle(document.querySelector(".mdl-page") || document.body).getPropertyValue(n)) || 0; }
   function paintHud() {
     hud.hidden = !live || S().tab !== "run"; if (hud.hidden) return;
-    const p = M().phases[S().phase]; hud.innerHTML = `<b>${esc(time(p.min[0]))}</b><span>${S().phase + 1}. ${esc(p.t)} <em>${p.L} L · ${p.C} °C</em></span>`;
+    const p = M().phases[S().phase]; hud.innerHTML = `<b>${esc(time(p.min[0]))}</b><span>${S().phase + 1}. ${esc(p.t)} <em>${M().gauges.slice(0, 2).map(([n, k, , unit]) => `${M().hud ? esc(n) + " " : ""}${p[k]}${unit}`).join(" · ")}</em></span>`;
   }
 
   /* ---- moving around */

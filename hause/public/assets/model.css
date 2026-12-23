@@ -903,3 +903,4 @@ html.mdl-lv-open { overflow: hidden; }
    drawing stays in view on a phone while its explanation scrolls under it */
 @supports (overflow: clip) { @media (max-width: 1000px) { body.mdl-page { overflow: visible; overflow-x: clip; } } }
 @media (max-width: 1000px) { .mdl__stage.is-machine .mdl__legend { bottom: 4px; } }
+.mdl-mc__kin { margin-top: 14px; }

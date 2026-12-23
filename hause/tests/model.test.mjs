@@ -146,11 +146,13 @@ test("a machine taken apart: every part is drawn, and every link in the panel le
     for (const h of m.hooks) { h.chain.forEach((c) => known("hook-up " + h.id, c[0])); assert.ok(m.cam[h.id], `${h.id} has a camera`); }
     for (const l of m.setups) l.opts.forEach((o) => o.focus.forEach((id) => known("set-up " + o.id, id)));
     for (const f of m.faults) f.c.forEach((c) => { known("problem " + f.t, c[0]); assert.ok(["you", "pro"].includes(c[2])); });
+    for (const k of ["title", "note", "hookLead", "faultNote", "big"]) assert.ok(m[k], `${v.id} has no ${k}`);
+    for (const p of m.phases) for (const g of m.gauges) assert.equal(typeof p[g[1]], "number", `${v.id} ${p.id} ${g[0]}`);
     const groups = new Set(m.groups.map((g) => g[0]));
     for (const [id, p] of Object.entries(m.parts)) { assert.ok(groups.has(p.g), id); for (const k of ["name", "what", "how", "fails", "check", "who"]) assert.ok(p[k], `${id} has no ${k}`); }
     // draw every stage, every tab and every set-up
     const before = JSON.stringify(m.state), drawn = new Set();
-    const go = (what) => { const r = record(v); v.build(r.b); assert.deepEqual(r.bad, [], what); r.parts.forEach((_, id) => { known("the drawing", id); drawn.add(id); }); return r; };
+    const go = (what) => { const r = record(v); v.build(r.b); assert.deepEqual(r.bad, [], what); r.parts.forEach((o, id) => { if (o.go) return; known("the drawing", id); drawn.add(id); }); return r; };
     m.phases.forEach((_, i) => { m.state.tab = "run"; m.state.phase = i; go("phase " + i); });
     for (const t of ["parts", "hook", "setups", "faults"]) { m.state.tab = t; go(t); }
     for (const l of m.setups) for (const o of l.opts) { m.state.setup[l.id] = o.id; const r = go(o.id); o.focus.forEach((id) => assert.ok(r.parts.has(id), `${o.id} does not draw ${id}`)); m.state.setup[l.id] = l.opts[0].id; }
