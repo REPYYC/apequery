@@ -3,13 +3,9 @@
 // build(b) draws the house as it is at the current frame (sim.cur); paint(frame, dyn) moves the see-through slabs.
 // The numbers are illustrative. They are chosen to show how the parts affect each other, not to predict a real house.
 import { AT, X0, X1, Z0, Z1, YB, Y1, Y2, Y3, roofY, cabinet, tankBody, waterLines } from "./common.js";
+import { defaults, num, hour12, mix, W, D } from "./sim-kit.js";
 
-const defaults = (levers) => Object.fromEntries(levers.map((l) => [l.id, l.def]));
-const num = (n) => Math.round(n).toLocaleString("en-CA");
-const hour12 = (h) => { const m = Math.round(h * 60), hh = Math.floor(m / 60) % 24, mm = m % 60, ap = hh < 12 ? "am" : "pm"; return ((hh + 11) % 12) + 1 + ":" + String(mm).padStart(2, "0") + " " + ap; };
-const mix = (a, b, t) => { const k = Math.max(0, Math.min(1, t)), ch = (s) => Math.round(((a >> s) & 255) + (((b >> s) & 255) - ((a >> s) & 255)) * k); return (ch(16) << 16) | (ch(8) << 8) | ch(0); };
 const FLOORS = [["basement", YB], ["main", Y1], ["upper", Y2]];
-const W = X1 - X0 - 0.1, D = Z1 - Z0 - 0.1;
 
 /* ------------------------------------------------------------------ a storm against the basement */
 const PIT = [4.4, YB, 0.6], DRAIN = [1.5, YB, 1.5];

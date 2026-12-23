@@ -1517,6 +1517,42 @@
   "boost": 0
  },
  {
+  "id": "view-whatif-burst-line",
+  "kind": "3D model",
+  "title": "A water line lets go upstairs",
+  "sub": "An ordinary weekday. At nine in the morning, the thin line behind an upstairs toilet splits. Set up the day, then run…",
+  "href": "model.html#whatif--burst-line",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-whatif-gas-leak",
+  "kind": "3D model",
+  "title": "A gas leak at night",
+  "sub": "Everyone is asleep. Behind the kitchen stove, an old fitting starts to leak. Choose what happens next, then run it and…",
+  "href": "model.html#whatif--gas-leak",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-whatif-heater-cord",
+  "kind": "3D model",
+  "title": "A heater on a thin cord",
+  "sub": "A cold bedroom and a small electric heater. It is the hungriest thing most people ever plug in. Set up the outlet,…",
+  "href": "model.html#whatif--heater-cord",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-whatif-radon",
+  "kind": "3D model",
+  "title": "Two years with radon",
+  "sub": "Most of the dangers here happen in minutes. This one takes years and gives no sign. Set up the house, then run two…",
+  "href": "model.html#whatif--radon",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
   "id": "view-heating-furnace-mid",
   "kind": "3D model",
   "title": "Gas furnace · mid-efficiency",

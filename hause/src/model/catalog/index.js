@@ -16,6 +16,7 @@ import { LUXURY } from "./luxury.js";
 import { SPOT } from "./spot.js";
 import { WHATIF } from "./whatif.js";
 import "./whatif-more.js";
+import "./whatif-home.js";
 import { heatMap } from "./envelope.js";
 export { HAZARDS, HAZARD_RISKS } from "./hazards.js";
 import { HAZARDS } from "./hazards.js";
