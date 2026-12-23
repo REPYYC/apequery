@@ -1490,6 +1490,33 @@
   "boost": 0
  },
  {
+  "id": "view-whatif-ice-dam",
+  "kind": "3D model",
+  "title": "An ice dam over a cold week",
+  "sub": "A week of cold weather with snow on the roof. Set up the attic, then run the week and watch the eaves. An ice dam is…",
+  "href": "model.html#whatif--ice-dam",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-whatif-dryer",
+  "kind": "3D model",
+  "title": "A dryer that runs hot",
+  "sub": "One load of laundry, one hour. A dryer is a heater with a fan. Choke the air and the heat has nowhere to go. Set up…",
+  "href": "model.html#whatif--dryer",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-whatif-pan-fire",
+  "kind": "3D model",
+  "title": "A pan fire, family asleep",
+  "sub": "It is late. A pan of oil has been left on a hot burner and the family is asleep upstairs. You have eight minutes.…",
+  "href": "model.html#whatif--pan-fire",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
   "id": "view-heating-furnace-mid",
   "kind": "3D model",
   "title": "Gas furnace · mid-efficiency",

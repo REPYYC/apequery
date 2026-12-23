@@ -102,7 +102,8 @@ function createEngine(host, canvas, labelBox) {
       heat(a, bb, c, d, v, o) { panels.quad(a, bb, c, d, v, o); },
       fan(at, r, axis = "y", speed = 9) { if (!quiet) fans.push({ at, r, axis, speed }); },
       label(text, at, st = 0, o = {}) { labs.push({ text, at, st, key: !!o.key }); },
-      // a see-through block a simulation can resize, recolour and fade while it runs: at is the centre of its base
+      // a see-through block a simulation can resize, recolour and fade while it runs: at is the centre of its base,
+      // or of its top when it hangs from a ceiling (hang: true)
       slab(id, at, s, color, o = {}) { slabs.push({ id, at, s, color, o }); },
       note
     };
@@ -124,7 +125,7 @@ function createEngine(host, canvas, labelBox) {
     const dyn = {};
     slabs.forEach((d) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: d.color, transparent: true, opacity: d.o.opacity == null ? 0.3 : d.o.opacity, depthWrite: false, toneMapped: false }));
-      const h = Math.max(0.001, d.s[1]); m.scale.set(d.s[0], h, d.s[2]); m.position.set(d.at[0], d.at[1] + h / 2, d.at[2]); m.renderOrder = 3; m.visible = m.material.opacity > 0.002; group.add(m); dyn[d.id] = { m, d };
+      const h = Math.max(0.001, d.s[1]); m.scale.set(d.s[0], h, d.s[2]); m.position.set(d.at[0], d.at[1] + (d.o.hang ? -h / 2 : h / 2), d.at[2]); m.renderOrder = 3; m.visible = m.material.opacity > 0.002; group.add(m); dyn[d.id] = { m, d };
     });
     return { group, body: body.userData.body || null, labels: labs, kinds, maxSt, spinners, runs, dyn };
   }
@@ -383,7 +384,7 @@ function createEngine(host, canvas, labelBox) {
     look(p) { focus(p); },
     dyn(id, o) {
       const e = current && current.dyn[id]; if (!e) return;
-      if (o.h != null) { const h = Math.max(0.001, o.h); e.m.scale.y = h; e.m.position.y = e.d.at[1] + h / 2; }
+      if (o.h != null) { const h = Math.max(0.001, o.h); e.m.scale.y = h; e.m.position.y = e.d.at[1] + (e.d.o.hang ? -h / 2 : h / 2); }
       if (o.opacity != null) e.m.material.opacity = o.opacity;
       if (o.color != null) e.m.material.color.setHex(o.color);
       e.m.visible = o.show !== false && e.m.material.opacity > 0.002;
