@@ -3,6 +3,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { SYSTEMS } from "../src/model/catalog/index.js";
+import { TOUR, TOUR_NEXT } from "../src/model/tour-stops.js";
+import { GUIDES } from "../src/model/catalog/guides.js";
+import { existsSync } from "node:fs";
 import { KIND } from "../src/model/kit.js";
 import { createShell, X0, X1, Z0, Z1, YB, YR } from "../src/model/shell.js";
 
@@ -111,4 +114,19 @@ test("every simulation runs, ends well with every protection and badly without",
       assert.ok(typeof s.clock(r.frames[r.frames.length - 1].t) === "string");
     }
   }
+});
+
+test("every stop of the first-visit tour opens a real view, in short plain sentences", () => {
+  TOUR.forEach((s) => {
+    const sys = SYSTEMS.find((x) => x.id === s.sys), v = sys && sys.variants.find((x) => x.id === s.v);
+    assert.ok(v, `${s.t}: no view ${s.sys} ${s.v}`);
+    if (s.step) assert.ok(v.steps.some((x) => x.t === s.step), `${s.t}: no step ${s.step}`);
+    if (s.act === "run") assert.ok(v.sim, `${s.t}: nothing to run`);
+    if (s.img) { assert.ok(s.alt, `${s.t}: picture without a description`); assert.ok(existsSync(new URL("../public/" + s.img, import.meta.url)), `${s.t}: missing ${s.img}`); }
+    for (const text of [s.t, s.d, s.ask, s.did, s.home].filter(Boolean)) {
+      assert.doesNotMatch(text, /[!"\u2014]/, text);
+      text.split(/[.?]\s/).forEach((x) => assert.ok(x.split(/\s+/).length <= 24, `long sentence: ${x}`));
+    }
+  });
+  TOUR_NEXT.forEach((n) => { if (n.go) assert.ok(GUIDES.some((g) => "guide-" + g.id === n.go), `${n.t}: no ${n.go}`); });
 });

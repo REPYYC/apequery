@@ -47,7 +47,7 @@ const HOUSE = {
         gasLine(b, 3, { all: true, street: true });
         b.label("Supply trunk", [1.5, YT, -2.4], 0); b.label("Return duct", [-0.6, Y1 + 1.6, 1.2], 0); b.label("Water service", [-0.8, -2.7, 6.5], 1); b.label("Main stack", [2.3, Y2 - 0.6, -3.8], 1); b.label("Sewer lateral", [1.8, -3.0, 6.5], 1);
         b.label("Meter", AT.meter, 2); b.label("Main panel", AT.panel, 2); b.label("Gas meter", AT.gasmeter, 3); b.label("Furnace", [-3.5, -0.7, -2.4], 3); b.label("Water heater", [-1.8, -0.7, -3.3], 3);
-        b.label("Furnace", [-3.5, -0.7, -2.4], 0, { key: true }); b.label("Main panel", AT.panel, 0, { key: true }); b.label("Water heater", [-1.8, -0.7, -3.3], 0, { key: true }); b.label("Main stack", [2.3, Y2 - 0.6, -3.8], 0, { key: true });
+        b.label("Furnace", [-3.5, -0.7, -2.4], 0, { key: true }); b.label("Main panel", AT.panel, 0, { key: "only" }); b.label("Water heater", [-1.8, -0.7, -3.3], 0, { key: "only" }); b.label("Main stack", [2.3, Y2 - 0.6, -3.8], 0, { key: "only" });
       }
     }
   ]

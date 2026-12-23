@@ -465,15 +465,6 @@
 .mdl-ex__grp button:hover svg { color: var(--ember); }
 
 /* three tips on a first visit */
-.mdl-tips { position: absolute; left: 50%; bottom: 84px; z-index: 6; width: min(360px, calc(100% - 28px)); display: grid; gap: 6px; padding: 18px 18px 14px; border-radius: 16px; border: 1px solid rgba(var(--accent-rgb), 0.5); background: rgba(var(--bg-rgb), 0.94); backdrop-filter: blur(12px); box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.8), 0 0 40px -14px rgba(var(--accent-rgb), 0.6); transform: translate(-50%, 12px); opacity: 0; transition: opacity 0.3s, transform 0.3s; }
-.mdl-tips.is-in { opacity: 1; transform: translate(-50%, 0); }
-.mdl-tips svg { width: 26px; height: 26px; fill: none; stroke: var(--ember); stroke-width: 1.7; stroke-linecap: round; }
-.mdl-tips__n { font: 500 10.5px/1 var(--mono); letter-spacing: 0.12em; color: var(--cream-3); }
-.mdl-tips strong { font-size: 17px; }
-.mdl-tips span { color: var(--cream-2); font-size: 14px; line-height: 1.5; }
-.mdl-tips div { display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px; }
-.mdl-tips button { min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--cream-2); font-size: 13px; cursor: pointer; }
-.mdl-tips button.is-main { border-color: var(--ember); background: var(--ember); color: var(--on-accent); font-weight: 600; }
 
 @media (max-width: 1100px) { .mdl-ex__starts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mdl-ex__cols { grid-template-columns: 1fr; } .mdl-ex__head { grid-template-columns: 1fr auto; } .mdl-ex__find { grid-column: 1 / -1; grid-row: 2; } }
 @media (max-width: 1000px) {
@@ -481,11 +472,10 @@
   .mdl-crumbs > :not(:first-child) { display: none; }
   .mdl-compass { width: 46px; height: 46px; bottom: 58px; right: 10px; }
   .mdl-compass b { display: none; }
-  .mdl-tips { bottom: 70px; }
   .mdl-explore { display: none; }
 }
 @media (max-width: 560px) { .mdl-ex { padding: 0; } .mdl-ex__box { border-radius: 0; min-height: 100%; } .mdl-ex__starts { grid-template-columns: 1fr 1fr; } .mdl-ex__start { min-height: 0; padding: 14px; } .mdl-ex__start span { display: none; } }
-@media (prefers-reduced-motion: reduce) { .mdl-explore::after { animation: none; } .mdl-ex, .mdl-ex__box, .mdl-tips { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mdl-explore::after { animation: none; } .mdl-ex, .mdl-ex__box { transition: none; } }
 /* panel title: an icon tile in the group's colour, and a quick-facts line */
 .mdl-title { display: flex; align-items: flex-start; gap: 14px; }
 .mdl-ico { --ic: var(--ember); flex: none; display: grid; place-items: center; width: 46px; height: 46px; margin-top: 4px; border-radius: 13px; border: 1px solid color-mix(in srgb, var(--ic) 45%, transparent); background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--ic) 30%, transparent), color-mix(in srgb, var(--ic) 6%, transparent) 70%); box-shadow: 0 0 26px -8px var(--ic); }
@@ -529,7 +519,7 @@
 /* printing: the panel alone, black on white, every step open, a box to tick */
 @media print {
   body.mdl-page { background: #fff !important; }
-  .mdl-page .bar, .mdl__rail, .mdl__stage, .mdl__more, .foot, .mdl-ex, .mdl-pal, .mdl-tips, .skip, .mdl-print, .mdl-play, .mdl-overview, .mdl-cta, .mdl-rel, .swatches { display: none !important; }
+  .mdl-page .bar, .mdl__rail, .mdl__stage, .mdl__more, .foot, .mdl-ex, .mdl-pal, .mdl-tour, .skip, .mdl-print, .mdl-play, .mdl-overview, .mdl-cta, .mdl-rel, .swatches { display: none !important; }
   .mdl, .mdl__app { display: block !important; height: auto !important; padding: 0 !important; }
   .mdl__panel { position: static !important; overflow: visible !important; height: auto !important; max-height: none !important; border: 0 !important; padding: 0 !important; background: #fff !important; color: #111 !important; }
   .mdl__panel * { color: #111 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; animation: none !important; }
@@ -657,15 +647,6 @@ html.mdl-lv-open { overflow: hidden; }
   .mdl-max[aria-pressed="true"] { border-color: var(--ember); color: var(--ember); }
   .mdl-is-max .mdl__stage { height: calc(100vh - var(--bar-h) - var(--strip) - 1px); height: calc(100svh - var(--bar-h) - var(--strip) - 1px - env(safe-area-inset-top, 0px)); }
   .mdl-is-max .mdl__panel, .mdl-is-max .mdl__more, .mdl-is-max .foot { display: none; }
-  /* the first-visit tips: a slim strip along the bottom of the drawing, never a card over it */
-  .mdl-tips { left: 8px; right: 8px; bottom: 52px; width: auto; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; padding: 10px 10px 10px 14px; border-radius: 14px; transform: translateY(8px); }
-  .mdl-tips.is-in { transform: none; }
-  .mdl-tips svg, .mdl-tips__n { display: none; }
-  .mdl-tips strong { grid-column: 1; font-size: 14.5px; }
-  .mdl-tips span { grid-column: 1; font-size: 12.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .mdl-tips div { grid-column: 2; grid-row: 1 / span 2; flex-direction: column-reverse; margin: 0; gap: 4px; }
-  .mdl-tips button { min-height: 32px; padding: 0 12px; font-size: 12.5px; }
-  .mdl__stage:has(.mdl-tips) .mdl-lsn-chip, .mdl__stage:has(.mdl-tips) .mdl__legend, .mdl__stage:has(.mdl-tips) .mdl-max { display: none; }
   .mdl__tools button { min-height: 36px; }
   .mdl__check { min-height: 40px; }
 }
@@ -697,7 +678,6 @@ html.mdl-lv-open { overflow: hidden; }
   .mdl__say { left: 8px; right: 8px; bottom: 88px; max-width: none; font-size: 12.5px; padding: 7px 11px; }
   .mdl__say.is-idle { display: none; }
   .mdl-room b { font-size: 8.5px; letter-spacing: 0.1em; }
-  .mdl__stage:has(.mdl-tips) .mdl__say { display: none; }
 }
 @media (max-width: 1000px) and (orientation: landscape) and (max-height: 520px) { .mdl__say { display: none; } }
 @media print { .mdl__say, .mdl__rooms { display: none !important; } }
@@ -780,3 +760,72 @@ html.mdl-lv-open { overflow: hidden; }
 .mdl-trysim:hover { background: rgba(var(--accent-rgb), 0.14); }
 .mdl-trysim svg { flex: none; width: 30px; height: 30px; padding: 7px; border-radius: 50%; fill: var(--ink, #0b0d10); background: var(--ember); }
 .mdl-trysim span { font-size: 13px; line-height: 1.35; color: var(--cream-2); } .mdl-trysim b { display: block; font-size: 14.5px; color: var(--cream); }
+
+/* ---- the first-visit tour: a card over the drawing, or a sheet under it on a phone */
+.mdl-tourbtn { justify-self: start; min-height: 32px; padding: 0; border: 0; background: none; color: var(--cream-2); font: 500 12.5px/1.3 var(--font); text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(var(--accent-rgb), 0.6); cursor: pointer; }
+.mdl-tourbtn:hover { color: var(--cream); }
+.mdl-tour { position: absolute; z-index: 8; left: 50%; bottom: 20px; width: min(470px, calc(100% - 28px)); max-height: calc(100% - 150px); overflow-y: auto; transform: translateX(-50%); display: flow-root; padding: 20px 22px 18px; border-radius: 18px; border: 1px solid rgba(var(--accent-rgb), 0.45); background: rgba(var(--bg-rgb), 0.95); color: var(--cream-2); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); animation: mdl-tour-in 0.35s ease both; }
+.mdl-tour[hidden] { display: none; }
+@keyframes mdl-tour-in { from { opacity: 0; } }
+.mdl-tour h2 { margin: 0 0 8px; color: var(--cream); font: 600 21px/1.2 var(--font); letter-spacing: -0.01em; outline: 0; text-wrap: balance; }
+.mdl-tour p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.5; }
+.mdl-tour__hi { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.mdl-tour__hi h2 { margin: 0; }
+.mdl-tour__hi svg { width: 30px; height: 30px; flex: none; fill: none; stroke: var(--ember); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mdl-tour__bar { display: inline-flex; gap: 4px; width: 55%; margin: 8px 0 14px; }
+.mdl-tour__bar i { flex: 1; height: 4px; border-radius: 4px; background: var(--line-2); }
+.mdl-tour__bar i.is-on { background: var(--ember); }
+.mdl-tour__x { float: right; min-height: 32px; margin: -4px -6px 0 0; padding: 0 8px; border: 0; background: none; color: var(--cream-2); font-size: 13.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.mdl-tour img { float: right; width: 38%; height: auto; margin: 4px 0 8px 14px; border-radius: 10px; }
+.mdl-tour__home { clear: both; padding-top: 10px; border-top: 1px solid var(--line); }
+.mdl-tour__home b { color: var(--cream); font-weight: 600; margin-right: 4px; }
+.mdl-tour__try { display: flex; align-items: center; gap: 9px; color: var(--cream); font-weight: 600; }
+.mdl-tour__try svg { width: 22px; height: 22px; flex: none; padding: 3px; border-radius: 50%; border: 1.5px solid var(--ember); fill: none; stroke: transparent; stroke-width: 3; }
+.mdl-tour__try.is-done { font-weight: 500; }
+.mdl-tour__try.is-done svg { background: var(--ember); stroke: var(--on-accent); }
+.mdl-tour__btns { clear: both; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.mdl-tour__btns button { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--cream); font: 500 15px/1 var(--font); cursor: pointer; }
+.mdl-tour__btns .is-main { border-color: var(--ember); background: var(--ember); color: var(--on-accent); font-weight: 600; }
+.mdl-tour button:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+.mdl-tour__next { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mdl-tour__next button { width: 100%; height: 100%; min-height: 44px; display: grid; align-content: start; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: none; text-align: left; cursor: pointer; }
+.mdl-tour__next button:hover { border-color: var(--ember); }
+.mdl-tour__next strong { color: var(--cream); font-size: 14.5px; line-height: 1.25; }
+.mdl-tour__next span { color: var(--cream-2); font-size: 13px; line-height: 1.35; }
+.is-touring :is(.mdl__legend, .mdl__say, .mdl__stepper, .mdl-lsn-chip, .mdl__hint, .mdl-max, .mdl__tools, .mdl-crumbs), .mdl__stage:has(.mdl-tour.is-ask:not([hidden])) :is(.mdl__legend, .mdl__say, .mdl__stepper, .mdl-lsn-chip) { display: none; }
+.is-touring .mdl__rail { opacity: 0.45; transition: opacity 0.3s; }
+.is-touring .mdl__rail:is(:hover, :focus-within) { opacity: 1; }
+@media (min-width: 1001px) {
+  .mdl__app { position: relative; }
+  .is-touring .mdl__panel { visibility: hidden; }
+  .mdl-tour.is-on, .mdl-tour.is-end { left: auto; right: 0; top: 0; bottom: 0; width: var(--panel); max-height: none; transform: none; padding: 28px 28px 34px; border-width: 0 0 0 1px; border-radius: 0; background: var(--night); box-shadow: none; }
+  .mdl-tour:is(.is-on, .is-end) h2 { clear: both; font-size: 27px; margin-bottom: 14px; }
+  .mdl-tour:is(.is-on, .is-end) p { font-size: 17px; line-height: 1.55; margin-bottom: 16px; }
+  .mdl-tour.is-on img { float: none; width: 100%; margin: 0 0 16px; }
+  .mdl-tour:is(.is-on, .is-end) .mdl-tour__home { padding-top: 16px; }
+  .mdl-tour:is(.is-on, .is-end) .mdl-tour__home b { display: block; margin-bottom: 2px; }
+  .mdl-tour:is(.is-on, .is-end) .mdl-tour__btns { justify-content: flex-start; margin-top: 22px; }
+  .mdl-tour__next { grid-template-columns: 1fr; }
+}
+@media (max-width: 1000px) {
+  .mdl-tour { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; width: auto; max-height: none; transform: none; padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px)); border-width: 1px 0 0; border-radius: 18px 18px 0 0; background: var(--night); }
+  .mdl-tour.is-on, .mdl-tour.is-end { top: calc(var(--bar-h) + max(40svh, 200px) + env(safe-area-inset-top, 0px)); border-radius: 0; display: flex; flex-direction: column; }
+  .mdl-tour[hidden] { display: none; }
+  .mdl-tour > * { flex: none; }
+  .is-touring .mdl__rail { display: none; }
+  .is-touring .mdl-page, .is-touring.mdl-page { --strip: 0px; }
+  .is-touring .mdl__stage { height: 40svh; min-height: 200px; }
+  .mdl-tour__bar { width: 60%; margin: 6px 0 12px; }
+  .mdl-tour__x { position: absolute; top: 4px; right: 12px; margin: 0; min-height: 44px; }
+  .mdl-tour h2 { font-size: 19px; }
+  .mdl-tour.is-end h2 { padding-right: 60px; }
+  .mdl-tour p { font-size: 15px; line-height: 1.45; }
+  .mdl-tour img { float: none; width: 100%; height: 92px; object-fit: cover; margin: 0 0 10px; }
+  .mdl-tour.is-on .mdl-tour__btns { position: sticky; bottom: calc(-14px - env(safe-area-inset-bottom, 0px)); margin: auto -18px calc(-14px - env(safe-area-inset-bottom, 0px)); padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--night); border-top: 1px solid var(--line); }
+  .mdl-tour.is-on .mdl-tour__btns .is-main { flex: 1; }
+}
+@media (max-width: 1000px) and (orientation: landscape) and (max-height: 520px) {
+  .mdl-tour.is-on, .mdl-tour.is-end { top: auto; max-height: 52svh; }
+  .mdl-tour img { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mdl-tour { animation: none; } }

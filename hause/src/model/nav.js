@@ -1,6 +1,7 @@
 // Ways around the model: the Explore launcher (a map of everything in the model, with places to start), the trail
 // over the 3D view (where you are, and every step as a dot you can jump to), a compass that keeps the street in
-// view, and three tips on a first visit. Everything here reads the state the main UI publishes ("hause:state").
+// view, and the first-visit tour (tour.js). Everything here reads the state the main UI publishes ("hause:state").
+import { mountTour } from "./tour.js";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -8,7 +9,7 @@ const store = { get(k) { try { return localStorage.getItem("hause.model." + k); 
 
 // where a newcomer can start: one card per intent
 const STARTS = [
-  { k: "tour", t: "See the whole house", d: "Five layers: air, water, power, fuel, and the room where they meet.", icon: "M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6", go: (ui) => { ui.go(0, 0); ui.setStep(0); } },
+  { k: "tour", t: "New here? Take the tour", d: "Two minutes, plain words: what is hidden in the walls and what each part does.", icon: "M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6", go: (t) => t.start() },
   { k: "wrong", t: "Something is wrong", d: "No heat, water on the floor, a breaker that trips: likely causes, most common first.", icon: "M12 3 2 20h20zM12 9v5M12 17h.01", go: (ui) => ui.setTab("guides"), tab: "guides", group: "wrong" },
   { k: "safe", t: "Keep it safe", d: "Floods, fire, carbon monoxide, radon: see each one happen, then how to stop it.", icon: "M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z", tab: "hazards" },
   { k: "diy", t: "Do it yourself", d: "Step-by-step jobs with simple tools, and the point where you stop and call a pro.", icon: "M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z", tab: "guides", group: "diy" }
@@ -113,8 +114,8 @@ export function mountNav({ ui, engine, reduce }) {
     if (b.dataset.x === "find") { closeEx(); ui.openSearch(); return; }
     if (b.dataset.start != null) {
       const s = STARTS[+b.dataset.start]; closeEx();
-      if (s.go && !s.group) s.go(ui);
-      else if (s.group) { const gi = guides.findIndex((g) => g.group === s.group); if (gi >= 0) ui.openGuide(gi); ui.setTab(s.tab); }
+      if (s.go) { s.go(tour); return; }
+      if (s.group) { const gi = guides.findIndex((g) => g.group === s.group); if (gi >= 0) ui.openGuide(gi); ui.setTab(s.tab); }
       else { ui.openHazard(0); ui.setTab(s.tab); }
       toStage(); return;
     }
@@ -167,16 +168,6 @@ export function mountNav({ ui, engine, reduce }) {
     needle.addEventListener("click", () => engine.home());
   }
 
-  /* ---------------------------------------------------------------- three tips on a first visit */
-  if (!store.get("tips")) {
-    const tips = [["Pick what to explore", "Open Explore for a map of every system, guide and hazard, or start with a question.", "M4 6h16M4 12h16M4 18h16"], ["Step through it", "Each step moves the camera and lights up the part it explains. Use the arrows, the dots, or press Play.", "M9 5l7 7-7 7"], ["Make it yours", "Drag to turn the house, pinch to zoom. Layers pulls the floors apart and shows one storey at a time.", "M12 3v18M3 12h18"]];
-    const box = document.createElement("div");
-    box.className = "mdl-tips"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "How to use the model");
-    let k = 0;
-    const draw = () => { const t = tips[k]; box.innerHTML = `<p class="mdl-tips__n">${k + 1} / ${tips.length}</p>${icon(t[2])}<strong>${esc(t[0])}</strong><span>${esc(t[1])}</span><div><button type="button" data-t="skip">Skip</button><button type="button" data-t="next" class="is-main">${k < tips.length - 1 ? "Next" : "Start exploring"}</button></div>`; };
-    const done = () => { store.set("tips", "1"); box.classList.remove("is-in"); setTimeout(() => box.remove(), 250); };
-    draw(); (stage || document.body).appendChild(box); setTimeout(() => box.classList.add("is-in"), 900);
-    box.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; if (b.dataset.t === "skip" || k >= tips.length - 1) { done(); if (b.dataset.t === "next") openEx(); return; } k++; draw(); });
-  }
-  return { openExplore: openEx };
+  const tour = mountTour({ ui, engine, reduce, store, openExplore: openEx });
+  return { openExplore: openEx, tour };
 }

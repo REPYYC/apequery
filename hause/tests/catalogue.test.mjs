@@ -14,6 +14,7 @@ const PAGES = ["index.html", "search.html", "wrong.html", "buying.html", "buildi
 
 function modelTarget(hash) {
   if (!hash) return true;
+  if (hash === "tour") return true;
   if (hash.startsWith("guide-")) return GUIDES.some((g) => g.id === hash.slice(6));
   if (hash.startsWith("hazard-")) return HAZARDS.some((h) => h.id === hash.slice(7));
   if (hash.startsWith("lesson-")) return LESSONS.some((l) => l.id === hash.slice(7));

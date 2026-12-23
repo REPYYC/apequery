@@ -101,7 +101,7 @@ function createEngine(host, canvas, labelBox) {
       line(pts, color) { solid.line(pts, color); },
       heat(a, bb, c, d, v, o) { panels.quad(a, bb, c, d, v, o); },
       fan(at, r, axis = "y", speed = 9) { if (!quiet) fans.push({ at, r, axis, speed }); },
-      label(text, at, st = 0, o = {}) { labs.push({ text, at, st, key: !!o.key }); },
+      label(text, at, st = 0, o = {}) { labs.push({ text, at, st, key: o.key || false }); },
       // a see-through block a simulation can resize, recolour and fade while it runs: at is the centre of its base,
       // or of its top when it hangs from a ceiling (hang: true)
       slab(id, at, s, color, o = {}) { slabs.push({ id, at, s, color, o }); },
@@ -226,7 +226,7 @@ function createEngine(host, canvas, labelBox) {
     labelBox.textContent = ""; labels = []; marker = null;
     if (!current) return;
     const seen = new Set(), all = inspect ? current.labels.filter((l) => { if (seen.has(l.text)) return false; seen.add(l.text); return true; }) : null;
-    (all || current.labels.filter((l) => (step == null ? l.key : l.st === step))).forEach((l) => {
+    (all || current.labels.filter((l) => (step == null ? l.key : l.st === step && l.key !== "only"))).forEach((l) => {
       const link = inspect || step == null;
       const el = document.createElement(link ? "button" : "span"); el.className = "mdl-label" + (link ? " is-link" : "") + (inspect ? " is-inspect" : ""); el.textContent = l.text;
       if (link) { el.type = "button"; el.tabIndex = -1; el.addEventListener("click", () => (inspect && onInspect ? onInspect(l) : onLabel(l))); }
