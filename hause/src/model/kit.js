@@ -64,6 +64,7 @@ export const KIND = {
   leak: { c: 0xffb38a, n: "Warm, moist house air", d: "Warm, damp indoor air slipping into a cold space, where its moisture can freeze or condense." },
   load: { c: 0xffb347, n: "Weight on the structure", d: "The weight of the house and everything on it, on its way down to the ground." },
   sprinkler: { c: 0xff5f7a, n: "Sprinkler water", d: "Water kept waiting under pressure. A sprinkler head opens only when the heat of a fire reaches it." },
+  magnet: { c: 0x9d8cff, n: "Magnetic field", d: "An invisible field that makes the pan itself get hot. The glass is only warmed by the pan." },
   steam: { c: 0xe6eef5, n: "Steam", d: "Water boiled into a hot vapour. It rises, fills the room and finds every gap." },
   smoke: { c: 0xa8b0ba, n: "Smoke", d: "Smoke, which rises and spreads along ceilings first." },
   exit: { c: 0x5fe07a, n: "Way out", d: "The way out of the house in an emergency." },

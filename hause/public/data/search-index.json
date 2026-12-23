@@ -2066,6 +2066,51 @@
   "boost": 0
  },
  {
+  "id": "view-kitchen-whole",
+  "kind": "3D model",
+  "title": "Everything in one room",
+  "sub": "A full kitchen with a sink, dishwasher, fridge, gas range, hood and island, all drawn at once. No other room brings…",
+  "href": "model.html#kitchen--whole",
+  "text": "The kitchen Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-kitchen-ways-to-cook",
+  "kind": "3D model",
+  "title": "Gas, electric or induction",
+  "sub": "Three ranges side by side, cut open. They look alike from the front, but each heats the pan in its own way. That…",
+  "href": "model.html#kitchen--ways-to-cook",
+  "text": "The kitchen Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-kitchen-range-hood",
+  "kind": "3D model",
+  "title": "Range hoods: out or around",
+  "sub": "Two hoods that look the same and do very different things. The one on the left sends cooking air outdoors. The one on…",
+  "href": "model.html#kitchen--range-hood",
+  "text": "The kitchen Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-kitchen-under-the-sink",
+  "kind": "3D model",
+  "title": "Under the sink",
+  "sub": "Open the doors and this is what you see: two valves, a drain with a bend, and often a disposer, a filter and the…",
+  "href": "model.html#kitchen--under-the-sink",
+  "text": "The kitchen Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-kitchen-fridge-dishwasher",
+  "kind": "3D model",
+  "title": "Inside a fridge and dishwasher",
+  "sub": "Two machines most people never look into. The fridge does not make cold. It moves heat out of the box and into your…",
+  "href": "model.html#kitchen--fridge-dishwasher",
+  "text": "The kitchen Rooms",
+  "boost": 0
+ },
+ {
   "id": "view-bathroom-whole",
   "kind": "3D model",
   "title": "Everything in one room",

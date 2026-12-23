@@ -1,19 +1,8 @@
 // The bathroom: the room with the most plumbing, power and moisture in the smallest space. These views draw their own
 // room, larger than life, with nothing of the house around it. One metre is about 1.6 units; the floor is at F.
-import { YB, KIND, TONE } from "./common.js";
+import { KIND } from "./common.js";
+import { F, C, WHITE, GLASS, TILE, WOOD, own, room, trap } from "./room-kit.js";
 
-const F = 1, C = 5.3, WHITE = 0xe4e7e6, GLASS = 0x9fd8ff, TILE = 0x4a5a66, WOOD = 0x8a6a48;
-const own = (dist = 17, az = 0.55, el = 0.42, target = [0, 2.6, 0]) => ({ home: { target, az, el, dist } });
-
-// floor, joists, back wall and left wall; the other two sides are left open so you can see in
-function room(b, x0, x1, z0, z1, { joists = true } = {}) {
-  // the floor is glass, so the traps and drains under it can be seen
-  b.box([(x0 + x1) / 2, F - 0.05, (z0 + z1) / 2], [x1 - x0, 0.1, z1 - z0], 0x2c343c, { wire: true, edge: 0x8a9aa8 }); b.slab("floor", [(x0 + x1) / 2, F - 0.1, (z0 + z1) / 2], [x1 - x0, 0.1, z1 - z0], 0x5c7488, { opacity: 0.3 });
-  if (joists) for (let x = x0 + 0.3; x < x1; x += 0.65) b.box([x, F - 0.36, (z0 + z1) / 2], [0.08, 0.5, z1 - z0], WOOD, { wire: true, edge: 0x6a563c });
-  for (let x = x0; x <= x1 + 0.01; x += 0.65) b.line([[x, F, z0], [x, C, z0]], 0x46525e);
-  for (let z = z0; z <= z1 + 0.01; z += 0.65) b.line([[x0, F, z], [x0, C, z]], 0x46525e);
-  b.line([[x0, C, z1], [x0, C, z0], [x1, C, z0], [x1, C, z1], [x0, C, z1]], 0x6b7b8a); b.line([[x1, F, z0], [x1, C, z0]], 0x6b7b8a); b.line([[x1, F, z1], [x1, C, z1]], 0x38424c); b.line([[x0, F, z1], [x0, C, z1]], 0x6b7b8a);
-}
 function toilet(b, x, z, { hung = false } = {}) {
   b.cyl([x, F + (hung ? 0.52 : 0.36), z + 0.62], 0.31, hung ? 0.34 : 0.62, WHITE, { seg: 20 }); b.cyl([x, F + 0.72, z + 0.62], 0.34, 0.06, 0xf4f6f5, { seg: 20 });
   if (hung) { b.box([x, F + 1.1, z + 0.02], [0.9, 2.0, 0.24], 0x6b7b8a, { wire: true, edge: 0x9fb0c2 }); b.box([x, F + 1.35, z + 0.0], [0.7, 0.7, 0.16], 0x39424d); b.box([x, F + 1.95, z + 0.2], [0.36, 0.22, 0.03], WHITE); }
@@ -23,8 +12,6 @@ function vanity(b, x, z, w, sinks) {
   b.box([x, F + 0.62, z + 0.42], [w, 1.24, 0.84], 0x5a4a3a, { wire: true, edge: 0xa88a62 }); b.slab("cab" + x, [x, F, z + 0.42], [w, 1.24, 0.84], 0x8a6a48, { opacity: 0.16 }); b.box([x, F + 1.28, z + 0.42], [w + 0.08, 0.08, 0.9], WHITE);
   sinks.forEach((sx) => { b.cyl([sx, F + 1.33, z + 0.48], 0.32, 0.04, 0xb9c4cc, { seg: 18 }); b.cyl([sx, F + 1.52, z + 0.14], 0.035, 0.42, 0xb9beba); b.box([sx, F + 1.72, z + 0.26], [0.05, 0.05, 0.26], 0xb9beba); b.box([sx, F + 2.75, z + 0.03], [0.9, 1.5, 0.03], 0x5c7a86, { edge: GLASS }); });
 }
-// a P-trap under a fixture and its run to the stack
-const trap = (b, x, y, z, st, r = 0.05) => b.pipe("drain", [[x, y, z], [x, y - 0.3, z], [x + 0.07, y - 0.42, z], [x + 0.17, y - 0.42, z], [x + 0.24, y - 0.3, z], [x + 0.24, y - 0.3, z - 0.3]], { r, st, speed: 0.5 });
 
 /* ------------------------------------------------------------------ a family bathroom, everything in it */
 const WHOLE = {

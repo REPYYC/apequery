@@ -18,6 +18,7 @@ import { WHATIF } from "./whatif.js";
 import "./whatif-more.js";
 import "./whatif-home.js";
 import { BATHROOM } from "./bathroom.js";
+import { KITCHEN } from "./kitchen.js";
 import { HOMES } from "./homes.js";
 import { heatMap } from "./envelope.js";
 export { HAZARDS, HAZARD_RISKS } from "./hazards.js";
@@ -56,7 +57,7 @@ const HOUSE = {
   ]
 };
 
-export const SYSTEMS = [HOUSE, HOMES, SPOT, WHATIF, HEATING, COOLING, VENTILATION, HOTWATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY, BATHROOM, LUXURY];
+export const SYSTEMS = [HOUSE, HOMES, SPOT, WHATIF, HEATING, COOLING, VENTILATION, HOTWATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY, KITCHEN, BATHROOM, LUXURY];
 // side-by-side tables below the model: the facts each type of these systems has in common
 HOTWATER.compare = ["Fuel", "Efficiency", "Stores", "Venting", "Typical life"];
 COOLING.compare = ["Uses", "Efficiency", "Shares", "Also heats", "Typical life"];
