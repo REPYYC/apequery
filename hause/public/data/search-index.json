@@ -405,6 +405,32 @@
   "boost": 3
  },
  {
+  "id": "m-heater",
+  "kind": "3D model",
+  "title": "Water heater, every part",
+  "sub": "Why it runs cold, rumbles or leaks, and what to check.",
+  "href": "model.html#water-heater",
+  "text": "water heater hot water tank no hot water pilot leak rumble anode relief valve",
+  "tags": [
+   "water heater",
+   "hot water"
+  ],
+  "boost": 4
+ },
+ {
+  "id": "m-furnace-in",
+  "kind": "3D model",
+  "title": "Furnace, every part",
+  "sub": "Why it stops, bangs or blows cold, and what to check.",
+  "href": "model.html#furnace",
+  "text": "furnace no heat filter igniter flame sensor blower short cycle limit switch",
+  "tags": [
+   "furnace",
+   "heat"
+  ],
+  "boost": 4
+ },
+ {
   "id": "m-furnace",
   "kind": "3D model",
   "title": "High-efficiency furnace",
@@ -1688,6 +1714,15 @@
   "boost": 0
  },
  {
+  "id": "view-furnace-inside",
+  "kind": "3D model",
+  "title": "Inside and behind",
+  "sub": "A furnace is a fire in a metal box, with your air blowing past the outside. Before every fire it runs through a list…",
+  "href": "model.html#furnace--inside",
+  "text": "Furnace Comfort",
+  "boost": 0
+ },
+ {
   "id": "view-cooling-central-ac",
   "kind": "3D model",
   "title": "Central air conditioner",
@@ -1811,6 +1846,15 @@
   "sub": "A small heat pump on top of the tank takes heat from the air in the room and puts it into the water. It uses roughly a…",
   "href": "model.html#hot-water--hpwh",
   "text": "Hot water Water",
+  "boost": 0
+ },
+ {
+  "id": "view-water-heater-inside",
+  "kind": "3D model",
+  "title": "Inside and behind",
+  "sub": "A tank keeps water hot all day so it is ready when you turn the tap. Hot water sits on top and cold sits below. Once…",
+  "href": "model.html#water-heater--inside",
+  "text": "Water heater Water",
   "boost": 0
  },
  {

@@ -77,7 +77,7 @@ export const HEATING = {
         b.label("Thermostat", AT.stat, 0); b.label("Sealed burner", [-3.5, -1.2, -2.02], 1); b.label("Gas meter", AT.gasmeter, 1); b.label("Combustion air in", [-5.3, 0.42, -1.45], 1);
         b.label("Condensate to the floor drain", [-2.9, YB, -1.8], 2); b.label("Exhaust out", [-5.3, 0.42, -1.6], 3);
         b.label("Supply trunk", [1.5, YT, -2.4], 4); b.label("Floor register", [-2.9, Y1, 3.55], 4); b.label("Return grille", AT.upperhall, 5); b.label("Filter", AT.filter, 5);
-        b.label("Furnace", [-3.5, -0.7, -2.4], 0, { key: true }); b.label("Supply air", [3.3, Y1 + 0.6, 3.55], 0, { key: true }); b.label("Return air", AT.mainhall, 0, { key: true });
+        b.label("Furnace", [-3.5, -0.7, -2.4], 0, { key: true, go: "furnace" }); b.label("Supply air", [3.3, Y1 + 0.6, 3.55], 0, { key: true }); b.label("Return air", AT.mainhall, 0, { key: true });
       }
     },
     {

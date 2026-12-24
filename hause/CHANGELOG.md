@@ -4,7 +4,11 @@ Newest first. The public site last went live on 11 December 2026 from commit `4b
 
 ## 24 December 2026: check your own house
 
-- **Check yours.** Every system on the model page now starts with a short check of your own house: what to look at, what is fine, what is not, what to do and who should do it. Numbered dots show each spot on the drawing. 104 checks in all.
+- **New: the furnace.** 28 parts. Watch one full start, from the thermostat to warm air, with every safety check it makes on the way. High or mid-efficiency, thin or thick filter, floor drain or pump, with or without a cooling coil and humidifier. Ten problems to work through.
+- **New: the water heater.** 26 parts. Watch a busy morning empty the tank and see it catch up. Gas with a chimney, gas with a vent fan, or electric. Eleven problems to work through, and the drawing changes to the kind of tank each one is about.
+- Both have a finished room to open up, and their own home check.
+- **Fixed:** three problems for the dishwasher and range hood pointed at a part that was not in the drawing. The drawing now changes to show it.
+- **Check yours.** Every system on the model page now starts with a short check of your own house: what to look at, what is fine, what is not, what to do and who should do it. Numbered dots show each spot on the drawing. 114 checks in all.
 - **One list for the whole house** on the Owning page. It gathers every answer, puts urgent things first, and can be copied or printed. Answers stay on your device.
 - **Buying:** a viewing list for your phone, with a separate list for each house you visit.
 - **Building:** a list for the walk before the drywall goes up.

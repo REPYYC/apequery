@@ -8,6 +8,7 @@ import { SEARCH_INDEX } from "../src/search/index.mjs";
 import { LESSONS } from "../src/model/lessons.js";
 import { SYSTEMS, HAZARDS } from "../src/model/catalog/index.js";
 import { GUIDES } from "../src/model/catalog/guides.js";
+import { CHECKS } from "../src/model/catalog/checks.js";
 
 const pub = (p) => fileURLToPath(new URL("../public/" + p, import.meta.url));
 const PAGES = ["index.html", "search.html", "wrong.html", "buying.html", "building.html", "own.html", "learn.html", "learn/basement-water.html"];
@@ -18,6 +19,8 @@ function modelTarget(hash) {
   if (hash.startsWith("guide-")) return GUIDES.some((g) => g.id === hash.slice(6));
   if (hash.startsWith("hazard-")) return HAZARDS.some((h) => h.id === hash.slice(7));
   if (hash.startsWith("lesson-")) return LESSONS.some((l) => l.id === hash.slice(7));
+  // #furnace~f0 opens a problem, #furnace~filter a home check
+  if (hash.includes("~")) { const [v, k] = hash.split("~"), [a, b] = v.split("--"), s = SYSTEMS.find((x) => x.id === a), w = s && (b ? s.variants.find((x) => x.id === b) : s.variants[0]); return /^f\d+$/.test(k) ? !!(w && w.machine && w.machine.faults[+k.slice(1)]) : !!(CHECKS[a] && CHECKS[a].items.some((x) => x.id === k)); }
   const [a, b] = hash.split("--"), s = SYSTEMS.find((x) => x.id === a);
   if (s) return !b || s.variants.some((v) => v.id === b);
   return new RegExp(`id="${hash}"`).test(readFileSync(pub("model.html"), "utf8"));

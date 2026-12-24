@@ -33,7 +33,7 @@ export const HOTWATER = {
         b.emit("flue", { at: [-2.4, top + 0.1, -0.2], dir: [0.3, 1, 0], len: 1.6, spread: 0.3, n: 12, st: 2, speed: 0.35, size: 1.3 });
         relief(b, 4);
         tankLabels(b, 3); b.label("Burner", [-1.8, -2.1, -3.0], 1); b.label("Gas line", [-1.8, -1.0, -3.7], 1); b.label("Draft hood", [-1.8, -0.55, -3.3], 2); b.label("Relief valve", [-1.5, -0.85, -3.3], 4);
-        b.label("Water heater", [-1.8, -0.7, -3.3], 0, { key: true }); b.label("Hot water to the fixtures", [2.18, Y1 + 1.6, -3.84], 0, { key: true });
+        b.label("Water heater", [-1.8, -0.7, -3.3], 0, { key: true, go: "water-heater" }); b.label("Hot water to the fixtures", [2.18, Y1 + 1.6, -3.84], 0, { key: true });
       }
     },
     {

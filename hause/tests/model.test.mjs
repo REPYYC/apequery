@@ -156,6 +156,7 @@ test("a machine taken apart: every part is drawn, and every link in the panel le
     m.phases.forEach((_, i) => { m.state.tab = "run"; m.state.phase = i; go("phase " + i); });
     for (const t of ["parts", "hook", "setups", "faults"]) { m.state.tab = t; go(t); }
     for (const l of m.setups) for (const o of l.opts) { m.state.setup[l.id] = o.id; const r = go(o.id); o.focus.forEach((id) => assert.ok(r.parts.has(id), `${o.id} does not draw ${id}`)); m.state.setup[l.id] = l.opts[0].id; }
+    for (const [tab, x, ids] of [...m.hooks.map((h) => ["hook", h, h.chain.map((c) => c[0])]), ...m.faults.flatMap((f) => f.c.map((c) => ["faults", { t: f.t, set: { ...f.set, ...c[3] } }, [c[0]]]))]) { m.state.tab = tab; m.setups.forEach((l) => { m.state.setup[l.id] = l.opts[0].id; }); for (const [k, o] of Object.entries(x.set || {})) { assert.ok(m.setups.find((l) => l.id === k).opts.some((q) => q.id === o), `${v.id}: ${k} ${o}`); m.state.setup[k] = o; } const r = go(x.t || x.name); ids.forEach((id) => assert.ok(r.parts.has(id), `${v.id}, ${x.t || x.name}: ${id} is not in the drawing`)); }
     Object.assign(m.state, JSON.parse(before));
     assert.deepEqual(Object.keys(m.parts).filter((id) => !drawn.has(id)), [], "parts that are never drawn");
   }

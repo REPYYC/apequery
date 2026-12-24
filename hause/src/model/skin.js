@@ -95,7 +95,10 @@ export function createSkin(variant, uniforms, env) {
   const list = Object.values(mats), ray = new THREE.Raycaster();
   let t = 0, ghost = false;
   const gone = (layer) => Math.max(0, Math.min(1, t * 3 - (layer - 1)));
+  // once the fittings are off, the wall and floor dim, so the coloured pipes in front of them can be read
+  const dim = () => 1 - 0.8 * Math.max(0, Math.min(1, (t - 0.36) / 0.28));
   function paint() {
+    list.forEach((m) => { if (m.userData.layer !== 3 || m.userData.pad || !m.color) return; if (!m.userData.tint) m.userData.tint = m.color.clone(); m.color.copy(m.userData.tint).multiplyScalar(dim()); });
     list.forEach((m) => { const k = (1 - gone(m.userData.layer)) * m.userData.top; m.opacity = ghost ? k * 0.1 : k; m.depthWrite = !ghost && k > 0.5 && !m.userData.pad; m.visible = m.opacity > 0.01; });
     items.forEach((i) => { const g = gone(i.layer), s = i.slide || [0, 0, 0]; i.e.position.set(i.at[0] + s[0] * g, i.at[1] + s[1] * g, i.at[2] + s[2] * g); i.e.visible = i.e.material.visible; i.e.castShadow = i.casts && !ghost && g < 0.5; });
     if (puff) puff.visible = t < 0.02 && !ghost;

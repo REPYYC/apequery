@@ -15,16 +15,16 @@ export function mountMachine({ engine, panel, stage, reduce }) {
   const partBtn = (id, cls = "") => `<button type="button" class="mdl-mc__chip${cls}" data-mp="${esc(id)}">${esc(name(id))}</button>`;
 
   /* ---- what is shown for each way in */
-  const time = (m) => (m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0"));
+  const time = (m) => (M().clock ? M().clock(m) : m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0"));
   function runTab() {
     const P = M().phases, i = S().phase, p = P[i];
-    const bar = (n, val, max, unit) => `<div class="mdl-sim__g"><span>${n}</span><b>${val}${unit}</b><i><u style="width:${Math.max(1.5, Math.min(100, val / max * 100)).toFixed(1)}%"></u></i></div>`;
+    const bar = (n, val, max, unit) => `<div class="mdl-sim__g"><span>${n}</span><b>${val}${unit}</b><i><u style="width:${Math.max(1.5, Math.min(100, (parseFloat(val) || 0) / max * 100)).toFixed(1)}%"></u></i></div>`;
     return `<p class="mdl-mc__big">${esc(M().big)}</p>
       <dl class="mdl-facts">${M().facts.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
       <div class="mdl-steps-head"><h3 class="mdl-h">${esc(M().title)}</h3><button type="button" class="mdl-mc__play" data-mc="play" aria-pressed="${!!timer}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${timer ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M7 5v14l12-7z"}"/></svg><span>${timer ? "Pause" : "Play"}</span></button></div>
       <div class="mdl-mc__line" role="group" aria-label="Stages">${P.map((x, k) => `<button type="button" data-ph="${k}" aria-pressed="${k === i}" aria-label="${esc(x.t)}" title="${esc(x.t)}" class="${k < i ? "is-done" : ""}" style="flex-grow:${Math.max(9, x.min[1] - x.min[0])}">${k + 1}</button>`).join("")}</div>
       <div class="mdl-mc__card" aria-live="polite"><p class="mdl-mc__eye">Stage ${i + 1} of ${P.length} · ${time(p.min[0])} to ${time(p.min[1])}</p><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
-        <div class="mdl-sim__gauges">${M().gauges.map(([n, k, max, unit]) => bar(esc(n), p[k], max, unit)).join("")}</div>
+        <div class="mdl-sim__gauges">${M().gauges.map(([n, k, max, unit, none]) => bar(esc(n), !p[k] && none ? none : p[k], max, !p[k] && none ? "" : unit)).join("")}</div>
         <p class="mdl-mc__eye">Working now. Tap one to see it</p><div class="mdl-mc__chips">${p.on.map((x) => partBtn(x)).join("")}</div>
         <div class="mdl-mc__nav"><button type="button" data-ph="${i - 1}"${i ? "" : " disabled"}>Back</button><button type="button" data-ph="${i + 1}"${i < P.length - 1 ? "" : " disabled"}>Next${i < P.length - 1 ? ": " + esc(P[i + 1].t.toLowerCase()) : ""}</button></div></div>
       <p class="small">${esc(M().note)}</p>`;
@@ -44,7 +44,7 @@ export function mountMachine({ engine, panel, stage, reduce }) {
     const have = shown();
     return `${part ? partCard(part) : `<p class="mdl-mc__big">Tap any part in the drawing, or pick one from the list. The rest turns to glass so you can see where it sits.</p>`}
       <label class="mdl__slice mdl-mc__pull" for="mcPull"><span>Pull it apart</span><output for="mcPull">${Math.round(apart * 100)}%</output></label><input type="range" id="mcPull" min="0" max="100" step="1" value="${Math.round(apart * 100)}">
-      ${v.finish ? `<label class="mdl__check mdl-mc__fin" for="mcFin"><input type="checkbox" id="mcFin"${clad() ? " checked" : ""}><span>Show the finished kitchen around it</span></label>` : ""}
+      ${v.finish ? `<label class="mdl__check mdl-mc__fin" for="mcFin"><input type="checkbox" id="mcFin"${clad() ? " checked" : ""}><span>Show the finished ${esc(M().room || "kitchen")} around it</span></label>` : ""}
       ${M().groups.map(([g, n]) => `<h3 class="mdl-h">${esc(n)}</h3><div class="mdl-mc__list">${have.filter((id) => M().parts[id].g === g).map((id) => `<button type="button" data-mp="${id}" aria-pressed="${id === part}"><b>${esc(name(id))}</b><span>${esc(M().parts[id].what)}</span></button>`).join("")}</div>`).join("")}`;
   }
   function hookTab() {
@@ -57,7 +57,7 @@ export function mountMachine({ engine, panel, stage, reduce }) {
       <p class="small">Rules differ by province and city. The installation manual and your local inspector have the final word.</p>`;
   }
   function setupTab() {
-    return `<p class="mdl-mc__big">Not every kitchen is hooked up the same way. Change a choice and watch the drawing change. Which one looks like yours?</p>
+    return `<p class="mdl-mc__big">Not every ${esc(M().room || "kitchen")} is hooked up the same way. Change a choice and watch the drawing change. Which one looks like yours?</p>
       ${M().setups.map((l) => { const o = l.opts.find((x) => x.id === S().setup[l.id]); return `<div class="mdl-sim__lever mdl-mc__lever"><span id="mc-${l.id}">${esc(l.name)}</span><div class="mdl-sim__opts" role="group" aria-labelledby="mc-${l.id}">${l.opts.map((x) => `<button type="button" data-sl="${l.id}" data-so="${x.id}" aria-pressed="${x === o}">${esc(x.n)}</button>`).join("")}</div>
         <dl class="mdl-mc__pc${o.bad ? " is-bad" : ""}"><div><dt>Good</dt><dd>${esc(o.good)}</dd></div><div><dt>Watch for</dt><dd>${esc(o.watch)}</dd></div></dl></div>`; }).join("")}
       ${M().kinds ? `<h3 class="mdl-h">Other kinds you can buy</h3><dl class="mdl-mc__kinds">${M().kinds.map(([n, d]) => `<div><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>` : ""}`;
@@ -90,7 +90,7 @@ export function mountMachine({ engine, panel, stage, reduce }) {
     if (t === "run") { engine.focusParts(null); engine.pull(0); fly(M().phases[S().phase].cam || "run"); }
     else if (t === "parts") { engine.pull(apart); if (part) engine.focusParts([part], { view: M().parts[part].view }); else { engine.focusParts(null); fly("parts"); } }
     else if (t === "hook") { const h = M().hooks[hook]; engine.pull(0); if (link != null) { const id = h.chain[link][0]; engine.focusParts([id], { view: M().parts[id].view }); } else { engine.focusParts(h.chain.map((x) => x[0]), { still: true }); { const k = h.pick ? h.pick(S()) : h.kind; if (k) engine.pick(k); } fly(h.id); } }
-    else if (t === "setups") { engine.pull(0); if (lever) { const l = M().setups.find((x) => x.id === lever); engine.focusParts(l.opts.find((o) => o.id === S().setup[lever]).focus, { still: true }); if (l.pick) engine.pick(l.pick); fly(l.cam || "setups"); } else { engine.focusParts(null); fly("setups"); } }
+    else if (t === "setups") { engine.pull(0); if (lever) { const l = M().setups.find((x) => x.id === lever); engine.focusParts(l.opts.find((o) => o.id === S().setup[lever]).focus, { still: true }); { const k = typeof l.pick === "function" ? l.pick(S()) : l.pick; if (k) engine.pick(k); } fly(l.cam || "setups"); } else { engine.focusParts(null); fly("setups"); } }
     else { engine.pull(0); if (fault != null) { const f = M().faults[fault]; if (f.now || look >= f.c.length) { engine.focusParts(f.c.map((x) => x[0]), { still: true }); } else { const id = f.c[look][0]; engine.focusParts([id], { view: M().parts[id].view }); return; } } else engine.focusParts(null); fly("faults"); }
   }
   function draw({ build = false, to = null } = {}) {
@@ -114,13 +114,16 @@ export function mountMachine({ engine, panel, stage, reduce }) {
   /* ---- moving around */
   // the other tabs describe the usual way of doing it, so a set-up that was tried out goes back when you leave
   const usual = () => M().setups.forEach((l) => { S().setup[l.id] = l.opts[0].id; });
+  // a problem or a hook-up can belong to one kind only (an electric tank): the drawing changes to that kind
+  // One likely cause can too: a charcoal pad is only in a hood with no duct.
+  function fit(x) { const was = JSON.stringify(S().setup); usual(); if (x) Object.assign(S().setup, x.set, x.c && x.c[look] && x.c[look][3]); return JSON.stringify(S().setup) !== was; }
   function setTab(t) { stop(); const was = S().tab; S().tab = t; if (t !== "setups") usual(); part = link = fault = lever = null; draw({ build: was !== t, to: ".mdl-mc__tabs" }); }
   function pick(id) { if (!v || !live || !M().parts[id]) return; stop(); const was = S().tab; S().tab = "parts"; part = id;
     // a part that only one set-up has: switch to that set-up
     M().setups.forEach((l) => { const now = l.opts.find((o) => o.id === S().setup[l.id]), has = l.opts.find((o) => o.focus.includes(id)); if (engine && !engine.partAt(id) && has && !now.focus.includes(id)) S().setup[l.id] = has.id; });
     draw({ build: was !== "parts" || (engine && !engine.partAt(id)), to: ".is-part" }); }
   function phase(i, play) { if (!v) return; if (!play) stop(); const n = M().phases.length; S().tab = "run"; usual(); S().phase = Math.max(0, Math.min(n - 1, i)); draw({ build: true, to: play ? null : ".mdl-steps-head" }); }
-  function showFault(k) { stop(); const was = S().tab; S().tab = "faults"; usual(); fault = k; look = 0; found = false; draw({ build: was !== "faults", to: ".mdl-mc__faults .is-on" }); }
+  function showFault(k) { stop(); const was = S().tab; S().tab = "faults"; fault = k; look = 0; found = false; const other = fit(M().faults[k]); draw({ build: was !== "faults" || other, to: ".mdl-mc__faults .is-on" }); }
   function stop() { if (timer) { clearTimeout(timer); timer = 0; } }
   function next() { const n = M().phases.length, i = S().phase; if (i >= n - 1) { stop(); draw(); return; } timer = 1; phase(i + 1, true); timer = setTimeout(next, 5000 + M().phases[S().phase].d.length * 34); }
   function play() { if (timer) { stop(); draw(); return; } if (S().phase >= M().phases.length - 1) S().phase = 0; timer = setTimeout(next, 5000 + M().phases[S().phase].d.length * 34); draw({ build: true }); }
@@ -135,11 +138,11 @@ export function mountMachine({ engine, panel, stage, reduce }) {
     else if (d.ph != null) phase(+d.ph);
     else if (d.mc === "play") play();
     else if (d.mc === "allparts") { part = null; draw(); }
-    else if (d.hk != null) { hook = +d.hk; link = null; draw(); }
+    else if (d.hk != null) { hook = +d.hk; link = null; draw({ build: fit(M().hooks[hook]) }); }
     else if (d.lk != null) { link = link === +d.lk ? null : +d.lk; draw(); }
     else if (d.sl) { lever = d.sl; S().setup[d.sl] = d.so; draw({ build: true }); }
-    else if (d.f != null) { fault = fault === +d.f ? null : +d.f; look = 0; found = false; draw(); }
-    else if (d.lo != null) { look = +d.lo; found = false; draw({ to: ".mdl-mc__faults .is-on" }); }
+    else if (d.f != null) { fault = fault === +d.f ? null : +d.f; look = 0; found = false; draw({ build: fit(M().faults[fault]) }); }
+    else if (d.lo != null) { look = +d.lo; found = false; draw({ build: fit(M().faults[fault]), to: ".mdl-mc__faults .is-on" }); }
     else if (d.mc === "found") { found = true; draw({ to: ".mdl-mc__faults .is-on" }); }
     else if (d.mc === "copy") { const done = () => { b.textContent = "Copied"; }; if (navigator.clipboard) navigator.clipboard.writeText(d.say).then(done, () => { b.textContent = d.say; }); else b.textContent = d.say; return; }
     // the list was drawn again: give the keyboard its place back
