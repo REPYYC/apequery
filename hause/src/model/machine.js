@@ -6,7 +6,7 @@ const TABS = [["run", "How it runs"], ["parts", "Parts"], ["hook", "Hook-up"], [
 const WHO = { you: "You can check this", pro: "Call a pro" };
 
 export function mountMachine({ engine, panel, stage, reduce }) {
-  let v = null, live = false, root = null, timer = 0, part = null, hook = 0, link = null, fault = null, lever = null, apart = 0;
+  let v = null, live = false, root = null, timer = 0, part = null, hook = 0, link = null, fault = null, lever = null, apart = 0, look = 0, found = false; // look: which likely cause is being checked
   const finish = () => window.HAUSE_MODEL && window.HAUSE_MODEL.finish, clad = () => !!(finish() && finish().closed);
   document.addEventListener("hause:finish", () => { const c = document.getElementById("mcFin"); if (c) c.checked = clad(); });
   const M = () => v.machine, S = () => v.machine.state;
@@ -62,9 +62,19 @@ export function mountMachine({ engine, panel, stage, reduce }) {
         <dl class="mdl-mc__pc${o.bad ? " is-bad" : ""}"><div><dt>Good</dt><dd>${esc(o.good)}</dd></div><div><dt>Watch for</dt><dd>${esc(o.watch)}</dd></div></dl></div>`; }).join("")}
       ${M().kinds ? `<h3 class="mdl-h">Other kinds you can buy</h3><dl class="mdl-mc__kinds">${M().kinds.map(([n, d]) => `<div><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>` : ""}`;
   }
+  // work through a problem: each cause in turn, until one fits or they have all been ruled out
+  function solve(f) {
+    const n = f.c.length, past = f.c.slice(0, look), say = (t) => `<button type="button" class="mdl-mc__copy" data-mc="copy" data-say="${esc(t)}">Copy a note for the technician</button>`, clear = past.filter((c) => c[2] === "you").map((c) => name(c[0]).toLowerCase()).join(", ");
+    const list = past.length ? `<ul class="mdl-mc__out">${past.map(([id]) => `<li>${esc(name(id))}</li>`).join("")}</ul>` : "";
+    if (look >= n) return `${list}<div class="mdl-mc__look is-end"><h4>You have been through the whole list</h4><p>That still saves time. A technician who hears what you have ruled out can start in the right place.</p>${say(`My ${curName()} has this problem: ${f.t.toLowerCase()}. I have already looked at: ${f.c.map((c) => name(c[0]).toLowerCase()).join(", ")}. None of them was the cause.`)}<div class="mdl-mc__nav"><button type="button" data-lo="0">Start again</button></div></div>`;
+    const [id, d, who] = f.c[look], p = M().parts[id];
+    if (found) return `${list}<div class="mdl-mc__look is-found"><p class="mdl-mc__eye">Likely cause</p><h4>${esc(p.name)}</h4><p>${esc(p.fails)}</p><p class="mdl-mc__eye">What to do <i class="mdl-tag mdl-tag--${who === "you" ? "check" : "pro"}">${WHO[who]}</i></p><p>${esc(p.check)}</p>${who === "pro" ? say(`My ${curName()} has this problem: ${f.t.toLowerCase()}. I think it may be the ${p.name.toLowerCase()}.${clear ? ` I have already looked at: ${clear}.` : ""}`) : ""}<div class="mdl-mc__nav"><button type="button" data-mp="${id}">More about this part</button><button type="button" data-lo="${look + 1}">It was not that</button></div></div>`;
+    return `${list}<div class="mdl-mc__look"><p class="mdl-mc__eye">Look ${look + 1} of ${n} <i class="mdl-tag mdl-tag--${who === "you" ? "check" : "pro"}">${WHO[who]}</i></p><h4>${esc(p.name)}</h4><p>${esc(d)}</p><p class="mdl-mc__hint">${esc(p.what)}</p><div class="mdl-mc__nav"><button type="button" class="is-next" data-mc="found">${who === "you" ? "Yes, that is it" : "This sounds like it"}</button><button type="button" data-lo="${look + 1}">No, next</button></div></div>`;
+  }
+  const curName = () => document.querySelector("#mdlPanel .mdl-title, .mdl-title") ? document.querySelector(".mdl-title").textContent.trim().toLowerCase() : "machine";
   function faultTab() {
-    return `<p class="mdl-mc__big">Start from what you see. Each one lights up the likely causes in the drawing, in the order to check them.</p>
-      <div class="mdl-mc__faults">${M().faults.map((f, k) => `<div class="${k === fault ? "is-on" : ""}${f.now ? " is-now" : ""}"><button type="button" data-f="${k}" aria-expanded="${k === fault}">${esc(f.t)}</button>${k === fault ? `<div><p>${esc(f.d)}</p><ol>${f.c.map(([id, d, who]) => `<li><button type="button" data-mp="${id}">${esc(name(id))}</button> <i class="mdl-tag mdl-tag--${who === "you" ? "check" : "pro"}">${WHO[who]}</i><span>${esc(d)}</span></li>`).join("")}</ol></div>` : ""}</div>`).join("")}</div>
+    return `<p class="mdl-mc__big">Start from what you see. Then check one likely cause at a time, easiest first. The drawing shows you where each one is.</p>
+      <div class="mdl-mc__faults">${M().faults.map((f, k) => `<div class="${k === fault ? "is-on" : ""}${f.now ? " is-now" : ""}"><button type="button" data-f="${k}" aria-expanded="${k === fault}">${esc(f.t)}</button>${k === fault ? `<div><p>${esc(f.d)}</p>${f.now ? `<ol>${f.c.map(([id, d, who]) => `<li><button type="button" data-mp="${id}">${esc(name(id))}</button> <i class="mdl-tag mdl-tag--${who === "you" ? "check" : "pro"}">${WHO[who]}</i><span>${esc(d)}</span></li>`).join("")}</ol>` : solve(f)}</div>` : ""}</div>`).join("")}</div>
       <p class="small">${esc(M().faultNote)}</p>`;
   }
   const BODY = { run: runTab, parts: partsTab, hook: hookTab, setups: setupTab, faults: faultTab };
@@ -81,7 +91,7 @@ export function mountMachine({ engine, panel, stage, reduce }) {
     else if (t === "parts") { engine.pull(apart); if (part) engine.focusParts([part], { view: M().parts[part].view }); else { engine.focusParts(null); fly("parts"); } }
     else if (t === "hook") { const h = M().hooks[hook]; engine.pull(0); if (link != null) { const id = h.chain[link][0]; engine.focusParts([id], { view: M().parts[id].view }); } else { engine.focusParts(h.chain.map((x) => x[0]), { still: true }); { const k = h.pick ? h.pick(S()) : h.kind; if (k) engine.pick(k); } fly(h.id); } }
     else if (t === "setups") { engine.pull(0); if (lever) { const l = M().setups.find((x) => x.id === lever); engine.focusParts(l.opts.find((o) => o.id === S().setup[lever]).focus, { still: true }); if (l.pick) engine.pick(l.pick); fly(l.cam || "setups"); } else { engine.focusParts(null); fly("setups"); } }
-    else { engine.pull(0); if (fault != null) engine.focusParts(M().faults[fault].c.map((x) => x[0]), { still: true }); else engine.focusParts(null); fly("faults"); }
+    else { engine.pull(0); if (fault != null) { const f = M().faults[fault]; if (f.now || look >= f.c.length) { engine.focusParts(f.c.map((x) => x[0]), { still: true }); } else { const id = f.c[look][0]; engine.focusParts([id], { view: M().parts[id].view }); return; } } else engine.focusParts(null); fly("faults"); }
   }
   function draw({ build = false, to = null } = {}) {
     if (!v) return;
@@ -110,7 +120,7 @@ export function mountMachine({ engine, panel, stage, reduce }) {
     M().setups.forEach((l) => { const now = l.opts.find((o) => o.id === S().setup[l.id]), has = l.opts.find((o) => o.focus.includes(id)); if (engine && !engine.partAt(id) && has && !now.focus.includes(id)) S().setup[l.id] = has.id; });
     draw({ build: was !== "parts" || (engine && !engine.partAt(id)), to: ".is-part" }); }
   function phase(i, play) { if (!v) return; if (!play) stop(); const n = M().phases.length; S().tab = "run"; usual(); S().phase = Math.max(0, Math.min(n - 1, i)); draw({ build: true, to: play ? null : ".mdl-steps-head" }); }
-  function showFault(k) { stop(); const was = S().tab; S().tab = "faults"; usual(); fault = k; draw({ build: was !== "faults", to: ".mdl-mc__faults .is-on" }); }
+  function showFault(k) { stop(); const was = S().tab; S().tab = "faults"; usual(); fault = k; look = 0; found = false; draw({ build: was !== "faults", to: ".mdl-mc__faults .is-on" }); }
   function stop() { if (timer) { clearTimeout(timer); timer = 0; } }
   function next() { const n = M().phases.length, i = S().phase; if (i >= n - 1) { stop(); draw(); return; } timer = 1; phase(i + 1, true); timer = setTimeout(next, 5000 + M().phases[S().phase].d.length * 34); }
   function play() { if (timer) { stop(); draw(); return; } if (S().phase >= M().phases.length - 1) S().phase = 0; timer = setTimeout(next, 5000 + M().phases[S().phase].d.length * 34); draw({ build: true }); }
@@ -128,7 +138,10 @@ export function mountMachine({ engine, panel, stage, reduce }) {
     else if (d.hk != null) { hook = +d.hk; link = null; draw(); }
     else if (d.lk != null) { link = link === +d.lk ? null : +d.lk; draw(); }
     else if (d.sl) { lever = d.sl; S().setup[d.sl] = d.so; draw({ build: true }); }
-    else if (d.f != null) { fault = fault === +d.f ? null : +d.f; draw(); }
+    else if (d.f != null) { fault = fault === +d.f ? null : +d.f; look = 0; found = false; draw(); }
+    else if (d.lo != null) { look = +d.lo; found = false; draw({ to: ".mdl-mc__faults .is-on" }); }
+    else if (d.mc === "found") { found = true; draw({ to: ".mdl-mc__faults .is-on" }); }
+    else if (d.mc === "copy") { const done = () => { b.textContent = "Copied"; }; if (navigator.clipboard) navigator.clipboard.writeText(d.say).then(done, () => { b.textContent = d.say; }); else b.textContent = d.say; return; }
     // the list was drawn again: give the keyboard its place back
     const key = Object.keys(d)[0], again = root.querySelector(`[data-${key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}="${d[key]}"]${d.so ? `[data-so="${d.so}"]` : ""}`); if (again) again.focus({ preventScroll: true });
   });

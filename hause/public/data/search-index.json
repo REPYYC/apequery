@@ -2111,6 +2111,15 @@
   "boost": 0
  },
  {
+  "id": "view-fridge-inside",
+  "kind": "3D model",
+  "title": "Inside and behind",
+  "sub": "A fridge does not make cold. It moves heat. A pump pushes a gas around a loop that soaks up heat inside the box and…",
+  "href": "model.html#fridge--inside",
+  "text": "Fridge Rooms",
+  "boost": 0
+ },
+ {
   "id": "view-dishwasher-inside",
   "kind": "3D model",
   "title": "Inside and behind",

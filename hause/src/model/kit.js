@@ -90,7 +90,10 @@ export const KIND = {
   galv: { c: 0x9a948a, n: "Galvanized steel" },
   rust: { c: 0xa0522d, n: "Rust" },
   castiron: { c: 0x7a6a62, n: "Cast iron drain" },
-  copperh: { c: 0xd9824a, n: "Copper, hot side" }, copperc: { c: 0xa86a40, n: "Copper, cold side" }
+  copperh: { c: 0xd9824a, n: "Copper, hot side" }, copperc: { c: 0xa86a40, n: "Copper, cold side" },
+  chill: { c: 0x6fd6ff, n: "Cold air", d: "Freezer air, moved around the food by a small fan." },
+  roomheat: { c: 0xff8a4a, n: "Heat going into the room", d: "Heat taken out of the food, let go into the kitchen. You can feel it near the floor." },
+  frost: { c: 0x9fd8ff, n: "Melted frost", d: "Frost that was melted off the cold coil, running down to the pan underneath." }
 };
 
 // equipment tones

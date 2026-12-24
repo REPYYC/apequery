@@ -8,7 +8,7 @@
 .cg-hero { position: relative; min-height: min(92svh, 900px); display: grid; align-content: center; overflow: hidden; border-bottom: 1px solid var(--line); isolation: isolate; }
 .cg-hero__rings { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .cg-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 70% 80% at 22% 55%, rgba(var(--bg-rgb), 0.92) 0%, rgba(var(--bg-rgb), 0.55) 48%, transparent 76%), linear-gradient(180deg, transparent 70%, var(--night)); }
-.cg-hero__in { display: grid; gap: 22px; padding-block: clamp(56px, 9vw, 120px); }
+.cg-hero__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: clamp(56px, 9vw, 120px); }
 .cg-hero h1 { font-size: clamp(44px, 7.4vw, 112px); line-height: 0.95; letter-spacing: -0.045em; max-width: 11ch; }
 .cg-hero h1 i { font-size: 1.06em; }
 .cg-hero .lede { max-width: 60ch; }

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/phase1.css">
 <script src="assets/theme.js"></script>
 </head>
-<body class="p1-page">
+<body class="has-hc p1-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar is-solid">
   <div class="bar__in">
@@ -36,7 +36,13 @@
 <main id="main" class="p1-main wrap">
   <p class="eyebrow"><span class="code">03</span> I'm building a home</p>
   <h1>See the layers before they are covered.</h1>
-  <p class="p1-lead">Foundations, framing, grading and the 3D house story show how a new Calgary home is put together.</p>
+  <p class="p1-lead">Once the drywall is up, pipes, wires and insulation are out of sight for decades. Walk the house with this list first, and take photos of every wall.</p>
+  <section class="hc" id="check" aria-labelledby="hcT">
+    <h2 id="hcT">The walk before the drywall</h2>
+    <p class="hc-lead">Ask your builder for a time to go through this together.</p>
+    <div data-house-check="drywall"><p class="hc-lead">Loading the list.</p></div>
+  </section>
+  <h2>See how it goes together</h2>
   <div class="p1-list">
     <a href="./#explode"><span class="p1-k">3D story</span><b>Section through a Calgary home</b><small>Roof to slab, five layers of systems.</small></a>
     <a href="model.html#structure"><span class="p1-k">3D model</span><b>Structure and framing</b><small>Beams, posts, and what not to cut.</small></a>
@@ -51,6 +57,7 @@
 </main>
 <footer class="foot"><div class="wrap foot__in"><div class="foot__brand"><span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span><p>Understand the house first. Get a pro when the job needs one.</p></div><nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="learn/basement-water.html">Grading path</a><a href="./#request">Get Pro Help</a></nav></div></footer>
 <script src="assets/site-chrome.js"></script>
+<script src="assets/house-check.js"></script>
 <script>
   const btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
   if (btn && panel) btn.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });

@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { X0, X1, Z0, Z1, YB, Y1, Y2, Y3, YR, WINDOWS } from "./shell.js";
 import { levelOf } from "./kit.js";
+import { furnish } from "./furnish.js";
 
 export const ROOFS = [
   { id: "asphalt", name: "Asphalt shingles", what: "The most common roof in Canada: a fibreglass mat coated in asphalt and mineral granules, nailed in overlapping courses over an underlayment.", hail: "Hail bruises the mat and knocks granules off, and the damage shows up as leaks later. Impact-rated (Class 4) shingles resist it better.", watch: "Curling or cupped shingles, bald spots, granules collecting in the eavestroughs, tabs lifted by wind." },
@@ -41,10 +42,10 @@ const T = {
   brick: () => tex((g, w, h) => { g.fillStyle = "#b9b2a4"; g.fillRect(0, 0, w, h); for (let r = 0; r < 12; r++) for (let c = -1; c < 5; c++) { const x = c * 64 + (r % 2 ? 32 : 0); g.fillStyle = `hsl(${10 + rnd() * 10},${40 + rnd() * 15}%,${30 + rnd() * 10}%)`; g.fillRect(x + 2, r * 21 + 2, 60, 18); } noise(g, w, h, 0.15, "0,0,0"); }),
   wood: () => tex((g, w, h) => { g.fillStyle = "#8a5a35"; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 32) { g.fillStyle = `hsl(26,${40 + rnd() * 10}%,${30 + rnd() * 8}%)`; g.fillRect(x, 0, 30, h); g.fillStyle = "rgba(0,0,0,.4)"; g.fillRect(x + 28, 0, 6, h); } for (let i = 0; i < 70; i++) { g.strokeStyle = "rgba(0,0,0,.12)"; g.beginPath(); const x = rnd() * w; g.moveTo(x, 0); g.bezierCurveTo(x + 4, h / 3, x - 4, h / 2, x + 2, h); g.stroke(); } }),
   metalside: () => tex((g, w, h) => { g.fillStyle = "#5e6a72"; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { const gr = g.createLinearGradient(x, 0, x + 16, 0); gr.addColorStop(0, "#4b555c"); gr.addColorStop(0.5, "#8a98a2"); gr.addColorStop(1, "#4b555c"); g.fillStyle = gr; g.fillRect(x, 0, 16, h); } }),
-  concrete: () => tex((g, w, h) => { g.fillStyle = "#7d7d79"; g.fillRect(0, 0, w, h); noise(g, w, h, 0.25, "40,40,40"); noise(g, w, h, 0.2, "220,220,220"); }),
-  floor: () => tex((g, w, h) => { g.fillStyle = "#9a6c45"; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 21) { let x = rnd() * -80; while (x < w) { const bw = 60 + rnd() * 70; g.fillStyle = `hsl(28,${35 + rnd() * 10}%,${34 + rnd() * 10}%)`; g.fillRect(x, y, bw - 2, 19); x += bw; } } }),
-  grass: () => tex((g, w, h) => { g.fillStyle = "#2d4228"; g.fillRect(0, 0, w, h); noise(g, w, h, 0.35, "90,130,60"); noise(g, w, h, 0.3, "10,20,10"); }),
-  drywall: () => tex((g, w, h) => { g.fillStyle = "#d7d3cb"; g.fillRect(0, 0, w, h); noise(g, w, h, 0.05, "0,0,0"); })
+  concrete: () => tex((g, w, h) => { g.fillStyle = "#a5a49e"; g.fillRect(0, 0, w, h); noise(g, w, h, 0.25, "40,40,40"); noise(g, w, h, 0.2, "220,220,220"); }),
+  floor: () => tex((g, w, h) => { g.fillStyle = "#b08c62"; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 21) { let x = rnd() * -80; while (x < w) { const bw = 60 + rnd() * 70; g.fillStyle = `hsl(32,${28 + rnd() * 7}%,${54 + rnd() * 9}%)`; g.fillRect(x, y, bw - 2, 19); x += bw; } } }),
+  grass: () => tex((g, w, h) => { g.fillStyle = "#6f8553"; g.fillRect(0, 0, w, h); noise(g, w, h, 0.35, "150,170,100"); noise(g, w, h, 0.3, "50,70,35"); }),
+  drywall: () => tex((g, w, h) => { g.fillStyle = "#efebe2"; g.fillRect(0, 0, w, h); noise(g, w, h, 0.05, "0,0,0"); })
 };
 const SIDE_TEX = { vinyl: "vinyl", fibre: "fibre", stucco: "stucco", brick: "brick", wood: "wood", metal: "metalside" };
 
@@ -85,7 +86,7 @@ export function createDollhouse(liftable) {
     const m = new THREE.Mesh(lv(g, 7, 0), sm); group.add(m); cut.push({ mesh: m, n: new THREE.Vector3(s, 0, 0), c: new THREE.Vector3(x, 7.4, 0) });
   });
   // windows: glass and a frame, just proud of the siding
-  const glass = liftable(new THREE.MeshStandardMaterial({ color: 0x1d3446, roughness: 0.08, metalness: 0.6, emissive: 0x0a1822, transparent: true, opacity: 0.92 }));
+  const glass = liftable(new THREE.MeshStandardMaterial({ color: 0x9dbccb, roughness: 0.05, metalness: 0.75, emissive: 0x0d1a22, transparent: true, opacity: 0.92 }));
   const frame = liftable(new THREE.MeshStandardMaterial({ color: 0xeeeeea, roughness: 0.6, transparent: true }));
   WINDOWS.forEach(([plane, at, u, y, hw, hh]) => {
     const out = Math.sign(at) * 0.1, pos = plane === "z" ? [u, y, at + out] : [at + out, y, u], rot = plane === "z" ? 0 : Math.PI / 2;
@@ -103,6 +104,10 @@ export function createDollhouse(liftable) {
     roofs.push(m); cut.push({ mesh: m, n: new THREE.Vector3(0, Math.cos(SL), s * Math.sin(SL)), c: new THREE.Vector3(0, 8, s * 2), roof: true });
   });
 
+  const stuff = furnish(liftable, group);
+  group.traverse((o) => { if (o.isMesh) o.receiveShadow = true; });
+  cut.forEach((c) => { c.mesh.castShadow = true; });
+
   /* ---------------- weather on the house */
   const N = 420, wpos = new Float32Array(N * 3), wvel = new Float32Array(N);
   const wgeo = new THREE.BufferGeometry(); wgeo.setAttribute("position", new THREE.BufferAttribute(wpos, 3));
@@ -117,7 +122,7 @@ export function createDollhouse(liftable) {
   // "Both": the walls, floors and ceiling turn to glass so the pipes and wires show through them
   const fixed = new Set(); group.traverse((o) => { if (o.isMesh && o.material !== gm && !cut.some((c) => c.mesh === o)) fixed.add(o.material); });
   function setGlass(v) { solid = v ? 0.34 : 1; fixed.forEach((m) => { if (m.userData.full == null) m.userData.full = m.opacity; m.transparent = true; m.opacity = m.userData.full * solid; m.depthWrite = !v; }); }
-  const tmp = new THREE.Vector3();
+  const tmp = new THREE.Vector3(); let dirty = true;
   function update(camera, target, dt) {
     if (!on) return;
     // walls and slopes facing the camera fade out, the rest fade back in
@@ -126,8 +131,11 @@ export function createDollhouse(liftable) {
       const facing = cutaway && tmp.dot(c.n) > (c.roof ? 0.55 : 0.28);
       const ms = Array.isArray(c.mesh.material) ? c.mesh.material : [c.mesh.material];
       ms.forEach((m) => { const goal = facing ? 0.06 : solid; m.opacity += (goal - m.opacity) * Math.min(1, dt * 7); m.depthWrite = m.opacity > 0.6; });
+      if (facing !== !!c.away) { c.away = facing; c.mesh.castShadow = !facing; dirty = true; }
       if (c.extra) c.extra.forEach((e) => { e.visible = !facing; });
     });
+    // the furniture is only drawn when there is a way to see it, and the porch goes with the front wall
+    const open = cut.some((c) => c.away) || solid < 1; stuff.indoor.forEach((m) => { m.visible = open; }); const front = cut.find((c) => c.n.z === 1 && c.c.y > 0); stuff.outdoor.forEach((m) => { m.visible = !(front && front.away); });
     if (wkind) {
       const hail = wkind === "hail", fall = hail ? 11 : 22;
       for (let i = 0; i < N; i++) {
@@ -146,6 +154,7 @@ export function createDollhouse(liftable) {
     group, update, setGlass, setRoof, setSiding, setWeather,
     setOn(v) { on = !!v; group.visible = on; },
     setCutaway(v) { cutaway = !!v; },
-    get on() { return on; }
+    get on() { return on; }, get dirty() { const d = dirty; dirty = false; return d; },
+    light(env) { group.traverse((o) => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { m.envMap = env; m.envMapIntensity = m.metalness > 0.5 ? 1 : 0.5; m.needsUpdate = true; }); }); }
   };
 }

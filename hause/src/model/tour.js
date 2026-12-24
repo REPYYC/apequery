@@ -52,6 +52,8 @@ export function mountTour({ ui, engine, reduce, store, openExplore }) {
     at = i; const s = stops[i], last = i === stops.length - 1;
     moving = true;
     if (state.mode !== "system" || state.sys !== s.si || state.variant !== s.vi) ui.go(s.si, s.vi, true);
+    // the tour talks about what runs behind the walls, so it needs the see-through house
+    const look = window.HAUSE_MODEL && window.HAUSE_MODEL.finish; if (look && look.mode === "house" && look.t < 1) look.to(3);
     ui.setStep(s.k);
     moving = false;
     show("on", `<div class="mdl-tour__bar" role="progressbar" aria-label="Tour progress" aria-valuemin="1" aria-valuemax="${stops.length}" aria-valuenow="${i + 1}">${stops.map((_, k) => `<i class="${k <= i ? "is-on" : ""}"></i>`).join("")}</div>

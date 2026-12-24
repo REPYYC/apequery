@@ -1,3 +1,4 @@
+import { mountCheck } from "./check.js";
 import { mountSim } from "./sim.js";
 import { mountMachine } from "./machine.js";
 // The page around the 3D view: the lists of systems and guides, the type switcher, the "how it works" steps, the
@@ -167,6 +168,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   }
 
   /* ------------------------------------------------------------------ system mode */
+  const check = mountCheck({ engine, panel, reduce });
   function setStep(i, fromPlay, follow) {
     if (!fromPlay) stop();
     if (curV().machine && state.mode === "system") { state.step = null; if (i != null) machine.phase(i); return; }
@@ -185,15 +187,17 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       panel.innerHTML = `<p class="eyebrow"><span class="code">${pad(state.sys + 1)} / ${pad(systems.length)}</span> ${esc(s.group || "System")}</p>
         <h2 class="mdl-title"><span class="mdl-ico is-g-${esc((s.group || "overview").toLowerCase())}">${icon(s.icon)}</span>${esc(s.name)}</h2>
         ${many ? `<div class="mdl-variants mdl-mc__kin" role="group" aria-label="${esc(s.pick || "Type")}">${s.variants.map((x, i) => `<button type="button" class="mdl-var" data-i="${i}" aria-pressed="${i === state.variant}">${esc(x.name)}</button>`).join("")}</div>` : ""}
+        ${check.html(s)}
         ${machine.html(v, s.variants)}
         <div class="mdl-mores">${list("Looking after it", s.care, "mdl-care")}${list("Questions to ask a pro", s.ask, "mdl-ask")}</div>${cta}`;
-      panel.scrollTop = 0; sim.off(); machine.bind(v); return;
+      panel.scrollTop = 0; sim.off(); machine.bind(v); check.bind(s); return;
     }
     panel.innerHTML = `
       <p class="eyebrow"><span class="code">${pad(state.sys + 1)} / ${pad(systems.length)}</span> ${esc(s.group || "System")}</p>
       <h2 class="mdl-title"><span class="mdl-ico is-g-${esc((s.group || "overview").toLowerCase())}">${icon(s.icon)}</span>${esc(s.name)}</h2>
       <p class="mdl-meta">${many ? `<span><b>${s.variants.length}</b> types</span>` : ""}<span><b>${v.steps.length}</b> steps</span></p>
       ${v.sim ? "" : `<p class="mdl-sum">${esc(s.summary)}</p>`}
+      ${check.html(s)}
       ${many ? `<h3 class="mdl-h">${esc(s.pick || "Type")}</h3>
       <div class="mdl-variants" role="group" aria-label="${esc(s.pick || "Type")}">${s.variants.map((x, i) => `<button type="button" class="mdl-var" data-i="${i}" aria-pressed="${i === state.variant}">${esc(x.name)}</button>`).join("")}</div>` : ""}
       <div class="mdl-card">
@@ -210,6 +214,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       ${cta}`;
     panel.scrollTop = 0;
     if (v.sim) sim.bind(v); else sim.off();
+    check.bind(s);
   }
   function go(si, vi, quiet) {
     stop(); state.mode = "system"; state.sys = si; state.variant = vi; state.step = null; state.stop = null;
@@ -518,12 +523,15 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
 
   /* ------------------------------------------------------------------ start from the address, or the overview */
   // #heating--heat-pump opens a system and type; #guide-moved-in opens a guide
+  // #heating~filter opens one check of a system; #fridge~f0 opens the first problem of a machine
   function fromHash(quiet) {
-    const h = location.hash.replace(/^#/, "");
+    const [h, more] = location.hash.replace(/^#/, "").split("~");
     if (h.startsWith("hazard-")) { const hi = hazards.findIndex((x) => x.id === h.slice(7)); if (hi >= 0) { openHazard(hi, quiet); return true; } }
     if (h.startsWith("guide-")) { const gi = guides.findIndex((g) => g.id === h.slice(6)); if (gi >= 0) { openGuide(gi, quiet); return true; } }
     const [a, b] = h.split(/--|\//), si = systems.findIndex((s) => s.id === a); if (si < 0) return false;
-    go(si, Math.max(0, systems[si].variants.findIndex((v) => v.id === b)), quiet); return true;
+    go(si, Math.max(0, systems[si].variants.findIndex((v) => v.id === b)), quiet);
+    if (more) setTimeout(() => { if (/^f\d+$/.test(more) && curV().machine) machine.fault(+more.slice(1)); else check.open(more); }, 60);
+    return true;
   }
   if (!fromHash(true)) go(0, 0, true);
   window.addEventListener("hashchange", () => fromHash(true));
@@ -535,5 +543,11 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
   }
   // tab counts in the rail head
   document.querySelectorAll("#mdlTabs button").forEach((b) => { const n = { systems: systems.length, guides: guides.length, hazards: hazards.length }[b.dataset.tab]; if (n && !b.querySelector("em")) b.insertAdjacentHTML("beforeend", `<em>${n}</em>`); });
-  return { sim, machine, paintLegend, go, jumpTo, addSearch, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
+  // on a phone the long lists under the model start short and open on request
+  for (const [id, keep, what] of [["mdlLessons", 4, "lessons"], ["mdlGuides", 6, "guides"], ["mdlHazards", 6, "hazards"], ["mdlGloss", 8, "words"]]) {
+    const l = $(id), n = l ? l.children.length : 0; if (n <= keep + 2) continue; l.classList.add("is-short");
+    const b = document.createElement("button"); b.type = "button"; b.className = "mdl-showall"; b.textContent = `Show all ${id === "mdlGloss" ? "" : n + " "}${what}`; const all = () => { const first = l.children[keep]; l.classList.remove("is-short"); b.remove(); return first; };
+    b.addEventListener("click", () => { const f = all(), t = f && (f.querySelector("button, a") || f); if (t && t.focus) t.focus({ preventScroll: true }); }); l.after(b); if (id === "mdlGloss" && $("mdlGlossIn")) $("mdlGlossIn").addEventListener("input", all, { once: true });
+  }
+  return { check, sim, machine, paintLegend, go, jumpTo, addSearch, setStep, setStop, openGuide, openHazard, play, stop, state, openSearch, setGlass, setTab, count, at, guides, hazards, groups, risks, systems };
 }

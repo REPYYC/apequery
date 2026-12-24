@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/phase1.css">
 <script src="assets/theme.js"></script>
 </head>
-<body class="p1-page">
+<body class="has-hc p1-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar is-solid">
   <div class="bar__in">
@@ -35,8 +35,14 @@
 </header>
 <main id="main" class="p1-main wrap">
   <p class="eyebrow"><span class="code">04</span> I own a home</p>
-  <h1>Look after the house a season at a time.</h1>
-  <p class="p1-lead">Calgary weather is hard on roofs, grading and mechanical rooms. Start with the 3D tour or a repair guide.</p>
+  <h1>Check your house, and know what to fix first.</h1>
+  <p class="p1-lead">Short looks at every part of the house, with what is fine, what is not, and who should fix it. No tools needed for most of them.</p>
+  <section class="hc" id="check" aria-labelledby="hcT">
+    <h2 id="hcT">Your house check</h2>
+    <p class="hc-lead">Anything you answer beside the 3D model shows up here too.</p>
+    <div data-house-check="own"><p class="hc-lead">Loading the list.</p></div>
+  </section>
+  <h2>Season by season</h2>
   <div class="p1-list">
     <a href="learn/basement-water.html"><span class="p1-k">Learning path</span><b>Basement water and grading</b><small>The flagship owner path, including a printable action plan.</small></a>
     <a href="model.html"><span class="p1-k">3D tour</span><b>How a house works</b><small>Switch systems and follow a guide through the model.</small></a>
@@ -52,6 +58,7 @@
 </main>
 <footer class="foot"><div class="wrap foot__in"><div class="foot__brand"><span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span><p>Understand the house first. Get a pro when the job needs one.</p></div><nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="learn/basement-water.html">Basement water path</a><a href="./#request">Get Pro Help</a></nav></div></footer>
 <script src="assets/site-chrome.js"></script>
+<script src="assets/house-check.js"></script>
 <script>
   const btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
   if (btn && panel) btn.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });

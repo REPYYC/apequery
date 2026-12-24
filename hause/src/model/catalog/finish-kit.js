@@ -14,7 +14,7 @@ export function front(f, x, y, z, w, h, { s = 1, pull = "h", side = 1, mat = "do
 // a cabinet: thin sides you can look into once its doors are off. n doors, with a drawer above them if asked
 export function cabinet(f, { x, w, y0, y1, z0, z1, n = 2, drawer = false, kick = true, s = 1, name = "Cabinet", upper = false, back = true }) {
   const t = 0.09 * s, k = kick ? 0.5 * s : 0, h = y1 - y0 - k, m = y0 + k + h / 2, d = z1 - z0, zm = (z0 + z1) / 2, o = { name };
-  for (const e of [-1, 1]) f.box(2, [x + e * (w / 2 - t / 2), m, zm], [t, h, d], "oak", o);
+  for (const e of [-1, 1]) { f.box(2, [x + e * (w / 2 - t / 2), m, zm], [t, h, d], "door", o); f.box(2, [x + e * (w / 2 - t * 1.05), m, zm], [0.02 * s, h - 2 * t, d - 0.1 * s], "inside", o); }
   f.box(2, [x, y0 + k + t / 2, zm], [w - 2 * t, t, d], "oak", o); if (upper) { f.box(2, [x, y1 - t / 2, zm], [w - 2 * t, t, d], "oak", o); f.box(2, [x, m, zm - 0.05 * s], [w - 2 * t, t, d * 0.85], "oak", o); } if (back && upper) f.box(2, [x, m, z0 + t / 2], [w - 2 * t, h, t], "inside", o);
   if (kick) f.box(2, [x, y0 + k / 2, z1 - 0.45 * s], [w, k, 0.08 * s], "dark", { name: "Toe kick" });
   const dh = drawer ? Math.min(0.95 * s, h * 0.26) : 0, wd = w / n;

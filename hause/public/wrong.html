@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/phase1.css">
 <script src="assets/theme.js"></script>
 </head>
-<body class="p1-page">
+<body class="has-hc p1-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar is-solid">
   <div class="bar__in">
@@ -37,6 +37,12 @@
   <p class="eyebrow"><span class="code">01</span> Something is wrong</p>
   <h1>Start with safety, then the symptom.</h1>
   <p class="p1-lead">If anyone is in danger, call 911. For everything else, search in plain English or open the matching HAUSE guide.</p>
+  <div class="sos" aria-label="Emergencies">
+    <details><summary>Carbon monoxide alarm</summary><ol><li>Get everyone outside now, pets too. Do not stop to look for the cause.</li><li>Call 911 from outside.</li><li>Tell them if anyone has a headache, feels dizzy or sick, or is very sleepy.</li><li>Stay out until the fire department says it is safe.</li><li>Leave the furnace, water heater and fireplace off until a licensed gas fitter has checked them.</li></ol></details>
+    <details><summary>Smell of gas</summary><ol><li>Do not touch any switch, plug or flame. Do not use your phone inside.</li><li>Get everyone out. Leave the door open behind you.</li><li>From well away from the house, call 911 or your gas company.</li><li>Do not go back in, and do not try to find the leak.</li><li>Do not turn the gas back on yourself. A gas fitter has to do it.</li></ol></details>
+    <details><summary>Smoke or sparks from an outlet</summary><ol><li>If you see smoke or flames, get everyone out and call 911 from outside.</li><li>Never put water on it, and do not touch the outlet or what is plugged in.</li><li>If there is no smoke and the panel is dry and easy to reach, turn off the breaker for that room.</li><li>Leave it off and call an electrician. Do not use the outlet again until they have opened it up.</li></ol></details>
+    <details><summary>Water in the basement</summary><ol><li>Stay out of the water if it is near an outlet, a cord, the furnace or the panel. It can be live.</li><li>If the floor is dry where you stand, shut off the main water valve.</li><li>If it smells like sewage, keep children and pets away and stop using every tap and toilet.</li><li>Take photos before you move anything, then call your insurer.</li></ol><p style="margin:0;padding:0 20px 18px"><a href="learn/basement-water.html">Work out where it came from</a></p></details>
+  </div>
   <form class="p1-hero-search" data-hause-search role="search">
     <div class="p1-search">
       <label class="sr" for="wrongQ">Search a symptom</label>
@@ -44,10 +50,13 @@
       <button type="submit">Search</button>
     </div>
   </form>
+  <section class="hc" id="check" aria-labelledby="hcT">
+    <h2 id="hcT">Something is acting up</h2>
+    <p class="hc-lead">Pick the machine, then what you see. You check one cause at a time in the drawing, and leave with a fix or a note for the technician.</p>
+    <div data-house-check="problems"><p class="hc-lead">Loading the list.</p></div>
+  </section>
+  <h2>The rest of the house</h2>
   <div class="p1-list">
-    <a href="search.html?q=CO%20alarm%20going%20off"><span class="p1-k">Emergency</span><b>CO alarm going off</b><small>Get out, call 911 from outside.</small></a>
-    <a href="search.html?q=smell%20gas"><span class="p1-k">Emergency</span><b>Smell gas</b><small>Leave, do not spark anything, call from outside.</small></a>
-    <a href="search.html?q=sparking%20outlet"><span class="p1-k">Emergency</span><b>Smoke or sparks at an outlet</b><small>Keep away. Treat smoke or fire as 911.</small></a>
     <a href="learn/basement-water.html"><span class="p1-k">Learning path</span><b>Basement water and grading</b><small>Triage, 3D, photos, simulator, costs, quiz, action plan.</small></a>
     <a href="model.html#guide-emergency"><span class="p1-k">Guide</span><b>What to shut off</b><small>Water, gas, electricity, sewage.</small></a>
     <a href="model.html#guide-no-heat"><span class="p1-k">Guide</span><b>The furnace is not heating</b><small>Seven checks before a winter service call.</small></a>
@@ -62,6 +71,7 @@
 </main>
 <footer class="foot"><div class="wrap foot__in"><div class="foot__brand"><span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span><p>Understand the house first. Get a pro when the job needs one.</p></div><nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="learn/basement-water.html">Basement water path</a><a href="./#request">Get Pro Help</a></nav></div></footer>
 <script src="assets/site-chrome.js"></script>
+<script src="assets/house-check.js"></script>
 <script>
   const btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
   if (btn && panel) btn.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });

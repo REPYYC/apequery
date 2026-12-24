@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/phase1.css">
 <script src="assets/theme.js"></script>
 </head>
-<body class="p1-page">
+<body class="has-hc p1-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar is-solid">
   <div class="bar__in">
@@ -36,7 +36,13 @@
 <main id="main" class="p1-main wrap">
   <p class="eyebrow"><span class="code">02</span> I'm buying a home</p>
   <h1>Walk the house with a list, not a guess.</h1>
-  <p class="p1-lead">Use the older-home guide, Calgary decade notes, and the 3D model to see what an inspector is looking at.</p>
+  <p class="p1-lead">Take this on your phone to a viewing. Every item can be seen without tools. It helps you ask better questions. It does not replace a home inspection.</p>
+  <section class="hc" id="check" aria-labelledby="hcT">
+    <h2 id="hcT">Your viewing list</h2>
+    <p class="hc-lead">Keep one list for each house, then compare them at home.</p>
+    <div data-house-check="buy"><p class="hc-lead">Loading the list.</p></div>
+  </section>
+  <h2>Read before you go</h2>
   <div class="p1-list">
     <a href="model.html#guide-older-home"><span class="p1-k">Guide</span><b>Buying an older home</b><small>Nine stops on houses built before about 1990.</small></a>
     <a href="model.html#guide-moved-in"><span class="p1-k">Guide</span><b>Just moved in: eight things to find</b><small>The shut-offs every later repair starts from.</small></a>
@@ -52,6 +58,7 @@
 </main>
 <footer class="foot"><div class="wrap foot__in"><div class="foot__brand"><span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span><p>Understand the house first. Get a pro when the job needs one.</p></div><nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="model.html#guide-older-home">Buying an older home</a><a href="./#request">Get Pro Help</a></nav></div></footer>
 <script src="assets/site-chrome.js"></script>
+<script src="assets/house-check.js"></script>
 <script>
   const btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
   if (btn && panel) btn.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });

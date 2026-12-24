@@ -39,7 +39,7 @@ const WHOLE = {
   build(b) {
     const z = -3, zc = z - 0.08; room(b, -4.4, 4.4, z, 3);
     // the run along the wall: fridge, sink, dishwasher, range
-    b.part("fridge", () => { b.box([-3.55, F + 1.75, z + 0.6], [1.4, 3.5, 1.15], STEEL); b.box([-3.55, F + 2.2, z + 1.19], [1.36, 0.03, 0.02], DARK); b.box([-3.0, F + 2.7, z + 1.23], [0.05, 0.7, 0.06], WHITE); b.box([-3.0, F + 1.6, z + 1.23], [0.05, 0.7, 0.06], WHITE); }, { name: "Fridge", go: "kitchen--fridge-dishwasher" });
+    b.part("fridge", () => { b.box([-3.55, F + 1.75, z + 0.6], [1.4, 3.5, 1.15], STEEL); b.box([-3.55, F + 2.2, z + 1.19], [1.36, 0.03, 0.02], DARK); b.box([-3.0, F + 2.7, z + 1.23], [0.05, 0.7, 0.06], WHITE); b.box([-3.0, F + 1.6, z + 1.23], [0.05, 0.7, 0.06], WHITE); }, { name: "Fridge", go: "fridge" });
     base(b, -2.2, z, 1.2); base(b, -0.9, z, 1.4); base(b, 1.3, z, 0.9); base(b, 3.55, z, 1.05); upper(b, -2.3, z, 1.2); upper(b, 1.1, z, 1.3); upper(b, 3.6, z, 1.1);
     b.part("dishwasher", () => { b.box([0.35, F + 0.7, z + 0.5], [0.96, 1.36, 0.96], STEEL); b.box([0.35, F + H + 0.04, z + 0.53], [0.98, 0.08, 1.08], WHITE); b.box([0.35, F + 1.2, z + 1.0], [0.7, 0.05, 0.06], WHITE); }, { name: "Dishwasher", go: "dishwasher" });
     b.part("sink", () => { b.box([-0.9, F + H + 0.06, z + 0.55], [1.0, 0.05, 0.66], 0x8fb8d0); b.cyl([-0.9, F + H + 0.35, z + 0.16], 0.035, 0.6, STEEL); b.box([-0.9, F + H + 0.64, z + 0.34], [0.05, 0.05, 0.4], STEEL); }, { name: "Sink", go: "kitchen--under-the-sink" }); b.emit("cold", { at: [-0.9, F + H + 0.6, z + 0.52], dir: [0, -1, 0], len: 0.5, spread: 0.02, n: 14, st: 0, speed: 0.9, size: 0.6, legend: false });
@@ -65,7 +65,7 @@ const WHOLE = {
 
     b.label("Hot and cold valves", [-0.7, F + 0.75, z + 0.3], 0); b.label("To the fridge", [-2.7, F + 0.55, zc], 0); b.label("Shared trap", [-0.8, F + 0.95, z + 0.55], 1); b.label("Dishwasher drain hose", [-0.1, F + 1.32, z + 0.4], 1); b.label("Counter outlets, separate circuits", [1.3, F + 2.1, z], 2); b.label("Fridge circuit", [-3.8, F + 3.8, zc], 2);
     b.label("Gas valve", [2.75, F + 0.84, z + 0.05], 3); b.label("Bracket stops it tipping", [1.95, F + 0.1, z + 0.2], 3); b.label("Hood", [2.4, F + 3.1, z + 0.9], 4); b.label("Duct to the outside", [2.4, C + 0.7, z - 0.5], 4); b.label("Power through the floor", [0.4, F - 0.2, 1.2], 5); b.label("Extinguisher by the way out", [-4.2, F + 1.9, 2.2], 6); b.label("Lid within reach", [2.12, F + H + 0.4, z + 0.8], 6);
-    b.label("Fridge", [-3.55, F + 3.3, z + 1.2], 0, { key: "only", go: "kitchen--fridge-dishwasher" }); b.label("Sink", [-0.9, F + H + 0.1, z + 0.8], 0, { key: "only", go: "kitchen--under-the-sink" }); b.label("Dishwasher", [0.35, F + 0.9, z + 1.0], 0, { key: "only", go: "dishwasher" }); b.label("Hood", [2.4, F + 2.9, z + 0.9], 0, { key: "only", go: "hood" }); b.label("Island", [-0.6, F + H + 0.1, 1.9], 0, { key: "only" });
+    b.label("Fridge", [-3.55, F + 3.3, z + 1.2], 0, { key: "only", go: "fridge" }); b.label("Sink", [-0.9, F + H + 0.1, z + 0.8], 0, { key: "only", go: "kitchen--under-the-sink" }); b.label("Dishwasher", [0.35, F + 0.9, z + 1.0], 0, { key: "only", go: "dishwasher" }); b.label("Hood", [2.4, F + 2.9, z + 0.9], 0, { key: "only", go: "hood" }); b.label("Island", [-0.6, F + H + 0.1, 1.9], 0, { key: "only" });
   }
 };
 
@@ -77,7 +77,7 @@ WHOLE.finish = { stops: KITCHEN_STOPS, unit: 1.6, cam: { at: [0, 2.9, -0.8], dis
   counter(f, -2.82, 1.78, T, z, zf + 0.09, { s, hole: [-1.4, -0.4, -2.78, -2.12] }); counter(f, 3.02, 4.1, T, z, zf + 0.09, { s }); sink(f, -0.9, T, -2.45, 1.0, 0.66, { s, go: "kitchen--under-the-sink" }); tap(f, -0.9, T + 0.03, -2.85, { s, h: 1.7, reach: 1.1 });
   [[-2.3, 1.2], [1.1, 1.3], [3.6, 1.1]].forEach(([x, w]) => cabinet(f, { x, w, y0: F + 2.4, y1: F + 3.72, z0: z, z1: -2.4, s, kick: false, upper: true })); windowOn(f, -0.9, F + 3.0, -2.95, 1.35, 1.3, s);
   // fridge, dishwasher, range, hood
-  const fr = { name: "Fridge", go: "kitchen--fridge-dishwasher" }; f.box(1, [-3.55, F + 1.77, -2.42], [1.42, 3.5, 1.04], "steel", fr); f.box(1, [-3.55, F + 2.42, -1.85], [1.42, 2.2, 0.1], "steel", { ...fr, slide: sl }); f.box(1, [-3.55, F + 0.68, -1.85], [1.42, 1.2, 0.1], "steel", { ...fr, slide: sl }); f.box(1, [-3.55, F + 1.77, -2.42], [1.38, 3.46, 1.08], "gap", fr); for (const [a, h] of [[2.4, 1.3], [0.95, 0.5]]) f.cyl(1, [-2.98, F + a, -1.72], 0.03, h, "chrome", { ...fr, slide: sl });
+  const fr = { name: "Fridge", go: "fridge" }; f.box(1, [-3.55, F + 1.77, -2.42], [1.42, 3.5, 1.04], "steel", fr); f.box(1, [-3.55, F + 2.42, -1.85], [1.42, 2.2, 0.1], "steel", { ...fr, slide: sl }); f.box(1, [-3.55, F + 0.68, -1.85], [1.42, 1.2, 0.1], "steel", { ...fr, slide: sl }); f.box(1, [-3.55, F + 1.77, -2.42], [1.38, 3.46, 1.08], "gap", fr); for (const [a, h] of [[2.4, 1.3], [0.95, 0.5]]) f.cyl(1, [-2.98, F + a, -1.72], 0.03, h, "chrome", { ...fr, slide: sl });
   const dw = { name: "Dishwasher", go: "dishwasher", slide: sl }; f.box(1, [0.31, F + 0.82, zf + 0.03], [0.98, 1.1, 0.07], "steel", dw); f.box(1, [0.31, F + 1.4, zf + 0.03], [0.98, 0.07, 0.07], "black", dw); f.cyl(1, [0.31, F + 1.24, zf + 0.14], 0.024, 0.8, "chrome", { ...dw, axis: "x" }); f.box(1, [0.31, F + 0.14, zf - 0.13], [0.98, 0.22, 0.03], "dark", dw);
   closedRange(f, { x: 2.4, y, zb: z, zf: zf - 0.02, s: 0.324, fuel: "gas", go: "range--gas", parts: false, on: 2, steam: true, potAt: [2.12, -2.24] }); closedHood(f, { x: 2.4, y: F + 2.72, zb: z, zf: -2.05, s: 0.33, top: F + 3.72, go: "hood", parts: false, cab: 1.64 });
   // island and stools
@@ -244,7 +244,7 @@ const INSIDE = {
 
     b.label("Compressor", [x + 0.45, F + 0.35, zb - 0.2], 0); b.label("Dusty coils waste power", [x, F + 1.6, back], 1); b.label("Cold pipes", [x + 0.5, F + 3.0, zb + 0.16], 2); b.label("Fan", [x, F + 2.95, zb + 0.35], 2); b.label("Flap lets cold air down", [x - 0.5, F + 2.35, zb + 0.4], 2); b.label("Door seal", [x + 0.88, F + 1.5, zf], 3); b.label("Spinning arms", [d - 0.5, F + 1.26, -0.2], 4); b.label("Heater", [d + 0.6, F + 0.22, -0.2], 4);
     b.label("Filter twists out", [d - 0.1, F + 0.42, -0.3], 5); b.label("Drain pump", [d + 0.5, F + 0.05, -1.0], 6); b.label("Hose climbs, then drops", [d + 1.15, F + 2.1, -1.55], 6);
-    b.label("Freezer", [x, F + 3.1, zf], 0, { key: "only" }); b.label("Fridge", [x - 0.3, F + 1.7, zf], 0, { key: "only" }); b.label("Dishwasher: every part", [d, F + 1.9, D1], 0, { key: "only", go: "dishwasher" }); b.label("Filter", [d - 0.1, F + 0.42, -0.3], 0, { key: "only" });
+    b.label("Freezer", [x, F + 3.1, zf], 0, { key: "only" }); b.label("Fridge: every part", [x - 0.3, F + 1.7, zf], 0, { key: "only", go: "fridge" }); b.label("Dishwasher: every part", [d, F + 1.9, D1], 0, { key: "only", go: "dishwasher" }); b.label("Filter", [d - 0.1, F + 0.42, -0.3], 0, { key: "only" });
   }
 };
 

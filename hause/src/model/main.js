@@ -20,7 +20,7 @@ import { mountNav } from "./nav.js";
 import { mountStudio } from "./studio.js";
 import { mountLessons } from "./lessons.js";
 import { createDollhouse } from "./dollhouse.js";
-import { createSkin } from "./skin.js";
+import { createSkin, roomLight, backdrop } from "./skin.js";
 import { mountFinish } from "./finish.js";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -58,7 +58,8 @@ function createEngine(host, canvas, labelBox) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
   const setBackground = () => { scene.background = new THREE.Color(cssColor("--night", "#0b0c0e")); };
   setBackground(); window.addEventListener("hause:palette", () => requestAnimationFrame(setBackground));
-  scene.add(new THREE.HemisphereLight(0xe6eef7, 0x2a3038, 1.9));
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  const sky = new THREE.HemisphereLight(0xe6eef7, 0x2a3038, 1.9); scene.add(sky);
   const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(6, 12, 9); scene.add(sun);
   // finished rooms cast shadows; the map is drawn again only when something about them changes
   renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -220,15 +221,46 @@ function createEngine(host, canvas, labelBox) {
   // only an outline, and last a case that is there to be looked through
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hitAt = new THREE.Vector3(), moved = new THREE.Box3();
   let onPart = () => {}, focused = null, pull = 0;
+  // the part of the drawing that controls do not cover: [top, bottom] in pixels. The picture is centred in it.
+  let inset = [0, 0];
+  function setInset() {
+    const f = host.querySelector(".mdl-fin"), phone = innerWidth <= 1000, r = host.getBoundingClientRect(), b = phone && f && !f.hidden && f.offsetHeight ? Math.max(0, r.bottom - f.getBoundingClientRect().top) : phone ? 74 : 0;
+    inset = phone && H > 240 ? [46, Math.min(b, H * 0.45)] : [0, 0];
+    // beside a panel, a finished room moves left a little, out from under the slider
+    const aside = !phone && f && !f.hidden && current && current.variant.finish ? Math.min(60, W * 0.08) : 0;
+    if (inset[1] || aside) camera.setViewOffset(W, H, aside, (inset[1] - inset[0]) / 2, W, H); else camera.clearViewOffset();
+  }
+  // stand exactly far enough back that all of a finished room fits in what is left
+  function frameSkin(az, el) {
+    const box = skin.box, c = box.getCenter(new THREE.Vector3()), keep = pose(), pts = []; for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) pts.push(new THREE.Vector3(x, y, z));
+    const tan = Math.tan(camera.fov * Math.PI / 360), side = innerWidth <= 1000 ? 0.95 : 0.8, uh = (H - inset[0] - inset[1]) / H * (innerWidth <= 1000 ? 0.98 : 0.9);
+    const f = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)), rt = new THREE.Vector3(Math.cos(az), 0, -Math.sin(az)), up = new THREE.Vector3().crossVectors(f, rt);
+    let target = c.clone(), d = 10;
+    // two passes: find the distance, then slide sideways so the near corner does not push the room off centre
+    for (let n = 0; n < 4; n++) {
+      d = 0; pts.forEach((p) => { const q = p.clone().sub(target), z = q.dot(f); d = Math.max(d, z + Math.abs(q.dot(rt)) / (tan * camera.aspect * side), z + Math.abs(q.dot(up)) / (tan * uh)); });
+      let l = 9, r = -9, t = -9, b = 9; pts.forEach((p) => { const q = p.clone().sub(target), z = d - q.dot(f), x = q.dot(rt) / z, y = q.dot(up) / z; l = Math.min(l, x); r = Math.max(r, x); b = Math.min(b, y); t = Math.max(t, y); });
+      target.addScaledVector(rt, (l + r) / 2 * d * 0.9).addScaledVector(up, (t + b) / 2 * d * 0.9);
+    }
+    return { target: target.toArray(), az, el, dist: d, from: keep };
+  }
   let skin = null, bare = 1, onView = () => {}, onReach = () => {};
   // the finishes over the x-ray: what is picked out, or pulled apart, shows through them as if they were glass
+  // the light on the house: a bright afternoon when it is drawn solid, dim behind the x-ray
+  let sunlit = false;
+  function day() {
+    if (skin) return; const on = doll.on && look === "doll"; if (on && !sunlit) { sunlit = true; doll.light(roomLight(renderer)); }
+    sky.intensity = on ? 0.95 : 1.9; sun.intensity = on ? 3 : 2.2; sun.color.setHex(on ? 0xfff1dc : 0xffffff); sun.position.set(...(on ? [9, 16, 11] : [6, 12, 9])); if (on) scene.background = backdrop(); else setBackground(); renderer.shadowMap.needsUpdate = true;
+  }
   function paintSkin() {
     if (!skin) return; const ghost = bare < 0.98 && (!!focused || pull > 0.02); skin.set(bare, ghost);
     current.group.visible = !(skin.closed || (current.variant.finish.hold && bare < 0.7 && !ghost)); host.classList.toggle("is-finished", skin.closed); host.classList.toggle("is-clad", bare < 0.98 && !ghost); renderer.shadowMap.needsUpdate = true;
+    // daylight while it is closed, the darker x-ray room once it is open
+    const lit = ghost ? 0 : Math.max(0, Math.min(1, (1 - bare) * 1.6)); sky.intensity = 1.9 - 1.45 * lit; sun.intensity = 2.2 + 0.35 * lit; sun.color.setHex(lit > 0.5 ? 0xfff1dc : 0xffffff); if (lit > 0.5) scene.background = backdrop(); else setBackground();
   }
   function dressRoom(variant) {
     if (skin) { dispose(skin.group); skin = null; } host.classList.remove("is-finished", "is-clad"); sun.castShadow = !!variant.finish;
-    if (variant.finish) { sun.position.set(7, 17, 12); try { skin = createSkin(variant, uniforms); scene.add(skin.group); } catch (e) { console.error("[model] finishes failed to build:", variant.id, e); } paintSkin(); } else sun.position.set(6, 12, 9);
+    if (variant.finish) { sun.position.set(7, 17, 12); try { skin = createSkin(variant, uniforms, roomLight(renderer)); scene.add(skin.group); } catch (e) { console.error("[model] finishes failed to build:", variant.id, e); } paintSkin(); } else { sun.position.set(6, 12, 9); day(); }
   }
   const partOf = (id) => (current ? current.parts.find((p) => p.id === id) : null);
   const outOf = (p) => (p && p.o.out ? p.o.out.map((n) => n * pull) : [0, 0, 0]);
@@ -297,6 +329,20 @@ function createEngine(host, canvas, labelBox) {
     el.style.opacity = on ? "" : "0"; el.style.pointerEvents = on ? "" : "none";
     if (on) el.style.transform = `translate3d(${((v3.x + 1) / 2 * W).toFixed(1)}px, ${((1 - v3.y) / 2 * H).toFixed(1)}px, 0)`;
   }
+  // numbered dots on the drawing, for the checks. Each is named after a finished thing, a part or a label.
+  const pinBox = document.createElement("div"); pinBox.className = "mdl-pins"; host.appendChild(pinBox);
+  let pins = [], pinsOf = null;
+  function anchor(n) {
+    if (!current || !n) return null; const s = skin && skin.find(n); if (s) return s; const p = partOf(n); if (p) return middle(p);
+    const l = current.labels.find((x) => x.text === n); return l ? l.at : null;
+  }
+  function aimPins() { pinsOf = current; pins.forEach((p) => { p.at = anchor(p.key); p.el.hidden = !p.at; });
+    // two dots on nearly the same spot are moved apart so both can be read
+    const gap = current && current.variant.finish ? current.variant.finish.unit * 0.17 : 0.35; pins.forEach((p, i) => { if (!p.at) return; for (let n = 0; n < 4 && pins.slice(0, i).some((q) => q.at && Math.hypot(...q.at.map((v, k) => v - p.at[k])) < gap); n++) p.at = [p.at[0] - gap, p.at[1], p.at[2]]; }); }
+  function setPins(list, fn) {
+    pinBox.textContent = ""; pinsOf = null; host.classList.toggle("has-pins", !!(list && list.length));
+    pins = (list || []).map((d, i) => { const el = document.createElement("button"); el.type = "button"; el.className = "mdl-pin" + (d.cls ? " " + d.cls : ""); el.innerHTML = `<b>${i + 1}</b>`; el.setAttribute("aria-label", `Check ${i + 1}: ${d.name}`); el.addEventListener("click", () => fn(i)); pinBox.appendChild(el); return { el, key: d.key, at: null }; });
+  }
   function setLabels(step) {
     labelBox.textContent = ""; labels = []; marker = null;
     if (!current) return;
@@ -348,7 +394,7 @@ function createEngine(host, canvas, labelBox) {
     uniforms.uFocus.value = -1; state.step = null; state.glassStep = false; paintGlass();
     if (reduce || quick) { uniforms.uReveal.value = 99; reveal = null; }
     else { uniforms.uReveal.value = 0; reveal = { from: 0, to: current.maxSt + 1, t0: performance.now(), ms: Math.min(3200, 900 + (current.maxSt + 1) * 420), done: 99 }; }
-    setLabels(null); if (!quick) focus(null); paintRooms(); paintSkin(); if (!quick) onView(variant.finish || null, !!variant.own);
+    setLabels(null); if (!quick) focus(null); paintRooms(); paintSkin(); if (!quick) onView(variant.finish || null, !!variant.own, !!variant.machine, variant);
     return { kinds: current.kinds.map((k) => ({ id: k, name: KIND[k].n, say: KIND[k].d || "", color: "#" + KIND[k].c.toString(16).padStart(6, "0") })) };
   }
   function step(i) {
@@ -390,7 +436,7 @@ function createEngine(host, canvas, labelBox) {
     // keep the whole house in frame on narrow or short stages
     const nf = Math.max(1, 1.18 / camera.aspect) * (H < 420 ? 1.06 : 1);
     if (Math.abs(nf - fit) > 0.01) { const p = pose(); fit = nf; if (!tween) apply({ ...p, dist: Math.min(controls.maxDistance, p.dist) }); }
-    uniforms.uScale.value = H * ratio * 0.13;
+    uniforms.uScale.value = H * ratio * 0.13; setInset();
   }
   let rt = 0; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(resize, 60); }).observe(host);
   resize(); apply(homePose());
@@ -440,7 +486,7 @@ function createEngine(host, canvas, labelBox) {
       paintClip(); if (current) current.spinners.forEach((s) => { s.holder.position.y = lift(s.f.at[1], s.f.at[2]); });
     }
     if (current) current.spinners.forEach((s) => { s.g.rotation.y += dt * s.speed * (reduce ? 0.2 : 1); });
-    doll.update(camera, controls.target, dt);
+    doll.update(camera, controls.target, dt); if (doll.on && doll.dirty) renderer.shadowMap.needsUpdate = true;
     if (cmp && current) {
       const w = Math.floor(W / 2), a0 = camera.aspect;
       camera.aspect = w / H; camera.updateProjectionMatrix(); renderer.setScissorTest(true);
@@ -450,6 +496,7 @@ function createEngine(host, canvas, labelBox) {
     labels.forEach((l) => { const o = l.part && pull ? outOf(partOf(l.part)) : null; place(l.el, o ? [l.at[0] + o[0], l.at[1] + o[1], l.at[2] + o[2]] : l.at); }); if (marker) place(marker.el, marker.at);
     if (!roomBox.hidden) rooms.forEach((l) => place(l.el, l.at));
     if (tag) place(tagEl, tag.at);
+    if (pins.length && pinsOf !== current) aimPins(); pins.forEach((p) => { if (p.at) place(p.el, p.at); });
   }
   requestAnimationFrame(frame);
 
@@ -505,7 +552,7 @@ function createEngine(host, canvas, labelBox) {
     },
     setSpeed(m) { speedMul = Math.max(0, Math.min(3, m)); },
     // the look: x-ray lines, the solid dollhouse, or both together
-    setLook(v) { look = v; doll.setGlass(v === "both"); paintOwn(); },
+    setLook(v) { look = v; doll.setGlass(v === "both"); paintOwn(); day(); },
     // the framing detail (studs, joists, trusses, foundation) on or off
     setFrame(on) { frameState.on = !!on; frameState.k = coarse ? 0.8 : 1; paintFrame(); },
     // pick one kind of line out of the view (its id in KIND) and dim the rest; null shows everything again
@@ -514,10 +561,19 @@ function createEngine(host, canvas, labelBox) {
     onPipe(fn) { onPipe = fn; }, hit,
     // named parts: what a click on one does, picking some out (null shows them all), and pulling them away from each other
     onPart(fn) { onPart = fn; },
+    setPins, lookPin(i) { const p = pins[i]; if (pinsOf !== current) aimPins(); if (!p || !p.at) return false; const u = current.variant.finish ? current.variant.finish.unit : 1.6; const o = { at: p.at, dist: skin ? Math.min(15.5, Math.max(5, u * 2.7)) : 11, el: 0.25 };
+      if (skin && skin.closed) {
+        const ray = new THREE.Raycaster(), to = new THREE.Vector3(...p.at), base = current.variant.finish.cam.az; let best = null; skin.group.updateMatrixWorld(true);
+        for (const el of [0.22, 0.42, 0.65, 0.9]) for (const da of [0, 0.3, -0.3, 0.6, -0.6, 0.95, -0.95]) { if (best) break; const d = new THREE.Vector3(Math.sin(base + da) * Math.cos(el), Math.sin(el), Math.cos(base + da) * Math.cos(el)); ray.set(to.clone().addScaledVector(d, o.dist * 1.4), d.clone().negate()); ray.far = o.dist * 1.4 - 0.12 * u; if (!ray.intersectObjects(skin.group.children.filter((m) => m.visible && !(m.material.userData || {}).pad && m.material.opacity > 0.3), false).length) best = { el, az: base + da }; }
+        if (best) Object.assign(o, best);
+      }
+      // something on an outside wall is looked at from outside
+      if (!skin && !own()) { const [x, , z] = p.at; if (Math.abs(x) > 4.95 && Math.abs(x) - 5 >= Math.abs(z) - 4) o.az = x > 0 ? 1.25 : -1.25; else if (Math.abs(x) > 4.6 && Math.abs(x) < 4.95) o.az = x > 0 ? -0.7 : 0.7; else if (Math.abs(z) > 3.95) o.az = z > 0 ? 0.3 : Math.PI - 0.3; }
+      focus(o); return true; },
     // finished rooms: 0 closed up, 1 open
-    onView(fn) { onView = fn; }, onReach(fn) { onReach = fn; }, announce() { if (current) onView(current.variant.finish || null, !!current.variant.own); },
-    setFinish(t) { bare = t; paintSkin(); },
-    lookFinished(on) { const f = current && current.variant.finish; if (f && f.cam) focus(on ? (innerWidth <= 1000 ? { ...f.cam, at: [f.cam.at[0], f.cam.at[1] - f.cam.dist * 0.075, f.cam.at[2]] } : f.cam) : f.open ? f.open() : null); }, hitPart: (x, y) => { const p = hitPart(x, y); return p && p.id; },
+    onView(fn) { onView = fn; }, onReach(fn) { onReach = fn; }, announce() { if (current) onView(current.variant.finish || null, !!current.variant.own, !!current.variant.machine, current.variant); },
+    setFinish(t) { bare = t; paintSkin(); }, setInset,
+    lookFinished(on) { const f = current && current.variant.finish; if (!f || !f.cam) return; setInset(); if (on && skin) flyTo(frameSkin(f.cam.az, Math.max(0.16, f.cam.el))); else focus(on ? f.cam : f.open ? f.open() : null); }, hitPart: (x, y) => { const p = hitPart(x, y); return p && p.id; },
     focusParts(ids, o = {}) {
       focused = ids && ids.length ? ids : null; if (focused) onReach(); paintParts(); if (!pinnedPart()) showTag(null);
       if (!focused || o.still) return;

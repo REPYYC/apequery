@@ -19,6 +19,7 @@ import "./whatif-more.js";
 import "./whatif-home.js";
 import { BATHROOM } from "./bathroom.js";
 import { KITCHEN } from "./kitchen.js";
+import { FRIDGE } from "./fridge.js";
 import { DISHWASHER } from "./dishwasher.js";
 import { RANGE } from "./range.js";
 import { HOOD } from "./hood.js";
@@ -36,7 +37,7 @@ const HOUSE = {
   summary: "A house is a set of separate systems threaded through the same walls and floors. Seen together they look tangled. Taken one at a time, each is simple.",
   variants: [
     {
-      id: "all", name: "All systems", frame: 0.4,
+      home: true, id: "all", name: "All systems", frame: 0.4,
       blurb: "This is a typical two-storey house on a full basement with a gas furnace, shown as an x-ray. Tap a colour in the key under the drawing to see one thing at a time, or step through the layers here. Then pick any system on the list to see how it works and what the alternatives are.",
       facts: [["Air", "Furnace, supply ducts and return ducts"], ["Water", "Supply lines in, drains and vents out"], ["Power", "Service, meter, panel and circuits"], ["Fuel", "Gas meter and a branch to each appliance"]],
       steps: [
@@ -60,7 +61,7 @@ const HOUSE = {
   ]
 };
 
-export const SYSTEMS = [HOUSE, HOMES, SPOT, WHATIF, HEATING, COOLING, VENTILATION, HOTWATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY, KITCHEN, DISHWASHER, RANGE, HOOD, BATHROOM, LUXURY];
+export const SYSTEMS = [HOUSE, HOMES, SPOT, WHATIF, HEATING, COOLING, VENTILATION, HOTWATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY, KITCHEN, FRIDGE, DISHWASHER, RANGE, HOOD, BATHROOM, LUXURY];
 // side-by-side tables below the model: the facts each type of these systems has in common
 HOTWATER.compare = ["Fuel", "Efficiency", "Stores", "Venting", "Typical life"];
 COOLING.compare = ["Uses", "Efficiency", "Shares", "Also heats", "Typical life"];

@@ -2,11 +2,24 @@
 
 Newest first. The public site last went live on 11 December 2026 from commit `4b4d022`. Everything below is newer than that and goes live with the next deploy.
 
+## 24 December 2026: check your own house
+
+- **Check yours.** Every system on the model page now starts with a short check of your own house: what to look at, what is fine, what is not, what to do and who should do it. Numbered dots show each spot on the drawing. 104 checks in all.
+- **One list for the whole house** on the Owning page. It gathers every answer, puts urgent things first, and can be copied or printed. Answers stay on your device.
+- **Buying:** a viewing list for your phone, with a separate list for each house you visit.
+- **Building:** a list for the walk before the drywall goes up.
+- **Something is wrong:** what to do first for a carbon monoxide alarm, a gas smell, a sparking outlet and water in the basement, right on the page. Then pick the machine and the symptom.
+- **Appliance problems, one cause at a time.** The drawing shows where to look. You answer yes or no, and end with a fix or a note to copy for the technician.
+- **The finished rooms look much better:** softer light, reflections, rounded edges, shadows where things touch, calmer colours, and better framing on phones.
+- **The whole house is furnished.** It opens with the front off, showing rooms, beds, a kitchen and a bathroom. From outside it has a porch, trim, trees and a car on the drive.
+- Shorter pages on phones, and the Calgary page no longer runs past the edge of the screen.
+
 ## 24 December 2026: see it finished, then open it up
 
 - **A new slider on the drawing** goes from a finished room to the parts behind it: Finished, Fronts off, Cabinets off, See inside. The finished room has cabinets, counters, tile, a painted wall and a wood floor.
-- It works on the three ranges, the range hood, the dishwasher and the whole kitchen. The first one you visit starts closed and opens by itself, then the site remembers what you choose.
+- It works on the fridge, the three ranges, the range hood, the dishwasher and the whole kitchen. The first one you visit starts closed and opens by itself, then the site remembers what you choose.
 - **All four bathrooms** have it too: the family bathroom, the steam shower, the large ensuite and the shower wall. Here the stops are Finished, Doors off, Tile off and See inside, so you can see the waterproof membrane, the drywall and the wood floor that tile hides. The shower wall comes apart one layer at a time.
+- **New: the fridge.** 28 parts, one evening of cooling followed step by step, power, water and air hook-ups, freezer above or below, and a problem finder with what to do in a power cut. Clicking the fridge in the kitchen opens it.
 - Click a finished door, panel or handle to learn about the part behind it. A part you pick shows through the finishes.
 - **The whole house has the same slider:** closed up, front off, glass walls with the pipes and wires showing, and x-ray.
 
