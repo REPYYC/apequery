@@ -4,12 +4,12 @@ import { panelDoor, tap } from "./finish-kit.js";
 
 const W = -3;
 // painted wall, concrete floor and the way the room is trimmed
-function room(f, x0, x1, left) {
+export function room(f, x0, x1, left) {
   const m = (x0 + x1) / 2, w = x1 - x0; f.box(3, [m, 5.4, W + 0.02], [w, 10.8, 0.08], "wall", { name: "Painted drywall" }); f.box(3, [m, -0.03, 0.3], [w, 0.06, 6.6], "quartz", { name: "Concrete floor" }); f.box(3, [m, 0.28, W + 0.12], [w, 0.56, 0.12], "white", { name: "Baseboard" });
   if (left) { f.box(3, [x0 - 0.04, 5.4, 0.3], [0.08, 10.8, 6.6], "wall", { name: "Outside wall" }); f.box(3, [x0 + 0.05, 0.28, 0.3], [0.1, 0.56, 6.6], "white", { name: "Baseboard" }); }
 }
 // a pipe that turns square corners
-function pipe(f, pts, r, mat, o = {}) {
+export function pipe(f, pts, r, mat, o = {}) {
   for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], c = pts[i], k = [0, 1, 2].reduce((m, j) => (Math.abs(c[j] - a[j]) > Math.abs(c[m] - a[m]) ? j : m), 0), L = Math.abs(c[k] - a[k]); if (L < 0.01) continue; f.cyl(2, [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2], r, L + r * 0.9, mat, { ...o, axis: "xyz"[k], seg: 20 }); if (i > 1) f.cyl(2, a, r * 1.25, r * 2.5, mat, { ...o, axis: "xyz"[k], seg: 20 }); }
 }
 function tank(f, x, z, { o, elec = false, y1 = 8.0, r = 1.41 }) {

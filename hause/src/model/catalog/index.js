@@ -22,6 +22,7 @@ import { KITCHEN } from "./kitchen.js";
 import { FRIDGE } from "./fridge.js";
 import { FURNACE } from "./furnace.js";
 import { WATERHEATER } from "./water-heater.js";
+import { AIRCON } from "./aircon.js";
 import { WASHER } from "./washer.js";
 import { DRYER } from "./dryer.js";
 import { DISHWASHER } from "./dishwasher.js";
@@ -65,7 +66,7 @@ const HOUSE = {
   ]
 };
 
-export const SYSTEMS = [HOUSE, HOMES, SPOT, WHATIF, HEATING, FURNACE, COOLING, VENTILATION, HOTWATER, WATERHEATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY, KITCHEN, FRIDGE, DISHWASHER, RANGE, HOOD, WASHER, DRYER, BATHROOM, LUXURY];
+export const SYSTEMS = [HOUSE, HOMES, SPOT, WHATIF, HEATING, FURNACE, COOLING, AIRCON, VENTILATION, HOTWATER, WATERHEATER, SUPPLY, DRAINS, DRAINAGE, ELECTRICAL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, SAFETY, KITCHEN, FRIDGE, DISHWASHER, RANGE, HOOD, WASHER, DRYER, BATHROOM, LUXURY];
 // side-by-side tables below the model: the facts each type of these systems has in common
 HOTWATER.compare = ["Fuel", "Efficiency", "Stores", "Venting", "Typical life"];
 COOLING.compare = ["Uses", "Efficiency", "Shares", "Also heats", "Typical life"];

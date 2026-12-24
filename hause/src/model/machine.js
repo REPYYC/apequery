@@ -89,7 +89,7 @@ export function mountMachine({ engine, panel, stage, reduce }) {
     const c = M().cam, t = S().tab, fly = (k) => engine.look(c[k]);
     if (t === "run") { engine.focusParts(null); engine.pull(0); fly(M().phases[S().phase].cam || "run"); }
     else if (t === "parts") { engine.pull(apart); if (part) engine.focusParts([part], { view: M().parts[part].view }); else { engine.focusParts(null); fly("parts"); } }
-    else if (t === "hook") { const h = M().hooks[hook]; engine.pull(0); if (link != null) { const id = h.chain[link][0]; engine.focusParts([id], { view: M().parts[id].view }); } else { engine.focusParts(h.chain.map((x) => x[0]), { still: true }); { const k = h.pick ? h.pick(S()) : h.kind; if (k) engine.pick(k); } fly(h.id); } }
+    else if (t === "hook") { const h = M().hooks[hook]; engine.pull(0); if (link != null) { const id = h.chain[link][0]; engine.focusParts([id], { view: M().parts[id].view }); } else { engine.focusParts(h.chain.map((x) => x[0]), { still: true }); { const k = h.pick ? h.pick(S()) : h.kind; if (k) engine.pick(k, null, h.to); } fly(h.id); } }
     else if (t === "setups") { engine.pull(0); if (lever) { const l = M().setups.find((x) => x.id === lever); engine.focusParts(l.opts.find((o) => o.id === S().setup[lever]).focus, { still: true }); { const k = typeof l.pick === "function" ? l.pick(S()) : l.pick; if (k) engine.pick(k); } fly(l.cam || "setups"); } else { engine.focusParts(null); fly("setups"); } }
     else { engine.pull(0); if (fault != null) { const f = M().faults[fault]; if (f.now || look >= f.c.length) { engine.focusParts(f.c.map((x) => x[0]), { still: true }); } else { const id = f.c[look][0]; engine.focusParts([id], { view: M().parts[id].view }); return; } } else engine.focusParts(null); fly("faults"); }
   }

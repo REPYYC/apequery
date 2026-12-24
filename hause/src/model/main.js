@@ -72,9 +72,9 @@ function createEngine(host, canvas, labelBox) {
   controls.minDistance = 3.5; controls.maxDistance = 46; controls.minPolarAngle = 0.2; controls.maxPolarAngle = Math.PI * 0.62;
   controls.autoRotateSpeed = 0.55;
 
-  const uniforms = { uTime: { value: 0 }, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uScale: { value: 60 }, uGain: { value: 1 }, uPick: { value: -1 }, uExplode: explode };
+  const uniforms = { uTime: { value: 0 }, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uScale: { value: 60 }, uGain: { value: 1 }, uPick: { value: -1 }, uAlso: { value: -1 }, uExplode: explode };
   // overlays share the clock and the point scale, but are always fully drawn and dimmed
-  const overlayUniforms = { uTime: uniforms.uTime, uScale: uniforms.uScale, uExplode: explode, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uGain: { value: 0.34 }, uPick: { value: -1 } };
+  const overlayUniforms = { uTime: uniforms.uTime, uScale: uniforms.uScale, uExplode: explode, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uGain: { value: 0.34 }, uPick: { value: -1 }, uAlso: { value: -1 } };
   const HOME = { target: [0, 2.7, 0.2], az: 0.62, el: 0.32, dist: 27.5 };
   let W = 1, H = 1, current = null, labels = [], marker = null, tween = null, reveal = null, fit = 1, visible = true, lost = false;
   let onUser = () => {}, onLabel = () => {};
@@ -296,7 +296,7 @@ function createEngine(host, canvas, labelBox) {
     // the starting names step aside once something has been picked out
     labels.forEach((l) => { if (l.part) l.el.style.display = focused ? "none" : ""; }); paintSkin();
     // the lines follow: a hose or cord that is picked out stays lit, everything else dims
-    if (focused) { const k = [...new Set(current.parts.filter((p) => focused.includes(p.id)).flatMap((p) => p.kinds))]; uniforms.uPick.value = k.length ? kidOf(k[0]) : 900; }
+    uniforms.uAlso.value = -1; if (focused) { const k = [...new Set(current.parts.filter((p) => focused.includes(p.id)).flatMap((p) => p.kinds))]; uniforms.uPick.value = k.length ? kidOf(k[0]) : 900; }
     else uniforms.uPick.value = pull > 0.02 ? 900 : -1;
   }
   const local = (e) => { const r = host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -390,7 +390,7 @@ function createEngine(host, canvas, labelBox) {
     if (cmp) { dispose(cmp.group); cmp = null; labelBox.hidden = false; }
     scene.add(current.group); focused = null; dressRoom(variant);
     shell.setStrength(variant.shell == null ? 1 : variant.shell); paintOwn();
-    uniforms.uPick.value = -1; pinned = null; focused = null; showTag(null); if (!quick) pull = 0; else if (pull) paintParts(); frameState.view = variant.frame == null ? 1 : variant.frame; paintFrame();
+    uniforms.uPick.value = uniforms.uAlso.value = -1; pinned = null; focused = null; showTag(null); if (!quick) pull = 0; else if (pull) paintParts(); frameState.view = variant.frame == null ? 1 : variant.frame; paintFrame();
     uniforms.uFocus.value = -1; state.step = null; state.glassStep = false; paintGlass();
     if (reduce || quick) { uniforms.uReveal.value = 99; reveal = null; }
     else { uniforms.uReveal.value = 0; reveal = { from: 0, to: current.maxSt + 1, t0: performance.now(), ms: Math.min(3200, 900 + (current.maxSt + 1) * 420), done: 99 }; }
@@ -557,7 +557,8 @@ function createEngine(host, canvas, labelBox) {
     setFrame(on) { frameState.on = !!on; frameState.k = coarse ? 0.8 : 1; paintFrame(); },
     // pick one kind of line out of the view (its id in KIND) and dim the rest; null shows everything again
     // `at` (a point on the pipe that was tapped) pins a name tag there
-    pick(id, at) { uniforms.uPick.value = id == null ? -1 : kidOf(id); pinned = id != null && at ? { kind: id, at } : null; showTag(pinned && pinned.kind, pinned && pinned.at, false); paintFrame(); },
+    // to: light every kind from id up to this one, for things that change on the way, such as refrigerant
+    pick(id, at, to) { uniforms.uPick.value = id == null ? -1 : kidOf(id); uniforms.uAlso.value = to ? kidOf(to) : -1; pinned = id != null && at ? { kind: id, at } : null; showTag(pinned && pinned.kind, pinned && pinned.at, false); paintFrame(); },
     onPipe(fn) { onPipe = fn; }, hit,
     // named parts: what a click on one does, picking some out (null shows them all), and pulling them away from each other
     onPart(fn) { onPart = fn; },

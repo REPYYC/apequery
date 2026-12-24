@@ -405,6 +405,20 @@
   "boost": 3
  },
  {
+  "id": "m-aircon",
+  "kind": "3D model",
+  "title": "Air conditioner, every part",
+  "sub": "Why it freezes, leaks, hums or cannot keep up.",
+  "href": "model.html#aircon",
+  "text": "air conditioner ac central cooling outdoor unit condenser compressor not cooling ice frozen coil water leak hums capacitor clammy heat pump",
+  "tags": [
+   "air conditioner",
+   "ac",
+   "cooling"
+  ],
+  "boost": 4
+ },
+ {
   "id": "m-washer",
   "kind": "3D model",
   "title": "Washing machine, every part",
@@ -1784,6 +1798,15 @@
   "sub": "In a two-storey house the upstairs is often several degrees warmer than the main floor in summer. Zoning splits the…",
   "href": "model.html#cooling--zoned",
   "text": "Cooling Comfort",
+  "boost": 0
+ },
+ {
+  "id": "view-aircon-inside",
+  "kind": "3D model",
+  "title": "Inside and out",
+  "sub": "An air conditioner does not make cold. It picks up the heat in your house and throws it outside. A cold coil on the…",
+  "href": "model.html#aircon--inside",
+  "text": "Air conditioner Comfort",
   "boost": 0
  },
  {

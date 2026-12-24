@@ -62,6 +62,8 @@ export const KIND = {
   snow: { c: 0xdfe9f2, n: "Snow and ice", d: "Snow and ice sitting on the house." },
   attic: { c: 0xe8c48a, n: "Attic air", d: "Outdoor air that came in at the eaves, leaving near the peak and taking heat and moisture with it." },
   leak: { c: 0xffb38a, n: "Warm, moist house air", d: "Warm, damp indoor air slipping into a cold space, where its moisture can freeze or condense." },
+  outair: { c: 0xa8e6c0, n: "Outdoor air", d: "Ordinary air from the yard, pulled past the hot fins to carry the heat away." },
+  hotair: { c: 0xff8f6a, n: "Heat from the house", d: "Hot air blown out of the top of the outdoor unit. The heat in it came from your rooms." },
   roomair: { c: 0x8fe0d0, n: "Room air", d: "Ordinary air from the room, pulled into the dryer to be heated." },
   dryair: { c: 0xff8a5a, n: "Hot dryer air", d: "Room air the dryer has heated, on its way through the wet clothes." },
   lint: { c: 0xd8c6e6, n: "Lint", d: "Tiny fibres that rub off clothes. Lint is light, sticks to everything and burns easily." },
@@ -205,7 +207,7 @@ precision highp float;
 precision mediump float;
 #endif`;
 const FLOW_FRAG = PRECISION + `
-uniform float uTime; uniform float uReveal; uniform float uFocus; uniform float uDim; uniform float uGain; uniform float uPick;
+uniform float uTime; uniform float uReveal; uniform float uFocus; uniform float uDim; uniform float uGain; uniform float uPick; uniform float uAlso;
 varying vec3 vCol; varying float vU; varying float vS; varying float vSpd; varying vec3 vN; varying vec2 vK;
 #include <clipping_planes_pars_fragment>
 void main() {
@@ -219,7 +221,7 @@ void main() {
   float st = floor(vS);
   float lit = uFocus < 0.0 ? 1.0 : (abs(st - uFocus) < 0.5 ? 1.25 : uDim);
   vec3 col = vCol * (0.26 + 1.05 * pulse + 0.4 * rim) * lit + vCol * head * 1.6;
-  float pk = uPick < 0.0 ? 1.0 : ((abs(vK.x - uPick) < 0.5 || abs(vK.y - uPick) < 0.5) ? 1.3 : 0.045);
+  float pk = uPick < 0.0 ? 1.0 : (((vK.x > uPick - 0.5 && vK.x < max(uPick, uAlso) + 0.5) || (vK.y > uPick - 0.5 && vK.y < max(uPick, uAlso) + 0.5)) ? 1.3 : 0.045);
   gl_FragColor = vec4(col * uGain * pk, 1.0);
 }`;
 
@@ -278,7 +280,7 @@ export class Flows {
 /* ------------------------------------------------------------------- Emit */
 const EMIT_VERT = `
 attribute vec3 aDir; attribute vec3 aOff; attribute vec4 aSeed; attribute vec3 aCol; attribute float aS; attribute float aK; ${LIFT_PARS}
-uniform float uTime; uniform float uReveal; uniform float uScale; uniform float uFocus; uniform float uDim; uniform float uGain; uniform float uPick;
+uniform float uTime; uniform float uReveal; uniform float uScale; uniform float uFocus; uniform float uDim; uniform float uGain; uniform float uPick; uniform float uAlso;
 varying vec3 vCol; varying float vA;
 #include <clipping_planes_pars_vertex>
 void main() {
@@ -288,7 +290,7 @@ void main() {
 #include <clipping_planes_vertex>
   float on = step(aS, uReveal);
   float lit = uFocus < 0.0 ? 1.0 : (abs(floor(aS) - uFocus) < 0.5 ? 1.2 : uDim);
-  float pk = uPick < 0.0 ? 1.0 : (abs(aK - uPick) < 0.5 ? 1.2 : 0.04);
+  float pk = uPick < 0.0 ? 1.0 : ((aK > uPick - 0.5 && aK < max(uPick, uAlso) + 0.5) ? 1.2 : 0.04);
   vA = sin(3.14159 * t) * on * lit * uGain * pk; vCol = aCol;
   gl_PointSize = aSeed.z * uScale * on / max(0.1, -mv.z);
   gl_Position = projectionMatrix * mv;

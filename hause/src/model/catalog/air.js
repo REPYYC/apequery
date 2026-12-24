@@ -28,7 +28,7 @@ export const COOLING = {
         ductwork(b, { kind: "cool", sup: 3, ret: 0 });
         b.label("Return grille", AT.mainhall, 0); b.label("Filter", AT.filter, 0); b.label("Cold coil", [-3.5, -0.47, -2.02], 1); b.label("Liquid refrigerant in", [-4.4, 0.39, -2.4], 1); b.label("Condensate drain", [-2.9, YB, -1.8], 1);
         b.label("Heat leaves here", [-5.95, 1.6, -2.6], 2); b.label("Compressor and outdoor coil", [-5.95, 0.6, -2.1], 2); b.label("Cooled supply air", [1.5, YT, -2.4], 3); b.label("Warmest rooms", [3, Y2 + 0.9, 2.5], 4);
-        b.label("Outdoor unit", [-5.95, 1.1, -2.6], 0, { key: true }); b.label("Coil on the furnace", [-3.5, -0.3, -2.4], 0, { key: true });
+        b.label("Outdoor unit", [-5.95, 1.1, -2.6], 0, { key: true, go: "aircon" }); b.label("Coil on the furnace", [-3.5, -0.3, -2.4], 0, { key: true, go: "aircon" });
       }
     },
     {

@@ -6,13 +6,14 @@ Newest first. The public site last went live on 11 December 2026 from commit `4b
 
 - **New: the furnace.** 28 parts. Watch one full start, from the thermostat to warm air, with every safety check it makes on the way. High or mid-efficiency, thin or thick filter, floor drain or pump, with or without a cooling coil and humidifier. Ten problems to work through.
 - **New: the water heater.** 26 parts. Watch a busy morning empty the tank and see it catch up. Gas with a chimney, gas with a vent fan, or electric. Eleven problems to work through, and the drawing changes to the kind of tank each one is about.
+- **New: the air conditioner.** 25 parts, drawn as a cut through the outside wall: the outdoor unit on the lawn, the cold coil on the furnace and the two copper lines between them. Follow the heat from your rooms to the top of the outdoor unit. Air conditioner or heat pump, clear or boxed in, clean, full of fluff or hit by hail, and a clogged filter that turns the coil to ice. Thirteen problems to work through, with what to do first for heat stroke, smoke and a refrigerant leak.
 - **New: the laundry room.** A washer and a dryer side by side in one finished room. Click one to go to the other.
 - **The washer:** 30 parts. Follow one load from fill to spin, and see why the hoses matter most when the machine is off. Front or top loader, braided or rubber hoses, standpipe or sink, pan or automatic shut-off. Eleven problems to work through.
 - **The dryer:** 27 parts. Follow the air from the heater to the outside wall and see where lint hides. Electric, gas or heat pump, and what is wrong with foil ducts, screens and venting into the room. Eleven problems to work through, with what to do first for smoke or a gas smell.
 - **Fixed:** the colour key under the drawing now changes with the drawing. Before, it kept the colours from the first moment, so some flows had no name.
 - All of these have a finished room to open up, and their own home check.
 - **Fixed:** three problems for the dishwasher and range hood pointed at a part that was not in the drawing. The drawing now changes to show it.
-- **Check yours.** Every system on the model page now starts with a short check of your own house: what to look at, what is fine, what is not, what to do and who should do it. Numbered dots show each spot on the drawing. 124 checks in all.
+- **Check yours.** Every system on the model page now starts with a short check of your own house: what to look at, what is fine, what is not, what to do and who should do it. Numbered dots show each spot on the drawing. 129 checks in all.
 - **One list for the whole house** on the Owning page. It gathers every answer, puts urgent things first, and can be copied or printed. Answers stay on your device.
 - **Buying:** a viewing list for your phone, with a separate list for each house you visit.
 - **Building:** a list for the walk before the drywall goes up.

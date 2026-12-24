@@ -158,6 +158,13 @@ export const CHECKS = {
     c("time", "drum", "Time one normal load", "Use a normal cycle with the drum half full.", "Dry in under an hour.", "Still damp, or it needs a second cycle.", "The duct is the first suspect. Clean it from the dryer to the outside.", "you"),
     c("plug", "plug", "Look at the plug", "Look at the outlet and the plug, without touching the metal.", "Clean and tight.", "Brown marks, melted plastic or a burnt smell.", "Turn off the breaker and call an electrician today.", "now", true)
   ] },
+  aircon: { min: 6, lead: "Do this on the first warm day, after it has run for 15 minutes. You need your hands, a cup of water and a flashlight.", items: [
+    c("feel", "suction", "Touch the two copper lines", "Near the outdoor unit, touch the thick line in foam and the thin bare one.", "The thick one is cold and sweaty. The thin one is warm.", "Both feel the same, or there is ice.", "Turn cooling off. Change the filter and let any ice melt. If it comes back, have a technician look for a leak.", "pro", true),
+    c("foam", "case", "Follow the foam", "Look along the thick line, from the unit to the wall and again inside.", "Black foam all the way, with the hole in the wall sealed.", "Bare, cracked or chewed foam, or a gap in the wall.", "Fit new foam pipe wrap and seal the gap with putty made for ducts.", "you"),
+    c("top", "ofan", "Feel the air on top", "Hold a hand well above the grille. Never reach into it.", "A strong stream of warm air.", "Weak air, cool air, or the fan stands still.", "Weak? Turn the power off and rinse the coil. If the fan is still, turn the cooling off and call.", "pro"),
+    c("cup", "drain", "Pour a cup of water", "Find the open tee near the coil on the furnace and pour in a cup of water.", "It comes out at the drain within seconds.", "It backs up, or comes out slowly.", "Clear the hose with a wet vacuum before you run the cooling again.", "you"),
+    c("box", "disc", "Find the shut-off outside", "Look on the wall near the outdoor unit. Learn how it turns off.", "You can reach it, and the cover closes.", "Rust, a broken cover, or no box at all.", "Have an electrician put it right. You need it to clean the unit safely.", "pro", true)
+  ] },
   hood: { min: 4, lead: "A hood that is only loud is not doing its job.", items: [
     c("tissue", "mesh", "The tissue test", "Turn it to high and hold a sheet of toilet paper to the filter.", "It sticks.", "It falls.", "Wash the filter first. Then look for a stuck flap or a crushed duct.", "you", true),
     c("mesh", "canopy", "Look through the filter", "Slide it out and hold it up to a light.", "You can see through it.", "Brown and sticky.", "Soak it in hot, soapy water and let it dry. Do it once a month.", "you"),
