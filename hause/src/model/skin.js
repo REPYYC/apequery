@@ -25,7 +25,7 @@ const DRAW = {
 const MATS = {
   floor: ["floor", 1.5, 0.62, 0], oak: ["oak", 0.9, 0.6, 0], tile: ["tile", 0.6, 0.28, 0.02], marble: ["marble", 0.9, 0.25, 0.02], hex: ["hex", 0.6, 0.5, 0], quartz: ["quartz", 0.7, 0.3, 0.02], steel: ["steel", 0.8, 0.36, 0.42], wall: ["wall", 1.2, 0.95, 0],
   door: [0x4f6a5c, 0, 0.55, 0], inside: [0xb89a72, 0, 0.8, 0], white: [0xeff0ec, 0, 0.42, 0], ceramic: [0xf6f7f5, 0, 0.14, 0.02], dark: [0x20262b, 0, 0.5, 0.1], iron: [0x14171a, 0, 0.75, 0.2], black: [0x0b0e11, 0, 0.12, 0.35], chrome: [0xdfe4e6, 0, 0.16, 0.75], brass: [0xc6a15a, 0, 0.35, 0.65],
-  gap: [0x15191b, 0, 0.9, 0], red: [0xb8352a, 0, 0.45, 0], mirror: [0xa9bfc8, 0, 0.06, 0.5], sky: [0xbfe0f2, 0, 0.5, 0, { emissive: 0x6f9db8 }], glass: [0xcfe8f2, 0, 0.05, 0.1, { opacity: 0.22 }], water: [0x5fa9d6, 0, 0.08, 0.1], hot: [0xff5a2a, 0, 0.6, 0, { emissive: 0xff4a18 }], flame: [0x4aa8ff, 0, 0.6, 0, { emissive: 0x2f8cff }], light: [0xfff2d6, 0, 0.6, 0, { emissive: 0xffe2a8 }], led: [0x8ff0a3, 0, 0.6, 0, { emissive: 0x4fd86a }], plant: [0x5c8a4a, 0, 0.8, 0], cloth: [0xd9dcd6, 0, 0.95, 0]
+  gap: [0x15191b, 0, 0.9, 0], red: [0xb8352a, 0, 0.45, 0], mirror: [0xa9bfc8, 0, 0.06, 0.5], sky: [0xbfe0f2, 0, 0.5, 0, { emissive: 0x6f9db8 }], glass: [0xcfe8f2, 0, 0.05, 0.1, { opacity: 0.22 }], water: [0x5fa9d6, 0, 0.08, 0.1], hot: [0xff5a2a, 0, 0.6, 0, { emissive: 0xff4a18 }], flame: [0x4aa8ff, 0, 0.6, 0, { emissive: 0x2f8cff }], light: [0xfff2d6, 0, 0.6, 0, { emissive: 0xffe2a8 }], led: [0x8ff0a3, 0, 0.6, 0, { emissive: 0x4fd86a }], plant: [0x5c8a4a, 0, 0.8, 0], cloth: [0xd9dcd6, 0, 0.95, 0], skin: [0x2f9c93, 0, 0.7, 0], board: [0x9da3a4, 0, 0.95, 0]
 };
 export const MATERIALS = Object.keys(MATS);
 const textures = {}, texOf = (k) => textures[k] || (textures[k] = tex(DRAW[k]));
@@ -45,7 +45,7 @@ export function createSkin(variant, uniforms) {
   };
   const put = (layer, geo, at, m, o) => {
     const e = new THREE.Mesh(geo, m); e.position.set(at[0], at[1], at[2]); if (o.rot) e.rotation.set(o.rot[0], o.rot[1], o.rot[2]);
-    const see = m.userData.top < 1 || m.emissive.getHex() > 0; e.castShadow = !see && !o.lit; e.receiveShadow = !see; group.add(e);
+    const see = m.userData.top < 1 || m.emissive.getHex() > 0; e.castShadow = !see && !o.lit; e.receiveShadow = !see; if (m.userData.top < 1) e.renderOrder = 3; group.add(e);
     items.push({ e, layer, at, slide: o.slide || null, id: o.part || null, name: o.name || null, go: o.go || null, casts: e.castShadow });
   };
   const f = {

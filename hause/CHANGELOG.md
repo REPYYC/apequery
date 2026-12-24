@@ -6,6 +6,7 @@ Newest first. The public site last went live on 11 December 2026 from commit `4b
 
 - **A new slider on the drawing** goes from a finished room to the parts behind it: Finished, Fronts off, Cabinets off, See inside. The finished room has cabinets, counters, tile, a painted wall and a wood floor.
 - It works on the three ranges, the range hood, the dishwasher and the whole kitchen. The first one you visit starts closed and opens by itself, then the site remembers what you choose.
+- **All four bathrooms** have it too: the family bathroom, the steam shower, the large ensuite and the shower wall. Here the stops are Finished, Doors off, Tile off and See inside, so you can see the waterproof membrane, the drywall and the wood floor that tile hides. The shower wall comes apart one layer at a time.
 - Click a finished door, panel or handle to learn about the part behind it. A part you pick shows through the finishes.
 - **The whole house has the same slider:** closed up, front off, glass walls with the pipes and wires showing, and x-ray.
 

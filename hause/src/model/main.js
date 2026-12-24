@@ -224,7 +224,7 @@ function createEngine(host, canvas, labelBox) {
   // the finishes over the x-ray: what is picked out, or pulled apart, shows through them as if they were glass
   function paintSkin() {
     if (!skin) return; const ghost = bare < 0.98 && (!!focused || pull > 0.02); skin.set(bare, ghost);
-    current.group.visible = !skin.closed; host.classList.toggle("is-finished", skin.closed); host.classList.toggle("is-clad", bare < 0.98 && !ghost); renderer.shadowMap.needsUpdate = true;
+    current.group.visible = !(skin.closed || (current.variant.finish.hold && bare < 0.7 && !ghost)); host.classList.toggle("is-finished", skin.closed); host.classList.toggle("is-clad", bare < 0.98 && !ghost); renderer.shadowMap.needsUpdate = true;
   }
   function dressRoom(variant) {
     if (skin) { dispose(skin.group); skin = null; } host.classList.remove("is-finished", "is-clad"); sun.castShadow = !!variant.finish;
@@ -517,7 +517,7 @@ function createEngine(host, canvas, labelBox) {
     // finished rooms: 0 closed up, 1 open
     onView(fn) { onView = fn; }, onReach(fn) { onReach = fn; }, announce() { if (current) onView(current.variant.finish || null, !!current.variant.own); },
     setFinish(t) { bare = t; paintSkin(); },
-    lookFinished(on) { const f = current && current.variant.finish; if (f && f.cam) focus(on ? f.cam : f.open ? f.open() : null); }, hitPart: (x, y) => { const p = hitPart(x, y); return p && p.id; },
+    lookFinished(on) { const f = current && current.variant.finish; if (f && f.cam) focus(on ? (innerWidth <= 1000 ? { ...f.cam, at: [f.cam.at[0], f.cam.at[1] - f.cam.dist * 0.075, f.cam.at[2]] } : f.cam) : f.open ? f.open() : null); }, hitPart: (x, y) => { const p = hitPart(x, y); return p && p.id; },
     focusParts(ids, o = {}) {
       focused = ids && ids.length ? ids : null; if (focused) onReach(); paintParts(); if (!pinnedPart()) showTag(null);
       if (!focused || o.still) return;

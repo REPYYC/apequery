@@ -1,6 +1,7 @@
 // The bathroom: the room with the most plumbing, power and moisture in the smallest space. These views draw their own
 // room, larger than life, with nothing of the house around it. One metre is about 1.6 units; the floor is at F.
 import { KIND } from "./common.js";
+import { ensuiteFinish, layersFinish, steamFinish, wholeFinish } from "./finish-bath.js";
 import { F, C, WHITE, GLASS, TILE, WOOD, own, room, trap } from "./room-kit.js";
 
 function toilet(b, x, z, { hung = false } = {}) {
@@ -15,7 +16,7 @@ function vanity(b, x, z, w, sinks) {
 
 /* ------------------------------------------------------------------ a family bathroom, everything in it */
 const WHOLE = {
-  id: "whole", name: "Everything in one room", own: own(),
+  id: "whole", name: "Everything in one room", own: own(), finish: wholeFinish,
   blurb: "A family bathroom with the tub, the toilet, a double sink and a fan, all drawn at once. It looks like a simple room. Behind the tile it holds more pipes, wires and moisture than any other room in the house.",
   facts: [["Fixtures", "Tub and shower, toilet, two sinks"], ["Water lines", "Hot and cold to each, cold only to the toilet"], ["Drains", "One trap and one vent for every fixture"], ["Power", "Protected outlets, lights and a fan"], ["Biggest risk", "Moisture that stays"]],
   steps: [
@@ -66,7 +67,7 @@ const WHOLE = {
 
 /* ------------------------------------------------------------------ steam shower */
 const STEAM = {
-  id: "steam-shower", name: "Steam shower", own: own(16, 0.5, 0.34, [0.3, 2.9, -1]),
+  id: "steam-shower", name: "Steam shower", own: own(16, 0.5, 0.34, [0.3, 2.9, -1]), finish: steamFinish,
   blurb: "A shower built like a sealed box. A small boiler in a nearby cabinet fills it with steam at about 45 degrees. Because the steam pushes into every gap, the walls, ceiling and door all have to be built differently from an ordinary shower.",
   facts: [["Steam from", "An electric generator, about the size of a carry-on bag"], ["Temperature", "Around 43 to 48 °C, with the air fully damp"], ["Water used", "A few litres in a session, less than a shower"], ["Power", "Its own 240 volt circuit"], ["Walls", "Sealed on every side, ceiling included"]],
   steps: [
@@ -113,7 +114,7 @@ const STEAM = {
 
 /* ------------------------------------------------------------------ a large ensuite with everything */
 const ENSUITE = {
-  id: "ensuite", name: "Large ensuite", own: own(19, 0.6, 0.48, [0, 2.4, 0]),
+  id: "ensuite", name: "Large ensuite", own: own(19, 0.6, 0.48, [0, 2.4, 0]), finish: ensuiteFinish,
   blurb: "Seven fixtures in one room: a walk-in shower with three outlets, a freestanding tub, two sinks, a wall-hung toilet, a bidet and a heated towel rail, on a warm floor. The hard part is not choosing them. It is feeding, draining and holding them all up.",
   facts: [["Hot water at once", "Shower and tub together can outrun an ordinary water heater"], ["Pipe size", "Often a larger supply line than the rest of the house"], ["Tub, full", "About 400 to 600 kg with a person in it"], ["Drains", "Each fixture has its own trap; the shower may need a larger pipe"], ["Circuits", "Floor, towel rail and outlets, all protected"]],
   steps: [
@@ -161,7 +162,7 @@ const ENSUITE = {
 
 /* ------------------------------------------------------------------ the layers of a tiled shower */
 const LAYERS = {
-  id: "shower-layers", name: "Behind the shower tile", own: own(13, 0.65, 0.38, [0, 2.4, -0.4]),
+  id: "shower-layers", name: "Behind the shower tile", own: own(13, 0.65, 0.38, [0, 2.4, -0.4]), finish: layersFinish,
   blurb: "Tile and grout are not waterproof. They are the raincoat you can see. The layer that keeps your house dry is behind them, and you only get one chance to put it in properly.",
   facts: [["Keeps water out", "The membrane, not the tile"], ["Slope", "About 2 cm for every metre, toward the drain"], ["Test", "Plug the drain and fill the base for 24 hours, before any tile"], ["Usual failure", "Corners, niches and the drain edge"]],
   steps: [

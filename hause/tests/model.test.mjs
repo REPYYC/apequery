@@ -183,5 +183,5 @@ test("a finished room is drawn from real materials, in layers, and its pieces le
     m.phases.forEach((_, i) => { m.state.tab = "run"; m.state.phase = i; run("phase " + i); });
     for (const l of m.setups) for (const o of l.opts) { m.state.tab = "setups"; m.state.setup[l.id] = o.id; run(o.id); m.state.setup[l.id] = l.opts[0].id; } Object.assign(m.state, JSON.parse(before));
   }
-  assert.ok(rooms >= 6);
+  assert.ok(rooms >= 10);
 });

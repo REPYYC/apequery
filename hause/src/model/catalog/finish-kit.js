@@ -26,9 +26,9 @@ export function counter(f, x0, x1, y, z0, z1, { s = 1, hole = null } = {}) {
   if (!hole) return b(x0, x1, z0, z1); const [a, c, d, e] = hole; b(x0, a, z0, z1); b(c, x1, z0, z1); b(a, c, z0, d); b(a, c, e, z1);
 }
 // a counter hole's sink, with its tap
-export function sink(f, x, y, z, w, d, { s = 1, name = "Sink", part, go } = {}) {
-  const h = 0.95 * s, t = 0.05 * s, o = { name, part, go }; f.box(2, [x, y - h, z], [w, t, d], "steel", o);
-  for (const e of [-1, 1]) { f.box(2, [x + e * w / 2, y - h / 2, z], [t, h, d], "steel", o); f.box(2, [x, y - h / 2, z + e * d / 2], [w, h, t], "steel", o); } f.cyl(2, [x, y - h + 0.04 * s, z], 0.17 * s, 0.03 * s, "chrome", o);
+export function sink(f, x, y, z, w, d, { s = 1, name = "Sink", part, go, mat = "steel" } = {}) {
+  const h = 0.95 * s, t = 0.05 * s, o = { name, part, go }; f.box(2, [x, y - h, z], [w, t, d], mat, o);
+  for (const e of [-1, 1]) { f.box(2, [x + e * w / 2, y - h / 2, z], [t, h, d], mat, o); f.box(2, [x, y - h / 2, z + e * d / 2], [w, h, t], mat, o); } f.cyl(2, [x, y - h + 0.04 * s, z], 0.17 * s, 0.03 * s, "chrome", o);
 }
 export function tap(f, x, y, z, { s = 1, h = 1.5, reach = 0.95 } = {}) {
   const o = { name: "Tap" }; f.cyl(2, [x, y + 0.06 * s, z], 0.17 * s, 0.12 * s, "chrome", o); f.cyl(2, [x, y + h * s / 2, z], 0.07 * s, h * s, "chrome", o); f.cyl(2, [x, y + h * s, z + reach * s / 2], 0.065 * s, reach * s, "chrome", { ...o, axis: "z" }); f.cyl(2, [x, y + (h - 0.14) * s, z + reach * s], 0.065 * s, 0.3 * s, "chrome", o); f.box(2, [x + 0.2 * s, y + 0.4 * s, z], [0.3 * s, 0.06 * s, 0.06 * s], "chrome", o);
