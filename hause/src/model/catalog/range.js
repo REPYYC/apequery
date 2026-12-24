@@ -1,6 +1,7 @@
 // Three ranges taken apart: electric, induction and gas. One unit is about 20 cm. The oven door is folded down and
 // everything the range is connected to stands behind it. What is drawn follows each machine's own state.
 import { WHITE, GLASS, WOOD } from "./room-kit.js";
+import { KITCHEN_STOPS, cabinet, counter, hood, outlet as plate, panelDoor, range as closedRange, shell } from "./finish-kit.js";
 
 const STEEL = 0xb9c0c4, DARK = 0x39424d, GREY = 0x6b7684, LIME = 0xc6f24e, RED = 0xc93a2a, HOT = 0xff5a2a, BLUE = 0x4aa8ff, BRASS = 0xc9a24a, WIRE = 0xffc94a, COPPER = 0xd08a4a;
 const W = -2.1, T = 4.4, BX = 0.95, BZ = 0.75; // the wall, the cooktop, and how far the burners sit from the middle
@@ -295,6 +296,17 @@ function draw(b, M, fuel) {
   names.forEach((id) => b.label(M.parts[id].name, at[id], 0, { key: true, part: id }));
 }
 
+/* ------------------------------------------------------------------ the same range in a finished kitchen */
+function dress(f, M, fuel) {
+  const s = M.state, p = s.tab === "run" ? M.phases[s.phase] : {}, z = W + 0.1;
+  shell(f, { x0: -6.25, x1: 4.45, y1: 10.2, z: W + 0.07, zf: 3.95, tile: [-4.75, 4.35, 4.5, 7.7] });
+  for (const [x, w, n] of [[-3.38, 2.76, 2], [3.17, 2.36, 2]]) { cabinet(f, { x, w, y0: 0, y1: 4.3, z0: z, z1: 1.38, n, drawer: true }); cabinet(f, { x, w, y0: 6.7, y1: 9.9, z0: z, z1: -0.35, n, kick: false, upper: true }); }
+  counter(f, -4.8, -1.97, 4.44, z, 1.6); counter(f, 1.97, 4.4, 4.44, z, 1.6);
+  closedRange(f, { fuel, coils: s.setup.top === "coils", on: p.top || 0, steam: p.pan >= 85 });
+  hood(f, { y: 7.6, zb: z, zf: 0.95, top: 9.9, go: "hood", parts: false, cab: 1.65 });
+  panelDoor(f, -5.4, 5.6, W + 0.3); plate(f, -3.4, 5.6, W + 0.18); plate(f, 3.2, 5.6, W + 0.18);
+  f.cyl(2, [-4.2, 4.95, -1.1], 0.3, 0.8, "ceramic", { name: "Utensil jar" }); [-0.12, 0.02, 0.14].forEach((d, k) => f.cyl(2, [-4.2 + d, 5.6 + k * 0.1, -1.1 + d / 2], 0.045, 1.1, "oak", { name: "Utensil jar", rot: [0.05, 0, -d] })); f.box(2, [3.6, 4.6, 0.1], [1.2, 0.1, 1.7], "oak", { name: "Cutting board" });
+}
 /* ------------------------------------------------------------------ put together */
 function make(fuel, name) {
   const gas = fuel === "gas", all = { ...topParts[fuel], ...(gas ? gasOven : ovenElec), ...shared, ...(gas ? {} : { lock }), ...(gas ? gasBack : heavy), breaker: breaker(!gas) };
@@ -308,7 +320,7 @@ function make(fuel, name) {
   };
   M.setups.forEach((l) => { M.state.setup[l.id] = l.opts[0].id; });
   const c = CAM.run;
-  return { id: fuel, name, own: { home: { target: c.at, az: c.az, el: c.el, dist: 16 } }, blurb: M.big, facts: M.facts, watch: M.faults.map((f) => f.t), machine: M, steps: M.phases.map((p) => ({ t: p.t, d: p.d, ...CAM[p.cam || "run"], st: 0 })), build: (b) => draw(b, M, fuel) };
+  return { id: fuel, name, own: { home: { target: c.at, az: c.az, el: c.el, dist: 16 } }, blurb: M.big, facts: M.facts, watch: M.faults.map((f) => f.t), machine: M, finish: { stops: KITCHEN_STOPS, unit: 5, cam: V([-0.4, 4.4, 0], 20.5, 0.42, 0.16), open: () => CAM[M.state.tab === "run" ? M.phases[M.state.phase].cam || "run" : "parts"], build: (f) => dress(f, M, fuel) }, steps: M.phases.map((p) => ({ t: p.t, d: p.d, ...CAM[p.cam || "run"], st: 0 })), build: (b) => draw(b, M, fuel) };
 }
 export const RANGE = {
   id: "range", name: "Range", group: "Rooms", pick: "What it cooks with", icon: "M4 4h16v17H4zM4 9h16M7 6.5h.01M10.5 6.5h.01M14 6.5h.01M17 6.5h.01M7 12h10v6H7z",

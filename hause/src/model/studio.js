@@ -65,9 +65,9 @@ export function mountStudio({ ui, engine }) {
     if (key === "proxy") { const t = tools.querySelector(`[data-act="${v}"]`); if (t) { t.click(); b.setAttribute("aria-pressed", t.getAttribute("aria-pressed")); } return; }
     if (key !== "view") b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     if (key === "look") setLook(v);
-    else if (key === "roof") { engine.doll.setRoof(v); look === "xray" && setLook("both"); matCard("roof", v); }
-    else if (key === "siding") { engine.doll.setSiding(v); look === "xray" && setLook("both"); matCard("siding", v); }
-    else if (key === "weather") { engine.doll.setWeather(v); if (v && look === "xray") setLook("both"); if (v) { $("mdlCut").checked = false; engine.doll.setCutaway(false); } }
+    else if (key === "roof") { engine.doll.setRoof(v); look === "xray" && setLook("doll"); matCard("roof", v); }
+    else if (key === "siding") { engine.doll.setSiding(v); look === "xray" && setLook("doll"); matCard("siding", v); }
+    else if (key === "weather") { engine.doll.setWeather(v); if (v && look === "xray") setLook("doll"); if (v) { $("mdlCut").checked = false; engine.doll.setCutaway(false); } }
     else if (key === "view") engine.view(v);
     else if (key === "speed") engine.setSpeed(+v);
     else if (key === "supply") { legendFrom(engine.setPipes(v, null)); note("mdlMatS", "supply", v); }
@@ -75,18 +75,20 @@ export function mountStudio({ ui, engine }) {
   });
   // the look, and a card on the material just chosen
   let look = "xray";
-  function setLook(v) {
-    look = v; engine.setLook(v);
+  function setLook(v, open) {
+    look = v; engine.setLook(v); if (open != null) { $("mdlCut").checked = open; engine.doll.setCutaway(open); }
     sheet.querySelectorAll('[data-key="look"] button').forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === v)));
     tools.querySelector('[data-st="doll"]').setAttribute("aria-pressed", String(v !== "xray"));
-    stage.classList.toggle("is-doll", v !== "xray");
+    stage.classList.toggle("is-doll", v !== "xray"); document.dispatchEvent(new CustomEvent("hause:look"));
   }
   function matCard(kind, id) {
     const m = (kind === "roof" ? ROOFS : SIDINGS).find((x) => x.id === id), box = $("mdlMat"); if (!m || !box) return;
     box.innerHTML = `<p class="eyebrow"><span class="code">${kind === "roof" ? "Roof" : "Siding"}</span> ${esc(m.name)}</p><p>${esc(m.what)}</p><p><b>Hail</b> ${esc(m.hail)}</p><p><b>Watch for</b> ${esc(m.watch)}</p>
       <p class="mdl-mat__go"><button type="button" data-go="${kind === "roof" ? "roof--roof-layers" : "structure--wall-layers"}">See the layers behind it →</button><button type="button" data-go="hazard-hail">Hail damage →</button></p>`;
   }
-  $("mdlCut").addEventListener("change", (e) => engine.doll.setCutaway(e.target.checked));
+  $("mdlCut").addEventListener("change", (e) => { engine.doll.setCutaway(e.target.checked); document.dispatchEvent(new CustomEvent("hause:look")); });
+  // 0 closed up, 1 the front cut away, 2 solid and x-ray together, 3 x-ray
+  const lookStop = () => (look === "xray" ? 3 : look === "both" ? 2 : $("mdlCut").checked ? 1 : 0);
   sheet.addEventListener("click", (e) => { const g = e.target.closest("[data-go]"); if (g) { const a = g.dataset.go; location.hash = a; } });
   const temp = $("mdlTemp"), tOut = $("mdlTempOut");
   temp.addEventListener("input", () => {
@@ -145,7 +147,7 @@ export function mountStudio({ ui, engine }) {
   tools.addEventListener("click", (e) => {
     const b = e.target.closest("[data-st]"); if (!b) return;
     if (b.dataset.st === "controls") openSheet(sheet.hidden);
-    if (b.dataset.st === "doll") { setLook(look === "xray" ? "both" : "xray"); if (look !== "xray") openSheet(true); }
+    if (b.dataset.st === "doll") { setLook(look === "xray" ? "doll" : "xray"); if (look !== "xray") openSheet(true); }
     if (b.dataset.st === "inspect") setInspect(!inspecting);
     if (b.dataset.st === "compare") setCompare(!cmpOn);
   });
@@ -171,5 +173,5 @@ export function mountStudio({ ui, engine }) {
     prev = { ...now, kinds: kindsNow() };
   });
   prev = { mode: state.mode, sys: state.sys, variant: state.variant, hz: state.hazard, kinds: kindsNow() };
-  return { setInspect, setCompare, openSheet };
+  return { setInspect, setCompare, openSheet, setLook, lookStop };
 }

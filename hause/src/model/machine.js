@@ -7,6 +7,8 @@ const WHO = { you: "You can check this", pro: "Call a pro" };
 
 export function mountMachine({ engine, panel, stage, reduce }) {
   let v = null, live = false, root = null, timer = 0, part = null, hook = 0, link = null, fault = null, lever = null, apart = 0;
+  const finish = () => window.HAUSE_MODEL && window.HAUSE_MODEL.finish, clad = () => !!(finish() && finish().closed);
+  document.addEventListener("hause:finish", () => { const c = document.getElementById("mcFin"); if (c) c.checked = clad(); });
   const M = () => v.machine, S = () => v.machine.state;
   const hud = document.createElement("div"); hud.className = "mdl-simhud mdl-mc-hud"; hud.hidden = true; hud.setAttribute("aria-hidden", "true"); if (stage) stage.appendChild(hud);
   const name = (id) => M().parts[id].name;
@@ -42,6 +44,7 @@ export function mountMachine({ engine, panel, stage, reduce }) {
     const have = shown();
     return `${part ? partCard(part) : `<p class="mdl-mc__big">Tap any part in the drawing, or pick one from the list. The rest turns to glass so you can see where it sits.</p>`}
       <label class="mdl__slice mdl-mc__pull" for="mcPull"><span>Pull it apart</span><output for="mcPull">${Math.round(apart * 100)}%</output></label><input type="range" id="mcPull" min="0" max="100" step="1" value="${Math.round(apart * 100)}">
+      ${v.finish ? `<label class="mdl__check mdl-mc__fin" for="mcFin"><input type="checkbox" id="mcFin"${clad() ? " checked" : ""}><span>Show the finished kitchen around it</span></label>` : ""}
       ${M().groups.map(([g, n]) => `<h3 class="mdl-h">${esc(n)}</h3><div class="mdl-mc__list">${have.filter((id) => M().parts[id].g === g).map((id) => `<button type="button" data-mp="${id}" aria-pressed="${id === part}"><b>${esc(name(id))}</b><span>${esc(M().parts[id].what)}</span></button>`).join("")}</div>`).join("")}`;
   }
   function hookTab() {
@@ -129,6 +132,7 @@ export function mountMachine({ engine, panel, stage, reduce }) {
     // the list was drawn again: give the keyboard its place back
     const key = Object.keys(d)[0], again = root.querySelector(`[data-${key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}="${d[key]}"]${d.so ? `[data-so="${d.so}"]` : ""}`); if (again) again.focus({ preventScroll: true });
   });
+  panel.addEventListener("change", (e) => { if (v && e.target.id === "mcFin" && finish()) finish().to(e.target.checked ? 0 : 3, !part && !apart); });
   panel.addEventListener("input", (e) => { if (!v || e.target.id !== "mcPull") return; apart = +e.target.value / 100; root.querySelector(".mdl-mc__pull output").textContent = e.target.value + "%"; if (engine) engine.pull(apart); });
 
   function bind(nv) { v = nv; root = panel.querySelector(".mdl-mc"); }

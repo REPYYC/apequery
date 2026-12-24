@@ -1,6 +1,7 @@
 // The dishwasher, taken apart. One unit here is about 20 cm. The machine stands to the right of the sink cabinet, its
 // door folded down, with everything it is connected to behind and beside it. What is drawn follows M.state: the phase of
 // the cycle, or the way it has been hooked up.
+import { KITCHEN_STOPS, cabinet, counter, outlet, panelDoor, shell, sink, tap, windowOn } from "./finish-kit.js";
 import { WHITE, GLASS, WOOD } from "./room-kit.js";
 
 const STEEL = 0xb9c0c4, DARK = 0x39424d, GREY = 0x6b7684, LIME = 0xc6f24e, RED = 0xc93a2a, W = -2.1; // W: the wall
@@ -190,6 +191,17 @@ function build(b) {
   const names = run ? { fill: ["supply", "valve", "float"], pre: ["armUp", "pump", "sensor"], drain1: ["hose", "drainPump", "tail"], wash: ["armUp", "heater", "soap"], rinse: ["armUp", "drainPump"], hot: ["armUp", "heater", "soap"], drain2: ["hose", "drainPump", "tail"], dry: ["vent", "tub"] }[ph] : s.tab === "parts" ? ["breaker", "hose", "upper", "filter", "board"] : [], at = { breaker: [-7.5, 6.5, W + 0.2], upper: [1.1, 3.4, 0.6], board: [-0.45, 1.0, 4.1], latch: [0, 1.2, 4.42], supply: [-1.95, 0.75, W + 0.5], valve: [-1.12, 0.6, 1.0], float: [1.12, 1.4, 0.98], pump: [-0.8, 0.8, 0.05], armLow: [0.95, 1.55, 0.2], armUp: [-0.85, 2.7, 0.2], riser: [0, 3.0, -1.28], filter: [0, 1.25, 0.1], sensor: [0.4, 0.9, -0.42], drainPump: [0.8, 0.66, 0.1], sump: [0, 0.6, 0.4], hose: [-2.2, top, W + 0.95], tail: [hx - 0.4, 1.45, 0], heater: [0.7, 1.15, 0.7], soap: [-0.12, 1.3, 2.9], vent: [1.0, 1.2, 3.55], tub: [1.3, 4.0, 0] };
   names.forEach((id) => b.label(parts[id].name, at[id], 0, { key: true, part: id }));
 }
+// the same dishwasher in a finished kitchen: a panel with a handle, between the sink cabinet and the end of the run
+function dress(f) {
+  const z = W + 0.1, s = M.state, o = { part: "door", name: "Dishwasher door", slide: [0, 0, 1.8] };
+  shell(f, { x0: -8.45, x1: 3.25, y1: 10.2, z: W + 0.07, zf: 3.45, tile: [-6.0, 2.2, 4.5, 6.7] });
+  cabinet(f, { x: -3.8, w: 4.3, y0: 0, y1: 4.3, z0: z, z1: 1.4, name: "Sink cabinet" }); cabinet(f, { x: 1.87, w: 0.66, y0: 0, y1: 4.3, z0: z, z1: 1.4, n: 1, name: "End cabinet" });
+  counter(f, -6.02, 2.26, 4.44, z, 1.64, { hole: [-4.85, -2.55, -1.05, 0.85] }); sink(f, -3.7, 4.42, -0.1, 2.3, 1.9); tap(f, -3.7, 4.54, -1.42);
+  if (s.setup.drain === "airgap") f.cyl(2, [-2.4, 4.85, -1.45], 0.21, 0.72, "chrome", { part: "airgap", name: "Air gap" });
+  f.box(1, [0, 2.52, 1.53], [2.94, 3.2, 0.2], "steel", o); f.box(1, [0, 4.17, 1.52], [2.94, 0.2, 0.18], "black", o); f.box(1, [-1.1, 4.17, 1.62], [0.3, 0.06, 0.02], "led", { ...o, part: "board", name: "Controls" }); f.cyl(1, [0, 3.72, 1.86], 0.07, 2.4, "chrome", { ...o, axis: "x" }); for (const e of [-1.05, 1.05]) f.box(1, [e, 3.72, 1.74], [0.1, 0.1, 0.24], "chrome", o); f.box(1, [0, 0.45, 1.05], [2.94, 0.86, 0.08], "dark", { part: "feet", name: "Toe panel", slide: [0, 0, 1.8] });
+  cabinet(f, { x: 0.65, w: 3.1, y0: 6.7, y1: 9.9, z0: z, z1: -0.35, kick: false, upper: true }); windowOn(f, -3.7, 7.6, W + 0.12, 3.2, 2.6); panelDoor(f, -7.5, 5.5, W + 0.3); outlet(f, 1.4, 5.6, W + 0.18);
+  f.cyl(2, [-5.4, 4.8, -1.0], 0.12, 0.6, "white", { name: "Dish soap" }); f.cyl(2, [-1.5, 4.8, -1.2], 0.3, 0.55, "ceramic", { name: "Plant pot" }); [[0, 0.7, 0], [0.18, 0.55, 0.1], [-0.18, 0.6, -0.08], [0.02, 0.5, 0.2]].forEach(([a, h, c]) => f.cyl(2, [-1.5 + a, 5.05 + h / 2, -1.2 + c], 0.02, h, "plant", { r2: 0.16, seg: 8, name: "Plant" }));
+}
 const KINDS = { hot: 0xff5a3c, cold: 0x3fa9ff, wire: 0xffc94a, drain: 0x9fb48a };
 
 const cam = M.cam.run;
@@ -199,6 +211,6 @@ export const DISHWASHER = {
   summary: "Open up a dishwasher. See every part, watch a full cycle, look behind the cabinet at the wiring and plumbing, and find out what is wrong with yours.",
   care: ["Clean the filter every month", "Wipe the door seal and the bottom corners every month", "Refill the rinse aid when the light comes on", "Check the hoses under the sink twice a year", "Turn the shut-off valve off and on once a year"],
   ask: ["Is there a high loop or an air gap on the drain?", "Is the supply hose new, or is it the old one?", "Is this circuit shared with anything else?", "Where is the shut-off, and does it turn?", "Is the machine fastened to the counter or the cabinets?"],
-  variants: [{ id: "inside", name: "Inside and behind", own: { home: { target: cam.at, az: cam.az, el: cam.el, dist: 16 } }, blurb: M.big, facts: M.facts, watch: faults.map((f) => f.t), machine: M,
+  variants: [{ id: "inside", name: "Inside and behind", own: { home: { target: cam.at, az: cam.az, el: cam.el, dist: 16 } }, blurb: M.big, facts: M.facts, watch: faults.map((f) => f.t), machine: M, finish: { stops: KITCHEN_STOPS, unit: 5, cam: { at: [-2.0, 4.2, 0], dist: 21, az: 0.4, el: 0.16 }, open: () => M.cam[M.state.tab === "run" ? "run" : "parts"], build: dress },
     steps: phases.map((p) => ({ t: p.t, d: p.d, ...cam, st: 0 })), build }]
 };

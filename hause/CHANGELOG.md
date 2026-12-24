@@ -2,6 +2,13 @@
 
 Newest first. The public site last went live on 11 December 2026 from commit `4b4d022`. Everything below is newer than that and goes live with the next deploy.
 
+## 24 December 2026: see it finished, then open it up
+
+- **A new slider on the drawing** goes from a finished room to the parts behind it: Finished, Fronts off, Cabinets off, See inside. The finished room has cabinets, counters, tile, a painted wall and a wood floor.
+- It works on the three ranges, the range hood, the dishwasher and the whole kitchen. The first one you visit starts closed and opens by itself, then the site remembers what you choose.
+- Click a finished door, panel or handle to learn about the part behind it. A part you pick shows through the finishes.
+- **The whole house has the same slider:** closed up, front off, glass walls with the pipes and wires showing, and x-ray.
+
 ## 23 December 2026: appliances you can take apart
 
 - **Range:** electric, induction and gas, each as its own machine. Watch one dinner from start to finish, click any part, pull the range apart, and follow the power or the gas behind it. Swap set-ups, such as glass top or open coils, or natural gas or propane, and see what happens with no anti-tip bracket.

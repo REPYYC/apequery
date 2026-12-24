@@ -1,6 +1,7 @@
 // The range hood, taken apart. One unit is about 20 cm. The cooktop below is only outlined; the hood, its duct and the
 // place where the air leaves are drawn in full. What is drawn follows M.state.
 import { WHITE, WOOD } from "./room-kit.js";
+import { KITCHEN_STOPS, cabinet, counter, hood as closedHood, outlet as plate, panelDoor, range as closedRange, shell } from "./finish-kit.js";
 
 const STEEL = 0xb9c0c4, DARK = 0x39424d, GREY = 0x6b7684, LIME = 0xc6f24e, RED = 0xc93a2a, WIRE = 0xffc94a;
 const W = -2.1, H = 7.6, FX = 0, FZ = -0.8; // the wall, the bottom of the hood, and the middle of the fan
@@ -135,11 +136,21 @@ function build(b) {
   const at = { canopy: [-1.9, H + 0.88, 0.95], mesh: [-1.3, H, 0.4], fan: [0.3, H + 0.5, FZ], buttons: [1.7, H + 0.36, 1.0], damper: [0.4, H + 1.05, FZ], duct: [0.36, 9.8, FZ], joints: [0.42, path === "wall" ? 10.4 : 11.6, FZ], cap: path === "roof" ? [0.5, 14.3, FZ] : [0.5, 11.3, W - 1.2], breaker: [-4.7, 7.15, W + 0.2] };
   (run ? p.on : s.tab === "parts" ? ["breaker", "mesh", "fan", around ? "canopy" : "duct", around ? "buttons" : "cap"] : []).forEach((id) => { if (at[id]) b.label(parts[id].name, at[id], 0, { key: true, part: id }); });
 }
+// the same hood in a finished kitchen
+function dress(f) {
+  const s = M.state, p = s.tab === "run" ? phases[s.phase] : { plume: 1 }, z = W + 0.1, bz = s.setup.burner === "front" ? 0.35 : -1.1, inlet = s.setup.makeup === "inlet";
+  shell(f, { x0: -5.45, x1: 5.45, y1: 12, z: W + 0.07, zf: 2.6, tile: [-4.6, 4.6, 4.5, 7.7] }); f.box(3, [0, 12.06, 0.25], [10.9, 0.12, 4.7], "wall", { name: "Ceiling", lit: true });
+  for (const x of [-3.28, 3.28]) { cabinet(f, { x, w: 2.62, y0: 0, y1: 4.3, z0: z, z1: 1.1, drawer: true }); cabinet(f, { x, w: 2.62, y0: 7.1, y1: 11.5, z0: z, z1: -0.33, kick: false, upper: true }); }
+  counter(f, -4.62, -1.95, 4.44, z, 1.3); counter(f, 1.95, 4.62, 4.44, z, 1.3);
+  closedRange(f, { zb: z, zf: 1.2, fuel: "gas", go: "range--gas", parts: false, on: p.plume ? p.plume : 0, steam: !!p.plume, potAt: [0.95, bz] });
+  closedHood(f, { y: H, zb: z, zf: 0.95, top: 11.5, cab: 1.67 }); panelDoor(f, -5.0, 6.0, W + 0.3, 0.8); plate(f, -3.2, 5.7, W + 0.18); plate(f, 3.2, 5.7, W + 0.18);
+  if (inlet) { f.box(2, [4.5, 9.44, W + 0.9], [1.1, 0.1, 0.9], "white", { part: "inlet", name: "Fresh-air grille" }); }
+}
 const cam = M.cam.run;
 export const HOOD = {
   id: "hood", name: "Range hood", group: "Rooms", icon: "M9 3h6v6l5 5v3H4v-3l5-5zM7 21v-1.5M12 21v-1.5M17 21v-1.5",
   summary: "Open up a range hood. See the filter, the fan and the flap, follow the air out of the house, and find out why yours is loud but weak.",
   care: ["Wash the grease filter about once a month", "Look at the outside cap twice a year, with the fan running", "Change the charcoal two to four times a year, if yours has it", "Use the hood every time you cook, on any kind of range"],
   ask: ["Does this hood vent outdoors, and where?", "What size and kind of duct is it?", "Is the part in the attic insulated and sealed?", "Do I need an inlet for new air with this one?"],
-  variants: [{ id: "inside", name: "Inside and out", own: { home: { target: cam.at, az: cam.az, el: cam.el, dist: 17 } }, blurb: M.big, facts: M.facts, watch: faults.map((f) => f.t), machine: M, steps: phases.map((p) => ({ t: p.t, d: p.d, ...M.cam[p.cam || "run"], st: 0 })), build }]
+  variants: [{ id: "inside", name: "Inside and out", own: { home: { target: cam.at, az: cam.az, el: cam.el, dist: 17 } }, blurb: M.big, facts: M.facts, watch: faults.map((f) => f.t), machine: M, finish: { stops: KITCHEN_STOPS, unit: 5, cam: { at: [0, 6.6, -0.4], dist: 20, az: 0.42, el: 0.06 }, open: () => M.cam[M.state.tab === "run" ? phases[M.state.phase].cam || "run" : "parts"], build: dress }, steps: phases.map((p) => ({ t: p.t, d: p.d, ...M.cam[p.cam || "run"], st: 0 })), build }]
 };

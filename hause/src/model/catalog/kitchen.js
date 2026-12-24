@@ -1,6 +1,7 @@
 // The kitchen: the hungriest room in the house for power, and the one where most home fires start. Like the bathroom,
 // these views draw their own room with nothing of the house around it.
 import { KIND } from "./common.js";
+import { KITCHEN_STOPS, cabinet, counter, front, hood as closedHood, outlet as plate, range as closedRange, shell, sink, tap, windowOn } from "./finish-kit.js";
 import { F, C, WHITE, GLASS, TILE, WOOD, own, room, trap } from "./room-kit.js";
 
 const STEEL = 0xb9c0c4, DARK = 0x2a3138, EDGE = 0xa88a62, H = 1.45; // H: counter height above the floor
@@ -67,6 +68,24 @@ const WHOLE = {
     b.label("Fridge", [-3.55, F + 3.3, z + 1.2], 0, { key: "only", go: "kitchen--fridge-dishwasher" }); b.label("Sink", [-0.9, F + H + 0.1, z + 0.8], 0, { key: "only", go: "kitchen--under-the-sink" }); b.label("Dishwasher", [0.35, F + 0.9, z + 1.0], 0, { key: "only", go: "dishwasher" }); b.label("Hood", [2.4, F + 2.9, z + 0.9], 0, { key: "only", go: "hood" }); b.label("Island", [-0.6, F + H + 0.1, 1.9], 0, { key: "only" });
   }
 };
+
+// the same kitchen, finished
+WHOLE.finish = { stops: KITCHEN_STOPS, unit: 1.6, cam: { at: [0, 2.9, -0.8], dist: 13.6, az: 0.42, el: 0.3 }, build(f) {
+  const s = 0.33, z = -2.94, zf = -1.99, y = F + 0.02, T = F + H + 0.05, sl = [0, 0, 0.6];
+  shell(f, { x0: -4.4, x1: 4.42, y0: y, y1: C, z: -2.98, zf: 3, tile: [-2.8, 4.1, F + H, F + 2.42], s, left: true });
+  [[-2.2, 1.2], [1.3, 0.9], [3.55, 1.05]].forEach(([x, w]) => cabinet(f, { x, w: w - 0.01, y0: y, y1: F + H, z0: z, z1: zf, drawer: true, s })); cabinet(f, { x: -0.9, w: 1.38, y0: y, y1: F + H, z0: z, z1: zf, s, name: "Sink cabinet" });
+  counter(f, -2.82, 1.78, T, z, zf + 0.09, { s, hole: [-1.4, -0.4, -2.78, -2.12] }); counter(f, 3.02, 4.1, T, z, zf + 0.09, { s }); sink(f, -0.9, T, -2.45, 1.0, 0.66, { s, go: "kitchen--under-the-sink" }); tap(f, -0.9, T + 0.03, -2.85, { s, h: 1.7, reach: 1.1 });
+  [[-2.3, 1.2], [1.1, 1.3], [3.6, 1.1]].forEach(([x, w]) => cabinet(f, { x, w, y0: F + 2.4, y1: F + 3.72, z0: z, z1: -2.4, s, kick: false, upper: true })); windowOn(f, -0.9, F + 3.0, -2.95, 1.35, 1.3, s);
+  // fridge, dishwasher, range, hood
+  const fr = { name: "Fridge", go: "kitchen--fridge-dishwasher" }; f.box(1, [-3.55, F + 1.77, -2.42], [1.42, 3.5, 1.04], "steel", fr); f.box(1, [-3.55, F + 2.42, -1.85], [1.42, 2.2, 0.1], "steel", { ...fr, slide: sl }); f.box(1, [-3.55, F + 0.68, -1.85], [1.42, 1.2, 0.1], "steel", { ...fr, slide: sl }); f.box(1, [-3.55, F + 1.77, -2.42], [1.38, 3.46, 1.08], "gap", fr); for (const [a, h] of [[2.4, 1.3], [0.95, 0.5]]) f.cyl(1, [-2.98, F + a, -1.72], 0.03, h, "chrome", { ...fr, slide: sl });
+  const dw = { name: "Dishwasher", go: "dishwasher", slide: sl }; f.box(1, [0.31, F + 0.82, zf + 0.03], [0.98, 1.1, 0.07], "steel", dw); f.box(1, [0.31, F + 1.4, zf + 0.03], [0.98, 0.07, 0.07], "black", dw); f.cyl(1, [0.31, F + 1.24, zf + 0.14], 0.024, 0.8, "chrome", { ...dw, axis: "x" }); f.box(1, [0.31, F + 0.14, zf - 0.13], [0.98, 0.22, 0.03], "dark", dw);
+  closedRange(f, { x: 2.4, y, zb: z, zf: zf - 0.02, s: 0.324, fuel: "gas", go: "range--gas", parts: false, on: 2, steam: true, potAt: [2.12, -2.24] }); closedHood(f, { x: 2.4, y: F + 2.72, zb: z, zf: -2.05, s: 0.33, top: F + 3.72, go: "hood", parts: false, cab: 1.64 });
+  // island and stools
+  cabinet(f, { x: -0.2, w: 3.38, y0: y, y1: F + H, z0: 0.72, z1: 1.5, n: 4, s, name: "Island" }); counter(f, -1.95, 1.55, T, 0.62, 2.06, { s });
+  [-1.3, -0.2, 0.9].forEach((x) => { const o = { name: "Stool" }; f.cyl(2, [x, F + 0.95, 2.45], 0.25, 0.08, "oak", o); f.cyl(2, [x, F + 0.48, 2.45], 0.035, 0.9, "dark", o); f.cyl(2, [x, F + 0.05, 2.45], 0.2, 0.04, "dark", o); const l = { name: "Pendant light" }; f.cyl(3, [x, C - 0.45, 1.3], 0.012, 0.9, "dark", l); f.cyl(3, [x, C - 1.0, 1.3], 0.2, 0.26, "dark", { ...l, r2: 0.05 }); f.cyl(3, [x, C - 1.14, 1.3], 0.1, 0.05, "light", l); });
+  [-2.2, 1.3, 3.55].forEach((x) => plate(f, x, F + 2.0, -2.89, s)); f.cyl(3, [-4.2, F + 1.5, 2.2], 0.1, 0.55, "red", { name: "Fire extinguisher" }); f.cyl(3, [-4.2, F + 1.84, 2.2], 0.04, 0.14, "dark", { name: "Fire extinguisher" });
+  f.cyl(2, [-0.4, T + 0.08, 1.35], 0.3, 0.1, "ceramic", { r2: 0.36, name: "Fruit bowl" }); [[-0.5, 0], [-0.32, 0.08], [-0.38, -0.12]].forEach(([x, d], k) => f.cyl(2, [x, T + 0.18, 1.35 + d], 0.09, 0.15, k ? "red" : "plant", { r2: 0.05, name: "Fruit bowl" }));
+} };
 
 /* ------------------------------------------------------------------ gas, electric coil and glass, induction */
 const X = [-3.1, 0, 3.1];

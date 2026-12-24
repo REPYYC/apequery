@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { SYSTEMS } from "../src/model/catalog/index.js";
 import { TOUR, TOUR_NEXT } from "../src/model/tour-stops.js";
 import { GUIDES } from "../src/model/catalog/guides.js";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { KIND } from "../src/model/kit.js";
 import { createShell, X0, X1, Z0, Z1, YB, YR } from "../src/model/shell.js";
 
@@ -165,4 +165,23 @@ test("a click on an object in a room opens a view that exists", () => {
   const all = new Set(SYSTEMS.flatMap((s) => [s.id, ...s.variants.map((v) => s.id + "--" + v.id)])); let n = 0;
   for (const s of SYSTEMS) for (const v of s.variants) { const r = record(v); v.build(r.b); r.parts.forEach((o) => { if (o.go) { n++; assert.ok(all.has(o.go), `${v.id}: ${o.go}`); } }); }
   assert.ok(n >= 5);
+});
+
+test("a finished room is drawn from real materials, in layers, and its pieces lead somewhere", async () => {
+  const all = new Set(SYSTEMS.flatMap((s) => [s.id, ...s.variants.map((v) => s.id + "--" + v.id)]));
+  const skin = readFileSync(new URL("../src/model/skin.js", import.meta.url), "utf8"), mats = new Set([...skin.slice(skin.indexOf("const MATS"), skin.indexOf("export const MATERIALS")).matchAll(/([a-z]+): \[/g)].map((m) => m[1]));
+  let rooms = 0;
+  for (const s of SYSTEMS) for (const v of s.variants) {
+    if (!v.finish) continue; rooms++; assert.equal(v.finish.stops.length, 4);
+    const run = (what) => {
+      const used = new Set(), fine = (a) => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite);
+      const add = (layer, at, mat, o = {}) => { used.add(layer); assert.ok(fine(at), `${v.id} ${what}: bad point`); assert.ok(mats.has(mat), `${v.id} ${what}: no material ${mat}`); if (o.part) assert.ok(v.machine.parts[o.part], `${v.id}: ${o.part} is not a part`); if (o.go) assert.ok(all.has(o.go), o.go); };
+      v.finish.build({ box: (l, at, size, m, o) => { add(l, at, m, o); assert.ok(fine(size) && size.every((n) => n > 0), `${v.id} ${what}: bad size ${size} ${JSON.stringify(o)}`); }, cyl: (l, at, r, h, m, o) => { add(l, at, m, o); assert.ok(r > 0 && h > 0); }, ring: (l, at, r, t, m, o) => add(l, at, m, o), emit: (k) => assert.ok(KIND[k]) });
+      assert.deepEqual([...used].sort(), [1, 2, 3], `${v.id} ${what}: layers`);
+    };
+    run("as it opens"); const m = v.machine; if (!m) continue; const before = JSON.stringify(m.state);
+    m.phases.forEach((_, i) => { m.state.tab = "run"; m.state.phase = i; run("phase " + i); });
+    for (const l of m.setups) for (const o of l.opts) { m.state.tab = "setups"; m.state.setup[l.id] = o.id; run(o.id); m.state.setup[l.id] = l.opts[0].id; } Object.assign(m.state, JSON.parse(before));
+  }
+  assert.ok(rooms >= 6);
 });

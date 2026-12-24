@@ -113,7 +113,10 @@ export function createDollhouse(liftable) {
   const spawn = (i, top) => { wpos[i * 3] = (rnd() - 0.5) * 16; wpos[i * 3 + 1] = top ? 10 + rnd() * 8 : rnd() * 18; wpos[i * 3 + 2] = (rnd() - 0.5) * 14; wvel[i] = 0; };
   for (let i = 0; i < N; i++) spawn(i, false);
 
-  let on = false, cutaway = true;
+  let on = false, cutaway = true, solid = 1;
+  // "Both": the walls, floors and ceiling turn to glass so the pipes and wires show through them
+  const fixed = new Set(); group.traverse((o) => { if (o.isMesh && o.material !== gm && !cut.some((c) => c.mesh === o)) fixed.add(o.material); });
+  function setGlass(v) { solid = v ? 0.34 : 1; fixed.forEach((m) => { if (m.userData.full == null) m.userData.full = m.opacity; m.transparent = true; m.opacity = m.userData.full * solid; m.depthWrite = !v; }); }
   const tmp = new THREE.Vector3();
   function update(camera, target, dt) {
     if (!on) return;
@@ -122,7 +125,7 @@ export function createDollhouse(liftable) {
     cut.forEach((c) => {
       const facing = cutaway && tmp.dot(c.n) > (c.roof ? 0.55 : 0.28);
       const ms = Array.isArray(c.mesh.material) ? c.mesh.material : [c.mesh.material];
-      ms.forEach((m) => { const goal = facing ? 0.06 : 1; m.opacity += (goal - m.opacity) * Math.min(1, dt * 7); m.depthWrite = m.opacity > 0.6; });
+      ms.forEach((m) => { const goal = facing ? 0.06 : solid; m.opacity += (goal - m.opacity) * Math.min(1, dt * 7); m.depthWrite = m.opacity > 0.6; });
       if (c.extra) c.extra.forEach((e) => { e.visible = !facing; });
     });
     if (wkind) {
@@ -140,7 +143,7 @@ export function createDollhouse(liftable) {
   function setSiding(id) { const k = SIDE_TEX[id] || "vinyl"; sideMats.forEach((m) => { const t = get(k).clone(); t.needsUpdate = true; t.repeat.copy(m.map.repeat); m.map = t; m.metalness = k === "metalside" ? 0.45 : 0; m.roughness = k === "metalside" ? 0.45 : k === "brick" || k === "stucco" ? 0.95 : 0.8; m.needsUpdate = true; }); }
   function setWeather(kind) { wkind = kind || null; weather.visible = !!wkind; wmat.size = kind === "rain" ? 0.06 : 0.16; wmat.color.set(kind === "rain" ? 0x9fd0ff : 0xeaf2fa); }
   return {
-    group, update, setRoof, setSiding, setWeather,
+    group, update, setGlass, setRoof, setSiding, setWeather,
     setOn(v) { on = !!v; group.visible = on; },
     setCutaway(v) { cutaway = !!v; },
     get on() { return on; }
