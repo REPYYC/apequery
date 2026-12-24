@@ -103,6 +103,11 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     legend.hidden = !keyKinds.length; legend.classList.remove("has-pick");
     paintSay(null);
   }
+  // a machine or a simulation redraws itself as it runs: the key follows what is in the drawing now, and keeps the pick
+  if (engine) {
+    const again = engine.rebuild;
+    engine.rebuild = () => { const r = again(), was = keyPick, ids = (l) => l.map((k) => k.id).sort().join(); if (r && ids(r.kinds) !== ids(keyKinds)) { paintLegend(r.kinds); if (was && r.kinds.some((k) => k.id === was)) pickKind(was); } return r; };
+  }
   function pickKind(id, at) {
     keyPick = id && (at || id !== keyPick) ? id : null;
     if (engine) engine.pick(keyPick, at);

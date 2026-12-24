@@ -405,6 +405,34 @@
   "boost": 3
  },
  {
+  "id": "m-washer",
+  "kind": "3D model",
+  "title": "Washing machine, every part",
+  "sub": "Why it shakes, smells, leaks or will not drain.",
+  "href": "model.html#washer",
+  "text": "washing machine washer laundry room hose burst will not drain shakes bangs smells spin pump filter door seal",
+  "tags": [
+   "washer",
+   "washing machine",
+   "laundry"
+  ],
+  "boost": 4
+ },
+ {
+  "id": "m-dryer",
+  "kind": "3D model",
+  "title": "Clothes dryer, every part",
+  "sub": "Why it takes two cycles, where lint hides and how fires start.",
+  "href": "model.html#dryer",
+  "text": "clothes dryer laundry room lint duct vent two cycles no heat not drying fire thermal fuse heat pump gas dryer",
+  "tags": [
+   "dryer",
+   "lint",
+   "laundry"
+  ],
+  "boost": 4
+ },
+ {
   "id": "m-heater",
   "kind": "3D model",
   "title": "Water heater, every part",
@@ -2206,6 +2234,24 @@
   "sub": "A range hood is a wide mouth, a grease filter and a fan. It catches what rises from the pan and pushes it out of the…",
   "href": "model.html#hood--inside",
   "text": "Range hood Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-washer-inside",
+  "kind": "3D model",
+  "title": "Inside and behind",
+  "sub": "A washer is a drum inside a tub, hanging on springs. It lifts the clothes and drops them into soapy water, then spins…",
+  "href": "model.html#washer--inside",
+  "text": "Washing machine Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-dryer-inside",
+  "kind": "3D model",
+  "title": "Inside and out",
+  "sub": "A dryer is a heater, a turning drum and a fan. It heats room air, pushes it through wet clothes and blows it outside…",
+  "href": "model.html#dryer--inside",
+  "text": "Clothes dryer Rooms",
   "boost": 0
  },
  {

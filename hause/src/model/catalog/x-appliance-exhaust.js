@@ -56,6 +56,6 @@ VENTILATION.variants.push({
     b.label("Leaks around windows", [-3, Y1 + 1.5, 4.0], 3); b.label("Leaks at the sill", [0, Y1 - 0.15, 4.0], 3);
     b.label("Make-up air hood", [-5.12, 0.6, -0.8], 4); b.label("Motorised damper", [-4.2, 0.7, -0.8], 4); b.label("Into the furnace return", [-2.6, YT, -1.3], 4); b.label("Wire from the range hood", [0.5, 0.5, -0.6], 4);
     b.label("Exhaust pulled back down", [-2.4, 2.4, -0.2], 5); b.label("Spilling at the draft hood", [-1.8, -0.6, -3.3], 5); b.label("Carbon monoxide alarm", [-0.62, Y1 - 0.42, 0.9], 5);
-    b.label("Range hood", HOOD, 0, { key: true }); b.label("Dryer", [4.4, YB + 1.0, -3.55], 0, { key: true }); b.label("Make-up air", [-5.12, 0.6, -0.8], 0, { key: true }); b.label("Laundry", AT.laundry, 0, { key: true });
+    b.label("Range hood", HOOD, 0, { key: true }); b.label("Dryer", [4.4, YB + 1.0, -3.55], 0, { key: true, go: "dryer" }); b.label("Make-up air", [-5.12, 0.6, -0.8], 0, { key: true }); b.label("Laundry", AT.laundry, 0, { key: true, go: "washer" });
   }
 });

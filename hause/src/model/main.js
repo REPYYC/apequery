@@ -113,7 +113,7 @@ function createEngine(host, canvas, labelBox) {
       slab(id, at, s, color, o = {}) { slabs.push({ id, at, s, color, o, part }); },
       // everything drawn inside fn belongs to one named part, which can be pointed at, picked out from the rest and
       // pulled away from it. o: { name, out: [x,y,z] when pulled apart, shell: true for a case you look through,
-      // spin: { at, speed } to turn about an upright axle, go: the view a click opens }
+      // spin: { at, speed, axis } to turn about an upright axle, or one along z, go: the view a click opens }
       part(id, fn, o = {}) { part = { id, o, solid: new Solid() }; solid = part.solid; parts.push(part); fn(); solid = main; part = null; },
       note
     };
@@ -139,7 +139,7 @@ function createEngine(host, canvas, labelBox) {
     });
     parts.forEach((p) => {
       p.group = new THREE.Group(); const inner = p.solid.build(); (p.slabs || []).forEach((m) => inner.add(m));
-      if (p.o.spin) { const a = p.o.spin.at, turn = new THREE.Group(); turn.position.set(a[0], a[1], a[2]); inner.position.set(-a[0], -a[1], -a[2]); turn.add(inner); p.group.add(turn); if (p.o.spin.speed) spinners.push({ g: turn, speed: p.o.spin.speed, holder: turn, f: { at: a } }); } else p.group.add(inner);
+      if (p.o.spin) { const a = p.o.spin.at, turn = new THREE.Group(), z = p.o.spin.axis === "z", hold = new THREE.Group(); hold.position.set(a[0], a[1], a[2]); if (z) { hold.rotation.x = Math.PI / 2; inner.rotation.x = -Math.PI / 2; inner.position.set(-a[0], -a[2], a[1]); } else inner.position.set(-a[0], -a[1], -a[2]); hold.add(turn); turn.add(inner); p.group.add(hold); if (p.o.spin.speed) spinners.push({ g: turn, speed: p.o.spin.speed, holder: hold, f: { at: a } }); } else p.group.add(inner);
       p.box = new THREE.Box3().setFromObject(p.group); p.kinds = []; p.meshes = []; p.solidMeshes = [];
       runs.forEach((r) => { if (r.part === p.id) { r.pts.forEach((q) => p.box.expandByPoint(new THREE.Vector3(q[0], q[1], q[2]))); if (!p.kinds.includes(r.k)) p.kinds.push(r.k); } });
       p.group.traverse((m) => { if (m.material) { m.userData.base = { opacity: m.material.opacity, transparent: m.material.transparent, depthWrite: m.material.depthWrite }; p.meshes.push(m); if (m.isMesh && !(p.slabs || []).includes(m)) p.solidMeshes.push(m); } });
