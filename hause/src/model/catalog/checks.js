@@ -132,6 +132,13 @@ export const CHECKS = {
     c("coil", "cond", "Look at the coil", "Take off the bottom grille, or look behind. Use a flashlight.", "You can see metal.", "You can see only fluff.", "Pull the plug and vacuum it with a brush.", "you"),
     c("line", "line", "Look behind it", "Roll it out gently and look at the hose and the floor.", "Dry, with a braided hose.", "Plastic tube, a kink or a stain.", "Turn off the small valve under the sink and replace the hose.", "you")
   ] },
+  sink: { min: 8, lead: "Empty the cabinet first. You need a flashlight, a dry tissue and one full bowl of water.", items: [
+    c("valves", "valves", "Turn both valves", "Close each one, open the tap to see the water stop, then open them again.", "They turn by hand and the tap stops.", "Stuck, dripping or crusted with green or white.", "Do not force it. Have a plumber replace it, and use the main valve until then.", "pro"),
+    c("hoses", "lines", "Feel the two hoses", "Look along each hose, then wipe it from end to end with a dry tissue.", "Dry, shiny braid, less than about 10 years old.", "Rust, a bulge, a kink or a damp spot.", "Close the valve and replace both hoses. They are cheap, and a burst one can flood the kitchen.", "you", true),
+    c("letgo", "tee", "Fill a bowl and let it go", "Fill one bowl halfway, pull the plug and hold a dry tissue on every nut below. Then listen.", "Dry nuts, a fast swirl and no gurgle.", "A wet nut, slow water, or a gurgle.", "Tighten a wet nut by hand. If it is slow, clean the trap. If it still gurgles, ask a plumber to look at the vent.", "you"),
+    c("loop", "hose", "Find the dishwasher hose", "Follow the ribbed hose from the drain back to the dishwasher.", "It climbs to the counter before it goes down.", "It lies on the floor of the cabinet.", "Clip it up as high as it will go.", "you", true),
+    c("wood", "floor", "Press on the cabinet floor", "Push with your thumb, most of all at the back and below the pipes.", "Hard, flat and dry.", "Soft, swollen, stained or musty.", "Find the leak before you hide it with a mat. Then dry it out and put in a leak alarm.", "you", true)
+  ] },
   dishwasher: { min: 4, lead: "Most bad washes come from one dirty part. Start there.", items: [
     c("filter", "filter", "Pull out the filter", "Take out the bottom rack and twist the filter out.", "Clean mesh.", "Food, slime or broken glass.", "Rinse it under the tap with a soft brush. Do it every month.", "you"),
     c("arm", "armLow", "Spin the arms", "Turn each arm by hand and look at the holes.", "Spins freely, and every hole is open.", "It catches, or holes are plugged.", "Clear the holes with a toothpick. Check that nothing tall hangs down.", "you"),

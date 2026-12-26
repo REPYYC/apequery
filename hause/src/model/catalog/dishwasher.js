@@ -196,7 +196,7 @@ function dress(f) {
   const z = W + 0.1, s = M.state, o = { part: "door", name: "Dishwasher door", slide: [0, 0, 1.8] };
   shell(f, { x0: -8.45, x1: 3.25, y1: 10.2, z: W + 0.07, zf: 3.45, tile: [-6.0, 2.2, 4.5, 6.7] });
   cabinet(f, { x: -3.8, w: 4.3, y0: 0, y1: 4.3, z0: z, z1: 1.4, name: "Sink cabinet" }); cabinet(f, { x: 1.87, w: 0.66, y0: 0, y1: 4.3, z0: z, z1: 1.4, n: 1, name: "End cabinet" });
-  counter(f, -6.02, 2.26, 4.44, z, 1.64, { hole: [-4.85, -2.55, -1.05, 0.85] }); sink(f, -3.7, 4.42, -0.1, 2.3, 1.9); tap(f, -3.7, 4.54, -1.42);
+  counter(f, -6.02, 2.26, 4.44, z, 1.64, { hole: [-4.85, -2.55, -1.05, 0.85] }); sink(f, -3.7, 4.42, -0.1, 2.3, 1.9, { go: "sink" }); tap(f, -3.7, 4.54, -1.42);
   if (s.setup.drain === "airgap") f.cyl(2, [-2.4, 4.85, -1.45], 0.21, 0.72, "chrome", { part: "airgap", name: "Air gap" });
   f.box(1, [0, 2.52, 1.53], [2.94, 3.2, 0.2], "steel", o); f.box(1, [0, 4.17, 1.52], [2.94, 0.2, 0.18], "black", o); f.box(1, [-1.1, 4.17, 1.62], [0.3, 0.06, 0.02], "led", { ...o, part: "board", name: "Controls" }); f.cyl(1, [0, 3.72, 1.86], 0.07, 2.4, "chrome", { ...o, axis: "x" }); for (const e of [-1.05, 1.05]) f.box(1, [e, 3.72, 1.74], [0.1, 0.1, 0.24], "chrome", o); f.box(1, [0, 0.45, 1.05], [2.94, 0.86, 0.08], "dark", { part: "feet", name: "Toe panel", slide: [0, 0, 1.8] });
   cabinet(f, { x: 0.65, w: 3.1, y0: 6.7, y1: 9.9, z0: z, z1: -0.35, kick: false, upper: true }); windowOn(f, -3.7, 7.6, W + 0.12, 3.2, 2.6); panelDoor(f, -7.5, 5.5, W + 0.3); outlet(f, 1.4, 5.6, W + 0.18);

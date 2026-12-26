@@ -405,6 +405,21 @@
   "boost": 3
  },
  {
+  "id": "m-sink",
+  "kind": "3D model",
+  "title": "Kitchen sink, every part",
+  "sub": "Why it drips, smells, gurgles or backs up.",
+  "href": "model.html#sink",
+  "text": "kitchen sink tap faucet drip aerator cartridge trap p-trap disposer garburator garbage disposal clog slow drain grease fat vent gurgle leak under sink water filter reverse osmosis shut-off valve",
+  "tags": [
+   "sink",
+   "tap",
+   "disposer",
+   "clog"
+  ],
+  "boost": 4
+ },
+ {
   "id": "m-aircon",
   "kind": "3D model",
   "title": "Air conditioner, every part",
@@ -2203,6 +2218,15 @@
   "sub": "Two machines most people never look into. The fridge does not make cold. It moves heat out of the box and into your…",
   "href": "model.html#kitchen--fridge-dishwasher",
   "text": "The kitchen Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-sink-inside",
+  "kind": "3D model",
+  "title": "Under and behind",
+  "sub": "Under the kitchen sink, clean water comes in under pressure and dirty water leaves by its own weight. A bend full of…",
+  "href": "model.html#sink--inside",
+  "text": "Kitchen sink Rooms",
   "boost": 0
  },
  {
