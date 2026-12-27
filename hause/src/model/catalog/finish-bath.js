@@ -17,10 +17,10 @@ function shell(f, { x0, x1, z, zf, wet, side, tile = "tile", floor = "marble", p
   const bx = wet ? wet[1] : x0; f.box(2, [mid(bx, x1), F + 0.16, z + 0.06], [x1 - bx, 0.2, 0.04], "white", base); const bz = side ? side[1] : z; f.box(2, [x0 + 0.03, F + 0.16, mid(bz, zf)], [0.04, 0.2, zf - bz], "white", base);
 }
 function toilet(f, x, z, hung) {
-  const o = { name: "Toilet" }, y = F + 0.06;
+  const o = { name: "Toilet", go: "toilet" }, y = F + 0.06;
   if (hung) { f.box(2, [x, F + 1.05, z + 0.16], [1.1, 2.1, 0.24], "tile", { name: "False wall that hides the tank" }); f.box(2, [x, F + 1.95, z + 0.3], [0.38, 0.24, 0.03], "chrome", { name: "Flush plate" }); f.cyl(2, [x, F + 0.5, z + 0.7], 0.22, 0.4, "ceramic", { ...o, r2: 0.35 }); f.box(2, [x, F + 0.56, z + 0.42], [0.5, 0.34, 0.4], "ceramic", o); }
-  else { f.cyl(2, [x, y + 0.33, z + 0.64], 0.25, 0.66, "ceramic", { ...o, r2: 0.35 }); f.box(2, [x, y + 0.35, z + 0.36], [0.42, 0.62, 0.5], "ceramic", o); f.box(2, [x, F + 1.02, z + 0.25], [0.76, 0.74, 0.32], "ceramic", { name: "Toilet tank" }); f.box(2, [x, F + 1.42, z + 0.25], [0.82, 0.07, 0.38], "ceramic", { name: "Tank lid" }); f.cyl(2, [x, F + 1.47, z + 0.25], 0.06, 0.03, "chrome", { name: "Flush button" }); }
-  f.cyl(2, [x, F + 0.76, z + 0.66], 0.37, 0.05, "white", { name: "Toilet seat" }); f.box(2, [x, F + 0.76, z + 0.42], [0.62, 0.05, 0.32], "white", { name: "Toilet seat" });
+  else { f.cyl(2, [x, y + 0.33, z + 0.64], 0.25, 0.66, "ceramic", { ...o, r2: 0.35 }); f.box(2, [x, y + 0.35, z + 0.36], [0.42, 0.62, 0.5], "ceramic", o); f.box(2, [x, F + 1.02, z + 0.25], [0.76, 0.74, 0.32], "ceramic", { ...o, name: "Toilet tank" }); f.box(2, [x, F + 1.42, z + 0.25], [0.82, 0.07, 0.38], "ceramic", { name: "Tank lid" }); f.cyl(2, [x, F + 1.47, z + 0.25], 0.06, 0.03, "chrome", { name: "Flush button" }); }
+  f.cyl(2, [x, F + 0.76, z + 0.66], 0.37, 0.05, "white", { ...o, name: "Toilet seat" }); f.box(2, [x, F + 0.76, z + 0.42], [0.62, 0.05, 0.32], "white", { ...o, name: "Toilet seat" });
   f.box(2, [x + 0.72, F + 0.95, z + 0.16], [0.28, 0.04, 0.08], "chrome", { name: "Paper holder" }); f.cyl(2, [x + 0.72, F + 0.86, z + 0.2], 0.09, 0.22, "cloth", { name: "Paper holder", axis: "x" });
 }
 function vanity(f, x, z, w, sinks) {

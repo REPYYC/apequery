@@ -407,6 +407,19 @@
   "boost": 4
  },
  {
+  "id": "m-toilet",
+  "kind": "3D model",
+  "title": "Toilet, every part",
+  "sub": "Why it runs, clogs, rocks, smells or leaks.",
+  "href": "model.html#toilet",
+  "text": "toilet running runs hissing flapper float fill valve handle chain weak flush clogged clog overflow overflowing plunger auger rocks wobbles wax ring flange base leak bowl tank sweating bidet seat dual flush high water bill sewer smell wipes",
+  "tags": [
+   "toilet",
+   "bathroom"
+  ],
+  "boost": 5
+ },
+ {
   "id": "m-sink",
   "kind": "3D model",
   "title": "Kitchen sink, every part",
@@ -2355,6 +2368,15 @@
   "sub": "Tile and grout are not waterproof. They are the raincoat you can see. The layer that keeps your house dry is behind…",
   "href": "model.html#bathroom--shower-layers",
   "text": "The bathroom Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-toilet-inside",
+  "kind": "3D model",
+  "title": "Cut in half",
+  "sub": "A toilet has no motor. It drops a few litres of water very fast, and the shape of the channel at the back does the…",
+  "href": "model.html#toilet--inside",
+  "text": "Toilet Rooms",
   "boost": 0
  },
  {

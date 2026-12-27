@@ -184,6 +184,13 @@ export const CHECKS = {
     c("mesh", "canopy", "Look through the filter", "Slide it out and hold it up to a light.", "You can see through it.", "Brown and sticky.", "Soak it in hot, soapy water and let it dry. Do it once a month.", "you"),
     c("cap", "cap", "Find the end of the duct", "With the fan on high, look outside for the flap.", "It lifts, and you feel air.", "It is stuck, or there is no cap anywhere.", "Clean the flap. If there is no cap, it may blow into the attic or back into the room. Find out which.", "pro", true)
   ] },
+  toilet: { min: 7, lead: "Lift the tank lid with both hands and lay it flat on a towel. The water in there is clean.", items: [
+    c("listen", "over", "Look at the water line", "Wait until the tank is full. Look at the tall open tube in the middle.", "The water is below the top, and it is silent.", "Water runs into the tube, or you hear a hiss.", "Set the float lower. If it still hisses, change the fill valve.", "you", true),
+    c("chain", "chain", "Watch one flush", "Press the handle with the lid off, and watch the flapper.", "It lifts, drops and seals by itself.", "You have to hold or jiggle the handle.", "Give the chain about one centimetre of slack.", "you"),
+    c("hose", "hose", "Look at the hose", "Shine a light behind the toilet. Run a dry tissue over both nuts.", "Braided steel, metal nuts, dry tissue.", "A plastic nut, rust, a bulge or a wet tissue.", "Close the valve and replace the hose. Do it this week.", "you", true),
+    c("valve", "valve", "Turn the valve", "Close it, flush, and wait two minutes. Then open it again.", "The tank stays empty while it is closed, and the valve stays dry.", "It is stuck, drips, or the tank still fills.", "Do not force it. Have it replaced before you need it.", "pro"),
+    c("base", "bolts", "Check the base", "Dry the floor, flush twice and run a dry tissue around the bottom.", "Dry, and the floor feels hard.", "Wet, stained or soft.", "Stop using it and have it lifted. The seal under it may have failed.", "pro", true)
+  ] },
   bathroom: { min: 6, lead: "Look around this bathroom, then around yours. Water hides behind pretty tile.", items: [
     c("press", "Wall tile", "Press the tile near the tub", "Press the wall just above the tub, and tap it with a knuckle.", "Solid.", "It moves, or it sounds hollow in one spot.", "Water may be behind it. Stop using that shower until someone has looked inside the wall.", "pro", true),
     c("caulk", "Bathtub", "Look at the soft joint", "Look at the line where the tub meets the tile.", "Whole and white.", "Gaps, black spots or peeling.", "Cut it out, let it dry fully, and run a new bead of silicone made for bathrooms.", "you", true),
