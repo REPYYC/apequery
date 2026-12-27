@@ -395,14 +395,16 @@
  {
   "id": "m-panel",
   "kind": "3D model",
-  "title": "Electrical panel",
-  "sub": "Main breaker, circuits, tripping.",
-  "href": "model.html#electrical--grid",
-  "text": "breaker panel outlet smoke",
+  "title": "Electrical panel, every part",
+  "sub": "Why a breaker trips, and when to call at once.",
+  "href": "model.html#panel",
+  "text": "electrical panel breaker box fuse main breaker tripping trips gfci afci arc outlet dead smoke half the house dark lights flicker dim generator surge aluminum wiring knob and tube two prong ground neutral ev charger",
   "tags": [
-   "electrical"
+   "electrical",
+   "breaker",
+   "panel"
   ],
-  "boost": 3
+  "boost": 4
  },
  {
   "id": "m-sink",
@@ -1996,6 +1998,15 @@
   "boost": 0
  },
  {
+  "id": "view-electrical-grid",
+  "kind": "3D model",
+  "title": "Grid power",
+  "sub": "The standard arrangement: a utility transformer on the street feeds the house through a meter and a main panel. From…",
+  "href": "model.html#electrical--grid",
+  "text": "Electrical Power",
+  "boost": 0
+ },
+ {
   "id": "view-electrical-solar",
   "kind": "3D model",
   "title": "Solar, grid-tied",
@@ -2038,6 +2049,15 @@
   "sub": "An electric car charges from the house like any other appliance, only a very large one that runs for hours. Whether it…",
   "href": "model.html#electrical--ev",
   "text": "Electrical Power",
+  "boost": 0
+ },
+ {
+  "id": "view-panel-inside",
+  "kind": "3D model",
+  "title": "Behind the cover",
+  "sub": "The panel splits one big supply into many small ones. Each breaker watches one wire and shuts it off before it can…",
+  "href": "model.html#panel--inside",
+  "text": "Electrical panel Power",
   "boost": 0
  },
  {

@@ -79,7 +79,7 @@ export const ELECTRICAL = {
         b.label("Ceiling light", [-2.6, Y2 - 0.06, 2.0], 3); b.label("Receptacle", [-1.4, Y1 + 0.35, 3.93], 3); b.label("Kitchen counter circuit", [2.4, Y1 + 1.1, -3.94], 3);
         b.label("Range", [3.2, Y1 + 0.4, -3.5], 4); b.label("Dryer", [4.45, YB + 0.7, -3.92], 4); b.label("EV charger", [5.14, 1.35, 3.5], 4);
         b.label("Ground rod", [5.5, -3.2, 2.5], 5); b.label("Bond to the water pipe", [1.5, -2.0, 3.7], 5); b.label("GFCI outlets near water", [3.9, Y1 + 1.24, -3.94], 5);
-        b.label("Meter", AT.meter, 0, { key: true }); b.label("Main panel", AT.panel, 0, { key: true }); b.label("Street transformer", [8.6, 0.76, 7.2], 0, { key: true });
+        b.label("Meter", AT.meter, 0, { key: true }); b.label("Main panel", AT.panel, 0, { key: true, go: "panel" }); b.label("Street transformer", [8.6, 0.76, 7.2], 0, { key: true });
       }
     },
     {
