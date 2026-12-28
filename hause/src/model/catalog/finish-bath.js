@@ -36,7 +36,7 @@ const pane = (f, a, b, n = "Shower glass") => f.box(1, [mid(a[0], b[0]), mid(a[1
 
 /* ------------------------------------------------------------------ a family bathroom */
 export const wholeFinish = { stops: STOPS, unit: 1.6, cam: { at: [0, 2.7, -0.7], dist: 14, az: 0.42, el: 0.3 }, build(f) {
-  const z = -3, tub = { name: "Bathtub" }; shell(f, { x0: -4.2, x1: 4.2, z, zf: 3, wet: [-4.2, -1.25, 4.05], side: [-3, -1.4, 4.05] });
+  const z = -3, tub = { name: "Bathtub", go: "shower" }; shell(f, { x0: -4.2, x1: 4.2, z, zf: 3, wet: [-4.2, -1.25, 4.05], side: [-3, -1.4, 4.05] });
   // tub: an apron, a rim and a hollow basin
   f.box(2, [-2.76, F + 0.46, -1.42], [2.76, 0.84, 0.05], "ceramic", tub); f.box(2, [-1.38, F + 0.46, -2.16], [0.05, 0.84, 1.5], "ceramic", tub); for (const [x, zz, w, d] of [[-2.75, -1.52, 2.8, 0.22], [-2.75, -2.82, 2.8, 0.18], [-1.47, -2.17, 0.24, 1.2], [-4.06, -2.17, 0.2, 1.2]]) f.box(2, [x, F + 0.9, zz], [w, 0.06, d], "ceramic", tub); f.box(2, [-2.75, F + 0.88, -2.17], [2.4, 0.02, 1.12], "water", { name: "Bath water" });
   dial(f, -1.55, F + 2.0, z); f.cyl(2, [-1.55, F + 1.2, z + 0.24], 0.05, 0.3, "chrome", { axis: "z", name: "Tub spout" }); f.cyl(2, [-1.55, F + 3.62, z + 0.28], 0.025, 0.38, "chrome", { axis: "z", name: "Shower arm" }); f.cyl(2, [-1.62, F + 3.52, z + 0.48], 0.17, 0.07, "chrome", { r2: 0.07, name: "Shower head" });

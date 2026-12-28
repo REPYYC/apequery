@@ -407,6 +407,20 @@
   "boost": 4
  },
  {
+  "id": "m-shower",
+  "kind": "3D model",
+  "title": "Shower and tub, every part",
+  "sub": "Why it turns hot, drips, drains slowly or leaks below.",
+  "href": "model.html#shower",
+  "text": "shower tub bathtub bath valve cartridge handle drips dripping scald burn hot cold flush pressure balance thermostatic head weak spray diverter spout drain hair clog slow stopper overflow trap smell caulk silicone grout tile loose waterproof membrane mould black walk-in curtain glass door grab bar leak ceiling below",
+  "tags": [
+   "shower",
+   "bathroom",
+   "tub"
+  ],
+  "boost": 5
+ },
+ {
   "id": "m-toilet",
   "kind": "3D model",
   "title": "Toilet, every part",
@@ -2377,6 +2391,15 @@
   "sub": "A toilet has no motor. It drops a few litres of water very fast, and the shape of the channel at the back does the…",
   "href": "model.html#toilet--inside",
   "text": "Toilet Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-shower-inside",
+  "kind": "3D model",
+  "title": "Wall opened",
+  "sub": "Behind the tile are two pipes, one valve and a layer that you will never see. The valve keeps you from being burned.…",
+  "href": "model.html#shower--inside",
+  "text": "Shower and tub Rooms",
   "boost": 0
  },
  {

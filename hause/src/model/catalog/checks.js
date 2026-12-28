@@ -191,6 +191,13 @@ export const CHECKS = {
     c("valve", "valve", "Turn the valve", "Close it, flush, and wait two minutes. Then open it again.", "The tank stays empty while it is closed, and the valve stays dry.", "It is stuck, drips, or the tank still fills.", "Do not force it. Have it replaced before you need it.", "pro"),
     c("base", "bolts", "Check the base", "Dry the floor, flush twice and run a dry tissue around the bottom.", "Dry, and the floor feels hard.", "Wet, stained or soft.", "Stop using it and have it lifted. The seal under it may have failed.", "pro", true)
   ] },
+  shower: { min: 10, lead: "Do this just before you want to shower. You need a thermometer, a coin and dry hands.", items: [
+    c("hot", "limit", "Measure the hottest water", "Turn it all the way to hot. Wait two minutes, then hold a kitchen thermometer in the water. Keep your hand out of it.", "49 °C or less.", "More than 49 °C.", "Have the heat stop behind the handle set lower. Until then, test the water before anyone gets in.", "pro", true),
+    c("spray", "head", "Look at the jets", "Turn on the shower and watch each hole.", "Even, straight jets.", "Some spray sideways or not at all.", "Soak the head in vinegar for an hour. If it is very old, a new one also saves hot water.", "you"),
+    c("empty", "tub", "Time the drain", "Close the drain, let in a hand of water, and open it again.", "It leaves quickly, with a small whirl.", "It creeps away, or it gurgles.", "Clean the hair out of the drain. If it gurgles, look at the vent.", "you"),
+    c("ends", "screen", "Feel the floor at the ends", "After a shower, touch the floor at both ends of the tub or shower.", "Dry and hard.", "Wet, stained or soft.", "Fix the curtain or the strip first. If the floor is soft, have it opened.", "you", true),
+    c("pull", "bar", "Pull on the bar", "Stand on a dry floor and pull hard, in every direction.", "It does not move at all.", "It turns, clicks or pulls away from the wall.", "Do not use it. It has to be screwed into wood.", "pro", true)
+  ] },
   bathroom: { min: 6, lead: "Look around this bathroom, then around yours. Water hides behind pretty tile.", items: [
     c("press", "Wall tile", "Press the tile near the tub", "Press the wall just above the tub, and tap it with a knuckle.", "Solid.", "It moves, or it sounds hollow in one spot.", "Water may be behind it. Stop using that shower until someone has looked inside the wall.", "pro", true),
     c("caulk", "Bathtub", "Look at the soft joint", "Look at the line where the tub meets the tile.", "Whole and white.", "Gaps, black spots or peeling.", "Cut it out, let it dry fully, and run a new bead of silicone made for bathrooms.", "you", true),

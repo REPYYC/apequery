@@ -44,6 +44,7 @@ export const KIND = {
   brine: { c: 0xf2ead0, n: "Salt brine", d: "Salt water the softener uses to clean itself, then sends to the drain." },
   warm: { c: 0xffa040, n: "Warm return water", d: "Heating water coming back to the boiler after giving up its heat." },
   mix: { c: 0xffb8a0, n: "Warm water, mixed", d: "Hot and cold water after they have met inside the tap." },
+  seep: { c: 0xd8964a, n: "Water behind the wall", d: "Water that got past the joint or the tile and is soaking the wood." },
   warmw: { c: 0xffc0a0, n: "Warm wash water", d: "Clean water that the seat has warmed with electricity." },
   dye: { c: 0x3f6fff, n: "Colour from the tank", d: "Food colouring that shows where the water sneaks out." },
   bubbles: { c: 0xf2fbff, n: "Air in the water", d: "Small bubbles of ordinary air. At the tip of a tap they are wanted. In a drain they mean that the pipe cannot breathe." },
