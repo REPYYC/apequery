@@ -82,7 +82,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     if (variant.machine && state.mode === "system") machine.ready(variant); else machine.off();
   }
   // the colour key is also a filter: point at or tap a colour and everything else in the drawing dims
-  const simFor = {}; systems.forEach((s) => s.variants.forEach((x, k) => { if (x.sim) (x.sim.hazards || []).forEach((id) => { simFor[id] = [s.id + (k ? "--" + x.id : ""), x.name]; }); }));
+  const simFor = {}; systems.forEach((s) => s.variants.forEach((x, k) => { if (x.sim) (x.sim.hazards || []).forEach((id) => { (simFor[id] = simFor[id] || []).push([s.id + (k ? "--" + x.id : ""), x.name]); }); }));
   const sim = mountSim({ engine, panel, stage: $("mdlStage") });
   const machine = mountMachine({ engine, panel, stage: $("mdlStage"), reduce });
   // clicking an object in the drawing: inside a machine it explains the part, anywhere else it opens the machine
@@ -96,6 +96,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     say.classList.toggle("is-idle", !k); say.hidden = legend.hidden || keyKinds.length < 2;
     say.style.setProperty("--key-h", legend.offsetHeight + "px");
   }
+  if (window.ResizeObserver) new ResizeObserver(() => say.style.setProperty("--key-h", legend.offsetHeight + "px")).observe(legend); // the key grows and shrinks while a simulation runs
   function paintLegend(kinds) {
     keyKinds = kinds || []; keyPick = null;
     const many = keyKinds.length > 1 && !!engine;
@@ -249,7 +250,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       <h2 class="mdl-title"><span class="mdl-ico is-${h.risk}">${icon(h.icon)}</span>${esc(h.name)}</h2>
       <p class="mdl-meta"><span><b>${h.signs.length}</b> warning signs</span><span><b>${h.prevent.length}</b> ways to prevent it</span><span><b>${v.steps.length}</b> steps</span></p>
       <p class="mdl-sum">${esc(h.blurb)}</p>
-      ${simFor[h.id] ? `<button type="button" class="mdl-trysim" data-go="${esc(simFor[h.id][0])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span><b>Run it as a simulation</b>${esc(simFor[h.id][1])}</span></button>` : ""}
+      ${(simFor[h.id] || []).map(([go, nm]) => `<button type="button" class="mdl-trysim" data-go="${esc(go)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span><b>Run it as a simulation</b>${esc(nm)}</span></button>`).join("")}
       <h3 class="mdl-h">Warning signs</h3>
       <ul class="mdl-watch">${h.signs.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
       ${stepsHead("How it happens")}

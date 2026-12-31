@@ -938,6 +938,8 @@ html.mdl-lv-open { overflow: hidden; }
 .mdl-pin.is-on b { background: var(--ember); color: var(--on-accent); }
 .mdl-pin.is-ok:not(.is-on) b { background: #2f7d55; color: #fff; }
 .mdl-pin.is-bad:not(.is-on) b { background: #e0563f; color: #fff; }
+/* a simulation in a finished room keeps its readout */
+.mdl__stage.is-own:not(.is-machine):is(.is-finished, .is-clad) .mdl-simhud:not([hidden]) { display: grid; }
 .mdl__stage:not(.is-finished) .mdl-pins { visibility: hidden; }
 .is-checking .mdl__stage .mdl-pins { visibility: visible; }
 .is-checking .mdl__stage :is(.mdl__labels, #mdlLabels, .mdl__rooms, .mdl-lsn-chip), .mdl__stage.is-finished.has-pins #mdlLabels { visibility: hidden; }

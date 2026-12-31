@@ -10,7 +10,7 @@
 //   quality    the drawing resolution follows the frame rate, so slow devices stay smooth and fast ones stay sharp
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Solid, Flows, Emit, Panels, KIND, GAP, explode, levelOf, lift, liftable } from "./kit.js";
+import { Solid, Flows, Emit, Panels, KIND, GAP, explode, levelOf, lift, liftable, flame } from "./kit.js";
 import { createShell, YB, Y1, Y2, Y3, X0, Z1 } from "./shell.js";
 import { SYSTEMS, LAYERS, HAZARDS, HAZARD_RISKS } from "./catalog/index.js";
 import { GUIDES, GUIDE_GROUPS, CALENDAR } from "./catalog/guides.js";
@@ -93,7 +93,7 @@ function createEngine(host, canvas, labelBox) {
 
   // ---- one system view, built from a variant's build(b)
   function build(variant, uni, quiet) {
-    let solid = new Solid(), part = null; const main = solid, parts = []; const flows = new Flows(), emit = new Emit(), panels = new Panels(), fans = [], labs = [], kinds = [], runs = [], slabs = [];
+    let solid = new Solid(), part = null; const main = solid, parts = []; const flows = new Flows(), emit = new Emit(), panels = new Panels(), fans = [], labs = [], cards = [], kinds = [], runs = [], slabs = [];
     const note = (k, o) => { if (o && o.legend === false) return; if (!kinds.includes(k)) kinds.push(k); };
     let maxSt = 0; const seen = (st) => { if (st > maxSt) maxSt = st; return st || 0; };
     const b = {
@@ -101,6 +101,8 @@ function createEngine(host, canvas, labelBox) {
       duct(kind, pts, o = {}) { note(kind, o); if (o.to) note(o.to, o); runs.push({ k: kind, pts, r: Math.max(o.w || 0.4, o.h || 0.24) / 2, st: o.st || 0, part: part && part.id }); flows.kid = kidOf(kind); flows.kid2 = o.to ? kidOf(o.to) : flows.kid; flows.duct(pts, o.w || 0.4, o.h || 0.24, seen(o.st), o.speed == null ? 0.8 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
       wire(kind, pts, o = {}) { note(kind, o); runs.push({ k: kind, pts, r: o.r || 0.018, st: o.st || 0, part: part && part.id }); flows.kid = flows.kid2 = kidOf(kind); flows.pipe(pts, o.r || 0.018, seen(o.st), o.speed == null ? 1.7 : o.speed, KIND[kind].c, null); },
       emit(kind, o) { if (quiet) return; note(kind, o); seen(o.st); emit.add({ ...o, color: KIND[kind].c, kid: kidOf(kind) }); },
+      // fire (or smoke) that moves; it is drawn over the x-ray and the finished room alike
+      flame(at, h, w, o = {}) { if (quiet) return; note(o.smoke ? "smoke" : "fire", o); cards.push([at, h, w, { seed: cards.length + 1, ...o }]); },
       box(at, s, color, o) { solid.box(at, s, color, o); },
       cyl(at, r, h, color, o) { solid.cyl(at, r, h, color, o); },
       glow(at, s, color) { solid.box(at, s, color, { glow: true, edge: false }); },
@@ -132,10 +134,11 @@ function createEngine(host, canvas, labelBox) {
       if (f.axis === "x") holder.rotation.z = Math.PI / 2; if (f.axis === "z") holder.rotation.x = Math.PI / 2;
       holder.add(g); group.add(holder); return { g, speed: f.speed, holder, f };
     });
-    const dyn = {};
+    const dyn = {}, over = new THREE.Group(); group.add(over); // over: slabs that also show on top of a finished room, such as smoke
+    cards.forEach((c) => over.add(flame(uni, ...c)));
     slabs.forEach((d) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: d.color, transparent: true, opacity: d.o.opacity == null ? 0.3 : d.o.opacity, depthWrite: false, toneMapped: false }));
-      const h = Math.max(0.001, d.s[1]); m.scale.set(d.s[0], h, d.s[2]); m.position.set(d.at[0], d.at[1] + (d.o.hang ? -h / 2 : h / 2), d.at[2]); m.renderOrder = 3; m.visible = m.material.opacity > 0.002; if (d.part) (d.part.slabs = d.part.slabs || []).push(m); else group.add(m); dyn[d.id] = { m, d };
+      const h = Math.max(0.001, d.s[1]); m.scale.set(d.s[0], h, d.s[2]); m.position.set(d.at[0], d.at[1] + (d.o.hang ? -h / 2 : h / 2), d.at[2]); m.renderOrder = 3; m.visible = m.material.opacity > 0.002; if (d.part) (d.part.slabs = d.part.slabs || []).push(m); else (d.o.over ? over : group).add(m); dyn[d.id] = { m, d };
     });
     parts.forEach((p) => {
       p.group = new THREE.Group(); const inner = p.solid.build(); (p.slabs || []).forEach((m) => inner.add(m));
@@ -145,7 +148,7 @@ function createEngine(host, canvas, labelBox) {
       p.group.traverse((m) => { if (m.material) { m.userData.base = { opacity: m.material.opacity, transparent: m.material.transparent, depthWrite: m.material.depthWrite }; p.meshes.push(m); if (m.isMesh && !(p.slabs || []).includes(m)) p.solidMeshes.push(m); } });
       group.add(p.group);
     });
-    return { group, body: body.userData.body || null, labels: labs, kinds, maxSt, spinners, runs, dyn, parts };
+    return { group, body: body.userData.body || null, labels: labs, kinds, maxSt, spinners, runs, dyn, parts, over: over.children.length ? over : null };
   }
   function dispose(group) { group.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); scene.remove(group); }
 
@@ -254,7 +257,7 @@ function createEngine(host, canvas, labelBox) {
   }
   function paintSkin() {
     if (!skin) return; const ghost = bare < 0.98 && (!!focused || pull > 0.02); skin.set(bare, ghost);
-    current.group.visible = !(skin.closed || (current.variant.finish.hold && bare < 0.7 && !ghost)); host.classList.toggle("is-finished", skin.closed); host.classList.toggle("is-clad", bare < 0.98 && !ghost); renderer.shadowMap.needsUpdate = true;
+    const hid = skin.closed || (current.variant.finish.hold && bare < 0.7 && !ghost); current.group.visible = !hid || !!current.over; if (current.over) current.group.children.forEach((c) => { c.visible = c === current.over || !hid; }); host.classList.toggle("is-finished", skin.closed); host.classList.toggle("is-clad", bare < 0.98 && !ghost); renderer.shadowMap.needsUpdate = true;
     // daylight while it is closed, the darker x-ray room once it is open
     const lit = ghost ? 0 : Math.max(0, Math.min(1, (1 - bare) * 1.6)); sky.intensity = 1.9 - 1.45 * lit; sun.intensity = 2.2 + 0.35 * lit; sun.color.setHex(lit > 0.5 ? 0xfff1dc : 0xffffff); if (lit > 0.5) scene.background = backdrop(); else setBackground();
   }

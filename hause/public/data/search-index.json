@@ -1710,6 +1710,33 @@
   "boost": 0
  },
  {
+  "id": "view-whatif-oil-fire",
+  "kind": "3D model",
+  "title": "Kitchen: oil on fire",
+  "sub": "A pan of oil heats on a burner while the cook looks away. Choose what somebody does, when they do it, and where the…",
+  "href": "model.html#whatif--oil-fire",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-whatif-oven-fire",
+  "kind": "3D model",
+  "title": "Kitchen: oven or microwave fire",
+  "sub": "There are flames behind the glass. Most people want to open the door and look. Choose what they do with the door and…",
+  "href": "model.html#whatif--oven-fire",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
+  "id": "view-whatif-wrong-burner",
+  "kind": "3D model",
+  "title": "Kitchen: the wrong burner",
+  "sub": "Someone turns the wrong knob. There is a towel on that burner and a cereal box beside it, and nobody is in the room.…",
+  "href": "model.html#whatif--wrong-burner",
+  "text": "What if? Overview",
+  "boost": 0
+ },
+ {
   "id": "view-heating-furnace-mid",
   "kind": "3D model",
   "title": "Gas furnace · mid-efficiency",

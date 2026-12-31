@@ -41,13 +41,16 @@ export function windowOn(f, x, y, z, w, h, s = 1) {
 export function pot(f, x, y, z, s = 1, r = 0.58) { const o = { name: "Pot", slide: [0, 0, 0] }; f.cyl(1, [x, y + 0.36 * s, z], r * s, 0.7 * s, "chrome", o); f.cyl(1, [x, y + 0.7 * s, z], (r - 0.05) * s, 0.04 * s, "water", o); f.box(1, [x - (r + 0.45) * s, y + 0.55 * s, z], [0.9 * s, 0.1 * s, 0.14 * s], "dark", o); }
 
 // the outside of a range, closed. x is its middle, zb and zf its back and front, y its floor
-export function range(f, { x = 0, y = 0, zb = -1.7, zf = 1.55, s = 1, fuel = "gas", coils = false, go = null, on = 0, steam = false, potAt = null, parts = true }) {
+export function range(f, { x = 0, y = 0, zb = -1.7, zf = 1.55, s = 1, fuel = "gas", coils = false, go = null, on = 0, steam = false, potAt = null, parts = true, doorOpen = false }) {
   const id = (p) => (parts ? { part: p } : {}), G = go ? { go, name: "Range" } : {}, sl = { slide: [0, 0, 1.8 * s] }, w = 3.86 * s, zm = (zb + zf) / 2, d = zf - zb, Y = (v) => y + v * s, X = (v) => x + v * s;
   for (const e of [-1, 1]) f.box(1, [X(e * 1.9), Y(2.3), zm], [0.06 * s, 4.1 * s, d], "steel", { ...id("cavity"), name: "Side panel", ...G });
   f.box(1, [x, Y(0.16), zf - 0.4 * s], [w, 0.3 * s, 0.1 * s], "dark", { name: "Toe kick", ...sl, ...G });
   f.box(1, [x, Y(0.68), zf + 0.08 * s], [w, 0.72 * s, 0.16 * s], "steel", { ...id("drawer"), name: "Bottom drawer", ...sl, ...G });
+  if (doorOpen) { // the door lies flat, hinged at its bottom edge, and the oven behind it is a dark box
+    f.box(1, [x, Y(2.45), zf - 0.02 * s], [w, 2.68 * s, 0.05 * s], "steel", { name: "Oven", ...G }); f.box(1, [x, Y(2.45), zf + 0.02 * s], [3.1 * s, 2.2 * s, 0.05 * s], "gap", { name: "Inside the oven", ...G }); f.box(1, [x, Y(1.2), zf + 1.4 * s], [w, 0.2 * s, 2.7 * s], "steel", { name: "Oven door, open", ...G }); f.cyl(1, [x, Y(1.0), zf + 2.45 * s], 0.08 * s, 3.2 * s, "chrome", { name: "Oven door handle", ...G, axis: "x" });
+  } else {
   f.box(1, [x, Y(2.45), zf + 0.1 * s], [w, 2.68 * s, 0.2 * s], "steel", { ...id("door"), name: "Oven door", ...sl, ...G }); f.box(1, [x, Y(2.3), zf + 0.21 * s], [2.7 * s, 1.5 * s, 0.03 * s], "black", { ...id("door"), name: "Oven window", ...sl, ...G });
-  f.cyl(1, [x, Y(3.5), zf + 0.46 * s], 0.08 * s, 3.2 * s, "chrome", { ...id("door"), name: "Oven door handle", ...sl, ...G, axis: "x" }); for (const e of [-1, 1]) f.box(1, [X(e * 1.45), Y(3.5), zf + 0.32 * s], [0.1 * s, 0.1 * s, 0.26 * s], "chrome", { ...sl, name: "Oven door handle", ...G });
+  f.cyl(1, [x, Y(3.5), zf + 0.46 * s], 0.08 * s, 3.2 * s, "chrome", { ...id("door"), name: "Oven door handle", ...sl, ...G, axis: "x" }); for (const e of [-1, 1]) f.box(1, [X(e * 1.45), Y(3.5), zf + 0.32 * s], [0.1 * s, 0.1 * s, 0.26 * s], "chrome", { ...sl, name: "Oven door handle", ...G }); }
   f.box(1, [x, Y(4.1), zf + 0.12 * s], [w, 0.56 * s, 0.24 * s], "steel", { ...id("board"), name: "Control panel", ...sl, ...G }); f.box(1, [x, Y(4.12), zf + 0.25 * s], [1.2 * s, 0.32 * s, 0.03 * s], "black", { ...id("board"), name: "Control panel", ...sl, ...G }); f.box(1, [x, Y(4.13), zf + 0.27 * s], [0.44 * s, 0.13 * s, 0.02 * s], "led", { ...id("board"), name: "Clock", ...sl, ...G });
   if (fuel !== "induction") [-1.6, -1.0, 1.0, 1.6].forEach((k, i) => { f.cyl(1, [X(k), Y(4.1), zf + 0.36 * s], 0.19 * s, 0.24 * s, "dark", { ...id("knobs"), name: "Knob", ...sl, ...G, axis: "z" }); f.box(1, [X(k), Y(4.1 + (i || !on ? 0.1 : 0)), zf + 0.49 * s], [0.04 * s, 0.16 * s, 0.02 * s], "white", { ...sl, ...id("knobs"), ...G }); });
   const T = 4.46, up = { slide: [0, 0.9 * s, 0] }, spots = [[-0.95, 0.75, 0.62], [0.95, 0.75, 0.5], [-0.95, -0.75, 0.45], [0.95, -0.75, 0.62]], zc = zm + 0.05 * s, flat = fuel !== "gas" && !coils;
@@ -59,6 +62,7 @@ export function range(f, { x = 0, y = 0, zb = -1.7, zf = 1.55, s = 1, fuel = "ga
     else { f.cyl(1, [at[0], Y(T + 0.12), at[2]], r * 0.6 * s, 0.14 * s, "iron", { ...up, ...G, ...id("burner"), name: "Burner" }); if (lit) for (let i = 0; i < 20; i++) { const g = i / 20 * Math.PI * 2; f.cyl(1, [at[0] + Math.cos(g) * r * 0.7 * s, Y(T + 0.2), at[2] + Math.sin(g) * r * 0.7 * s], 0.045 * s, (on === 2 ? 0.26 : 0.12) * s, "flame", { r2: 0.005 * s, seg: 6, ...up }); } }
   });
   if (fuel === "gas") for (const e of [-0.95, 0.95]) { const o = { ...up, ...G, ...id("grate"), name: "Grate" }; for (const c of [-1.45, -0.75, 0, 0.75, 1.45]) f.box(1, [X(e), Y(T + 0.32), zc + c * s], [1.78 * s, 0.09 * s, 0.09 * s], "iron", o); for (const c of [-0.86, 0, 0.86]) f.box(1, [X(e + c), Y(T + 0.32), zc], [0.09 * s, 0.09 * s, 2.98 * s], "iron", o); for (const c of [-1.42, 1.42]) for (const q of [-0.84, 0.84]) f.box(1, [X(e + q), Y(T + 0.18), zc + c * s], [0.09 * s, 0.22 * s, 0.09 * s], "iron", o); }
+  if (potAt === false) return;
   const p = potAt || [X(-0.95), zc + 0.75 * s], py = Y(T + (fuel === "gas" ? 0.38 : coils ? 0.17 : 0.07)); pot(f, p[0], py, p[1], s);
   if (steam) f.emit("steam", { at: [p[0], py + 0.8 * s, p[1]], dir: [0.05, 1, -0.1], len: 2.3 * s, spread: 0.3 * s, n: 70, speed: 0.4, size: 1.5 * Math.sqrt(s) });
 }

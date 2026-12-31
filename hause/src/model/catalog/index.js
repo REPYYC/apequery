@@ -17,6 +17,7 @@ import { SPOT } from "./spot.js";
 import { WHATIF } from "./whatif.js";
 import "./whatif-more.js";
 import "./whatif-home.js";
+import "./whatif-kitchen.js";
 import { BATHROOM } from "./bathroom.js";
 import { KITCHEN } from "./kitchen.js";
 import { KSINK } from "./sink.js";

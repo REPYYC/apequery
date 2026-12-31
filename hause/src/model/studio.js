@@ -165,7 +165,7 @@ export function mountStudio({ ui, engine }) {
       const s = systems[now.sys], a = s.variants[prev.variant], b = s.variants[now.variant], ka = prev.kinds, kb = kindsNow();
       const add = kb.filter((k) => !ka.includes(k)), rem = ka.filter((k) => !kb.includes(k));
       const fa = facts(a), fb = facts(b), ch = [...fb.keys()].filter((k) => fa.has(k) && fa.get(k) !== fb.get(k)).slice(0, 4);
-      if (add.length || rem.length || ch.length) flash(`<p class="eyebrow"><span class="code">What changed</span> ${esc(a.name)} → ${esc(b.name)}</p>
+      if (!(a.sim && b.sim) && (add.length || rem.length || ch.length)) flash(`<p class="eyebrow"><span class="code">What changed</span> ${esc(a.name)} → ${esc(b.name)}</p>
         ${add.length ? `<p class="mdl-diff__r is-add"><b>Adds</b>${add.map((k) => `<i>${esc(k)}</i>`).join("")}</p>` : ""}
         ${rem.length ? `<p class="mdl-diff__r is-rem"><b>Drops</b>${rem.map((k) => `<i>${esc(k)}</i>`).join("")}</p>` : ""}
         ${ch.length ? `<dl>${ch.map((k) => `<div><dt>${esc(k)}</dt><dd><s>${esc(fa.get(k))}</s> ${esc(fb.get(k))}</dd></div>`).join("")}</dl>` : ""}`);

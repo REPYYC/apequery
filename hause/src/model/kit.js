@@ -361,3 +361,31 @@ export class Panels {
     mesh.renderOrder = 2; return mesh;
   }
 }
+
+/* ----------------------------------------------------------------- Flames */
+// Moving fire and drifting smoke, each on an upright card that turns to face you. at is the middle of its base.
+const CARD_VERT = `uniform vec3 uAt; uniform vec2 uSize; varying vec2 vUv;
+void main() { vUv = uv; vec3 r = normalize(vec3(viewMatrix[0][0], 0.0, viewMatrix[2][0]) + vec3(1e-5, 0.0, 0.0)); vec3 p = uAt + r * position.x * uSize.x + vec3(0.0, uv.y * uSize.y, 0.0); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }`;
+const CARD_FRAG = `uniform float uTime, uSeed, uSmoke; varying vec2 vUv;
+float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float ns(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
+float fb(vec2 p) { return ns(p) * 0.53 + ns(p * 2.1 + 7.0) * 0.29 + ns(p * 4.3 + 3.0) * 0.18; }
+void main() {
+  float x = vUv.x * 2.0 - 1.0, y = vUv.y, t = uTime;
+  if (uSmoke > 0.5) {
+    float n = fb(vec2(x * 1.6 + uSeed, y * 2.6 - t * 0.5)), sway = (fb(vec2(uSeed + 9.0, y * 1.8 - t * 0.35)) - 0.5) * y * 0.9;
+    float d = abs(x + sway) / (0.24 + y * 0.6), a = smoothstep(1.0, 0.25, d) * smoothstep(0.28, 0.72, n) * smoothstep(0.0, 0.12, y) * smoothstep(1.0, 0.55, y) * 0.62;
+    if (a < 0.01) discard; gl_FragColor = vec4(mix(vec3(0.24, 0.25, 0.26), vec3(0.62, 0.64, 0.66), n), a); return;
+  }
+  float n = fb(vec2(x * 1.9 + uSeed * 3.1, y * 2.3 - t * 1.7)), m = fb(vec2(x * 4.2 - uSeed, y * 4.0 - t * 2.9));
+  float wob = (n - 0.5) * (0.25 + y * 1.1), wide = mix(0.62, 0.05, pow(y, 0.75)) * (0.8 + 0.5 * n);
+  float core = 1.0 - abs(x + wob) / max(0.02, wide), heat = core * (1.15 - y * 0.75) + (m - 0.5) * 0.75 * (0.35 + y);
+  heat *= smoothstep(0.0, 0.05, y); float a = smoothstep(0.04, 0.34, heat) * smoothstep(1.0, 0.8, y);
+  if (a < 0.01) discard;
+  vec3 c = mix(vec3(0.78, 0.13, 0.02), vec3(1.0, 0.42, 0.05), smoothstep(0.08, 0.4, heat)); c = mix(c, vec3(1.0, 0.76, 0.2), smoothstep(0.36, 0.68, heat)); c = mix(c, vec3(1.0, 0.96, 0.74), smoothstep(0.66, 1.0, heat));
+  gl_FragColor = vec4(c, a * 0.96);
+}`;
+export function flame(uniforms, at, h, w, { smoke = false, seed = 1 } = {}) {
+  const mat = new THREE.ShaderMaterial({ uniforms: { uTime: uniforms.uTime, uAt: { value: new THREE.Vector3(...at) }, uSize: { value: new THREE.Vector2(w, h) }, uSeed: { value: seed * 1.37 }, uSmoke: { value: smoke ? 1 : 0 } }, vertexShader: CARD_VERT, fragmentShader: CARD_FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); m.position.set(at[0], at[1] + h / 2, at[2]); m.frustumCulled = false; m.renderOrder = smoke ? 5 : 6; return m;
+}

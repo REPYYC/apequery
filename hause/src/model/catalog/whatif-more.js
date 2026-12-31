@@ -242,7 +242,7 @@ const PAN = {
     b.box([STOVE[0], Y1 + 1.9, STOVE[2] - 0.1], [2.4, 0.7, 0.4], 0x5a4a3a);
     if (stage !== "x") {
       const big = stage === "c", mid = stage === "b";
-      b.emit("fire", { at: [STOVE[0], STOVE[1] + 0.55, STOVE[2]], dir: [0, 1, 0.1], len: big ? 2.2 : mid ? 1.5 : 0.7, spread: big ? 1.2 : mid ? 0.5 : 0.15, n: big ? 70 : mid ? 40 : 16, st: 0, speed: 1.0, size: 1.5 });
+      const tall = big ? 2.2 : mid ? 1.4 : 0.6, w = big ? 1.1 : mid ? 0.7 : 0.35; for (const k of big ? [-1, 0, 1] : [0]) b.flame([STOVE[0] + k * 0.7, STOVE[1] + 0.52, STOVE[2] + 0.05], k ? tall * 0.75 : tall, w);
       b.emit("smoke", { at: [STOVE[0], Y1 + 1.6, STOVE[2]], dir: [-0.6, 0.5, 0.8], len: 4.5, spread: 0.8, n: big ? 70 : mid ? 40 : 16, st: 0, speed: 0.45, size: 1.6 });
       if (f.v.main >= 20) b.emit("smoke", { at: [STAIR[0], Y1 + 1.6, STAIR[2]], dir: [0, 1, -0.2], len: 3.6, spread: 0.4, n: 44, st: 0, speed: 0.5, size: 1.5 });
     } else b.box([STOVE[0], STOVE[1] + 0.56, STOVE[2]], [0.34, 0.03, 0.34], 0xd9dcd6);

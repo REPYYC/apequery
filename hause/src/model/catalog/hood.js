@@ -69,7 +69,7 @@ const faults = [
   { t: "It rattles or shakes", d: "Something is loose or out of balance.", c: [["mesh", "Push it back until it clicks.", YOU], ["fan", "Grease on the wheel throws it off balance.", PRO], ["screws", "Check that it is tight to the cabinet.", YOU]] },
   { t: "The fan does not turn", d: "See if the lights work. That tells you where to look.", c: [["breaker", "No lights either? Reset this once.", YOU], ["buttons", "One speed dead? It is the switch.", PRO], ["fan", "It hums but does not turn? It is stuck or worn out.", PRO]] },
   { t: "The kitchen smells of exhaust when it runs", d: "It may be pulling fumes back down a chimney. Turn it off, open a window, and if a carbon monoxide alarm sounds, get out and call 911.", now: true, c: [["inlet", "The house needs a way to let new air in.", PRO, { makeup: "inlet" }], ["fan", "Use a lower speed until it has been checked.", YOU]] },
-  { t: "Flames reach the hood", now: true, d: "Turn off the burner and the fan if you can do it safely. Slide a lid on the pan. Never use water. If the filter or the duct is burning, get out and call 911.", c: [["mesh", "Grease in here is fuel. That is why washing matters.", YOU], ["duct", "A fire inside the duct cannot be seen from the kitchen.", PRO]] }
+  { t: "Flames reach the hood", now: true, d: "Turn off the burner and the fan if you can do it safely. Slide a lid on the pan. Never use water. If the filter or the duct is burning, get out and call 911.", c: [["mesh", "Grease in here is fuel. That is why washing matters.", YOU], ["duct", "A fire inside the duct cannot be seen from the kitchen.", PRO]], sim: [["whatif--oil-fire", "Kitchen: oil on fire"]] }
 ];
 const C = (at, dist, az = 0.45, el = 0.1) => ({ at, dist, az, el });
 const M = {
