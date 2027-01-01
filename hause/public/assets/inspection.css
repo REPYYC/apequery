@@ -1,0 +1,50 @@
+.inspection {
+  color-scheme: dark;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 8% 15%, rgba(var(--accent-rgb), .055), transparent 48%), var(--night);
+}
+.inspection :is(header, main) { width: min(1100px, 90%); margin: auto; }
+.inspection header, .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.inspection header { min-height: 76px; border-bottom: 1px solid var(--line-2); font-size: 14px; }
+.inspection main { display: grid; grid-template-columns: 1fr 1.14fr; gap: 7vw; padding: clamp(40px, 10vh, 120px) 0; }
+.inspection main > * { min-width: 0; }
+.inspection .eyebrow { flex-wrap: wrap; }
+.inspection h1 { font: 500 clamp(52px, 6vw, 86px)/.98 var(--font); letter-spacing: -.06em; margin: 26px 0; }
+.inspection h1 i { display: block; color: var(--ember); font: italic 1.14em/.98 var(--serif); }
+.intro-copy, .inspection section p { max-width: 37ch; color: var(--cream-2); line-height: 1.55; }
+.progress { display: flex; gap: 6px; margin-top: 32px; }
+.progress span { width: 48px; height: 3px; background: var(--line-2); }
+.progress .active { background: var(--ember); }
+.inspection section:not([hidden]) { display: grid; gap: 22px; }
+.inspection h2 { font: 500 clamp(24px, 2.4vw, 32px)/1.15 var(--font); letter-spacing: -.04em; scroll-margin-top: 24px; }
+.inspection h2 small { display: block; margin-bottom: 12px; color: var(--ember); font: 500 12px var(--mono); letter-spacing: .12em; }
+.inspection fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.inspection legend, .inspection section > label, .inspection dt { color: var(--cream-2); font-size: 14px; }
+.inspection legend { padding: 0 0 10px; }
+#services, #extras { display: grid; gap: 8px; }
+#extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.inspection fieldset label, .inspection section > label :is(input, select) {
+  display: flex; align-items: center; gap: 12px; min-height: 50px; font: 400 16px/1.25 var(--font);
+  padding: 12px 16px; background: rgba(var(--ink-rgb), .7); border: 1px solid var(--line-2);
+  border-radius: 12px; color: var(--cream); cursor: pointer;
+}
+.inspection fieldset input { width: 19px; height: 19px; margin: 0; accent-color: var(--ember); flex: none; }
+.inspection fieldset label:hover { border-color: var(--cream-2); }
+.inspection label:has(:checked):has(input) { border-color: var(--ember); background: rgba(var(--accent-rgb), .06); }
+.inspection section > label :is(input, select) { width: 100%; margin-top: 6px; cursor: auto; }
+.inspection [data-back] { background: transparent; color: var(--cream); border: none; padding: 14px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.inspection dl { margin: 0; }
+.inspection dd { margin: 2px 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+@media (max-width: 850px) {
+  .inspection main { grid-template-columns: 1fr; max-width: 540px; gap: 26px; padding-top: 26px; }
+  .inspection h1 { font-size: clamp(32px, 8.5vw, 48px); margin: 16px 0; }
+  .inspection h1 i { display: inline; }
+  .intro-copy { font-size: 14px; max-width: none; }
+  .progress { margin-top: 18px; }
+  .inspection section:not([hidden]) { gap: 16px; }
+  .inspection fieldset label { padding: 10px; gap: 8px; font-size: 15px; }
+}
+@media (max-width: 359px) {
+  #extras { grid-template-columns: 1fr; }
+  .inspection header { font-size: 12px; }
+}

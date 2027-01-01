@@ -48,7 +48,7 @@ const HOUSE = {
   variants: [
     {
       home: true, id: "all", name: "All systems", frame: 0.4,
-      blurb: "This is a typical two-storey house on a full basement with a gas furnace, shown as an x-ray. Tap a colour in the key under the drawing to see one thing at a time, or step through the layers here. Then pick any system on the list to see how it works and what the alternatives are.",
+      blurb: "This two-storey house has a full basement and a gas furnace. Switch to X-ray to follow the pipes, ducts and wiring. Choose a colour to isolate one system.",
       facts: [["Air", "Furnace, supply ducts and return ducts"], ["Water", "Supply lines in, drains and vents out"], ["Power", "Service, meter, panel and circuits"], ["Fuel", "Gas meter and a branch to each appliance"]],
       steps: [
         { t: "Air", d: "The furnace pushes warm air through a trunk duct under the main floor and up through the walls to every room. A second set of ducts brings it back. The same ducts carry cooling and fresh air.", at: [0, 1.6, 0], dist: 22, az: 0.62, el: 0.36 },
@@ -65,7 +65,11 @@ const HOUSE = {
         gasLine(b, 3, { all: true, street: true });
         b.label("Supply trunk", [1.5, YT, -2.4], 0); b.label("Return duct", [-0.6, Y1 + 1.6, 1.2], 0); b.label("Water service", [-0.8, -2.7, 6.5], 1); b.label("Main stack", [2.3, Y2 - 0.6, -3.8], 1); b.label("Sewer lateral", [1.8, -3.0, 6.5], 1);
         b.label("Meter", AT.meter, 2); b.label("Main panel", AT.panel, 2); b.label("Gas meter", AT.gasmeter, 3); b.label("Furnace", [-3.5, -0.7, -2.4], 3); b.label("Water heater", [-1.8, -0.7, -3.3], 3);
-        b.label("Furnace", [-3.5, -0.7, -2.4], 0, { key: true }); b.label("Main panel", AT.panel, 0, { key: "only" }); b.label("Water heater", [-1.8, -0.7, -3.3], 0, { key: "only" }); b.label("Main stack", [2.3, Y2 - 0.6, -3.8], 0, { key: "only" });
+        // Open the dedicated cutaways directly from the overview.
+        b.label("Bathroom", [3, Y2 + 1, -2.8], 0, { key: "only", go: BATHROOM.id });
+        b.label("Kitchen", [2.6, Y1 + 1, -2.6], 0, { key: "only", go: KITCHEN.id });
+        b.label("Furnace", AT.furnace, 0, { key: "only", go: FURNACE.id });
+        b.label("Panel", AT.panel, 0, { key: "only", go: PANEL.id });
       }
     }
   ]

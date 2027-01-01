@@ -109,7 +109,7 @@ export function createAtticSet({ kit, H, tier }) {
     for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) g.fillRect(8 + i * 20 + (j % 2) * 10, 12 + j * 32, 6, 14);
     g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(0, 0, w, 3);
   }, { repeat: [1 / 0.16, 1 / 0.16] }) });
-  const ductMat = std(0xd8d2c6, 0.55, 0.12, { envMapIntensity: 0.4, map: canvasTex(16, 64, (g, w, h) => {
+  const ductMat = std(0xd8d2c6, 0.55, 0.12, { map: canvasTex(16, 64, (g, w, h) => {
     const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, "#5e6268"); gr.addColorStop(0.35, "#b9bec4"); gr.addColorStop(0.7, "#9a9fa6"); gr.addColorStop(1, "#5e6268");
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
   }, { repeat: [34, 1] }), envMapIntensity: 1.1 });

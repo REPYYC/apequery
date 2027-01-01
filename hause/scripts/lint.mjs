@@ -2,7 +2,7 @@ import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-const roots = ["src/search", "scripts", "tests", "public/assets/search-engine.js", "public/assets/search-page.js", "public/assets/site-chrome.js", "public/assets/learn-flow.js"];
+const roots = ["src", "public/assets/inspection.js", "public/assets/inspection-routing.mjs", "scripts", "tests", "public/assets/search-engine.js", "public/assets/search-page.js", "public/assets/site-chrome.js", "public/assets/learn-flow.js"];
 const files = [];
 function walk(p) {
   const st = statSync(p);

@@ -39,7 +39,6 @@ export function createInterior({ M: materials, layers: layers, glowTex: glowTex 
       book2: flatMat(3100522, 0.8),
       book3: flatMat(14208440, 0.8),
       plant: flatMat(4156218, 0.9, 0, [0.3]),
-      pot: flatMat(14209734, 0.6),
       sheets: flatMat(15328474, 0.95),
       duvet: flatMat(7043718, 0.95),
       wood: flatMat(10122320, 0.55),

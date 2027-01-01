@@ -10,7 +10,7 @@ const store = { get(k) { try { return localStorage.getItem("hause.model." + k); 
 // where a newcomer can start: one card per intent
 const STARTS = [
   { k: "tour", t: "New here? Take the tour", d: "Two minutes, plain words: what is hidden in the walls and what each part does.", icon: "M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6", go: (t) => t.start() },
-  { k: "wrong", t: "Something is wrong", d: "No heat, water on the floor, a breaker that trips: likely causes, most common first.", icon: "M12 3 2 20h20zM12 9v5M12 17h.01", go: (ui) => ui.setTab("guides"), tab: "guides", group: "wrong" },
+  { k: "wrong", t: "Something is wrong", d: "No heat, water on the floor, a breaker that trips: likely causes, most common first.", icon: "M12 3 2 20h20zM12 9v5M12 17h.01", tab: "guides", group: "wrong" },
   { k: "safe", t: "Keep it safe", d: "Floods, fire, carbon monoxide, radon: see each one happen, then how to stop it.", icon: "M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z", tab: "hazards" },
   { k: "diy", t: "Do it yourself", d: "Step-by-step jobs with simple tools, and the point where you stop and call a pro.", icon: "M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z", tab: "guides", group: "diy" }
 ];

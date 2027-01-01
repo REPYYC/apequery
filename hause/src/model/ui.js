@@ -200,9 +200,14 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
     }
     panel.innerHTML = `
       <p class="eyebrow"><span class="code">${pad(state.sys + 1)} / ${pad(systems.length)}</span> ${esc(s.group || "System")}</p>
-      <h2 class="mdl-title"><span class="mdl-ico is-g-${esc((s.group || "overview").toLowerCase())}">${icon(s.icon)}</span>${esc(s.name)}</h2>
+      ${v.home ? `<div class="mdl-intro">
+        <h2 class="mdl-title">Inside the <i>house</i></h2>
+        <p>${engine ? "Drag to rotate. Pick a label to open a room or take a machine apart." : "Pick a system to read how it works."}</p>
+        ${engine ? '<button type="button" data-tour>Take the 2-minute tour →</button>' : ""}
+        <a href="inspection.html">Plan an inspection ↗</a>
+      </div>` : `<h2 class="mdl-title"><span class="mdl-ico is-g-${esc((s.group || "overview").toLowerCase())}">${icon(s.icon)}</span>${esc(s.name)}</h2>`}
       <p class="mdl-meta">${many ? `<span><b>${s.variants.length}</b> types</span>` : ""}<span><b>${v.steps.length}</b> steps</span></p>
-      ${v.sim ? "" : `<p class="mdl-sum">${esc(s.summary)}</p>`}
+      ${v.sim || v.home ? "" : `<p class="mdl-sum">${esc(s.summary)}</p>`}
       ${check.html(s)}
       ${many ? `<h3 class="mdl-h">${esc(s.pick || "Type")}</h3>
       <div class="mdl-variants" role="group" aria-label="${esc(s.pick || "Type")}">${s.variants.map((x, i) => `<button type="button" class="mdl-var" data-i="${i}" aria-pressed="${i === state.variant}">${esc(x.name)}</button>`).join("")}</div>` : ""}
@@ -352,7 +357,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       if (b.dataset.act === "glass") setGlass(on);
     });
     engine.onUser(() => { const b = tools.querySelector('[data-act="spin"]'); if (b) b.setAttribute("aria-pressed", "false"); const h = $("mdlHint"); if (h) h.classList.add("is-gone"); });
-    engine.onLabel((l) => { if (l.go) { jump(l.go); return; } if (state.mode !== "system") return; if (l.part) { machine.pick(l.part); return; } const i = engine.stepForLabel(l); if (i >= 0) setStep(i, false, true); });
+    engine.onLabel((l) => { if (l.go) { jump(l.go); panel.focus({ preventScroll: true }); return; } if (state.mode !== "system") return; if (l.part) { machine.pick(l.part); return; } const i = engine.stepForLabel(l); if (i >= 0) setStep(i, false, true); });
   }
   if (view && engine) {
     $("mdlLevels").innerHTML = levels.map((l, i) => `<button type="button" data-level="${l.id}" aria-pressed="${i === 0}">${esc(l.name)}</button>`).join("");
