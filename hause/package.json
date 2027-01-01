@@ -1,6 +1,7 @@
 {
   "name": "hause-site",
   "private": true,
+  "type": "module",
   "version": "1.0.0",
   "description": "HAUSE.ca static site. The 3D stage is built from src/ into public/assets/stage.js.",
   "scripts": {

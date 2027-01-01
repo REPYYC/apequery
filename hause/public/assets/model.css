@@ -992,3 +992,64 @@ html.mdl-lv-open { overflow: hidden; }
 @media (max-width: 1000px) { .is-machine.is-clad .mdl__legend { display: none; } }
 /* on a phone the readout of a machine is one slim line under the buttons; the stage name is in the text below it */
 @media (max-width: 1000px) { .is-machine .mdl-simhud { top: 56px; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 66px); padding: 5px 9px; } .is-machine .mdl-simhud span { font-size: 0; } .is-machine .mdl-simhud em { font-size: 12.5px; margin: 0; } }
+
+/* Overview. Leave the centre of the cutaway free for orbiting. */
+.no-model .mdl-retry, .no-model [data-tour], .no-model .mdl-max { display: none; }
+.model-missing .mdl-retry { display: grid; z-index: 8; }
+.mdl-intro { padding-bottom: 18px; margin-bottom: 16px; border-bottom: 1px solid var(--line-2); }
+.mdl-intro .mdl-title { display: block; font: 500 clamp(30px, 2.65vw, 44px)/1.08 var(--font); letter-spacing: -.045em; }
+.mdl-intro .mdl-title i { font: italic 1.15em/1 var(--serif); color: var(--ember); }
+.mdl-intro p { font-size: 15px; line-height: 1.55; color: var(--cream-2); margin: 10px 0 14px; }
+.mdl-intro button, .mdl-intro a { display: inline-flex; align-items: center; min-height: 44px; font: 600 14px var(--font); }
+.mdl-intro button { cursor: pointer; color: var(--on-accent); background: var(--ember); border-radius: 30px; padding: 0 16px; border: 0; margin-right: 10px; }
+.mdl-intro a { color: var(--cream); text-underline-offset: 4px; }
+.has-doors :is(.mdl__rooms, .mdl__hint, .mdl__say.is-idle, .mdl-compass), .is-touring .mdl-door { display: none; }
+.mdl-label.mdl-door {
+  margin: 0; padding: 0; width: 96px; height: 42px; background: none; border: none; overflow: visible;
+  color: var(--cream); font: 600 13px var(--font); letter-spacing: -.01em; border-radius: 22px;
+}
+.mdl-door span {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 6px;
+  height: 100%; background: rgba(var(--bg-rgb), .95); border-radius: inherit;
+  border: 1px solid rgba(var(--accent-rgb), .58); box-shadow: 0 4px 14px #0004;
+}
+.mdl-door span::after { content: "↗"; color: var(--ember); }
+.mdl-door:is(:hover, :focus-visible) span { color: var(--on-accent); background: var(--ember); }
+.mdl-door:is(:hover, :focus-visible) span::after { color: inherit; }
+.mdl-door::before, .mdl-door::after {
+  pointer-events: none; top: 50%; left: 50%; border: none; transform-origin: 0 50%;
+  transform: rotate(var(--angle)); background: var(--ember);
+}
+.mdl-door::before { height: 1px; width: var(--len); opacity: .75; box-shadow: 0 1px 2px #0009; }
+.mdl-door::after { width: 8px; height: 8px; margin-top: -4px; box-shadow: 0 0 0 3px #101417aa; transform: rotate(var(--angle)) translateX(calc(var(--len) - 4px)); z-index: -1; }
+.has-doors .mdl-fin {
+  inset: auto 50% 68px auto; transform: translateX(50%); display: grid;
+  width: min(354px, 96%); padding: 4px; border-radius: 16px;
+}
+.has-doors .mdl-fin[hidden], .is-touring .has-doors .mdl-fin, .has-doors.is-comparing .mdl-fin, .has-doors .mdl-fin__r { display: none; }
+.has-doors .mdl-fin__s { grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.has-doors .mdl-fin__s button { min-height: 36px; text-align: center; font: 500 12px var(--font); padding: 0 2px; }
+.has-doors .mdl__legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; max-width: calc(100% - 250px); }
+.has-doors .mdl__legend > * { flex: none; }
+.has-doors .mdl__stepper { max-width: 220px; }
+@media (min-width: 1001px) and (max-width: 1360px) {
+  .mdl-page { --rail: 200px; --panel: clamp(310px, 28vw, 372px); }
+  .mdl__tools { max-width: calc(100% - 118px); overflow-x: auto; scrollbar-width: thin; }
+  .mdl__tools button { flex: none; padding: 0 9px; }
+  .mdl-crumbs { max-width: 92px; }
+  .mdl-crumbs > :not(:first-child) { display: none; }
+}
+@media (max-width: 1000px) {
+  .mdl__tools { justify-content: flex-start; }
+  .has-doors .mdl-max { top: 60px; right: calc(50% - 20px); }
+  .has-doors .mdl-fin { bottom: 52px; }
+  .has-doors .mdl__legend { max-width: none; bottom: 0; }
+  .has-doors .mdl__stepper { display: none; }
+  .mdl__stage { scroll-margin-top: calc(var(--bar-h) + var(--strip) + env(safe-area-inset-top, 0px)); }
+  .mdl__panel { padding-top: 16px; }
+}
+@media (max-width: 1000px) and (max-height: 520px) {
+  html:not(.mdl-is-max) .mdl__stage { position: relative; top: auto; height: max(300px, 78svh); }
+  .has-doors .mdl-fin { bottom: 6px; }
+  .mdl-is-max .has-doors .mdl-door { display: none; }
+}

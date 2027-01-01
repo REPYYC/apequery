@@ -87,6 +87,17 @@ test("the house shell draws an outline and a framing set, all inside the lot", (
   sh.setFrame(false); assert.equal(sh.frame.visible, false); sh.setFrame(true, 0.8); assert.equal(sh.frame.visible, true);
 });
 
+test("overview door labels point at distinct cutaways", () => {
+  const doors = [];
+  const b = new Proxy({}, { get: (_, method) => (...args) => {
+    if (method === "label" && args[3]?.key) doors.push(args[3].go);
+    return {};
+  } });
+  SYSTEMS[0].variants[0].build(b);
+  assert.deepEqual(doors, ["bathroom", "kitchen", "furnace", "panel"]);
+  for (const id of doors) assert.ok(SYSTEMS.some(s => s.id === id && s.variants.length), id);
+});
+
 // the colour key doubles as a filter, and says one plain sentence about the colour that is picked
 test("every colour in the whole-house view has a plain sentence to go with it", () => {
   const seen = new Set(), b = new Proxy({}, { get: (_, name) => (...a) => { if (name === "pipe" || name === "duct" || name === "wire" || name === "emit") { seen.add(a[0]); if (a[1] && a[1].to) seen.add(a[1].to); if (a[2] && a[2].to) seen.add(a[2].to); } return {}; } });

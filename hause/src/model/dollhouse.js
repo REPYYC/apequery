@@ -58,12 +58,13 @@ export function createDollhouse(liftable) {
   const cut = []; // parts that fade when they face the camera: { mesh, n: outward normal, c: centre }
 
   // ground around the footprint, leaving the basement open
+  const ground = [];
   const gm = mat("grass", [3, 3]);
-  [[-8, 0, 1, 6, 21], [8, 0, 1, 6, 21], [0, 0, -6.75, 10, 5.5], [0, 0, 7.75, 10, 7.5]].forEach(([x, y, z, w, d]) => { const m = mesh(new THREE.PlaneGeometry(w, d), gm, [x, -0.01, z]); m.rotation.x = -Math.PI / 2; });
+  [[-8, 0, 1, 6, 21], [8, 0, 1, 6, 21], [0, 0, -6.75, 10, 5.5], [0, 0, 7.75, 10, 7.5]].forEach(([x, y, z, w, d]) => { const m = mesh(new THREE.PlaneGeometry(w, d), gm, [x, -0.01, z]); m.rotation.x = -Math.PI / 2; ground.push(m); });
   // foundation, floors, the attic floor
   const fm = mat("concrete", [3, 1]);
-  [[0, Z1 + 0.1, 10.2, 0.2, [0, 0, 1]], [0, Z0 - 0.1, 10.2, 0.2, [0, 0, -1]]].forEach(([x, z, w, d, n]) => cut.push({ mesh: mesh(new THREE.BoxGeometry(w, Y1 - YB + 0.3, d), fm, [x, (YB + Y1) / 2 - 0.3, z], YB), n: new THREE.Vector3(...n), c: new THREE.Vector3(x, 0, z) }));
-  [[X1 + 0.1, [1, 0, 0]], [X0 - 0.1, [-1, 0, 0]]].forEach(([x, n]) => cut.push({ mesh: mesh(new THREE.BoxGeometry(0.2, Y1 - YB + 0.3, 8), fm, [x, (YB + Y1) / 2 - 0.3, 0], YB), n: new THREE.Vector3(...n), c: new THREE.Vector3(x, 0, 0) }));
+  [[0, Z1 + 0.1, 10.2, 0.2, [0, 0, 1]], [0, Z0 - 0.1, 10.2, 0.2, [0, 0, -1]]].forEach(([x, z, w, d, n]) => cut.push({ mesh: mesh(new THREE.BoxGeometry(w, Y1 - YB + 0.3, d), fm.clone(), [x, (YB + Y1) / 2 - 0.3, z], YB), n: new THREE.Vector3(...n), c: new THREE.Vector3(x, 0, z) }));
+  [[X1 + 0.1, [1, 0, 0]], [X0 - 0.1, [-1, 0, 0]]].forEach(([x, n]) => cut.push({ mesh: mesh(new THREE.BoxGeometry(0.2, Y1 - YB + 0.3, 8), fm.clone(), [x, (YB + Y1) / 2 - 0.3, 0], YB), n: new THREE.Vector3(...n), c: new THREE.Vector3(x, 0, 0) }));
   mesh(new THREE.BoxGeometry(10, 0.1, 8), mat("concrete", [4, 3]), [0, YB - 0.05, 0]);
   [Y1, Y2].forEach((y) => mesh(new THREE.BoxGeometry(10, 0.12, 8), mat("floor", [4, 3]), [0, y - 0.07, 0]));
   mesh(new THREE.BoxGeometry(10, 0.06, 8), liftable(new THREE.MeshStandardMaterial({ color: 0xd9c38a, roughness: 1 })), [0, Y3 - 0.03, 0]);
@@ -105,6 +106,7 @@ export function createDollhouse(liftable) {
   });
 
   const stuff = furnish(liftable, group);
+  const site = [...ground, ...stuff.yard];
   group.traverse((o) => { if (o.isMesh) o.receiveShadow = true; });
   cut.forEach((c) => { c.mesh.castShadow = true; });
 
@@ -123,7 +125,7 @@ export function createDollhouse(liftable) {
   const fixed = new Set(); group.traverse((o) => { if (o.isMesh && o.material !== gm && !cut.some((c) => c.mesh === o)) fixed.add(o.material); });
   function setGlass(v) { solid = v ? 0.34 : 1; fixed.forEach((m) => { if (m.userData.full == null) m.userData.full = m.opacity; m.transparent = true; m.opacity = m.userData.full * solid; m.depthWrite = !v; }); }
   const tmp = new THREE.Vector3(); let dirty = true;
-  function update(camera, target, dt) {
+  function update(camera, target, dt, overview) {
     if (!on) return;
     // walls and slopes facing the camera fade out, the rest fade back in
     tmp.subVectors(camera.position, target).normalize();
@@ -136,6 +138,10 @@ export function createDollhouse(liftable) {
     });
     // the furniture is only drawn when there is a way to see it, and the porch goes with the front wall
     const open = cut.some((c) => c.away) || solid < 1; stuff.indoor.forEach((m) => { m.visible = open; }); const front = cut.find((c) => c.n.z === 1 && c.c.y > 0); stuff.outdoor.forEach((m) => { m.visible = !(front && front.away); });
+    // Open the site along with the walls so the basement and its equipment are visible.
+    const showSite = !(overview && open);
+    site.forEach(m => { m.visible = showSite; });
+    if (!showSite) stuff.outdoor.forEach(m => { m.visible = false; });
     if (wkind) {
       const hail = wkind === "hail", fall = hail ? 11 : 22;
       for (let i = 0; i < N; i++) {
@@ -147,8 +153,8 @@ export function createDollhouse(liftable) {
       wgeo.attributes.position.needsUpdate = true;
     }
   }
-  function setRoof(id) { const k = id === "asphalt" || T[id] ? id : "asphalt"; roofs.forEach((m) => { const t = get(k).clone(); t.needsUpdate = true; t.repeat.copy(m.material.map.repeat); m.material.map = t; m.material.metalness = k === "metal" ? 0.55 : 0; m.material.roughness = k === "metal" ? 0.4 : 0.85; m.material.needsUpdate = true; }); }
-  function setSiding(id) { const k = SIDE_TEX[id] || "vinyl"; sideMats.forEach((m) => { const t = get(k).clone(); t.needsUpdate = true; t.repeat.copy(m.map.repeat); m.map = t; m.metalness = k === "metalside" ? 0.45 : 0; m.roughness = k === "metalside" ? 0.45 : k === "brick" || k === "stucco" ? 0.95 : 0.8; m.needsUpdate = true; }); }
+  function setRoof(id) { const k = id === "asphalt" || T[id] ? id : "asphalt"; roofs.forEach((m) => { const t = get(k).clone(); t.needsUpdate = true; t.repeat.copy(m.material.map.repeat); m.material.map.dispose(); m.material.map = t; m.material.metalness = k === "metal" ? 0.55 : 0; m.material.roughness = k === "metal" ? 0.4 : 0.85; m.material.needsUpdate = true; }); }
+  function setSiding(id) { const k = SIDE_TEX[id] || "vinyl"; sideMats.forEach((m) => { const t = get(k).clone(); t.needsUpdate = true; t.repeat.copy(m.map.repeat); m.map.dispose(); m.map = t; m.metalness = k === "metalside" ? 0.45 : 0; m.roughness = k === "metalside" ? 0.45 : k === "brick" || k === "stucco" ? 0.95 : 0.8; m.needsUpdate = true; }); }
   function setWeather(kind) { wkind = kind || null; weather.visible = !!wkind; wmat.size = kind === "rain" ? 0.06 : 0.16; wmat.color.set(kind === "rain" ? 0x9fd0ff : 0xeaf2fa); }
   return {
     group, update, setGlass, setRoof, setSiding, setWeather,

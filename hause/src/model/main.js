@@ -11,7 +11,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Solid, Flows, Emit, Panels, KIND, GAP, explode, levelOf, lift, liftable, flame } from "./kit.js";
-import { createShell, YB, Y1, Y2, Y3, X0, Z1 } from "./shell.js";
+import { createShell, YB, Y1, Y2, Y3, X0, X1, Z0, Z1 } from "./shell.js";
 import { SYSTEMS, LAYERS, HAZARDS, HAZARD_RISKS } from "./catalog/index.js";
 import { GUIDES, GUIDE_GROUPS, CALENDAR } from "./catalog/guides.js";
 import { GLOSSARY } from "./catalog/glossary.js";
@@ -52,7 +52,7 @@ function createEngine(host, canvas, labelBox) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }); } catch (e) { return null; }
   if (!renderer.getContext()) return null;
-  const maxRatio = Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2);
+  const maxRatio = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
   let ratio = maxRatio;
   renderer.setPixelRatio(ratio);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
@@ -62,7 +62,7 @@ function createEngine(host, canvas, labelBox) {
   const sky = new THREE.HemisphereLight(0xe6eef7, 0x2a3038, 1.9); scene.add(sky);
   const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(6, 12, 9); scene.add(sun);
   // finished rooms cast shadows; the map is drawn again only when something about them changes
-  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.type = THREE.PCFShadowMap;
   { const c = sun.shadow.camera; c.left = c.bottom = -13; c.right = c.top = 13; c.near = 1; c.far = 50; sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; }
   const shell = createShell(liftable); scene.add(shell.group);
   const doll = createDollhouse(liftable); scene.add(doll.group);
@@ -75,7 +75,7 @@ function createEngine(host, canvas, labelBox) {
   const uniforms = { uTime: { value: 0 }, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uScale: { value: 60 }, uGain: { value: 1 }, uPick: { value: -1 }, uAlso: { value: -1 }, uExplode: explode };
   // overlays share the clock and the point scale, but are always fully drawn and dimmed
   const overlayUniforms = { uTime: uniforms.uTime, uScale: uniforms.uScale, uExplode: explode, uReveal: { value: 99 }, uFocus: { value: -1 }, uDim: { value: 0.3 }, uGain: { value: 0.34 }, uPick: { value: -1 }, uAlso: { value: -1 } };
-  const HOME = { target: [0, 2.7, 0.2], az: 0.62, el: 0.32, dist: 27.5 };
+  const HOME = { target: [0, 2.7, 0.2], az: 0.47, el: 0.12, dist: 27.5 };
   let W = 1, H = 1, current = null, labels = [], marker = null, tween = null, reveal = null, fit = 1, visible = true, lost = false;
   let onUser = () => {}, onLabel = () => {};
   const state = { glassUser: false, glassStep: false, level: "all", slice: 0, step: null, apart: 0 };
@@ -158,6 +158,26 @@ function createEngine(host, canvas, labelBox) {
     if (!m || m.userData.glass === on) return;
     m.userData.glass = on; m.transparent = on; m.opacity = on ? 0.13 : 1; m.depthWrite = !on; m.needsUpdate = true;
     current.body.renderOrder = on ? 2 : 0;
+  }
+
+  // In the open dollhouse, end the utility runs at the exposed foundation.
+  // Keep the full street connections in the x-ray and individual system views.
+  const footprint = [
+    new THREE.Plane(new THREE.Vector3(1, 0, 0), -X0),
+    new THREE.Plane(new THREE.Vector3(-1, 0, 0), X1),
+    new THREE.Plane(new THREE.Vector3(0, 0, 1), -Z0),
+    new THREE.Plane(new THREE.Vector3(0, 0, -1), Z1),
+    new THREE.Plane(new THREE.Vector3(0, 1, 0), -YB)
+  ];
+  function trimServices() {
+    const trim = look === "doll" && current?.variant.home && !host.classList.contains("is-shut");
+    if (renderer.localClippingEnabled === !!trim && !trim) return;
+    renderer.localClippingEnabled = !!trim;
+    if (!current || current.trimmed === !!trim) return;
+    current.trimmed = !!trim;
+    current.group.traverse(obj => {
+      if (obj.material) obj.material.clippingPlanes = trim ? footprint : null;
+    });
   }
 
   // ---- levels and the slice are three clipping planes
@@ -329,8 +349,27 @@ function createEngine(host, canvas, labelBox) {
   function place(el, at) {
     v3.set(at[0], lift(at[1], at[2]), at[2]).project(camera);
     const on = v3.z < 1 && v3.x > -1.1 && v3.x < 1.1 && v3.y > -1.1 && v3.y < 1.1 && at[1] >= clip.lo - 0.4 && at[1] <= clip.hi + 0.4 && at[2] <= clip.z + 0.3;
-    el.style.opacity = on ? "" : "0"; el.style.pointerEvents = on ? "" : "none";
+    el.style.visibility = on ? "" : "hidden";
     if (on) el.style.transform = `translate3d(${((v3.x + 1) / 2 * W).toFixed(1)}px, ${((1 - v3.y) / 2 * H).toFixed(1)}px, 0)`;
+  }
+  // Keep overview buttons in distinct lanes. Their leaders follow the 3D anchors,
+  // including when floors separate, without measuring DOM boxes in the render loop.
+  function placeDoor({ el, at, lane }) {
+    v3.set(at[0], lift(at[1], at[2]), at[2]).project(camera);
+    const x = (v3.x + 1) * W / 2, y = (1 - v3.y) * H / 2;
+    const on = v3.z >= -1 && v3.z < 1 && x >= 0 && x <= W && y >= 0 && y <= H &&
+      at[1] >= clip.lo - 0.4 && at[1] <= clip.hi + 0.4 && at[2] <= clip.z + 0.3;
+    el.hidden = !on;
+    if (!on) return;
+    const right = lane % 2 === 1;
+    const edge = W < 480 ? 8 : 18;
+    const bottom = H - (innerWidth <= 1000 ? 112 : 124);
+    const row = lane < 2 ? 80 : Math.max(130, bottom - 24);
+    const bx = right ? W - edge - 96 : edge;
+    const dx = x - (bx + 48), dy = y - row;
+    el.style.transform = `translate3d(${bx}px,${row - 21}px,0)`;
+    el.style.setProperty("--len", Math.hypot(dx, dy).toFixed(1) + "px");
+    el.style.setProperty("--angle", Math.atan2(dy, dx).toFixed(4) + "rad");
   }
   // numbered dots on the drawing, for the checks. Each is named after a finished thing, a part or a label.
   const pinBox = document.createElement("div"); pinBox.className = "mdl-pins"; host.appendChild(pinBox);
@@ -349,12 +388,25 @@ function createEngine(host, canvas, labelBox) {
   function setLabels(step) {
     labelBox.textContent = ""; labels = []; marker = null;
     if (!current) return;
+    const doors = !!current.variant.home && step == null && !inspect;
+    host.classList.toggle("has-doors", doors);
     const seen = new Set(), all = inspect ? current.labels.filter((l) => { if (seen.has(l.text)) return false; seen.add(l.text); return true; }) : null;
     (all || current.labels.filter((l) => (step == null ? l.key : l.st === step && l.key !== "only"))).forEach((l) => {
       const link = inspect || step == null;
       const el = document.createElement(link ? "button" : "span"); el.className = "mdl-label" + (link ? " is-link" : "") + (inspect ? " is-inspect" : ""); el.textContent = l.text;
-      if (link) { el.type = "button"; el.tabIndex = -1; if (l.go) el.classList.add("is-door"); el.addEventListener("click", () => (inspect && onInspect ? onInspect(l) : onLabel(l))); }
-      labelBox.appendChild(el); labels.push({ el, at: l.at, part: l.part });
+      if (link) {
+        el.type = "button";
+        if (l.go) el.classList.add("is-door");
+        if (doors) {
+          el.classList.add("mdl-door");
+          const title = document.createElement("span");
+          title.textContent = l.text;
+          el.replaceChildren(title);
+          el.setAttribute("aria-label", "Open " + (l.text === "Panel" ? "electrical panel" : l.text));
+        }
+        el.addEventListener("click", () => (inspect && onInspect ? onInspect(l) : onLabel(l)));
+      }
+      labelBox.appendChild(el); labels.push({ el, at: l.at, part: l.part, lane: doors ? labels.length : null });
     });
     if (step != null && current.steps[step] && current.steps[step].at) {
       const el = document.createElement("i"); el.className = "mdl-marker"; labelBox.appendChild(el); marker = { el, at: current.steps[step].at };
@@ -435,10 +487,17 @@ function createEngine(host, canvas, labelBox) {
 
   function resize() {
     const r = host.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
-    renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+    renderer.setDrawingBufferSize(W, H, ratio); camera.aspect = W / H; camera.updateProjectionMatrix();
     // keep the whole house in frame on narrow or short stages
-    const nf = Math.max(1, 1.18 / camera.aspect) * (H < 420 ? 1.06 : 1);
-    if (Math.abs(nf - fit) > 0.01) { const p = pose(); fit = nf; if (!tween) apply({ ...p, dist: Math.min(controls.maxDistance, p.dist) }); }
+    const nf = Math.max(1, 1.12 / camera.aspect, H / Math.max(180, H - 138) * 0.84);
+    if (Math.abs(nf - fit) > 0.01) {
+      const scale = nf / fit;
+      fit = nf;
+      controls.maxDistance = Math.max(46, HOME.dist * fit * 1.45);
+      const reframe = p => { p.dist = THREE.MathUtils.clamp(p.dist * scale, controls.minDistance, controls.maxDistance); };
+      if (tween) { reframe(tween.from); reframe(tween.to); }
+      else { const p = pose(); reframe(p); apply(p); }
+    }
     uniforms.uScale.value = H * ratio * 0.13; setInset();
   }
   let rt = 0; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(resize, 60); }).observe(host);
@@ -489,15 +548,16 @@ function createEngine(host, canvas, labelBox) {
       paintClip(); if (current) current.spinners.forEach((s) => { s.holder.position.y = lift(s.f.at[1], s.f.at[2]); });
     }
     if (current) current.spinners.forEach((s) => { s.g.rotation.y += dt * s.speed * (reduce ? 0.2 : 1); });
-    doll.update(camera, controls.target, dt); if (doll.on && doll.dirty) renderer.shadowMap.needsUpdate = true;
+    trimServices();
+    doll.update(camera, controls.target, dt, current?.variant.home); if (doll.on && doll.dirty) renderer.shadowMap.needsUpdate = true;
     if (cmp && current) {
       const w = Math.floor(W / 2), a0 = camera.aspect;
       camera.aspect = w / H; camera.updateProjectionMatrix(); renderer.setScissorTest(true);
       [[0, current.group, cmp.group], [w, cmp.group, current.group]].forEach(([x, on, off]) => { on.visible = true; off.visible = false; renderer.setViewport(x, 0, w, H); renderer.setScissor(x, 0, w, H); renderer.render(scene, camera); });
       current.group.visible = true; cmp.group.visible = false; renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); camera.aspect = a0; camera.updateProjectionMatrix();
     } else renderer.render(scene, camera);
-    labels.forEach((l) => { const o = l.part && pull ? outOf(partOf(l.part)) : null; place(l.el, o ? [l.at[0] + o[0], l.at[1] + o[1], l.at[2] + o[2]] : l.at); }); if (marker) place(marker.el, marker.at);
-    if (!roomBox.hidden) rooms.forEach((l) => place(l.el, l.at));
+    labels.forEach((l) => { if (l.lane != null) return placeDoor(l); const o = l.part && pull ? outOf(partOf(l.part)) : null; place(l.el, o ? [l.at[0] + o[0], l.at[1] + o[1], l.at[2] + o[2]] : l.at); }); if (marker) place(marker.el, marker.at);
+    if (!roomBox.hidden && !host.classList.contains("has-doors")) rooms.forEach((l) => place(l.el, l.at));
     if (tag) place(tagEl, tag.at);
     if (pins.length && pinsOf !== current) aimPins(); pins.forEach((p) => { if (p.at) place(p.el, p.at); });
   }

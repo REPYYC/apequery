@@ -78,6 +78,6 @@ export function furnish(liftable, group) {
   // the car the charger is plugged into, on its drive
   to = yard; b("path", 5.7, 0, 2.4, 8.1, 0.025, 6.6, 0.01); b("sofa", 6.05, 0.27, 2.9, 7.75, 0.86, 6.9, 0.16); b("black", 6.17, 0.8, 3.7, 7.63, 1.38, 5.75, 0.2); b("sofa", 6.24, 1.33, 4.0, 7.56, 1.42, 5.45, 0.03); for (const x of [6.12, 7.68]) for (const z of [3.65, 6.1]) { c("black", x, 0.32, z, 0.32, 0.2, { axis: "x", lv: 0 }); c("steel", x + (x < 7 ? -0.1 : 0.1), 0.32, z, 0.18, 0.02, { axis: "x", lv: 0 }); } for (const x of [6.35, 7.45]) b("glow", x - 0.16, 0.6, 6.87, x + 0.16, 0.7, 6.92, 0.01);
   const make = (set, shade) => Object.entries(set).map(([k, l]) => { const [color, roughness, metalness = 0] = M[k]; const m = liftable(new THREE.MeshStandardMaterial({ color, roughness, metalness, transparent: true, ...(k === "glow" ? { emissive: 0xffc870, emissiveIntensity: 0.7 } : {}) })); const o = new THREE.Mesh(mergeGeometries(l), m); o.castShadow = shade; o.receiveShadow = true; group.add(o); return o; });
-  const indoor = make(inside, true), outdoor = make(outside, true); make(yard, true);
-  return { indoor, outdoor };
+  const indoor = make(inside, true), outdoor = make(outside, true);
+  return { indoor, outdoor, yard: make(yard, true) };
 }

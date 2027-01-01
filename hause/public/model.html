@@ -13,9 +13,7 @@
 <meta property="og:title" content="How a house works · the HAUSE model">
 <meta property="og:description" content="Every system in a house, in one interactive 3D model. Switch the heating type and watch the house change.">
 <meta property="og:url" content="https://hause.ca/model">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/hause.css">
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/model.css">
@@ -41,11 +39,11 @@
       <a href="learn.html">Learn</a>
       <a href="model.html" class="is-here" aria-current="page">The model</a>
     </nav>
-    <a class="btn btn--sm" href="./#request">Get Pro Help <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--sm" href="inspection.html">Plan inspection <span aria-hidden="true">↗</span></a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">Menu</button>
   </div>
   <div class="menu-panel" id="menuPanel" hidden>
-    <a href="search.html">Search</a><a href="wrong.html">Something is wrong</a><a href="buying.html">I'm buying a home</a><a href="building.html">I'm building a home</a><a href="own.html">I own a home</a><a href="learn.html">Teach me about homes</a><a href="./#request">Get Pro Help</a>
+    <a href="search.html">Search</a><a href="wrong.html">Something is wrong</a><a href="buying.html">I'm buying a home</a><a href="building.html">I'm building a home</a><a href="own.html">I own a home</a><a href="learn.html">Teach me about homes</a><a href="inspection.html">Plan inspection</a>
   </div>
 </header>
 
@@ -55,7 +53,7 @@
       <div class="mdl__railhead">
         <p class="eyebrow"><span class="code">Model</span></p>
         <h1>How a house <i>works</i></h1>
-        <p>Pick a system and switch its type, or follow a guide that answers one question.</p>
+        <p>Choose a room on the house or follow a system through the walls.</p>
         <button type="button" class="mdl-find" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><span>Search the model</span><kbd>/</kbd></button>
         <button type="button" class="mdl-explore" data-explore><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg><span><b>Explore</b><small>Every system, guide and hazard</small></span><kbd>E</kbd></button>
         <button type="button" class="mdl-tourbtn" data-tour>New here? Take the two-minute tour</button>
@@ -71,7 +69,7 @@
     <div class="mdl__stage" id="mdlStage">
       <canvas id="mdlCanvas" tabindex="0" aria-label="3D x-ray drawing of a two-storey house showing the selected system. Arrow keys turn it, plus and minus zoom." role="img"></canvas>
       <p class="mdl__loading" aria-hidden="true"><i></i>Drawing the house</p>
-      <div class="mdl__labels" id="mdlLabels" aria-hidden="true"></div>
+      <div class="mdl__labels" id="mdlLabels" role="group" aria-label="Explore parts of the house"></div>
       <nav class="mdl-crumbs" id="mdlCrumbs" aria-label="You are here"></nav>
       <button type="button" class="mdl-compass" id="mdlCompass" aria-label="Back to the front view" title="The street side of the house. Click to return to the front view."><i></i><b>Street</b></button>
       <button type="button" class="mdl-max" id="mdlMax" aria-pressed="false" aria-label="Make the drawing fill the screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -106,6 +104,7 @@
       </div>
       <p class="mdl__hint" id="mdlHint" aria-hidden="true">Drag to rotate · scroll or pinch to zoom</p>
       <div class="mdl__fallback"><p><b>The 3D view is not available on this device.</b> Every system is still explained in full beside it.</p></div>
+      <div class="mdl__fallback mdl-retry" role="alert"><p><b>The model couldn’t load.</b> <a href="">Reload this page</a> or <a href="learn.html">browse lessons</a>.</p></div>
       <noscript><div class="mdl__fallback" style="display:grid"><p><b>This page needs JavaScript.</b> The model and its explanations are drawn in the browser.</p></div></noscript>
     </div>
 
@@ -175,14 +174,14 @@
       <span class="word word--lg" aria-hidden="true">H<b>A</b>USE</span>
       <p>A home and property-services network within AINT. The work doesn't end at the door.</p>
     </div>
-    <nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="wrong.html">Something is wrong</a><a href="learn.html">Teach me about homes</a><a href="learn/basement-water.html">Basement water path</a><a href="./#request">Get Pro Help</a></nav>
+    <nav aria-label="Footer"><h2>HAUSE</h2><a href="search.html">Search</a><a href="wrong.html">Something is wrong</a><a href="learn.html">Teach me about homes</a><a href="learn/basement-water.html">Basement water path</a><a href="inspection.html">Plan inspection</a></nav>
     <nav aria-label="Group"><h2>Group</h2><a href="https://aint.app/" rel="noopener">AINT ↗</a><a href="mailto:info@hause.ca">info@hause.ca</a></nav>
   </div>
   <div class="wrap foot__base"><span>© <span id="yr">2026</span> HAUSE. All rights reserved.</span><span>The model is drawn entirely in code and is general education, not a design for any particular house.</span></div>
 </footer>
 
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
-<script src="assets/model.js" defer></script>
+<script src="assets/model.js" defer onerror="document.documentElement.classList.add('model-missing')"></script>
 <script src="assets/site-chrome.js" defer></script>
 <script>
   const btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
