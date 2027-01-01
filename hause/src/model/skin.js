@@ -84,8 +84,8 @@ export function createSkin(variant, uniforms, env) {
       flat.concat(items.filter((i) => size(i).radiusBottom)).forEach((i) => {
         const p = size(i), w = p.width || p.radiusBottom * 2, h = p.height, d = p.depth || w; if (i === fl || i === bw || i === lf || i.pad || h < 0.05 * u || !i.casts) return;
         const key = [Math.round(i.at[0] / u * 8), Math.round(i.at[2] / u * 8), Math.round(w / u * 6)].join();
-        // standing on the floor
-        if (i.at[1] - h / 2 < fy + 0.13 * u && w * d > 0.02 * u * u && w > 0.1 * u && d > 0.1 * u && i.at[2] + d / 2 < zf + 0.1 * u && !seen.has("f" + key)) { seen.add("f" + key); pad(i.layer, w * 1.45 + 0.14 * u, d * 1.45 + 0.14 * u, [i.at[0], fy + 0.001 * u, i.at[2]], up, softTex(), 0.6); }
+        // standing on the floor (not a wall or soil that goes down past it)
+        if (i.at[1] - h / 2 < fy + 0.13 * u && i.at[1] - h / 2 > fy - 0.15 * u && w * d > 0.02 * u * u && w > 0.1 * u && d > 0.1 * u && i.at[2] + d / 2 < zf + 0.1 * u && !seen.has("f" + key)) { seen.add("f" + key); pad(i.layer, w * 1.45 + 0.14 * u, d * 1.45 + 0.14 * u, [i.at[0], fy + 0.001 * u, i.at[2]], up, softTex(), 0.6); }
         // hung on the wall
         if (i.at[1] - h / 2 > fy + 0.5 * u && i.at[2] - d / 2 < fz0 + 0.09 * u && w > 0.15 * u && h > 0.12 * u && d > 0.03 * u && w < B.width * 0.7 && !seen.has("w" + key + Math.round(i.at[1] / u * 6))) { seen.add("w" + key + Math.round(i.at[1] / u * 6)); pad(i.layer, w * 1.4 + 0.1 * u, h * 1.4 + 0.1 * u, [i.at[0], i.at[1] - 0.05 * u, fz0 + 0.024 * u], [0, 0, 0], softTex(), 0.42); }
       });

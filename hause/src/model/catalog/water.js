@@ -332,7 +332,7 @@ export const DRAINAGE = {
         b.label("Eavestrough", [0, ey, 4.6], 0); b.label("Downspout", [5.3, 3, 4.6], 1); b.label("Extension: about 2 m out", [5.3, 0.1, 6.7], 1); b.label("Ground slopes away", [0, 0.05, 5.6], 2);
         b.label("Weeping tile at the footing", [0, wy, 4.35], 3); b.label("Water soaking down", [3, -1.2, 4.45], 3); b.label("Sump pit and pump", [4.4, YB, 0.6], 4); b.label("Discharge on your own lot", [7.7, 0.08, 0.6], 4);
         b.label("Battery backup and alarm", [4.85, YB + 0.5, 1.1], 5);
-        b.label("Eavestroughs", [0, ey, 4.6], 0, { key: true }); b.label("Weeping tile", [-5.35, wy, 0], 0, { key: true }); b.label("Sump pump", [4.4, YB, 0.6], 0, { key: true });
+        b.label("Eavestroughs", [0, ey, 4.6], 0, { key: true }); b.label("Weeping tile", [-5.35, wy, 0], 0, { key: true }); b.label("Sump pump", [4.4, YB, 0.6], 0, { key: true, go: "sump" });
       }
     }
   ]

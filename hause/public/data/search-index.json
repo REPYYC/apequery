@@ -421,6 +421,20 @@
   "boost": 5
  },
  {
+  "id": "m-sump-parts",
+  "kind": "3D model",
+  "title": "Sump pump, every part",
+  "sub": "Why it is silent, hums, never stops or floods.",
+  "href": "model.html#sump",
+  "text": "sump pump pit failed not working silent hums runs constantly never stops short cycling float switch stuck check valve bang thump weep hole air lock discharge hose frozen ice battery backup water powered alarm beeping weeping tile iron ochre orange slime basement flood power outage lid radon smell",
+  "tags": [
+   "sump",
+   "basement",
+   "flood"
+  ],
+  "boost": 5
+ },
+ {
   "id": "m-toilet",
   "kind": "3D model",
   "title": "Toilet, every part",
@@ -2049,6 +2063,15 @@
   "sub": "Where there is no city sewer, the house treats its own waste. A buried tank separates solids from liquid, and a field…",
   "href": "model.html#drains--septic",
   "text": "Drains and vents Water",
+  "boost": 0
+ },
+ {
+  "id": "view-sump-inside",
+  "kind": "3D model",
+  "title": "Basement cut open",
+  "sub": "A sump pump lifts water out of a pit in your basement floor before it can come up through the floor. It may rest for…",
+  "href": "model.html#sump--inside",
+  "text": "Sump pump Water",
   "boost": 0
  },
  {
