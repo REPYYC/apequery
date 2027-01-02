@@ -40,7 +40,7 @@
 .mdl__legend { position: absolute; left: 14px; bottom: 14px; z-index: 3; max-width: min(520px, calc(100% - 330px)); display: flex; flex-wrap: wrap; gap: 5px 6px; pointer-events: none; }
 .mdl__legend span { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px 4px 7px; border-radius: 999px; border: 1px solid var(--line); background: rgba(var(--bg-rgb), 0.8); font: 500 11px/1.2 var(--mono); color: var(--cream-2); }
 .mdl__legend i { width: 9px; height: 9px; border-radius: 50%; }
-.mdl__hint { position: absolute; left: 14px; top: 58px; z-index: 3; padding: 6px 12px; border-radius: 999px; background: rgba(var(--bg-rgb), 0.7); border: 1px solid var(--line); font: 500 11px/1 var(--mono); letter-spacing: 0.06em; color: var(--cream-3); white-space: nowrap; pointer-events: none; transition: opacity 0.5s ease; }
+.mdl__hint { position: absolute; left: 14px; top: 58px; z-index: 0; padding: 6px 12px; border-radius: 999px; background: rgba(var(--bg-rgb), 0.7); border: 1px solid var(--line); font: 500 11px/1 var(--mono); letter-spacing: 0.06em; color: var(--cream-3); white-space: nowrap; pointer-events: none; transition: opacity 0.5s ease; }
 .mdl__hint.is-gone { opacity: 0; }
 .mdl__stepper { position: absolute; right: 14px; bottom: 14px; z-index: 3; display: flex; align-items: center; gap: 4px; max-width: 300px; padding: 4px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(var(--bg-rgb), 0.86); }
 .mdl__stepper button { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 0; background: rgba(var(--accent-rgb), 0.14); color: var(--ember); cursor: pointer; transition: background 0.2s ease; }

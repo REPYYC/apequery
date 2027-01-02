@@ -421,6 +421,20 @@
   "boost": 5
  },
  {
+  "id": "m-wood-fireplace",
+  "kind": "3D model",
+  "title": "Wood fireplace and chimney, every part",
+  "sub": "Light a clean fire, and see why tar in the pipe is dangerous.",
+  "href": "model.html#wood-fireplace",
+  "text": "wood burning fireplace chimney smoke comes into room damper flue liner creosote tar sweep inspection cap crown flashing brick firebox ash bucket hot ashes firewood wet dry seasoned chimney fire roar sparks screen glass doors draft downdraft smell campfire animals birds nest carbon monoxide",
+  "tags": [
+   "fireplace",
+   "chimney",
+   "wood"
+  ],
+  "boost": 5
+ },
+ {
   "id": "m-fireplace-parts",
   "kind": "3D model",
   "title": "Gas fireplace, every part",
@@ -2519,6 +2533,15 @@
   "sub": "It looks like a campfire behind glass, but it is a small furnace. The fire never shares air with your room. And the…",
   "href": "model.html#fireplace--inside",
   "text": "Gas fireplace Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-wood-fireplace-inside",
+  "kind": "3D model",
+  "title": "Brick chimney cut open",
+  "sub": "A wood fire is a real fire in your living room, and a brick tower is what keeps it safe. Dry wood, an open damper and…",
+  "href": "model.html#wood-fireplace--inside",
+  "text": "Wood fireplace Rooms",
   "boost": 0
  },
  {
