@@ -449,6 +449,20 @@
   "boost": 5
  },
  {
+  "id": "m-fresh-air",
+  "kind": "3D model",
+  "title": "Fresh air unit, every part",
+  "sub": "The box that lets a tight house breathe, opened up.",
+  "href": "model.html#fresh-air",
+  "text": "fresh air unit air exchanger hrv erv heat recovery ventilator energy recovery ventilation core filter clean defrost ice frozen condensate drain hose dripping leaking intake hood exhaust hood blocked snow windows wet condensation stale air stuffy bedroom humidity dehumidistat wildfire smoke turn off balance noisy hum",
+  "tags": [
+   "ventilation",
+   "air",
+   "filter"
+  ],
+  "boost": 5
+ },
+ {
   "id": "m-bath-fan",
   "kind": "3D model",
   "title": "Bathroom fan, every part",
@@ -1993,6 +2007,15 @@
   "sub": "The range hood and the clothes dryer are the two strongest fans in most houses. Each one throws indoor air outside,…",
   "href": "model.html#ventilation--kitchen-laundry",
   "text": "Ventilation Comfort",
+  "boost": 0
+ },
+ {
+  "id": "view-fresh-air-inside",
+  "kind": "3D model",
+  "title": "Unit opened, with its four ducts",
+  "sub": "A tight house is warm, but it cannot breathe. This box breathes for it. It sends used air out, brings fresh air in,…",
+  "href": "model.html#fresh-air--inside",
+  "text": "Fresh air unit Comfort",
   "boost": 0
  },
  {

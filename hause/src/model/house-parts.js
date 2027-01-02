@@ -36,7 +36,7 @@ export const PARTS = {
   disconnect: ["Shut-off switch", W, "Cuts the power to the air conditioner right beside it, so it is safe to work on.", "The cover should close and stay dry.", "aircon"],
   gasmeter: ["Gas meter", W, "Counts the gas, after a regulator lowers its pressure. The shut-off valve is on the pipe before it.", "Keep snow and ice off it. If you smell rotten eggs, leave first, then call from outside.", "gas"],
   furnacevent: ["Furnace pipes", W, "Two white pipes. One breathes in air for the flame and one lets cool exhaust out.", "Snow or a nest over the end will shut the furnace down. Keep them clear.", "furnace"],
-  freshhood: ["Fresh air intake and outlet", W, "One hood brings fresh air in and the other lets stale air out. The machine is in the basement.", "Clear the screen of fluff and leaves. The intake must stay far from any exhaust.", "ventilation--hrv"],
+  freshhood: ["Fresh air intake and outlet", W, "One hood brings fresh air in and the other lets stale air out. The machine is in the basement.", "Clear the screen of fluff and leaves. The intake must stay far from any exhaust.", "fresh-air"],
   radonpipe: ["Radon outlet", W, "A fan pulls soil gas from under the floor and blows it out here.", "Test the air in the lowest level you live in. A test is the only way to know.", "radon--mitigated"],
   firevent: ["Fireplace vent", W, "A pipe inside a pipe. Exhaust leaves through the middle and air for the fire comes in around it.", "It gets hot. Keep plants, toys and snow away from it.", "fireplace"],
   // yard and street
@@ -88,7 +88,7 @@ export const PARTS = {
   dryer: ["Dryer", M, "Hot air through wet clothes, then out a duct to the yard.", "Clean the lint screen every load and the duct every year. Lint burns.", "dryer"],
   mainvalve: ["Main water shut-off", M, "Stops all the water in the house. It is where the pipe comes through the wall or floor.", "Everyone at home should know it. Turn it once a year so it does not seize.", "hazard-leaks"],
   softener: ["Water softener", M, "Swaps the minerals that make scale for a little salt.", "Salt in the tank, and a drain hose that is not kinked.", "water-supply--treatment"],
-  freshair: ["Fresh air unit", M, "Brings in outdoor air and sends out stale air. The heat crosses over between them.", "Wash the filters every few months.", "ventilation--hrv"],
+  freshair: ["Fresh air unit", M, "Brings in outdoor air and sends out stale air. The heat crosses over between them.", "Wash the filters every few months.", "fresh-air"],
   radonfan: ["Radon pipe and fan", M, "Pulls soil gas out from under the floor before it can get into the house.", "The coloured liquid in the small tube should sit uneven. Level means the fan has stopped.", "radon--mitigated"],
   floordrain: ["Floor drain", M, "Takes spills from the furnace, the heater and the laundry. It has a water trap too.", "Pour in a litre of water now and then so the trap does not dry out.", "drains--backwater"],
   column: ["Steel post and beam", M, "Hold up the middle of the house and carry its weight to a pad under the floor.", "Rust at the base, or a post that someone moved. Do not take one out.", "structure--load-path"],

@@ -28,8 +28,10 @@ export function mountFinish({ engine, studio, reduce }) {
     if (mode === "house") { t = i / 3; const was = studio.lookStop(); studio.setLook(["doll", "doll", "both", "xray"][i], i !== 0); paint(); if (home && frame && (was === 0) !== (i === 0)) engine.home(); return; }
     chosen = i / 3; if (frame) engine.lookFinished(i < 3); run(i / 3, 1500);
   }
-  box.addEventListener("click", (e) => { const b = e.target.closest("[data-fin]"); if (b) { if (mode === "house") picked = +b.dataset.fin; to(+b.dataset.fin); } });
-  box.addEventListener("input", (e) => { if (mode === "house") { picked = +e.target.value; to(picked); return; } halt(); if (t > 0.98) engine.lookFinished(true); chosen = +e.target.value / 3; set(chosen); });
+  // asking for the closed-up room lets go of whatever was picked out, or the room would stay see-through around it
+  const letGo = () => { engine.focusParts(null); engine.pick(null); };
+  box.addEventListener("click", (e) => { const b = e.target.closest("[data-fin]"); if (b) { if (mode === "house") picked = +b.dataset.fin; else if (+b.dataset.fin < 3) letGo(); to(+b.dataset.fin); } });
+  box.addEventListener("input", (e) => { if (mode === "house") { picked = +e.target.value; to(picked); return; } halt(); if (t > 0.98 || chosen == null) letGo(); if (t > 0.98) engine.lookFinished(true); chosen = +e.target.value / 3; set(chosen); });
   // a new view: a machine opens in front of you the first time, a room stays as you would see it at home; then both
   // keep whatever you chose
   engine.onView((finish, own, machine, variant) => {
