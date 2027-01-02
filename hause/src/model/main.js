@@ -20,6 +20,11 @@ import { mountNav } from "./nav.js";
 import { mountStudio } from "./studio.js";
 import { mountLessons } from "./lessons.js";
 import { createDollhouse } from "./dollhouse.js";
+import { createStill } from "./still.js";
+import { skyLight, shade, SUN } from "./house-tex.js";
+import { PARTS } from "./house-parts.js";
+import { FACES } from "./house-build.js";
+import { mountHouse } from "./house-ui.js";
 import { createSkin, roomLight, backdrop } from "./skin.js";
 import { mountFinish } from "./finish.js";
 
@@ -55,17 +60,18 @@ function createEngine(host, canvas, labelBox) {
   const maxRatio = Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2);
   let ratio = maxRatio;
   renderer.setPixelRatio(ratio);
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, 1, 0.2, 420);
   const setBackground = () => { scene.background = new THREE.Color(cssColor("--night", "#0b0c0e")); };
   setBackground(); window.addEventListener("hause:palette", () => requestAnimationFrame(setBackground));
   renderer.toneMapping = THREE.NeutralToneMapping;
   const sky = new THREE.HemisphereLight(0xe6eef7, 0x2a3038, 1.9); scene.add(sky);
   const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(6, 12, 9); scene.add(sun);
   // finished rooms cast shadows; the map is drawn again only when something about them changes
-  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  { const c = sun.shadow.camera; c.left = c.bottom = -13; c.right = c.top = 13; c.near = 1; c.far = 50; sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; }
+  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.type = THREE.PCFShadowMap;
+  { const c = sun.shadow.camera; c.left = c.bottom = -14; c.right = c.top = 14; c.near = 1; c.far = 60; sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; }
   const shell = createShell(liftable); scene.add(shell.group);
-  const doll = createDollhouse(liftable); scene.add(doll.group);
+  const doll = createDollhouse(liftable, coarse); scene.add(doll.group);
+  const still = createStill({ renderer, scene, camera, sun, sky, shade });
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.enablePan = false; controls.rotateSpeed = 0.7; controls.zoomSpeed = 0.7;
@@ -98,7 +104,7 @@ function createEngine(host, canvas, labelBox) {
     let maxSt = 0; const seen = (st) => { if (st > maxSt) maxSt = st; return st || 0; };
     const b = {
       pipe(kind, pts, o = {}) { kind = remap(kind); note(kind, o); if (o.to) note(o.to, o); runs.push({ k: kind, pts, r: o.r || 0.04, st: o.st || 0, part: part && part.id }); flows.kid = kidOf(kind); flows.kid2 = o.to ? kidOf(o.to) : flows.kid; flows.pipe(pts, o.r || 0.04, seen(o.st), o.speed == null ? 0.6 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
-      duct(kind, pts, o = {}) { note(kind, o); if (o.to) note(o.to, o); runs.push({ k: kind, pts, r: Math.max(o.w || 0.4, o.h || 0.24) / 2, st: o.st || 0, part: part && part.id }); flows.kid = kidOf(kind); flows.kid2 = o.to ? kidOf(o.to) : flows.kid; flows.duct(pts, o.w || 0.4, o.h || 0.24, seen(o.st), o.speed == null ? 0.8 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
+      duct(kind, pts, o = {}) { note(kind, o); if (o.to) note(o.to, o); runs.push({ k: kind, pts, w: o.w || 0.4, h: o.h || 0.24, r: Math.max(o.w || 0.4, o.h || 0.24) / 2, st: o.st || 0, part: part && part.id }); flows.kid = kidOf(kind); flows.kid2 = o.to ? kidOf(o.to) : flows.kid; flows.duct(pts, o.w || 0.4, o.h || 0.24, seen(o.st), o.speed == null ? 0.8 : o.speed, KIND[kind].c, o.to ? KIND[o.to].c : null); },
       wire(kind, pts, o = {}) { note(kind, o); runs.push({ k: kind, pts, r: o.r || 0.018, st: o.st || 0, part: part && part.id }); flows.kid = flows.kid2 = kidOf(kind); flows.pipe(pts, o.r || 0.018, seen(o.st), o.speed == null ? 1.7 : o.speed, KIND[kind].c, null); },
       emit(kind, o) { if (quiet) return; note(kind, o); seen(o.st); emit.add({ ...o, color: KIND[kind].c, kid: kidOf(kind) }); },
       // fire (or smoke) that moves; it is drawn over the x-ray and the finished room alike
@@ -185,8 +191,11 @@ function createEngine(host, canvas, labelBox) {
   let roomsOn = true, look = "xray";
   // a view can draw its own room or building (variant.own): the house, its room names and its floors step aside
   const own = () => (current && current.variant && current.variant.own) || null;
-  const paintOwn = () => { const o = !!own(); shell.group.visible = !o && look !== "doll"; doll.setOn(!o && look !== "xray"); overlays.forEach((x) => { x.group.visible = !o; }); host.classList.toggle("is-own", o); apartTween = null; explode.value = o ? 0 : state.apart; paintClip(); };
-  const paintRooms = () => { const s = current && state.step != null ? current.steps[state.step] : null; roomBox.hidden = !roomsOn || !!cmp || !!own() || !!(s && s.at && (s.dist || 9) < 16); };
+  // the whole house drawn solid: real pipes and machines take the place of the glowing lines
+  const atHome = () => !!(current && current.variant && current.variant.home), solo = () => doll.on && look === "doll" && atHome();
+  const paintOwn = () => { const o = !!own(); doll.setHome(atHome()); if (current && !current.variant.finish) current.group.visible = o || !(look === "doll" && atHome());
+    const gh = !o && look === "xray" && atHome(); doll.setGhost(gh); if (doll.ghost && !doll.ghost.parent) scene.add(doll.ghost); shell.group.visible = !o && look !== "doll"; doll.setOn(!o && look !== "xray"); overlays.forEach((x) => { x.group.visible = !o; }); host.classList.toggle("is-own", o); apartTween = null; explode.value = o ? 0 : state.apart; paintClip(); };
+  const paintRooms = () => { const s = current && state.step != null ? current.steps[state.step] : null; host.classList.toggle("is-solo", solo()); roomBox.hidden = !roomsOn || !!cmp || !!own() || doll.closed || !!(s && s.at && (s.dist || 9) < 16); };
   // ---- naming a pipe by pointing at it: the runs of the view are tested in screen space, so it works with the
   // floors pulled apart and forgives a finger that lands near a thin wire rather than on it
   const tagBox = document.createElement("div"); tagBox.className = "mdl__labels mdl__tapbox"; tagBox.setAttribute("aria-hidden", "true"); host.appendChild(tagBox);
@@ -250,10 +259,14 @@ function createEngine(host, canvas, labelBox) {
   let skin = null, bare = 1, onView = () => {}, onReach = () => {};
   // the finishes over the x-ray: what is picked out, or pulled apart, shows through them as if they were glass
   // the light on the house: a bright afternoon when it is drawn solid, dim behind the x-ray
-  let sunlit = false;
+  let scene0 = "";
+  const PLAN = { street: { N: coarse ? 54 : 84, suns: coarse ? 16 : 24, dome: 2.3, fill: 0.44 }, studio: { N: coarse ? 48 : 72, suns: coarse ? 14 : 20, dome: 2.3, fill: 0.55 } }, haze = new THREE.Fog(0xc9cdc8, 48, 175);
   function day() {
-    if (skin) return; const on = doll.on && look === "doll"; if (on && !sunlit) { sunlit = true; doll.light(roomLight(renderer)); }
-    sky.intensity = on ? 0.95 : 1.9; sun.intensity = on ? 3 : 2.2; sun.color.setHex(on ? 0xfff1dc : 0xffffff); sun.position.set(...(on ? [9, 16, 11] : [6, 12, 9])); if (on) scene.background = backdrop(); else setBackground(); renderer.shadowMap.needsUpdate = true;
+    if (skin) return; const on = doll.on && look === "doll", street = on && doll.closed; scene0 = on ? (street ? "street" : "studio") : ""; still.reset(); if (current && !current.variant.finish && !own()) current.group.visible = !(on && (street || atHome())); // nothing glows through a closed house
+    if (on) { const env = skyLight(renderer, !street); if (scene.environment !== env) { scene.environment = env; doll.light(env); } } else scene.environment = null;
+    scene.environmentIntensity = street ? 0.66 : 0.6; host.classList.toggle("is-real", on); scene.fog = street ? haze : null;
+    sky.color.setHex(street ? 0xc9daf0 : on ? 0xf1eee8 : 0xe6eef7); sky.groundColor.setHex(on ? 0x8a8468 : 0x2a3038); sky.intensity = street ? 1.15 : on ? 1.7 : 1.9; sun.intensity = street ? 5.2 : on ? 3.7 : 2.2; sun.color.setHex(street ? 0xffe3c0 : on ? 0xfff0dc : 0xffffff); sun.position.set(...(street ? SUN : on ? [-9, 17, 15] : [6, 12, 9]));
+    if (street) scene.background = null; else if (on) scene.background = backdrop(); else setBackground(); renderer.shadowMap.needsUpdate = true; controls.maxPolarAngle = street ? Math.PI * 0.5 - 0.03 : Math.PI * 0.62;
   }
   function paintSkin() {
     if (!skin) return; const ghost = bare < 0.98 && (!!focused || pull > 0.02); skin.set(bare, ghost);
@@ -262,7 +275,8 @@ function createEngine(host, canvas, labelBox) {
     const lit = ghost ? 0 : Math.max(0, Math.min(1, (1 - bare) * 1.6)); sky.intensity = 1.9 - 1.45 * lit; sun.intensity = 2.2 + 0.35 * lit; sun.color.setHex(lit > 0.5 ? 0xfff1dc : 0xffffff); if (lit > 0.5) scene.background = backdrop(); else setBackground();
   }
   function dressRoom(variant) {
-    if (skin) { dispose(skin.group); skin = null; } host.classList.remove("is-finished", "is-clad"); sun.castShadow = !!variant.finish;
+    if (variant.finish || variant.own) { scene.environment = null; scene.fog = null; sky.color.setHex(0xe6eef7); sky.groundColor.setHex(0x2a3038); controls.maxPolarAngle = Math.PI * 0.62; }
+    if (skin) { dispose(skin.group); skin = null; } host.classList.remove("is-finished", "is-clad"); sun.castShadow = true;
     if (variant.finish) { sun.position.set(7, 17, 12); try { skin = createSkin(variant, uniforms, roomLight(renderer)); scene.add(skin.group); } catch (e) { console.error("[model] finishes failed to build:", variant.id, e); } paintSkin(); } else { sun.position.set(6, 12, 9); day(); }
   }
   const partOf = (id) => (current ? current.parts.find((p) => p.id === id) : null);
@@ -270,6 +284,7 @@ function createEngine(host, canvas, labelBox) {
   const middle = (p) => { p.box.getCenter(hitAt); const o = outOf(p); return [hitAt.x + o[0], hitAt.y + o[1], hitAt.z + o[2]]; };
   const topOf = (p) => { const m = middle(p); return [m[0], p.box.max.y + outOf(p)[1], m[2]]; };
   function hitPart(px, py) {
+    if (solo()) { ndc.set(px / W * 2 - 1, 1 - py / H * 2); ray.setFromCamera(ndc, camera); const h = doll.hit(ray.ray, (q) => q.y >= clip.lo && q.y <= clip.hi && q.z <= clip.z); return h ? { id: h.part.id, o: { name: PARTS[h.part.id][0] }, box: h.part.plain ? new THREE.Box3(new THREE.Vector3(...h.point), new THREE.Vector3(...h.point)) : h.part.box, kinds: [], house: h } : null; }
     if (!current || cmp || !current.parts.length) return null;
     const pipe = hit(px, py), r = coarse ? 13 : 5;
     for (const [dx, dy] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) {
@@ -310,16 +325,18 @@ function createEngine(host, canvas, labelBox) {
     const d = down; down = null;
     if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 600) return;
     const [x, y] = local(e), p = hitPart(x, y), h = hit(x, y);
+    if (p && p.house) { pickHouse(p.house.part, p.house.point); return; } if (solo()) { pickHouse(null); return; }
     if (p) { onPart({ id: p.id, name: p.o.name || p.id, go: p.o.go || null }); return; }
     onPipe(h ? { kind: h.kind, at: h.at } : null);
   });
+  let lastHover = 0;
   canvas.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || e.buttons || hoverQueued) return;
+    if (e.pointerType !== "mouse" || e.buttons || hoverQueued || (solo() && performance.now() - lastHover < 70)) return; lastHover = performance.now();
     hoverQueued = true;
     requestAnimationFrame(() => {
-      hoverQueued = false; const [x, y] = local(e), p = hitPart(x, y), h = p ? null : hit(x, y);
+      hoverQueued = false; const [x, y] = local(e), p = hitPart(x, y), h = p || solo() ? null : hit(x, y);
       canvas.style.cursor = h || p ? "pointer" : "";
-      if (p) showName((p.o.go ? p.o.name + ": open it up" : p.o.name) || p.id, topOf(p), true); else if (h) showTag(h.kind, h.at, true); else if (pinnedPart()) return; else if (pinned) showTag(pinned.kind, pinned.at, false); else showTag(null);
+      if (p) showName((p.o.go ? p.o.name + ": open it up" : p.o.name) || p.id, topOf(p), true); else if (h && !solo()) showTag(h.kind, h.at, true); else if (pinnedPart()) return; else if (pinned) showTag(pinned.kind, pinned.at, false); else showTag(null);
     });
   });
   canvas.addEventListener("pointerleave", () => { canvas.style.cursor = ""; if (pinnedPart()) return; if (pinned) showTag(pinned.kind, pinned.at, false); else showTag(null); });
@@ -346,9 +363,30 @@ function createEngine(host, canvas, labelBox) {
     pinBox.textContent = ""; pinsOf = null; host.classList.toggle("has-pins", !!(list && list.length));
     pins = (list || []).map((d, i) => { const el = document.createElement("button"); el.type = "button"; el.className = "mdl-pin" + (d.cls ? " " + d.cls : ""); el.innerHTML = `<b>${i + 1}</b>`; el.setAttribute("aria-label", `Check ${i + 1}: ${d.name}`); el.addEventListener("click", () => fn(i)); pinBox.appendChild(el); return { el, key: d.key, at: null }; });
   }
+  // small dots on the things in the solid house that can be seen from here. Each opens its card
+  const dotBox = document.createElement("div"); dotBox.className = "mdl-dots"; host.appendChild(dotBox);
+  let dots = [], onHouse = () => {}, dotAt = 0, held = null;
+  function pickHouse(p, at) { held = p ? { id: p.id, i: p.i, at: at || p.at } : null; if (held) showName(PARTS[p.id][0], held.at, false); else showTag(null); dotAt = 0; onHouse(held); }
+  function paintDots(now) {
+    const on = solo() && !tween && !cmp && explode.value < 0.02; dotBox.hidden = !on; if (!on) return;
+    if (dots.length !== doll.parts.length) { dotBox.textContent = ""; dots = doll.parts.map((p) => { if (p.o && p.o.dot === false) return { p }; const el = document.createElement("button"); el.type = "button"; el.tabIndex = -1; el.className = "mdl-dot"; el.setAttribute("aria-label", PARTS[p.id][0]); el.addEventListener("click", () => pickHouse(p)); el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") showName(PARTS[p.id][0], p.at, true); }); el.addEventListener("pointerleave", () => { if (held) showName(PARTS[held.id][0], held.at, false); else showTag(null); }); dotBox.appendChild(el); return { p, el, on: false }; }); }
+    if (now - dotAt > 160) {
+      dotAt = now; const placed = [], gap = coarse ? 34 : 26; let list = dots.filter((d) => d.el);
+      list.forEach((d) => { d.on = doll.clear(d.p); if (!d.on) return; v3.set(...d.p.at).project(camera); d.x = (v3.x + 1) / 2 * W; d.y = (1 - v3.y) / 2 * H; d.z = v3.z; });
+      list.sort((a, b) => (b.p.id === (held && held.id)) - (a.p.id === (held && held.id)) || (a.z || 0) - (b.z || 0)).forEach((d) => { if (d.on && placed.some((q) => Math.hypot(q.x - d.x, q.y - d.y) < gap || (q.p.id === d.p.id && Math.hypot(q.x - d.x, q.y - d.y) < 190))) d.on = false; if (d.on) placed.push(d); d.el.classList.toggle("is-on", d.on); d.el.classList.toggle("is-held", !!held && d.p.id === held.id); });
+    }
+    dots.forEach((d) => { if (d.el && d.on) place(d.el, d.p.at); });
+  }
+  // stand where this thing can be seen
+  function showHouse(id) {
+    const list = doll.parts.filter((p) => p.id === id); if (!list.length) return false; const aim = new THREE.Vector3(), from = new THREE.Vector3(); let best = null;
+    for (const p of list) { const r = p.box.getSize(new THREE.Vector3()).length(), dist = Math.max(5.5, Math.min(19, r * 1.5 + 4.2)) * Math.max(1, fit * 0.8), base = p.side && FACES[p.side] ? { F: 0.35, B: Math.PI - 0.35, R: Math.PI / 2 - 0.35, L: -Math.PI / 2 + 0.35, RF: 0.4, RB: Math.PI - 0.4 }[p.side] : HOME.az;
+      for (const [a, el] of [[0, 0.3], [0, 0.55], [0.5, 0.35], [-0.5, 0.35], [-1.25, 0.35], [1.25, 0.35], [1.9, 0.4], [2.6, 0.4], [-2, 0.4], [3.1, 0.4], [0, 0.85], [1.6, 0.85], [3.1, 0.85], [-1.6, 0.85]]) { const e = p.side === "RF" || p.side === "RB" ? Math.max(0.5, el) : el, az = base + a; aim.set(...p.at); from.set(Math.sin(az) * Math.cos(e), Math.sin(e), Math.cos(az) * Math.cos(e)).multiplyScalar(dist).add(aim); if (from.y < (doll.closed ? 0.5 : -1.7)) continue; if (doll.clear(p, from, aim)) { best = { p, az, el: e, dist }; break; } } if (best) break; }
+    const b2 = best || { p: list[0], az: HOME.az, el: 0.4, dist: 14 }; flyTo({ target: b2.p.at.slice(), az: b2.az, el: b2.el, dist: b2.dist }, 1300); pickHouse(b2.p); return !!best;
+  }
   function setLabels(step) {
     labelBox.textContent = ""; labels = []; marker = null;
-    if (!current) return;
+    if (!current || (solo() && step == null && !inspect)) return;
     const seen = new Set(), all = inspect ? current.labels.filter((l) => { if (seen.has(l.text)) return false; seen.add(l.text); return true; }) : null;
     (all || current.labels.filter((l) => (step == null ? l.key : l.st === step && l.key !== "only"))).forEach((l) => {
       const link = inspect || step == null;
@@ -376,6 +414,7 @@ function createEngine(host, canvas, labelBox) {
     const lv = LEVELS.find((l) => l.id === state.level);
     const t = state.apart;
     if (lv && lv.band) return { target: [0, lift(lv.look), 0], az: HOME.az, el: 0.95, dist: 25 * fit };
+    if (doll.closed && atHome() && !t) return { target: [0.5, 3.15, 0.3], az: HOME.az, el: 0.175, dist: 25 * Math.max(1, fit * 0.93) };
     return { target: [HOME.target[0], HOME.target[1] + t * GAP * 1.5, HOME.target[2]], az: HOME.az, el: HOME.el + t * 0.05, dist: HOME.dist * fit * (1 + t * 0.42) };
   };
   function focus(step) {
@@ -392,7 +431,7 @@ function createEngine(host, canvas, labelBox) {
     current.steps = variant.steps || []; current.variant = variant;
     if (cmp) { dispose(cmp.group); cmp = null; labelBox.hidden = false; }
     scene.add(current.group); focused = null; dressRoom(variant);
-    shell.setStrength(variant.shell == null ? 1 : variant.shell); paintOwn();
+    shell.setStrength(variant.shell == null ? 1 : variant.shell); held = null; if (variant.home) doll.setRuns(current.runs); paintOwn(); day();
     uniforms.uPick.value = uniforms.uAlso.value = -1; pinned = null; focused = null; showTag(null); if (!quick) pull = 0; else if (pull) paintParts(); frameState.view = variant.frame == null ? 1 : variant.frame; paintFrame();
     uniforms.uFocus.value = -1; state.step = null; state.glassStep = false; paintGlass();
     if (reduce || quick) { uniforms.uReveal.value = 99; reveal = null; }
@@ -401,7 +440,7 @@ function createEngine(host, canvas, labelBox) {
     return { kinds: current.kinds.map((k) => ({ id: k, name: KIND[k].n, say: KIND[k].d || "", color: "#" + KIND[k].c.toString(16).padStart(6, "0") })) };
   }
   function step(i) {
-    if (!current) return;
+    if (!current) return; if (i != null && solo()) onReach();
     state.step = i; paintRooms();
     if (i == null) { uniforms.uFocus.value = -1; uniforms.uReveal.value = 99; reveal = null; state.glassStep = false; paintGlass(); setLabels(null); focus(null); return; }
     const s = current.steps[i]; if (!s) return;
@@ -461,10 +500,11 @@ function createEngine(host, canvas, labelBox) {
 
   // ---- frame loop, with the resolution following the frame rate
   let time = 0, last = performance.now(), acc = 0, count = 0, calm = 0;
+  let pace = 0.02, forced = false; // the recent frame time, and a switch for tests
   let paused = false; // a lesson is open over the model
   function tune(raw) {
     if (raw > 0.25) return; // a pause (tab switch), not a slow frame
-    acc += raw; count++;
+    acc += raw; count++; if (!still.count) pace += (raw - pace) * 0.1;
     if (count < 45) return;
     const avg = acc / count; acc = 0; count = 0;
     if (avg > 0.03 && ratio > 0.76) { ratio = Math.max(0.75, ratio - 0.25); calm = 0; resize(); }
@@ -489,13 +529,14 @@ function createEngine(host, canvas, labelBox) {
       paintClip(); if (current) current.spinners.forEach((s) => { s.holder.position.y = lift(s.f.at[1], s.f.at[2]); });
     }
     if (current) current.spinners.forEach((s) => { s.g.rotation.y += dt * s.speed * (reduce ? 0.2 : 1); });
-    doll.update(camera, controls.target, dt); if (doll.on && doll.dirty) renderer.shadowMap.needsUpdate = true;
+    doll.update(camera, controls.target, dt); let busy = false; if (doll.on) { if (doll.dirty) { renderer.shadowMap.needsUpdate = true; busy = true; } if (!skin && look === "doll" && scene0 !== (doll.closed ? "street" : "studio")) { day(); paintRooms(); busy = true; } }
     if (cmp && current) {
       const w = Math.floor(W / 2), a0 = camera.aspect;
       camera.aspect = w / H; camera.updateProjectionMatrix(); renderer.setScissorTest(true);
       [[0, current.group, cmp.group], [w, cmp.group, current.group]].forEach(([x, on, off]) => { on.visible = true; off.visible = false; renderer.setViewport(x, 0, w, H); renderer.setScissor(x, 0, w, H); renderer.render(scene, camera); });
       current.group.visible = true; cmp.group.visible = false; renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); camera.aspect = a0; camera.updateProjectionMatrix();
-    } else renderer.render(scene, camera);
+    } else if (solo()) still.draw(busy || !!tween || !!apartTween || doll.moving || !!doll.weather, PLAN[scene0] || PLAN.studio, pace < 0.05 || forced); else renderer.render(scene, camera);
+    paintDots(now);
     labels.forEach((l) => { const o = l.part && pull ? outOf(partOf(l.part)) : null; place(l.el, o ? [l.at[0] + o[0], l.at[1] + o[1], l.at[2] + o[2]] : l.at); }); if (marker) place(marker.el, marker.at);
     if (!roomBox.hidden) rooms.forEach((l) => place(l.el, l.at));
     if (tag) place(tagEl, tag.at);
@@ -555,13 +596,13 @@ function createEngine(host, canvas, labelBox) {
     },
     setSpeed(m) { speedMul = Math.max(0, Math.min(3, m)); },
     // the look: x-ray lines, the solid dollhouse, or both together
-    setLook(v) { look = v; doll.setGlass(v === "both"); paintOwn(); day(); },
+    setLook(v) { look = v; doll.setGlass(v === "both"); paintOwn(); day(); if (held) pickHouse(null); setLabels(state.step); paintRooms(); },
     // the framing detail (studs, joists, trusses, foundation) on or off
     setFrame(on) { frameState.on = !!on; frameState.k = coarse ? 0.8 : 1; paintFrame(); },
     // pick one kind of line out of the view (its id in KIND) and dim the rest; null shows everything again
     // `at` (a point on the pipe that was tapped) pins a name tag there
     // to: light every kind from id up to this one, for things that change on the way, such as refrigerant
-    pick(id, at, to) { uniforms.uPick.value = id == null ? -1 : kidOf(id); uniforms.uAlso.value = to ? kidOf(to) : -1; pinned = id != null && at ? { kind: id, at } : null; showTag(pinned && pinned.kind, pinned && pinned.at, false); paintFrame(); },
+    pick(id, at, to) { if (id != null && solo()) onReach(); uniforms.uPick.value = id == null ? -1 : kidOf(id); uniforms.uAlso.value = to ? kidOf(to) : -1; pinned = id != null && at ? { kind: id, at } : null; showTag(pinned && pinned.kind, pinned && pinned.at, false); paintFrame(); },
     onPipe(fn) { onPipe = fn; }, hit,
     // named parts: what a click on one does, picking some out (null shows them all), and pulling them away from each other
     onPart(fn) { onPart = fn; },
@@ -591,10 +632,10 @@ function createEngine(host, canvas, labelBox) {
     picked() { return uniforms.uPick.value < 0 ? null : KIDS[uniforms.uPick.value]; },
     setRooms(on) { roomsOn = !!on; paintRooms(); },
     frameCount() { return shell.segments; },
-    doll,
+    doll, showHouse, pickHouse, onHouse(fn) { onHouse = fn; }, photo() { if (solo()) { doll.update(camera, controls.target, 9); day(); still.photo(PLAN[scene0]); return true; } return false; }, force(v) { forced = !!v; }, stillDone: () => still.done,
     // how strongly background layers (such as the thermal camera) are drawn
     setOverlayGain(g) { overlayUniforms.uGain.value = Math.max(0.1, Math.min(1, g)); },
-    debug: { camera, controls, uniforms, scene, pose, renderer, state, ratio: () => ratio, overlays }
+    debug: { get runs() { return current && current.runs; }, still, sky, sun, PLAN, day, camera, controls, uniforms, scene, pose, renderer, state, ratio: () => ratio, overlays }
   };
 }
 
@@ -608,6 +649,7 @@ function start() {
   window.HAUSE_MODEL.nav = mountNav({ ui: window.HAUSE_MODEL.ui, engine, reduce });
   window.HAUSE_MODEL.studio = mountStudio({ ui: window.HAUSE_MODEL.ui, engine });
   window.HAUSE_MODEL.finish = mountFinish({ engine, studio: window.HAUSE_MODEL.studio, reduce });
+  window.HAUSE_MODEL.house = mountHouse({ ui: window.HAUSE_MODEL.ui, engine, finish: window.HAUSE_MODEL.finish, reduce });
   window.HAUSE_MODEL.lessons = mountLessons({ ui: window.HAUSE_MODEL.ui, engine });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

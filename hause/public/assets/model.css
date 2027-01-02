@@ -992,3 +992,33 @@ html.mdl-lv-open { overflow: hidden; }
 @media (max-width: 1000px) { .is-machine.is-clad .mdl__legend { display: none; } }
 /* on a phone the readout of a machine is one slim line under the buttons; the stage name is in the text below it */
 @media (max-width: 1000px) { .is-machine .mdl-simhud { top: 56px; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 66px); padding: 5px 9px; } .is-machine .mdl-simhud span { font-size: 0; } .is-machine .mdl-simhud em { font-size: 12.5px; margin: 0; } }
+
+/* ------------------------------------------------ the whole house drawn solid: dots, the card and the list */
+.mdl-dots { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.mdl-dots[hidden] { display: none; }
+.mdl-dot { position: absolute; left: 0; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border: 0; background: none; opacity: 0; visibility: hidden; cursor: pointer; transition: opacity 0.25s ease, visibility 0.25s; }
+.mdl-dot::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2.5px rgba(12, 18, 16, 0.55), 0 1px 7px rgba(0, 0, 0, 0.6); transition: inset 0.18s ease, background 0.18s ease; }
+.mdl-dot.is-on { opacity: 1; visibility: visible; pointer-events: auto; }
+.mdl-dot:hover::before, .mdl-dot.is-held::before { inset: 5px; background: var(--ember); }
+.is-comparing .mdl-dots, .is-touring .mdl-dots, .no-model .mdl-dots, .is-checking .mdl-dots { display: none; }
+.mdl-hc .mdl-hc__nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mdl-hc__nav [data-h="next"] { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--cream); font: 600 13px/1 var(--sans, inherit); cursor: pointer; }
+.mdl-hc__nav [data-h="next"]:hover { border-color: var(--ember); }
+.mdl-hl { margin: 14px 0 16px; padding: 14px 16px 8px; border: 1px solid var(--line-2); border-radius: 14px; }
+.mdl-hl h3 { margin: 2px 0 4px; font-size: 18px; }
+.mdl-hl > p:not(.mdl-ck__eye) { margin: 0 0 8px; font-size: 14px; color: var(--cream-2); }
+.mdl-hl details { border-top: 1px solid var(--line-2); }
+.mdl-hl summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; font-weight: 600; font-size: 14.5px; list-style: none; }
+.mdl-hl summary::-webkit-details-marker { display: none; }
+.mdl-hl summary i { font: 500 12px/1 var(--mono, monospace); color: var(--cream-2); }
+.mdl-hl details .mdl-mc__chips { padding: 2px 0 14px; }
+.mdl-hl .mdl-mc__chip.is-seen::before { content: "\2713"; margin-right: 6px; color: var(--ember); font-weight: 700; }
+@media (pointer: coarse) { .mdl-dot { width: 34px; height: 34px; margin: -17px 0 0 -17px; } .mdl-dot::before { inset: 12px; } .mdl-dot:hover::before, .mdl-dot.is-held::before { inset: 9px; } }
+.mdl__stage.is-real::after { background: linear-gradient(rgba(var(--bg-rgb), 0.34), transparent 16%); }
+.is-solo .mdl__legend, .is-solo .mdl__say { display: none !important; }
+@media (max-width: 1000px) {
+  .mdl-hc { position: fixed; z-index: 60; left: 10px; right: 10px; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; max-height: 46vh; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6); }
+  .mdl-hc .mdl-part__x { width: 44px; height: 44px; right: 4px; top: 4px; }
+  .mdl-hc .mdl-part__go { min-height: 44px; } .mdl-hc__nav [data-h="next"] { min-height: 44px; }
+}
+@media (max-width: 1000px) { .mdl-hc { background: rgb(var(--bg-rgb)); } }

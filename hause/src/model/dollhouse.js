@@ -1,11 +1,15 @@
-// The dollhouse: the same house drawn solid, with real-looking surfaces, beside or instead of the x-ray. Walls and
-// roof slopes that face the camera cut away so the rooms stay in view (like a dollhouse with its front off). The roof
-// and the siding can be swapped between common materials, and hail or rain can fall on them. Every texture is drawn
-// in code on a small canvas, so nothing is downloaded.
+// The solid house, in the same place and to the same size as the x-ray. Closed, it stands on its street in the afternoon.
+// With the front off, the walls, the roof slope and the ground that face the camera are taken away, and what is left
+// shows how it is built: the layers of the wall and the roof, the framing, the ducts and pipes, and every machine. The
+// roof and the siding can be swapped between common materials, and hail or rain can fall on them.
 import * as THREE from "three";
 import { X0, X1, Z0, Z1, YB, Y1, Y2, Y3, YR, WINDOWS } from "./shell.js";
-import { levelOf } from "./kit.js";
+import { explode, lift, GAP } from "./kit.js";
 import { furnish } from "./furnish.js";
+import { createBuilder, FACES } from "./house-build.js";
+import { lot, wallThings, roofThings, windowUnit, DOORS, SLOPE } from "./house-yard.js";
+import { MATS, material, applySurface, leafMaterial, glassMaterial, shade, skyDome, rnd, ready } from "./house-tex.js";
+import { PARTS } from "./house-parts.js";
 
 export const ROOFS = [
   { id: "asphalt", name: "Asphalt shingles", what: "The most common roof in Canada: a fibreglass mat coated in asphalt and mineral granules, nailed in overlapping courses over an underlayment.", hail: "Hail bruises the mat and knocks granules off, and the damage shows up as leaks later. Impact-rated (Class 4) shingles resist it better.", watch: "Curling or cupped shingles, bald spots, granules collecting in the eavestroughs, tabs lifted by wind." },
@@ -23,119 +27,125 @@ export const SIDINGS = [
   { id: "metal", name: "Metal", what: "Steel or aluminum panels. They do not burn and last a long time.", hail: "Large hail dents metal siding; the dents are cosmetic unless the coating cracks.", watch: "Dents, scratched coating and fasteners." }
 ];
 
-/* ------------------------------------------------------------------ textures drawn on a canvas */
-const rnd = (() => { let s = 7; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; })();
-function tex(draw, w = 256, h = 256) {
-  const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
-}
-const noise = (g, w, h, a, col) => { for (let i = 0; i < w * h * 0.06; i++) { g.fillStyle = `rgba(${col},${rnd() * a})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); } };
-const T = {
-  asphalt: () => tex((g, w, h) => { g.fillStyle = "#3d4046"; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) for (let c = 0; c < 5; c++) { const o = r % 2 ? 26 : 0; g.fillStyle = `hsl(220,5%,${20 + rnd() * 9}%)`; g.fillRect(c * 52 + o - 52, r * 32, 50, 30); } noise(g, w, h, 0.25, "200,200,200"); g.fillStyle = "rgba(0,0,0,.5)"; for (let r = 0; r < 8; r++) g.fillRect(0, r * 32 + 29, w, 3); }),
-  metal: () => tex((g, w, h) => { g.fillStyle = "#3a4651"; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 64) { g.fillStyle = "#6f8090"; g.fillRect(x, 0, 4, h); g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(x + 4, 0, 5, h); } }),
-  tile: () => tex((g, w, h) => { g.fillStyle = "#7a3b25"; g.fillRect(0, 0, w, h); for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) { const x = c * 43 + (r % 2 ? 21 : 0), y = r * 43; const gr = g.createLinearGradient(x, 0, x + 43, 0); gr.addColorStop(0, "#9c4f31"); gr.addColorStop(0.5, "#c06a43"); gr.addColorStop(1, "#7d3a22"); g.fillStyle = gr; g.beginPath(); g.ellipse(x + 21, y + 20, 20, 22, 0, 0, Math.PI * 2); g.fill(); } }),
-  shake: () => tex((g, w, h) => { g.fillStyle = "#6b4a2f"; g.fillRect(0, 0, w, h); for (let r = 0; r < 6; r++) { let x = (r % 2) * 10; while (x < w) { const bw = 14 + rnd() * 22; g.fillStyle = `hsl(28,${30 + rnd() * 15}%,${28 + rnd() * 14}%)`; g.fillRect(x, r * 43, bw - 2, 41); x += bw; } } noise(g, w, h, 0.2, "0,0,0"); }),
-  flat: () => tex((g, w, h) => { g.fillStyle = "#4b4f55"; g.fillRect(0, 0, w, h); noise(g, w, h, 0.18, "255,255,255"); g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 3; for (let x = 0; x < w; x += 85) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } }),
-  vinyl: () => tex((g, w, h) => { g.fillStyle = "#d9d4c7"; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 21) { const gr = g.createLinearGradient(0, y, 0, y + 21); gr.addColorStop(0, "#b8b2a3"); gr.addColorStop(0.2, "#e2ddd1"); gr.addColorStop(1, "#cfc9bb"); g.fillStyle = gr; g.fillRect(0, y, w, 21); } }),
-  fibre: () => tex((g, w, h) => { g.fillStyle = "#56677a"; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 26) { g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(0, y + 23, w, 3); g.fillStyle = "rgba(255,255,255,.06)"; g.fillRect(0, y, w, 4); } for (let i = 0; i < 40; i++) { g.strokeStyle = "rgba(255,255,255,.05)"; g.beginPath(); const y = rnd() * h; g.moveTo(0, y); g.lineTo(w, y + rnd() * 4); g.stroke(); } }),
-  stucco: () => tex((g, w, h) => { g.fillStyle = "#cfc6b4"; g.fillRect(0, 0, w, h); noise(g, w, h, 0.3, "90,80,60"); noise(g, w, h, 0.25, "255,255,255"); }),
-  brick: () => tex((g, w, h) => { g.fillStyle = "#b9b2a4"; g.fillRect(0, 0, w, h); for (let r = 0; r < 12; r++) for (let c = -1; c < 5; c++) { const x = c * 64 + (r % 2 ? 32 : 0); g.fillStyle = `hsl(${10 + rnd() * 10},${40 + rnd() * 15}%,${30 + rnd() * 10}%)`; g.fillRect(x + 2, r * 21 + 2, 60, 18); } noise(g, w, h, 0.15, "0,0,0"); }),
-  wood: () => tex((g, w, h) => { g.fillStyle = "#8a5a35"; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 32) { g.fillStyle = `hsl(26,${40 + rnd() * 10}%,${30 + rnd() * 8}%)`; g.fillRect(x, 0, 30, h); g.fillStyle = "rgba(0,0,0,.4)"; g.fillRect(x + 28, 0, 6, h); } for (let i = 0; i < 70; i++) { g.strokeStyle = "rgba(0,0,0,.12)"; g.beginPath(); const x = rnd() * w; g.moveTo(x, 0); g.bezierCurveTo(x + 4, h / 3, x - 4, h / 2, x + 2, h); g.stroke(); } }),
-  metalside: () => tex((g, w, h) => { g.fillStyle = "#5e6a72"; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { const gr = g.createLinearGradient(x, 0, x + 16, 0); gr.addColorStop(0, "#4b555c"); gr.addColorStop(0.5, "#8a98a2"); gr.addColorStop(1, "#4b555c"); g.fillStyle = gr; g.fillRect(x, 0, 16, h); } }),
-  concrete: () => tex((g, w, h) => { g.fillStyle = "#a5a49e"; g.fillRect(0, 0, w, h); noise(g, w, h, 0.25, "40,40,40"); noise(g, w, h, 0.2, "220,220,220"); }),
-  floor: () => tex((g, w, h) => { g.fillStyle = "#b08c62"; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 21) { let x = rnd() * -80; while (x < w) { const bw = 60 + rnd() * 70; g.fillStyle = `hsl(32,${28 + rnd() * 7}%,${54 + rnd() * 9}%)`; g.fillRect(x, y, bw - 2, 19); x += bw; } } }),
-  grass: () => tex((g, w, h) => { g.fillStyle = "#6f8553"; g.fillRect(0, 0, w, h); noise(g, w, h, 0.35, "150,170,100"); noise(g, w, h, 0.3, "50,70,35"); }),
-  drywall: () => tex((g, w, h) => { g.fillStyle = "#efebe2"; g.fillRect(0, 0, w, h); noise(g, w, h, 0.05, "0,0,0"); })
-};
 const SIDE_TEX = { vinyl: "vinyl", fibre: "fibre", stucco: "stucco", brick: "brick", wood: "wood", metal: "metalside" };
+const SIDE_SIZE = { vinyl: 1.2, fibre: 1.26, stucco: 1.6, brick: 1.2, wood: 1.28, metal: 1.6 }, ROOF_SIZE = { asphalt: 1.6, metal: 1.8, tile: 1.7, shake: 1.5, flat: 2.4 };
+const HALF = { F: 5.08, B: 5.08, L: 4.08, R: 4.08 }, MID = Y2 - 0.07, LOW = Y1 - 0.3;
+// what each kind of line in the x-ray is when you can touch it: [material, name]
+const REAL = { supply: ["duct", "ducts"], cool: ["duct", "ducts"], ret: ["galv", "returnduct"], cold: ["pexc", "coldpipe"], hot: ["pexh", "hotpipe"], drain: ["abs", "drainpipe"], vent: ["abs", "drainpipe"], gas: ["gas", "gaspipe"], wire: ["cable", "wiring"], flue: ["galv", "flue"], pvc: ["pvc", "flue"], ground: ["copper", "wiring"] };
+// which thing a plain surface belongs to, when nothing named is there
+const PLAIN = { siding: "siding", roof: "shingles", ridge: "ridgevent", parge: "foundation", glass: "window", floor: "floor", blown: "attic", leaf: "tree", grass: null };
 
-export function createDollhouse(liftable) {
+function structure(B) {
+  // windows and doors, sorted by wall and storey, in the coordinates of that wall
+  const face = ([p, at]) => (p === "z" ? (at > 0 ? "F" : "B") : at > 0 ? "R" : "L"), flip = { F: 1, B: -1, R: -1, L: 1 };
+  const wins = WINDOWS.map((w) => ({ f: face(w), u: w[2] * flip[face(w)], y: w[3], hw: w[4], hh: w[5] })), rect = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
+  for (const f of ["F", "B", "L", "R"]) {
+    const W = HALF[f], mine = wins.filter((w) => w.f === f);
+    B.on("w" + f, f, () => {
+      for (const [lv, y0, y1] of [[1, LOW, MID], [2, MID, Y3]]) B.lift(lv, () => {
+        const holes = mine.filter((w) => w.y > y0 && w.y < y1).map((w) => rect(w.u - w.hw, w.u + w.hw, w.y - w.hh, w.y + w.hh)); if (lv === 1 && DOORS[f]) holes.push(rect(...DOORS[f]));
+        B.sheet("siding", rect(-W, W, y0, y1), 0.08, { holes }); B.sheet("plaster", rect(-W + 0.16, W - 0.16, y0, y1), -0.08, { holes, back: true });
+        // the cut ends of the wall show what it is made of
+        for (const s of [-1, 1]) for (const [k, a, b] of [["siding", 0.066, 0.08], ["osb", 0.046, 0.066], ["insul", -0.062, 0.046], ["plaster", -0.08, -0.062]]) { const e = s * (W - 0.002); B.b(k, Math.min(e, e - s * 0.02), y0, a, Math.max(e, e - s * 0.02), y1, b); }
+      });
+      B.lift(1, () => { B.b("trim", -W, LOW - 0.02, 0.07, W, LOW + 0.06, 0.1); for (const s of [-1, 1]) B.b("trim", s * (W + 0.012) - (s > 0 ? 0.11 : 0), LOW, 0.07, s * (W + 0.012) + (s > 0 ? 0 : 0.11), MID, 0.095); }); B.lift(2, () => { B.b("trim", -W, MID - 0.07, 0.07, W, MID + 0.07, 0.1); for (const s of [-1, 1]) B.b("trim", s * (W + 0.012) - (s > 0 ? 0.11 : 0), MID, 0.07, s * (W + 0.012) + (s > 0 ? 0 : 0.11), Y3 - 0.05, 0.095); });
+      // foundation, with its openings
+      B.lift(0, () => B.slab("parge", rect(-W - 0.02, W + 0.02, YB - 0.1, LOW), -0.1, 0.1, { holes: mine.filter((w) => w.y < LOW).map((w) => rect(w.u - w.hw, w.u + w.hw, w.y - w.hh, w.y + w.hh)) }));
+      mine.forEach((w) => windowUnit(B, w.u, w.y, w.hw, w.hh, w.y < LOW));
+      if (f === "L" || f === "R") B.lift(3, () => { B.sheet("siding", [[-4.08, Y3], [4.08, Y3], [0, YR - 0.02]], 0.08); B.sheet("osb", [[-4.08, Y3], [4.08, Y3], [0, YR - 0.02]], 0.03, { back: true }); B.b("trim", -0.26, 7.35, 0.08, 0.26, 7.95, 0.11, 0.006); for (let i = 0; i < 8; i++) B.b("grey", -0.2, 7.42 + i * 0.06, 0.1, 0.2, 7.445 + i * 0.06, 0.125); });
+    });
+  }
+  // plain surfaces get one dot each, where there is room for it
+  B.on("wR", "R", () => { B.mark("siding", 0.9, 4.6, 0.08, 1.1, 4.8, 0.1); B.mark("foundation", -2.1, 0.08, 0.1, -1.9, 0.24, 0.12); }); B.on("wF", "F", () => B.mark("siding", -3.3, 3.35, 0.08, -3.1, 3.55, 0.1)); B.on("wL", "L", () => B.mark("foundation", 2.9, 0.08, 0.1, 3.1, 0.24, 0.12));
+  B.on("rF", "RF", () => B.mark("shingles", -3.3, -2.9, 0.05, -3.1, -2.7, 0.07)); B.on("rB", "RB", () => B.mark("shingles", -3.4, -3.3, 0.05, -3.2, -3.1, 0.07)); B.on("in", null, () => { B.mark("floor", -1.1, Y1, 3.0, -0.95, Y1 + 0.03, 3.15); B.mark("floor", 1.9, Y1, 0.2, 2.1, Y1 + 0.03, 0.4); });
+  // the corner where the wall comes off in layers, from the siding in to the studs, and what is buried beside the wall
+  for (const f of ["F", "B"]) B.on("peel" + f, f, () => {
+    const x0 = -5.08, P = B.part;
+    for (const [lv, y0, y1] of [[1, LOW, MID], [2, MID, Y3]]) B.lift(lv, () => P("layers", () => {
+      B.b("siding", x0, y0, 0.066, -4.84, y1, 0.082); B.b("wrap", x0, y0, 0.06, -4.58, y1, 0.066); B.b("osb", x0, y0, 0.045, -4.32, y1, 0.06); B.b("plaster", x0, y0, -0.08, -3.95, y1, -0.066); B.b("wrap", x0, y0, -0.066, -3.97, y1, -0.062);
+      for (const u of [x0 + 0.02, -4.66, -4.26, -3.99]) B.b("stud", u, y0, -0.062, u + 0.038, y1, 0.045); for (const y of [y0, y1 - 0.076]) B.b("stud", x0, y, -0.062, -3.952, y + 0.038, 0.045); for (const [a, b] of [[-5.02, -4.66], [-4.62, -4.26], [-4.22, -3.99]]) B.b("insul", a, y0 + 0.04, -0.055, b, y1 - 0.08, 0.036, 0.03);
+    }, { dot: lv === 1 }));
+    B.lift(0, () => { P("foundation", () => { B.b("parge", x0 - 0.02, YB - 0.1, -0.1, -3.95, LOW, 0.1); B.b("felt", x0 - 0.02, YB - 0.1, 0.1, -4.2, -0.03, 0.106); B.b("conc", x0 - 0.15, YB - 0.32, -0.25, -3.95, YB - 0.1, 0.25); }); B.b("gravel", x0 - 0.02, YB - 0.3, 0.25, -3.95, YB + 0.1, 0.6, 0.06); B.c("blackf", -4.5, YB - 0.08, 0.42, 0.055, 1.2, { axis: "x" }); B.b("stud", x0, LOW - 0.02, -0.06, -3.95, LOW, 0.06); });
+  });
+  for (const f of ["RF", "RB"]) B.on("peel" + f, f, () => B.lift(3, () => B.part("deckwood", () => { const v = -SLOPE; B.b("roof", -5.6, v, 0.03, -4.95, 0, 0.05); B.b("felt", -5.6, v, 0.024, -4.35, 0, 0.03); B.b("ice", -5.6, v, 0.026, -3.95, v + 1.1, 0.032); B.b("ply", -5.6, v, 0.0, -3.45, 0, 0.024); B.b("trim", -5.6, v - 0.02, -0.16, -3.45, v, 0.02); })));
+
+  // floors: boards over a panel over joists, with a hole for the stairs
+  const flat = (g) => { g.rotateX(-Math.PI / 2); };
+  B.on("in", null, () => {
+    for (const [y, a, b] of [[Y1, 0.45, 2.9], [Y2, 1.12, 3.5]]) { const o = [[-4.92, -3.92], [4.92, -3.92], [4.92, 3.92], [-4.92, 3.92]], h = [[[-0.55, -b], [0.55, -b], [0.55, -a], [-0.55, -a]]]; const up = (d) => (g) => { flat(g); g.translate(0, y - d, 0); }; B.slab("floor", o, 0, 0.02, { holes: h, to: up(0.02), lv: y }); B.slab("osb", o, 0, 0.022, { holes: h, to: up(0.042), lv: y }); }
+    B.part("joists", () => { for (const y of [Y1, Y2]) { for (let x = -4.88; x < 4.95; x += 0.4) { if (x > -0.6 && x < 0.6) { B.b("stud", x, y - 0.3, -3.92, x + 0.04, y - 0.042, y === Y1 ? 0.42 : 1.1, 0, y); continue; } B.b("stud", x, y - 0.3, -3.92, x + 0.04, y - 0.042, 3.92, 0, y); } for (const z of [-3.94, 3.9]) B.b("stud", -4.92, y - 0.3, z, 4.92, y - 0.042, z + 0.04, 0, y); } }, { dot: false });
+    B.b("conc", -4.95, YB - 0.1, -3.95, 4.95, YB, 3.95); B.b("plaster", -4.95, Y3 - 0.06, -3.95, 4.95, Y3 - 0.03, 3.95, 0, Y2 + 1);
+    for (const [x0, z0, x1, z1] of [[-4.9, 0, -0.66, 3.9], [1.1, 0, 4.9, 3.9], [-4.9, -3.9, 0.94, -0.26]]) B.b("carpet", x0, Y2, z0, x1, Y2 + 0.006, z1);
+  });
+  B.on("attic", null, () => B.lift(3, () => {
+    B.part("attic", () => { const g = new THREE.BoxGeometry(9.8, 0.26, 7.8, 60, 1, 46), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setY(i, 0.13 + 0.035 * Math.sin(p.getX(i) * 5.1 + 1.7 * Math.sin(p.getZ(i) * 3.3)) * Math.cos(p.getZ(i) * 4.3)); g.computeVertexNormals(); g.translate(0, Y3 + 0.13, 0); B.push("blown", g); });
+    B.part("truss", () => { const bar = (x, z0, y0, z1, y1, h = 0.088) => { const l = Math.hypot(z1 - z0, y1 - y0), g = new THREE.BoxGeometry(0.038, h, l); g.rotateX(-Math.atan2(y1 - y0, z1 - z0)); g.translate(x, (y0 + y1) / 2, (z0 + z1) / 2); B.push("stud", g, { dims: [0.038, h, l] }); };
+      for (let i = 0; i < 17; i++) { const x = -4.9 + i * 0.6125, top = (z) => YR - 0.07 - 0.6 * Math.abs(z); bar(x, -3.95, Y3 + 0.03, 3.95, Y3 + 0.03); for (const s of [1, -1]) { bar(x, 0, top(0), s * 4.55, top(4.55)); bar(x, s * 1.35, Y3 + 0.06, s * 2.2, top(2.2), 0.07); bar(x, s * 1.35, Y3 + 0.06, 0, top(0), 0.07); for (const [z, y] of [[1.35, Y3 + 0.06], [2.2, top(2.2)]]) B.b("galv", x - 0.022, y - 0.05, s * z - 0.08, x + 0.022, y + 0.05, s * z + 0.08); } } }, { dot: true });
+  }));
+}
+
+export function createDollhouse(liftable, coarse) {
   const group = new THREE.Group(); group.visible = false;
-  const cache = {}, get = (k) => cache[k] || (cache[k] = T[k]());
-  const mat = (k, rep, o = {}) => { const t = get(k).clone(); t.needsUpdate = true; t.repeat.set(rep[0], rep[1]); return liftable(new THREE.MeshStandardMaterial({ map: t, roughness: o.rough == null ? 0.85 : o.rough, metalness: o.metal || 0, transparent: true, opacity: 1, side: o.side || THREE.FrontSide })); };
-  const lv = (geo, y, z = 0) => { const n = geo.attributes.position.count, a = new Float32Array(n).fill(levelOf(y, z)); geo.setAttribute("aLv", new THREE.BufferAttribute(a, 1)); return geo; };
-  const mesh = (geo, m, pos, y) => { const o = new THREE.Mesh(lv(geo, y == null ? pos[1] : y, pos[2]), m); o.position.set(pos[0], pos[1], pos[2]); group.add(o); return o; };
-  const cut = []; // parts that fade when they face the camera: { mesh, n: outward normal, c: centre }
+  let G = null, B = null, parts = [], dome = null; const all = [], tmp = new THREE.Vector3(), eye = new THREE.Vector3(), ray = new THREE.Raycaster();
+  // sides that can be taken away: what goes with each, its outward direction, and how far it has faded
+  const SIDES = ["F", "B", "L", "R", "RF", "RB"].map((id) => ({ id, n: FACES[id].n, roof: !!FACES[id].roof, k: 1, away: false, sets: [], mats: [] })), side = (id) => SIDES.find((s) => s.id === id);
+  let on = false, cutaway = true, glass = false, home = true, dirty = true, ghost = null, ghostOn = false, runs = null, kind = { roof: "asphalt", siding: "vinyl" };
+  const OWN = { wF: "F", gF: "F", wB: "B", gB: "B", wL: "L", gL: "L", wR: "R", gR: "R", rF: "RF", rB: "RB", chim: "RB" };
 
-  // ground around the footprint, leaving the basement open
-  const gm = mat("grass", [3, 3]);
-  [[-8, 0, 1, 6, 21], [8, 0, 1, 6, 21], [0, 0, -6.75, 10, 5.5], [0, 0, 7.75, 10, 7.5]].forEach(([x, y, z, w, d]) => { const m = mesh(new THREE.PlaneGeometry(w, d), gm, [x, -0.01, z]); m.rotation.x = -Math.PI / 2; });
-  // foundation, floors, the attic floor
-  const fm = mat("concrete", [3, 1]);
-  [[0, Z1 + 0.1, 10.2, 0.2, [0, 0, 1]], [0, Z0 - 0.1, 10.2, 0.2, [0, 0, -1]]].forEach(([x, z, w, d, n]) => cut.push({ mesh: mesh(new THREE.BoxGeometry(w, Y1 - YB + 0.3, d), fm, [x, (YB + Y1) / 2 - 0.3, z], YB), n: new THREE.Vector3(...n), c: new THREE.Vector3(x, 0, z) }));
-  [[X1 + 0.1, [1, 0, 0]], [X0 - 0.1, [-1, 0, 0]]].forEach(([x, n]) => cut.push({ mesh: mesh(new THREE.BoxGeometry(0.2, Y1 - YB + 0.3, 8), fm, [x, (YB + Y1) / 2 - 0.3, 0], YB), n: new THREE.Vector3(...n), c: new THREE.Vector3(x, 0, 0) }));
-  mesh(new THREE.BoxGeometry(10, 0.1, 8), mat("concrete", [4, 3]), [0, YB - 0.05, 0]);
-  [Y1, Y2].forEach((y) => mesh(new THREE.BoxGeometry(10, 0.12, 8), mat("floor", [4, 3]), [0, y - 0.07, 0]));
-  mesh(new THREE.BoxGeometry(10, 0.06, 8), liftable(new THREE.MeshStandardMaterial({ color: 0xd9c38a, roughness: 1 })), [0, Y3 - 0.03, 0]);
-
-  // walls: siding outside, drywall inside (box faces: +x, -x, +y, -y, +z, -z)
-  const dw = mat("drywall", [1, 1]), walls = [];
-  const wallSpec = [[0, Z1, 10.2, 0.16, [0, 0, 1], 4], [0, Z0, 10.2, 0.16, [0, 0, -1], 5], [X1, 0, 0.16, 8, [1, 0, 0], 0], [X0, 0, 0.16, 8, [-1, 0, 0], 1]];
-  const sideMats = [];
-  wallSpec.forEach(([x, z, w, d, n, face]) => {
-    const h = Y3 - Y1 + 0.3, sm = mat("vinyl", [Math.max(w, d) / 2.2, h / 2.2]); sideMats.push(sm);
-    const ms = [dw, dw, dw, dw, dw, dw]; ms[face] = sm;
-    const m = new THREE.Mesh(lv(new THREE.BoxGeometry(w, h, d), Y1 + 1), ms); m.position.set(x, Y1 - 0.3 + h / 2, z); group.add(m);
-    walls.push(m); cut.push({ mesh: m, n: new THREE.Vector3(...n), c: new THREE.Vector3(x, Y2, z) });
-  });
-  // gables (the ridge runs along x, so the gable ends are the side walls)
-  [[X1 + 0.08, 1], [X0 - 0.08, -1]].forEach(([x, s]) => {
-    const g = new THREE.BufferGeometry(), p = [x, Y3, Z0, x, Y3, Z1, x, YR, 0], uv = [0, 0, 8 / 2.2, 0, 4 / 2.2, (YR - Y3) / 2.2];
-    g.setAttribute("position", new THREE.Float32BufferAttribute(s > 0 ? p : [p[3], p[4], p[5], p[0], p[1], p[2], p[6], p[7], p[8]], 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(s > 0 ? uv : [uv[2], uv[3], uv[0], uv[1], uv[4], uv[5]], 2)); g.computeVertexNormals();
-    const sm = mat("vinyl", [1, 1], { side: THREE.DoubleSide }); sm.map.repeat.set(1, 1); sideMats.push(sm);
-    const m = new THREE.Mesh(lv(g, 7, 0), sm); group.add(m); cut.push({ mesh: m, n: new THREE.Vector3(s, 0, 0), c: new THREE.Vector3(x, 7.4, 0) });
-  });
-  // windows: glass and a frame, just proud of the siding
-  const glass = liftable(new THREE.MeshStandardMaterial({ color: 0x9dbccb, roughness: 0.05, metalness: 0.75, emissive: 0x0d1a22, transparent: true, opacity: 0.92 }));
-  const frame = liftable(new THREE.MeshStandardMaterial({ color: 0xeeeeea, roughness: 0.6, transparent: true }));
-  WINDOWS.forEach(([plane, at, u, y, hw, hh]) => {
-    const out = Math.sign(at) * 0.1, pos = plane === "z" ? [u, y, at + out] : [at + out, y, u], rot = plane === "z" ? 0 : Math.PI / 2;
-    const f = mesh(new THREE.PlaneGeometry(hw * 2 + 0.16, hh * 2 + 0.16), frame, pos); f.rotation.y = rot + (at < 0 ? Math.PI : 0);
-    const g2 = mesh(new THREE.PlaneGeometry(hw * 2, hh * 2), glass, [pos[0] + (plane === "x" ? Math.sign(at) * 0.01 : 0), y, pos[2] + (plane === "z" ? Math.sign(at) * 0.01 : 0)]); g2.rotation.y = f.rotation.y;
-    const wall = cut.find((c) => (plane === "z" ? Math.sign(c.n.z) === Math.sign(at) : Math.sign(c.n.x) === Math.sign(at)) && Math.abs(plane === "z" ? c.n.z : c.n.x) > 0.5 && c.mesh.geometry.type === "BoxGeometry" && c.c.y > 0);
-    if (wall) (wall.extra || (wall.extra = [])).push(f, g2);
-  });
-  // roof: two slopes with an overhang
-  const roofs = [], OV = 0.6, SL = Math.atan(0.6), run = Math.abs(Z1) + OV, len = run / Math.cos(SL);
-  [1, -1].forEach((s) => {
-    const rm = mat("asphalt", [11 / 2, len / 2], { side: THREE.DoubleSide });
-    const m = new THREE.Mesh(lv(new THREE.BoxGeometry(11.2, 0.08, len), 8, 0), rm);
-    m.position.set(0, YR - 0.6 * run / 2 + 0.06, s * run / 2); m.rotation.x = s * SL; group.add(m);
-    roofs.push(m); cut.push({ mesh: m, n: new THREE.Vector3(0, Math.cos(SL), s * Math.sin(SL)), c: new THREE.Vector3(0, 8, s * 2), roof: true });
-  });
-
-  const stuff = furnish(liftable, group);
-  group.traverse((o) => { if (o.isMesh) o.receiveShadow = true; });
-  cut.forEach((c) => { c.mesh.castShadow = true; });
+  // built the first time it is asked for
+  function ensure() {
+    if (G) return; ready.fn = () => { dirty = true; }; B = createBuilder(group); const mine = {};
+    const make = (k) => (k === "leaf" ? leafMaterial() : k === "glass" ? glassMaterial() : material(k));
+    B.mat = (k) => { const q = k + "@" + (B.owner || ""); if (!mine[q]) { mine[q] = make(k); mine[q].userData.k = k; if (B.owner) side(B.owner).mats.push(mine[q]); all.push(mine[q]); } return mine[q]; };
+    structure(B); B.on("in", null, () => furnish(B)); lot(B); wallThings(B); roofThings(B);
+    G = {}; for (const name of Object.keys(B.sets)) { B.owner = OWN[name] || null; const keep = { ...B.sets }; for (const k of Object.keys(B.sets)) if (k !== name) delete B.sets[k]; Object.assign(G, B.finish((n, k) => k !== "glass" && k !== "curtain" && !(n === "far" && k !== "leaf" && !/^n/.test(k)))); Object.assign(B.sets, keep); delete B.sets[name]; }
+    B.owner = null; for (const [n, s] of Object.entries(OWN)) if (G[n]) side(s).sets.push(G[n]);
+    parts = B.parts.filter((p) => PARTS[p.id]).map((p, i) => { const c = p.box.getCenter(new THREE.Vector3()); return { ...p, i, at: [c.x, c.y, c.z], size: p.box.getSize(tmp).x * tmp.y * tmp.z, own: OWN[p.set] || null }; });
+    dome = skyDome(false); group.add(dome); dome.userData.sky = true; if (runs) pipes(runs); if (kind.roof !== "asphalt") setRoof(kind.roof); if (kind.siding !== "vinyl") setSiding(kind.siding); show(true);
+  }
+  // the lines of the x-ray as real ducts, pipes and cables, up to where they leave the ground beside the house
+  function pipes(list) {
+    runs = list; if (!G) return; if (G.pipes) { G.pipes.traverse((o) => o.geometry && o.geometry.dispose()); group.remove(G.pipes); }
+    const b2 = createBuilder(group); b2.mat = B.mat; const lim = (p) => Math.abs(p[0]) < 5.75 && Math.abs(p[2]) < 4.75 && p[1] > -2.75, seen = {};
+    b2.on("pipes", null, () => list.forEach((r) => {
+      const real = REAL[r.k]; if (!real) return; const cut = []; let cur = [];
+      r.pts.forEach((p, i) => { if (lim(p)) { const q = r.pts[i - 1]; if (q && !lim(q) && !cur.length) cur.push(edge(p, q)); cur.push(p); } else if (cur.length) { cur.push(edge(cur[cur.length - 1], p)); cut.push(cur); cur = []; } }); if (cur.length) cut.push(cur);
+      cut.forEach((pts) => { if (pts.length < 2) return; b2.part(real[1], () => { if (r.w) ductRun(b2, real[0], pts, r.w, r.h); else b2.tube(real[0], pts, r.k === "wire" ? 0.011 : r.r * (r.k === "drain" || r.k === "vent" ? 1 : r.k === "gas" ? 0.55 : 0.62), { seg: r.k === "wire" ? 5 : 10 }); }, { dot: !seen[real[1]] }); seen[real[1]] = true; });
+    }));
+    Object.assign(G, b2.finish(() => true)); if (G.pipes) parts = parts.filter((p) => p.set !== "pipes").concat(b2.parts.map((p, i) => { const c = p.box.getCenter(new THREE.Vector3()); return { ...p, i: 1000 + i, at: [c.x, c.y, c.z], size: p.box.getSize(tmp).x * tmp.y * tmp.z, own: null }; })); show(true);
+  }
+  const edge = (a, b) => { let t = 1; if (b[1] < -2.75) t = Math.min(t, (-2.75 - a[1]) / (b[1] - a[1])); for (const [i, m] of [[0, 5.75], [2, 4.75]]) if (Math.abs(b[i]) > m) t = Math.min(t, (Math.sign(b[i]) * m - a[i]) / (b[i] - a[i])); return a.map((v, i) => v + (b[i] - v) * Math.max(0, t)); };
+  function ductRun(b2, k, pts, w, h) {
+    for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], c = pts[i], d = a.map((v, j) => Math.abs(c[j] - v)), ax = d.indexOf(Math.max(...d)), lo = a.map((v, j) => Math.min(v, c[j])), hi = a.map((v, j) => Math.max(v, c[j])); if (d[ax] < 0.02) continue; if (d.filter((v) => v > 0.05).length > 1) { b2.tube(k, [a, c], Math.min(w, h) / 2, { seg: 14 }); continue; }
+      const e = [w / 2, h / 2, w / 2]; if (ax === 1) e[2] = h / 2; e[ax] = ax === 1 ? 0 : (ax === 0 ? 0 : 0); const q = 0.48, s = [0, 1, 2].map((j) => (j === ax ? 0 : e[j] * 2 * q)); b2.b(k, lo[0] - s[0], lo[1] - s[1], lo[2] - s[2], hi[0] + s[0], hi[1] + s[1], hi[2] + s[2], 0.004); // a seam every metre or so
+      const n = Math.floor(d[ax] / 1.1); for (let m = 1; m <= n; m++) { const t = lo[ax] + d[ax] * m / (n + 1), x0 = lo.map((v, j) => (j === ax ? t - 0.014 : v - s[j] - 0.01)), x1 = hi.map((v, j) => (j === ax ? t + 0.014 : v + s[j] + 0.01)); b2.b("steel", ...x0, ...x1); } }
+  }
 
   /* ---------------- weather on the house */
-  const N = 420, wpos = new Float32Array(N * 3), wvel = new Float32Array(N);
+  const N = coarse ? 700 : 1500, wpos = new Float32Array(N * 3), wvel = new Float32Array(N);
   const wgeo = new THREE.BufferGeometry(); wgeo.setAttribute("position", new THREE.BufferAttribute(wpos, 3));
-  const wmat = new THREE.PointsMaterial({ color: 0xeaf2fa, size: 0.16, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false });
+  const wmat = new THREE.PointsMaterial({ color: 0xeaf2fa, size: 0.1, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false });
   const weather = new THREE.Points(wgeo, wmat); weather.visible = false; weather.frustumCulled = false; group.add(weather);
   let wkind = null;
   const roofAt = (x, z) => (Math.abs(x) <= 5.6 && Math.abs(z) <= 4.6 ? YR - 0.6 * Math.abs(z) + 0.12 : 0);
-  const spawn = (i, top) => { wpos[i * 3] = (rnd() - 0.5) * 16; wpos[i * 3 + 1] = top ? 10 + rnd() * 8 : rnd() * 18; wpos[i * 3 + 2] = (rnd() - 0.5) * 14; wvel[i] = 0; };
+  const spawn = (i, top) => { wpos[i * 3] = (rnd() - 0.5) * 22; wpos[i * 3 + 1] = top ? 10 + rnd() * 8 : rnd() * 18; wpos[i * 3 + 2] = (rnd() - 0.5) * 22; wvel[i] = 0; };
   for (let i = 0; i < N; i++) spawn(i, false);
 
-  let on = false, cutaway = true, solid = 1;
-  // "Both": the walls, floors and ceiling turn to glass so the pipes and wires show through them
-  const fixed = new Set(); group.traverse((o) => { if (o.isMesh && o.material !== gm && !cut.some((c) => c.mesh === o)) fixed.add(o.material); });
-  function setGlass(v) { solid = v ? 0.34 : 1; fixed.forEach((m) => { if (m.userData.full == null) m.userData.full = m.opacity; m.transparent = true; m.opacity = m.userData.full * solid; m.depthWrite = !v; }); }
-  const tmp = new THREE.Vector3(); let dirty = true;
+  // which sets are drawn just now
+  const open = () => cutaway || glass;
+  function show(force) {
+    if (!G) return; const o = open(), any = SIDES.some((s) => s.away);
+    for (const n of ["far", "gar"]) if (G[n]) G[n].visible = !o; if (dome) dome.visible = !o; if (G.base) G.base.visible = o && !glass;
+    if (G.attic) G.attic.visible = o; if (G.mech) G.mech.visible = home && !glass; if (G.pipes) G.pipes.visible = home && !glass && o;
+    for (const f of ["F", "B", "RF", "RB"]) if (G["peel" + f]) G["peel" + f].visible = cutaway && !glass && side(f).away;
+    SIDES.forEach((s) => s.sets.forEach((g) => { const yard = g === G["g" + s.id]; g.visible = s.k > 0.01 && !(yard && glass); })); if (force) dirty = true; return any;
+  }
+  function paintMats() { all.forEach((m) => { if (m.userData.k === "glass") { m.opacity = glass ? 0.12 : 0.5; return; } const s = SIDES.find((q) => q.mats.includes(m)), k = (s ? s.k : 1) * (glass ? 0.2 : 1), t = k < 0.995; if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true; } m.opacity = k; m.depthWrite = !glass && k > 0.5; }); }
   function update(camera, target, dt) {
-    if (!on) return;
-    // walls and slopes facing the camera fade out, the rest fade back in
-    tmp.subVectors(camera.position, target).normalize();
-    cut.forEach((c) => {
-      const facing = cutaway && tmp.dot(c.n) > (c.roof ? 0.55 : 0.28);
-      const ms = Array.isArray(c.mesh.material) ? c.mesh.material : [c.mesh.material];
-      ms.forEach((m) => { const goal = facing ? 0.06 : solid; m.opacity += (goal - m.opacity) * Math.min(1, dt * 7); m.depthWrite = m.opacity > 0.6; });
-      if (facing !== !!c.away) { c.away = facing; c.mesh.castShadow = !facing; dirty = true; }
-      if (c.extra) c.extra.forEach((e) => { e.visible = !facing; });
-    });
-    // the furniture is only drawn when there is a way to see it, and the porch goes with the front wall
-    const open = cut.some((c) => c.away) || solid < 1; stuff.indoor.forEach((m) => { m.visible = open; }); const front = cut.find((c) => c.n.z === 1 && c.c.y > 0); stuff.outdoor.forEach((m) => { m.visible = !(front && front.away); });
+    if (!on || !G) return;
+    tmp.subVectors(camera.position, target).normalize(); eye.copy(camera.position); let moved = false;
+    SIDES.forEach((s) => { const away = cutaway && tmp.dot(s.n) > (s.roof ? 0.45 : 0.28), goal = away ? 0 : 1; if (away !== s.away) { s.away = away; moved = true; } if (s.k !== goal) { s.k = Math.abs(goal - s.k) < 0.03 ? goal : s.k + (goal - s.k) * Math.min(1, dt * 9); moved = true; } });
+    if (moved) { show(true); paintMats(); }
     if (wkind) {
       const hail = wkind === "hail", fall = hail ? 11 : 22;
       for (let i = 0; i < N; i++) {
@@ -147,14 +157,60 @@ export function createDollhouse(liftable) {
       wgeo.attributes.position.needsUpdate = true;
     }
   }
-  function setRoof(id) { const k = id === "asphalt" || T[id] ? id : "asphalt"; roofs.forEach((m) => { const t = get(k).clone(); t.needsUpdate = true; t.repeat.copy(m.material.map.repeat); m.material.map = t; m.material.metalness = k === "metal" ? 0.55 : 0; m.material.roughness = k === "metal" ? 0.4 : 0.85; m.material.needsUpdate = true; }); }
-  function setSiding(id) { const k = SIDE_TEX[id] || "vinyl"; sideMats.forEach((m) => { const t = get(k).clone(); t.needsUpdate = true; t.repeat.copy(m.map.repeat); m.map = t; m.metalness = k === "metalside" ? 0.45 : 0; m.roughness = k === "metalside" ? 0.45 : k === "brick" || k === "stucco" ? 0.95 : 0.8; m.needsUpdate = true; }); }
-  function setWeather(kind) { wkind = kind || null; weather.visible = !!wkind; wmat.size = kind === "rain" ? 0.06 : 0.16; wmat.color.set(kind === "rain" ? 0x9fd0ff : 0xeaf2fa); }
-  return {
-    group, update, setGlass, setRoof, setSiding, setWeather,
-    setOn(v) { on = !!v; group.visible = on; },
-    setCutaway(v) { cutaway = !!v; },
-    get on() { return on; }, get dirty() { const d = dirty; dirty = false; return d; },
-    light(env) { group.traverse((o) => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { m.envMap = env; m.envMapIntensity = m.metalness > 0.5 ? 1 : 0.5; m.needsUpdate = true; }); }); }
+  const swap = (name, s, size, relief, rough, metal) => all.filter((m) => m.userData.k === name).forEach((m) => { applySurface(m, s, size, relief); m.roughness = rough; m.metalness = metal; });
+  function setRoof(id) { const k = ROOF_SIZE[id] ? id : "asphalt"; kind.roof = k; if (G) { swap("roof", k, ROOF_SIZE[k], k === "metal" ? 1 : 1.3, k === "metal" ? 0.4 : k === "tile" ? 0.7 : 0.94, k === "metal" ? 0.6 : 0); all.filter((m) => m.userData.k === "ridge").forEach((m) => m.color.setHex({ asphalt: 0x9a9b9f, metal: 0x5a6873, tile: 0xb0603e, shake: 0x9b7a58, flat: 0x8f9296 }[k])); dirty = true; } }
+  function setSiding(id) { const k = SIDE_TEX[id] ? id : "vinyl"; kind.siding = k; if (G) { swap("siding", SIDE_TEX[k], SIDE_SIZE[k], k === "stucco" ? 1.4 : 1, { vinyl: 0.58, fibre: 0.75, stucco: 0.96, brick: 0.94, wood: 0.7, metal: 0.42 }[k], k === "metal" ? 0.5 : 0); dirty = true; } }
+  function setWeather(w) { wkind = w || null; weather.visible = !!wkind; wmat.size = w === "rain" ? 0.05 : 0.1; wmat.color.set(w === "rain" ? 0x9fd0ff : 0xeaf2fa); }
+
+  /* ---------------- pointing at things */
+  const inv = new THREE.Vector3();
+  // ok(point): is this spot drawn at all, with one storey picked or a slice taken off? With the floors pulled apart each
+  // storey is tried in turn, with the ray lowered by as much as that storey has risen
+  function hit(r, ok) {
+    if (!on || !G || glass) return null; const list = []; let h = null; const up = explode.value > 0.001 ? [0, 1, 2, 3, 4] : [0];
+    for (const [n, g] of Object.entries(G)) if (g.visible && n !== "far" && !(OWN[n] && side(OWN[n]).k < 0.5)) list.push(...g.children);
+    for (const lv of up) {
+      ray.set(tmp.copy(r.origin).setY(r.origin.y - lv * GAP * explode.value), r.direction); ray.near = 0; ray.far = 90;
+      const c = ray.intersectObjects(list, false).find((q) => (up.length === 1 || Math.abs(q.object.geometry.attributes.aLv.getX(q.face.a) - lv) < 0.5) && (!ok || ok(q.point))); if (c && (!h || c.distance < h.distance)) h = c;
+    }
+    if (!h) return null; const p = h.point; let best = null; const set = Object.keys(G).find((n) => G[n] === h.object.parent);
+    parts.forEach((q) => { if (q.set !== set && !(set === "in" && q.set === "mech") && !(set === "chim")) return; if (q.box.distanceToPoint(p) < 0.03 && (!best || q.size < best.size)) best = q; });
+    if (!best) { const id = PLAIN[h.object.userData.k]; if (!id || (id === "siding" && set === "gar")) return null; best = { id, at: p.toArray(), box: new THREE.Box3(p.clone().subScalar(0.1), p.clone().addScalar(0.1)), plain: true }; }
+    return { part: best, point: p.toArray(), d: h.distance };
+  }
+  // can this spot be seen from where the camera is? Tested against the walls, slopes, floors and ground still standing
+  function clear(p, from, aim) {
+    if (from && G) { // would it be seen from there? Work out which walls would be open
+      const was = SIDES.map((s) => s.away), e = eye.clone(), v = {}; tmp.subVectors(from, aim).normalize(); SIDES.forEach((s) => { s.away = cutaway && tmp.dot(s.n) > (s.roof ? 0.45 : 0.28); }); eye.copy(from); const g = p.own ? null : G[p.set]; if (g) { v.was = g.visible; if (/^peel/.test(p.set)) g.visible = side(p.set.slice(4)).away; } const ok = clear(p); SIDES.forEach((s, i) => { s.away = was[i]; }); eye.copy(e); if (g) g.visible = v.was; return ok;
+    }
+    if (!on || !G || glass || explode.value > 0.02) return false; if (!G[p.set] || !G[p.set].visible) return false; if (p.own && side(p.own).away) return false;
+    const a = p.at, d = tmp.set(a[0] - eye.x, a[1] - eye.y, a[2] - eye.z); if (p.side && FACES[p.side] && d.dot(FACES[p.side].n) > -0.12 * d.length()) return false;
+    const cross = (n, k, test) => { const q = d.dot(n); if (Math.abs(q) < 1e-5) return false; const t = (k - eye.dot(n)) / q; if (t <= 0.001 || t >= 0.985) return false; inv.copy(eye).addScaledVector(d, t); return test(inv); }, m = 0.0;
+    for (const s of SIDES) { if (s.away || s.id === p.own) continue; if (s.roof) { if (cross(s.n, YR * s.n.y, (q) => Math.abs(q.x) < 5.6 && (s.id === "RF" ? q.z > m && q.z < 4.62 : q.z < -m && q.z > -4.62))) return false; } else if (cross(s.n, Math.abs(s.n.x) * 5 + Math.abs(s.n.z) * 4, (q) => q.y > -3 && q.y < (s.n.x ? YR - 0.6 * Math.abs(q.z) : 6.4) && Math.abs(s.n.x ? q.z : q.x) < (s.n.x ? 4 : 5))) return false; }
+    const up = UP; for (const y of [Y1 - 0.15, Y2 - 0.15, Y3]) if (Math.abs(a[1] - y) > 0.3 && cross(up, y, (q) => Math.abs(q.x) < 5 && Math.abs(q.z) < 4)) return false;
+    return true;
+  }
+  const UP = new THREE.Vector3(0, 1, 0);
+
+  /* ---------------- the x-ray of everything: the same shapes, lit only along their edges */
+  function setGhost(v) {
+    ghostOn = !!v; if (ghostOn) ensure(); if (!G) return;
+    if (ghostOn && !ghost) {
+      const m = liftable(new THREE.MeshBasicMaterial({ color: 0x6f9bc4, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })), was = m.onBeforeCompile;
+      m.onBeforeCompile = (sh, r) => { was(sh, r); sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vF;").replace("#include <project_vertex>", "#include <project_vertex>\nvec3 gn = normalize(normalMatrix * normal), gv = normalize(-mvPosition.xyz); vF = pow(1.0 - abs(dot(gn, gv)), 2.2);"); sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vF;").replace("#include <opaque_fragment>", "#include <opaque_fragment>\ngl_FragColor = vec4(diffuseColor.rgb * (0.016 + vF * 0.11), 1.0);"); }; m.customProgramCacheKey = () => "hause-ghost";
+      ghost = new THREE.Group(); for (const n of ["in", "mech", "attic", "wF", "wB", "wL", "wR", "chim"]) if (G[n]) G[n].children.forEach((o) => { if (/siding|plaster|floor|osb|parge|conc|carpet|blown|curtain|leaf|rug/.test(o.userData.k)) return; const q = new THREE.Mesh(o.geometry, m); q.renderOrder = -1; ghost.add(q); }); ghost.visible = false;
+    }
+    if (ghost) ghost.visible = ghostOn;
+  }
+  const api = {
+    group, update, setRoof, setSiding, setWeather, hit, clear, ensure, setGhost,
+    setGlass(v) { if (glass === !!v) return; glass = !!v; if (G) { show(true); paintMats(); } },
+    setOn(v) { on = !!v; if (on) ensure(); group.visible = on; if (on) { show(true); paintMats(); } },
+    setCutaway(v) { cutaway = !!v; if (G) show(true); dirty = true; },
+    setHome(v) { home = !!v; if (G) show(true); }, setRuns: pipes,
+    get ghost() { return ghost; }, get parts() { return parts; }, get closed() { return on && !open(); }, get weather() { return wkind; }, get moving() { return ready.left > 0 || SIDES.some((s) => s.k > 0 && s.k < 1); },
+    get on() { return on; }, get dirty() { const d = dirty; dirty = false; return d; }, settle() { dirty = true; }, lift,
+    light(env) { all.forEach((m) => { if (m.userData.k === "glass" || m.metalness > 0.5) { m.envMap = env; m.envMapIntensity = m.userData.k === "glass" ? 1.15 : 0.9; m.needsUpdate = true; } }); }, shade
   };
+  return api;
 }

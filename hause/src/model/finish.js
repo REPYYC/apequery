@@ -25,7 +25,7 @@ export function mountFinish({ engine, studio, reduce }) {
   }
   function to(i, frame = true) {
     halt();
-    if (mode === "house") { t = i / 3; studio.setLook(["doll", "doll", "both", "xray"][i], i !== 0); paint(); return; }
+    if (mode === "house") { t = i / 3; const was = studio.lookStop(); studio.setLook(["doll", "doll", "both", "xray"][i], i !== 0); paint(); if (home && frame && (was === 0) !== (i === 0)) engine.home(); return; }
     chosen = i / 3; if (frame) engine.lookFinished(i < 3); run(i / 3, 1500);
   }
   box.addEventListener("click", (e) => { const b = e.target.closest("[data-fin]"); if (b) { if (mode === "house") picked = +b.dataset.fin; to(+b.dataset.fin); } });
@@ -43,7 +43,7 @@ export function mountFinish({ engine, studio, reduce }) {
     if (chosen == null && !reduce && machine) wait = setTimeout(() => { if (!touched) engine.lookFinished(false); run(1, 2300); }, was === "room" ? 500 : 1000);
   });
   // choosing a part or moving on ends the opening; what is picked out always shows through the finishes
-  engine.onReach(() => { if (mode === "house") { if (home && picked == null && studio.lookStop() === 1) studio.setLook("both", true); return; } if (chosen == null && t < 1) { halt(); set(1); } });
+  engine.onReach(() => { if (mode === "house") { if (home && studio.lookStop() <= 1) studio.setLook("both", true); return; } if (chosen == null && t < 1) { halt(); set(1); } });
   document.addEventListener("hause:look", () => { if (mode === "house") { t = studio.lookStop() / 3; paint(); } });
   engine.announce();
   return { to, get t() { return t; }, get mode() { return mode; }, get closed() { return mode === "room" && t < 0.98; } };

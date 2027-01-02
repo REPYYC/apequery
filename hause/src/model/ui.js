@@ -1,4 +1,5 @@
 import { mountCheck } from "./check.js";
+import { houseList } from "./house-ui.js";
 import { mountSim } from "./sim.js";
 import { mountMachine } from "./machine.js";
 // The page around the 3D view: the lists of systems and guides, the type switcher, the "how it works" steps, the
@@ -203,6 +204,7 @@ export function mountUI({ systems, layers, levels, guides, groups = [], calendar
       <h2 class="mdl-title"><span class="mdl-ico is-g-${esc((s.group || "overview").toLowerCase())}">${icon(s.icon)}</span>${esc(s.name)}</h2>
       <p class="mdl-meta">${many ? `<span><b>${s.variants.length}</b> types</span>` : ""}<span><b>${v.steps.length}</b> steps</span></p>
       ${v.sim ? "" : `<p class="mdl-sum">${esc(s.summary)}</p>`}
+      ${v.home ? houseList() : ""}
       ${check.html(s)}
       ${many ? `<h3 class="mdl-h">${esc(s.pick || "Type")}</h3>
       <div class="mdl-variants" role="group" aria-label="${esc(s.pick || "Type")}">${s.variants.map((x, i) => `<button type="button" class="mdl-var" data-i="${i}" aria-pressed="${i === state.variant}">${esc(x.name)}</button>`).join("")}</div>` : ""}

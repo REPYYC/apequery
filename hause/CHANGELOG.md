@@ -2,6 +2,16 @@
 
 Newest first. The public site last went live on 11 December 2026 from commit `4b4d022`. Everything below is newer than that and goes live with the next deploy.
 
+
+## 2 January 2027: the whole house, drawn for real
+
+- Finished: the house now stands on a real street in afternoon light, with a yard, driveway, neighbours, trees and sky. Siding, shingles, brick, windows, porch, gutters, meters, vents and the air conditioner are all modelled.
+- When the picture stops moving, the light settles: soft shadows, dark corners and smooth edges build up over a second or two.
+- Front off: cut edges show what a wall and a roof are made of, layer by layer. Joists, roof trusses, attic insulation, steel beam, ducts, pipes and wires are solid. The furnace, water heater, panel, sump pump, softener, fresh air unit and radon fan sit in the basement.
+- X-ray: furniture, machines and framing now show as faint outlines, so the view has depth.
+- 96 things have a name. Tap one, or its dot, to read what it does and what to look for, then open its lesson. A list by area moves the camera to each one and keeps count of what you have found.
+- Roof and siding choices work on the new house. Tapping also works with the floors apart, one storey showing, or a slice taken off.
+
 ## 24 December 2026: check your own house
 
 - **New: the furnace.** 28 parts. Watch one full start, from the thermostat to warm air, with every safety check it makes on the way. High or mid-efficiency, thin or thick filter, floor drain or pump, with or without a cooling coil and humidifier. Ten problems to work through.
