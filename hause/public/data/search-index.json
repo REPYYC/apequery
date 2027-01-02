@@ -421,6 +421,20 @@
   "boost": 5
  },
  {
+  "id": "m-wood-stove",
+  "kind": "3D model",
+  "title": "Wood stove, every part",
+  "sub": "Watch it burn its own smoke, and learn what the lever does.",
+  "href": "model.html#wood-stove",
+  "text": "wood stove woodstove wood burning stove heater cast iron steel pellet insert air tubes secondary burn catalyst catalytic combustor baffle fire brick door gasket rope glass black air lever damper stove pipe thermometer creosote tar chimney sweep clearance distance label heat shield floor pad permit insurance overfire glowing red smoulder overnight power failure backup heat ash bucket",
+  "tags": [
+   "stove",
+   "chimney",
+   "wood"
+  ],
+  "boost": 5
+ },
+ {
   "id": "m-wood-fireplace",
   "kind": "3D model",
   "title": "Wood fireplace and chimney, every part",
@@ -2565,6 +2579,15 @@
   "sub": "A wood fire is a real fire in your living room, and a brick tower is what keeps it safe. Dry wood, an open damper and…",
   "href": "model.html#wood-fireplace--inside",
   "text": "Wood fireplace Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-wood-stove-inside",
+  "kind": "3D model",
+  "title": "Stove and chimney cut open",
+  "sub": "A wood stove is a closed box with one lever. Dry wood, enough air and a clean pipe let it burn its own smoke, and then…",
+  "href": "model.html#wood-stove--inside",
+  "text": "Wood stove Rooms",
   "boost": 0
  },
  {
