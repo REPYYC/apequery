@@ -192,7 +192,7 @@ export const LUXURY = {
         b.cyl([0, Y1 + 2.6, 0.9], 0.13, 0.05, 0xc6f24e, { glow: true, edge: false, seg: 14 });
         b.label("Gas valve and burner", [-4.7, Y1 + 0.25, 2.1], 0); b.label("Sealed glass front", [-4.48, Y1 + 0.85, 2.1], 0); b.label("Exhaust out, inner pipe", [-5.4, Y1 + 1.4, 2.1], 1); b.label("Outdoor air in, outer pipe", [-5.6, Y1 + 1.55, 2.4], 1);
         b.label("Radiant heat and fan-driven air", [-3.6, Y1 + 0.9, 2.1], 2); b.label("Safety screen", [-4.43, Y1 + 0.3, 2.5], 3); b.label("Wall control or thermostat", [-0.62, Y1 + 1.5, 1.2], 3); b.label("CO alarm on this floor", [0, Y1 + 2.6, 0.9], 4);
-        b.label("Gas fireplace", [-4.72, Y1 + 1.1, 2.1], 0, { key: true }); b.label("Direct vent", [-5.4, Y1 + 1.4, 2.1], 0, { key: true });
+        b.label("Gas fireplace", [-4.72, Y1 + 1.1, 2.1], 0, { key: true, go: "fireplace" }); b.label("Direct vent", [-5.4, Y1 + 1.4, 2.1], 0, { key: true });
       }
     },
     {

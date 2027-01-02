@@ -421,6 +421,20 @@
   "boost": 5
  },
  {
+  "id": "m-fireplace-parts",
+  "kind": "3D model",
+  "title": "Gas fireplace, every part",
+  "sub": "Why it will not light, goes out, smells or turns black.",
+  "href": "model.html#fireplace",
+  "text": "gas fireplace pilot light out will not light goes out thermocouple thermopile hot glass burn safety screen barrier soot white film boom bang smell fan blower remote batteries power outage direct vent hood snow mantel tv above carbon monoxide logs service",
+  "tags": [
+   "fireplace",
+   "gas",
+   "heating"
+  ],
+  "boost": 5
+ },
+ {
   "id": "m-bath-fan",
   "kind": "3D model",
   "title": "Bathroom fan, every part",
@@ -2496,6 +2510,15 @@
   "sub": "A shower puts a lot of water into the air, and it has to go somewhere. This small fan decides if it goes outside or…",
   "href": "model.html#bath-fan--inside",
   "text": "Bathroom fan Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-fireplace-inside",
+  "kind": "3D model",
+  "title": "Sealed gas fireplace",
+  "sub": "It looks like a campfire behind glass, but it is a small furnace. The fire never shares air with your room. And the…",
+  "href": "model.html#fireplace--inside",
+  "text": "Gas fireplace Rooms",
   "boost": 0
  },
  {

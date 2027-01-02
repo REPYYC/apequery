@@ -341,7 +341,7 @@ function createEngine(host, canvas, labelBox) {
   }
   function aimPins() { pinsOf = current; pins.forEach((p) => { p.at = anchor(p.key); p.el.hidden = !p.at; });
     // two dots on nearly the same spot are moved apart so both can be read
-    const gap = current && current.variant.finish ? current.variant.finish.unit * 0.17 : 0.35; pins.forEach((p, i) => { if (!p.at) return; for (let n = 0; n < 4 && pins.slice(0, i).some((q) => q.at && Math.hypot(...q.at.map((v, k) => v - p.at[k])) < gap); n++) p.at = [p.at[0] - gap, p.at[1], p.at[2]]; }); }
+    const gap = current && current.variant.finish ? current.variant.finish.unit * 0.28 : 0.35; pins.forEach((p, i) => { if (!p.at) return; for (let n = 0; n < 4 && pins.slice(0, i).some((q) => q.at && Math.hypot(...q.at.map((v, k) => v - p.at[k])) < gap); n++) p.at = [p.at[0] - gap, p.at[1], p.at[2]]; }); }
   function setPins(list, fn) {
     pinBox.textContent = ""; pinsOf = null; host.classList.toggle("has-pins", !!(list && list.length));
     pins = (list || []).map((d, i) => { const el = document.createElement("button"); el.type = "button"; el.className = "mdl-pin" + (d.cls ? " " + d.cls : ""); el.innerHTML = `<b>${i + 1}</b>`; el.setAttribute("aria-label", `Check ${i + 1}: ${d.name}`); el.addEventListener("click", () => fn(i)); pinBox.appendChild(el); return { el, key: d.key, at: null }; });

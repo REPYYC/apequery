@@ -163,7 +163,7 @@ export const GAS = {
         b.label("Gas main", [-2, -1.0, 9.4], 0); b.label("Service line", [-5.6, -1.0, 3], 0); b.label("Regulator and meter", AT.gasmeter, 1); b.label("Main shut-off", [-5.6, 0.3, -3.7], 1);
         b.label("Furnace", [-3.5, -0.7, -2.4], 2); b.label("Water heater", [-1.8, -0.7, -3.3], 2); b.label("Range", [3.2, Y1 + 0.97, -3.6], 2); b.label("Fireplace", [-4.72, Y1 + 0.5, 2.1], 2);
         b.label("Air for the flame", [-2.9, -1.5, -2.0], 3); b.label("Exhaust up the chimney", [-2.4, 4, -0.2], 3); b.label("CO alarm on every level", [0, Y1 + 2.6, 0.9], 4);
-        b.label("Gas meter", AT.gasmeter, 0, { key: true }); b.label("Furnace", [-3.5, -0.7, -2.4], 0, { key: true }); b.label("Range", [3.2, Y1 + 0.97, -3.6], 0, { key: true }); b.label("Fireplace", [-4.72, Y1 + 0.5, 2.1], 0, { key: true });
+        b.label("Gas meter", AT.gasmeter, 0, { key: true }); b.label("Furnace", [-3.5, -0.7, -2.4], 0, { key: true }); b.label("Range", [3.2, Y1 + 0.97, -3.6], 0, { key: true }); b.label("Fireplace", [-4.72, Y1 + 0.5, 2.1], 0, { key: true, go: "fireplace" });
       }
     }
   ]
