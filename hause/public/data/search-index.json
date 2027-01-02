@@ -421,6 +421,20 @@
   "boost": 5
  },
  {
+  "id": "m-bath-fan",
+  "kind": "3D model",
+  "title": "Bathroom fan, every part",
+  "sub": "Why it is loud, drips, hums or does not pull.",
+  "href": "model.html#bath-fan",
+  "text": "bathroom fan bath fan exhaust fan vent not working loud noisy rattles hums does not turn drips water winter condensation duct attic frost mould mold mirror foggy steam humidity moisture timer switch sensor toilet paper test cold draft flap damper grille cover clean dust fire smell hood roof",
+  "tags": [
+   "bathroom",
+   "fan",
+   "ventilation"
+  ],
+  "boost": 5
+ },
+ {
   "id": "m-garage-door",
   "kind": "3D model",
   "title": "Garage door, every part",
@@ -2473,6 +2487,15 @@
   "sub": "Behind the tile are two pipes, one valve and a layer that you will never see. The valve keeps you from being burned.…",
   "href": "model.html#shower--inside",
   "text": "Shower and tub Rooms",
+  "boost": 0
+ },
+ {
+  "id": "view-bath-fan-inside",
+  "kind": "3D model",
+  "title": "Bathroom and attic cut open",
+  "sub": "A shower puts a lot of water into the air, and it has to go somewhere. This small fan decides if it goes outside or…",
+  "href": "model.html#bath-fan--inside",
+  "text": "Bathroom fan Rooms",
   "boost": 0
  },
  {

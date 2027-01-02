@@ -61,7 +61,7 @@ const WHOLE = {
 
     b.label("Cold branch", [-0.4, y1, zc], 0); b.label("Hot branch", [-0.4, y2 + 0.15, zc], 0); b.label("Sink trap", [2.1, F + 0.78, zb + 0.45], 1); b.label("Tub trap", [-1.5, F - 0.32, -2.2], 1); b.label("Vent to the roof", [S[0], C + 0.9, S[1]], 2); b.label("Drain stack", [S[0], F - 1.2, S[1]], 1);
     b.label("Shower valve", [-1.55, F + 2.0, zb + 0.1], 3); b.label("Fan", [0.4, C - 0.1, -0.8], 4); b.label("Duct to the outside", [-3, C + 0.85, -0.8], 4); b.label("Protected outlet", [3.85, F + 2.05, zb + 0.06], 5); b.label("Toilet shut-off", [0.1, F + 0.35, zb + 0.2], 6); b.label("Sink shut-offs", [1.95, F + 0.7, zb + 0.24], 6);
-    b.label("Tub and shower", [-2.75, F + 0.9, -1.8], 0, { key: "only", go: "shower" }); b.label("Toilet", [0.4, F + 1.3, zb + 0.3], 0, { key: "only", go: "toilet" }); b.label("Double sink", [2.6, F + 1.4, zb + 0.8], 0, { key: "only" }); b.label("Fan", [0.4, C - 0.1, -0.8], 0, { key: "only" });
+    b.label("Tub and shower", [-2.75, F + 0.9, -1.8], 0, { key: "only", go: "shower" }); b.label("Toilet", [0.4, F + 1.3, zb + 0.3], 0, { key: "only", go: "toilet" }); b.label("Double sink", [2.6, F + 1.4, zb + 0.8], 0, { key: "only" }); b.label("Fan", [0.4, C - 0.1, -0.8], 0, { key: "only", go: "bath-fan" });
   }
 };
 

@@ -59,7 +59,7 @@ const ROOF = {
     b.emit("flue", { at: onRoof(FLUE[0], FLUE[1], 1.0), dir: [0.2, 1, -0.15], len: 1.6, spread: 0.2, n: 18, st: 3, speed: 0.5, size: 1.2 });
 
     b.label("Open pipe, no cap", onRoof(STACK[0], STACK[1], 0.5), 0); b.label("Rubber collar", onRoof(STACK[0], STACK[1], 0.05), 0); b.label("Joins the drains", [STACK[0], Y2 + 1.2, -3.8], 0);
-    b.label("Hood with a flap", onRoof(BATH[0], BATH[1], 0.2), 1); b.label("Duct in the attic", [BATH[0], Y3 + 0.3, -2.9], 1); b.label("Bathroom fan", [BATH[0], Y3 - 0.2, -3.0], 1);
+    b.label("Hood with a flap", onRoof(BATH[0], BATH[1], 0.2), 1); b.label("Duct in the attic", [BATH[0], Y3 + 0.3, -2.9], 1); b.label("Bathroom fan", [BATH[0], Y3 - 0.2, -3.0], 1, { go: "bath-fan" });
     b.label("Air out near the peak", onRoof(ATTIC[0][0], ATTIC[0][1], 0.3), 2); b.label("Air in at the eaves", [1, Y3 + 0.1, -4.1], 2);
     b.label("Rain cap", onRoof(FLUE[0], FLUE[1], 1.0), 3); b.label("Metal flashing", onRoof(FLUE[0], FLUE[1], 0.1), 3); b.label("From the water heater", [-1.8, 0, -3.3], 3);
     b.label("Plumbing vent", onRoof(STACK[0], STACK[1], 0.5), 4); b.label("Bathroom fan vent", onRoof(BATH[0], BATH[1], 0.2), 4); b.label("Attic vents", onRoof(ATTIC[0][0], ATTIC[0][1], 0.3), 4); b.label("Furnace vent", onRoof(FLUE[0], FLUE[1], 1.0), 4);

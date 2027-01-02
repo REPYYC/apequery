@@ -24,6 +24,7 @@ import { KSINK } from "./sink.js";
 import { TOILET } from "./toilet.js";
 import { SHOWER } from "./shower.js";
 import { SUMP } from "./sump.js";
+import { BATHFAN } from "./bath-fan.js";
 import { GARAGEDOOR } from "./garage-door.js";
 import { PANEL } from "./panel.js";
 import { FRIDGE } from "./fridge.js";
@@ -73,7 +74,7 @@ const HOUSE = {
   ]
 };
 
-export const SYSTEMS = [HOUSE, HOMES, SPOT, WHATIF, HEATING, FURNACE, COOLING, AIRCON, VENTILATION, HOTWATER, WATERHEATER, SUPPLY, DRAINS, DRAINAGE, SUMP, ELECTRICAL, PANEL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, GARAGEDOOR, SAFETY, KITCHEN, KSINK, FRIDGE, DISHWASHER, RANGE, HOOD, WASHER, DRYER, BATHROOM, TOILET, SHOWER, LUXURY];
+export const SYSTEMS = [HOUSE, HOMES, SPOT, WHATIF, HEATING, FURNACE, COOLING, AIRCON, VENTILATION, HOTWATER, WATERHEATER, SUPPLY, DRAINS, DRAINAGE, SUMP, ELECTRICAL, PANEL, GAS, ENVELOPE, STRUCTURE, RADON, ROOF, GARAGEDOOR, SAFETY, KITCHEN, KSINK, FRIDGE, DISHWASHER, RANGE, HOOD, WASHER, DRYER, BATHROOM, TOILET, SHOWER, BATHFAN, LUXURY];
 // side-by-side tables below the model: the facts each type of these systems has in common
 HOTWATER.compare = ["Fuel", "Efficiency", "Stores", "Venting", "Typical life"];
 COOLING.compare = ["Uses", "Efficiency", "Shares", "Also heats", "Typical life"];
