@@ -421,6 +421,20 @@
   "boost": 5
  },
  {
+  "id": "m-garage-door",
+  "kind": "3D model",
+  "title": "Garage door, every part",
+  "sub": "Why it turns back, sticks, sinks or will not open.",
+  "href": "model.html#garage-door",
+  "text": "garage door opener will not close open reverses goes back up spring broken snapped loud bang torsion extension cable roller off track hinge noisy squeak lubricate safety eyes sensor photo eye beam misaligned auto reverse test remote not working red release cord power outage manual frozen to floor weather seal rubber balance heavy stuck crooked chain belt",
+  "tags": [
+   "garage",
+   "door",
+   "opener"
+  ],
+  "boost": 5
+ },
+ {
   "id": "m-sump-parts",
   "kind": "3D model",
   "title": "Sump pump, every part",
@@ -2252,6 +2266,15 @@
   "sub": "Hail rarely punches a hole in a roof. It bruises the shingles, and a bruised roof can look fine from the street for…",
   "href": "model.html#roof--hail",
   "text": "Roof and attic Shell",
+  "boost": 0
+ },
+ {
+  "id": "view-garage-door-inside",
+  "kind": "3D model",
+  "title": "From inside the garage",
+  "sub": "This is often the biggest and heaviest thing that moves in your house. A strong spring carries the weight, and the…",
+  "href": "model.html#garage-door--inside",
+  "text": "Garage door Shell",
   "boost": 0
  },
  {

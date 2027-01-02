@@ -80,6 +80,7 @@ export const KIND = {
   dryair: { c: 0xff8a5a, n: "Hot dryer air", d: "Room air the dryer has heated, on its way through the wet clothes." },
   lint: { c: 0xd8c6e6, n: "Lint", d: "Tiny fibres that rub off clothes. Lint is light, sticks to everything and burns easily." },
   load: { c: 0xffb347, n: "Weight on the structure", d: "The weight of the house and everything on it, on its way down to the ground." },
+  lift: { c: 0xff7ab8, n: "Pull of the spring", d: "Steel cables pulled tight by the spring. They carry the weight of the door. Never touch them." },
   sprinkler: { c: 0xff5f7a, n: "Sprinkler water", d: "Water kept waiting under pressure. A sprinkler head opens only when the heat of a fire reaches it." },
   magnet: { c: 0x9d8cff, n: "Magnetic field", d: "An invisible field that makes the pan itself get hot. The glass is only warmed by the pan." },
   steam: { c: 0xe6eef5, n: "Steam", d: "Water boiled into a hot vapour. It rises, fills the room and finds every gap." },
